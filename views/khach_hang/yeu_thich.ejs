@@ -1,0 +1,1532 @@
+<!-- Ocean Wishlist Styles -->
+<style>
+    .text-muted1{
+        color: ghostwhite;
+    }
+/* Ocean Wishlist Main Wrapper */
+.ocean-wishlist-wrapper {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Dashboard Header */
+.ocean-wishlist-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--liquid-blue);
+    box-shadow: var(--shadow-3d), var(--glow-primary);
+}
+
+.ocean-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-header-bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ocean-header-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 25% 25%, var(--bubble-color), rgba(0, 212, 255, 0.3));
+    animation: oceanBubbleFloat 8s ease-in-out infinite;
+}
+
+.hb1 { width: 12px; height: 12px; top: 20%; left: 10%; animation-delay: 0s; }
+.hb2 { width: 8px; height: 8px; top: 60%; left: 85%; animation-delay: 2s; }
+.hb3 { width: 10px; height: 10px; top: 80%; left: 30%; animation-delay: 4s; }
+.hb4 { width: 6px; height: 6px; top: 40%; left: 70%; animation-delay: 1s; }
+
+.ocean-wishlist-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-wishlist-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1rem;
+}
+
+.ocean-count-badge {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--glow-primary);
+    font-size: 1rem;
+}
+
+/* Ocean Controls */
+.ocean-controls {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-controls::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-section-header {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-section-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.ocean-controls-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-search-group {
+    position: relative;
+}
+
+.ocean-search-input {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 18px;
+    color: white;
+    padding: 0.8rem 1rem 0.8rem 3rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+.ocean-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ocean-search-input:focus {
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.9);
+    outline: none;
+    color: white;
+}
+
+.ocean-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--liquid-blue);
+    z-index: 3;
+}
+
+.ocean-select {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 18px;
+    color: white;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.ocean-select:focus {
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.9);
+    outline: none;
+    color: white;
+}
+
+.ocean-select option {
+    background: #1a1a2e;
+    color: white;
+    padding: 0.5rem;
+}
+
+.ocean-view-toggle {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.ocean-view-btn {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 15px;
+    color: var(--liquid-blue);
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+}
+
+.ocean-view-btn:hover,
+.ocean-view-btn.active {
+    color: #feca57;
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.9);
+}
+
+/* Ocean Product Grid */
+.ocean-products-section {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-products-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 40% 30%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(254, 202, 87, 0.04) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-product-card {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    backdrop-filter: blur(20px);
+}
+
+.ocean-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-product-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.ocean-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ocean-product-card:hover .ocean-product-image img {
+    transform: scale(1.05);
+}
+
+.ocean-image-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    backdrop-filter: blur(10px);
+}
+
+.ocean-remove-btn {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    background: var(--can-secondary);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.ocean-remove-btn:hover {
+    background: #ff4757;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+}
+
+.ocean-price-badge {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    background: var(--can-primary);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-product-info {
+    padding: 1.5rem;
+}
+
+.ocean-product-title {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-product-category {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-product-date {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.ocean-product-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.ocean-action-btn {
+    flex: 1;
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid var(--liquid-blue);
+    border-radius: 12px;
+    color: var(--liquid-blue);
+    padding: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.ocean-action-btn:hover {
+    background: var(--liquid-blue);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.ocean-action-btn.secondary {
+    background: rgba(254, 202, 87, 0.2);
+    border-color: #feca57;
+    color: #feca57;
+}
+
+.ocean-action-btn.secondary:hover {
+    background: #feca57;
+    color: #1a1a2e;
+    box-shadow: 0 0 15px rgba(254, 202, 87, 0.4);
+}
+
+/* Ocean List View */
+.ocean-list-view {
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-list-item {
+    background: rgba(26, 26, 46, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(20px);
+}
+
+.ocean-list-item:hover {
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.8);
+}
+
+.ocean-list-content {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+}
+
+.ocean-list-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ocean-list-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ocean-list-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.ocean-list-title {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.ocean-list-category {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.ocean-list-price {
+    color: #feca57;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.ocean-list-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Ocean Empty State */
+.ocean-empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-empty-icon {
+    color: rgba(0, 212, 255, 0.6);
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.3));
+}
+
+.ocean-empty-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-empty-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.ocean-empty-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.ocean-empty-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-size: 1.1rem;
+    box-shadow: var(--glow-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-empty-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+    color: #feca57;
+}
+
+.ocean-empty-btn.secondary {
+    background: rgba(26, 26, 46, 0.8);
+    border-color: rgba(0, 212, 255, 0.4);
+    color: var(--liquid-blue);
+}
+
+.ocean-empty-btn.secondary:hover {
+    background: rgba(15, 52, 96, 0.9);
+    color: #feca57;
+}
+
+/* Ocean Alert */
+.ocean-alert {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    border: 2px solid;
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    backdrop-filter: blur(20px);
+}
+
+.ocean-alert.success {
+    border-color: #00b894;
+    background: linear-gradient(145deg, rgba(0, 184, 148, 0.1), rgba(0, 184, 148, 0.05));
+}
+
+.ocean-alert.error {
+    border-color: #ff6b6b;
+    background: linear-gradient(145deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+}
+
+.ocean-alert-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    font-weight: 600;
+}
+
+.ocean-alert-icon {
+    font-size: 1.2rem;
+}
+
+.ocean-alert.success .ocean-alert-icon {
+    color: #00b894;
+}
+
+.ocean-alert.error .ocean-alert-icon {
+    color: #ff6b6b;
+}
+
+.ocean-alert-close {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.ocean-alert-close:hover {
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .ocean-controls-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .ocean-view-toggle {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .ocean-wishlist-wrapper {
+        padding: 1rem;
+    }
+    
+    .ocean-wishlist-header {
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .ocean-wishlist-title {
+        font-size: 1.5rem;
+    }
+    
+    .ocean-products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ocean-list-content {
+        grid-template-columns: 60px 1fr;
+        gap: 0.8rem;
+    }
+    
+    .ocean-list-actions {
+        grid-column: 1 / -1;
+        margin-top: 0.5rem;
+        justify-content: center;
+    }
+    
+    .ocean-empty-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Loading animation */
+@keyframes oceanPulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+.ocean-loading {
+    animation: oceanPulse 2s ease-in-out infinite;
+}
+</style>
+
+<div class="ocean-wishlist-wrapper">
+    <!-- Ocean Wishlist Header -->
+    <div class="ocean-wishlist-header" data-aos="fade-down" data-aos-duration="800">
+        <div class="ocean-header-bg"></div>
+        <div class="ocean-header-bubbles">
+            <div class="ocean-header-bubble hb1"></div>
+            <div class="ocean-header-bubble hb2"></div>
+            <div class="ocean-header-bubble hb3"></div>
+            <div class="ocean-header-bubble hb4"></div>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="ocean-wishlist-title mb-2">💖 Sản phẩm yêu thích</h1>
+                <p class="ocean-wishlist-subtitle mb-0">Quản lý danh sách sản phẩm bạn yêu thích</p>
+            </div>
+            <div class="ocean-count-badge">
+                <i class="fas fa-heart me-2"></i>
+                <%= yeuThichList ? yeuThichList.length : 0 %> sản phẩm
+            </div>
+        </div>
+    </div>
+
+    <!-- Ocean Alert Messages -->
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="ocean-alert error" data-aos="fade-in">
+            <div class="ocean-alert-content">
+                <i class="fas fa-exclamation-triangle ocean-alert-icon"></i>
+                <span><%= error %></span>
+            </div>
+            <button class="ocean-alert-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    <% } %>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div class="ocean-alert success" data-aos="fade-in">
+            <div class="ocean-alert-content">
+                <i class="fas fa-check-circle ocean-alert-icon"></i>
+                <span><%= success %></span>
+            </div>
+            <button class="ocean-alert-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    <% } %>
+
+    <% if (yeuThichList && yeuThichList.length > 0) { %>
+        <!-- Ocean Controls -->
+        <div class="ocean-controls" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <h5 class="ocean-section-header">
+                <i class="fas fa-filter ocean-section-icon"></i>
+                Bộ lọc & Sắp xếp
+            </h5>
+            
+            <div class="ocean-controls-grid">
+                <div class="ocean-search-group">
+                    <i class="fas fa-search ocean-search-icon"></i>
+                    <input type="text" class="ocean-search-input" id="searchInput" 
+                           placeholder="Tìm kiếm sản phẩm yêu thích...">
+                </div>
+                
+                <select class="ocean-select" id="sortSelect">
+                    <option value="newest">Mới nhất</option>
+                    <option value="oldest">Cũ nhất</option>
+                    <option value="name-asc">Tên A-Z</option>
+                    <option value="name-desc">Tên Z-A</option>
+                    <option value="price-asc">Giá thấp → cao</option>
+                    <option value="price-desc">Giá cao → thấp</option>
+                </select>
+                
+                <div class="ocean-view-toggle">
+                    <button class="ocean-view-btn" id="gridView" title="Hiển thị lưới">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="ocean-view-btn active" id="listView" title="Hiển thị danh sách">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ocean Products Section -->
+        <div class="ocean-products-section" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <h5 class="ocean-section-header mb-4">
+                <i class="fas fa-heart ocean-section-icon"></i>
+                Danh sách yêu thích
+            </h5>
+            
+            <!-- Grid View -->
+            <div id="productGrid" class="ocean-products-grid" style="display: none;">
+                <% yeuThichList.forEach(function(item) { %>
+                <div class="ocean-product-card product-item" 
+                     data-name="<%= item.ten_san_pham.toLowerCase() %>"
+                     data-price="<%= item.gia_ban || 0 %>"
+                     data-date="<%= new Date(item.ngay_them).getTime() %>">
+                    
+                    <div class="ocean-product-image">
+                        <% if (item.tat_ca_hinh_anh && item.tat_ca_hinh_anh.length > 1) { %>
+                            <!-- Carousel khi có nhiều hình -->
+                            <div id="carousel<%= item.san_pham_id %>" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    <% item.tat_ca_hinh_anh.forEach(function(hinh, index) { %>
+                                    <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                                        <img src="<%= hinh.duong_dan_hinh %>" alt="<%= hinh.ten_hinh || item.ten_san_pham %>">
+                                    </div>
+                                    <% }); %>
+                                </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#carousel<%= item.san_pham_id %>" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#carousel<%= item.san_pham_id %>" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
+                        <% } else { %>
+                            <!-- Hình đơn -->
+                            <img src="<%= item.hinh_anh_chinh %>" alt="<%= item.ten_san_pham %>"
+                                 onclick="showImageGallery('<%= item.san_pham_id %>')">
+                        <% } %>
+                        
+                        <!-- Image count badge -->
+                        <% if (item.so_luong_hinh > 1) { %>
+                        <div class="ocean-image-badge">
+                            <i class="fas fa-images"></i> <%= item.so_luong_hinh %>
+                        </div>
+                        <% } %>
+                        
+                        <!-- Remove button -->
+                        <button class="ocean-remove-btn" onclick="removeFromFavorites('<%= item.san_pham_id %>')" 
+                                title="Xóa khỏi yêu thích">
+                            <i class="fas fa-times"></i>
+                        </button>
+
+                        <!-- Price badge -->
+                        <% if (item.gia_ban) { %>
+                        <div class="ocean-price-badge">
+                            <%= new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.gia_ban) %>
+                        </div>
+                        <% } %>
+                    </div>
+
+                    <div class="ocean-product-info">
+                        <h6 class="ocean-product-title" title="<%= item.ten_san_pham %>">
+                            <%= item.ten_san_pham %>
+                        </h6>
+                        
+                        <div class="ocean-product-category">
+                            <i class="fas fa-tag"></i> <%= item.ten_danh_muc %>
+                        </div>
+
+                        <div class="ocean-product-date">
+                            <i class="fas fa-heart"></i> Thêm vào: <%= new Date(item.ngay_them).toLocaleDateString('vi-VN') %>
+                        </div>
+
+                        <div class="ocean-product-actions">
+                            <a href="/khach_hang/san_pham/chi_tiet/<%= item.san_pham_id %>" class="ocean-action-btn">
+                                <i class="fas fa-eye"></i> Chi tiết
+                            </a>
+                            <button class="ocean-action-btn secondary" onclick="addToCartFromWishlist('<%= item.san_pham_id %>')">
+                                <i class="fas fa-shopping-cart"></i> Thêm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+
+            <!-- List View -->
+            <div id="productList" class="ocean-list-view">
+                <% yeuThichList.forEach(function(item) { %>
+                <div class="ocean-list-item product-item"
+                     data-name="<%= item.ten_san_pham.toLowerCase() %>"
+                     data-price="<%= item.gia_ban || 0 %>"
+                     data-date="<%= new Date(item.ngay_them).getTime() %>">
+                    
+                    <div class="ocean-list-content">
+                        <div class="ocean-list-image">
+                            <img src="<%= item.hinh_anh_chinh %>" alt="<%= item.ten_san_pham %>"
+                                 onclick="showImageGallery('<%= item.san_pham_id %>')">
+                        </div>
+                        
+                        <div class="ocean-list-info">
+                            <h6 class="ocean-list-title"><%= item.ten_san_pham %></h6>
+                            <div class="ocean-list-category">
+                                <i class="fas fa-tag"></i> <%= item.ten_danh_muc %>
+                            </div>
+                            <div class="ocean-list-price">
+                                <% if (item.gia_ban) { %>
+                                    <%= new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.gia_ban) %>
+                                <% } else { %>
+                                    Liên hệ
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <div class="ocean-list-actions">
+                            <a href="/khach_hang/san_pham/chi_tiet/<%= item.san_pham_id %>" class="ocean-action-btn" title="Xem chi tiết">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <button class="ocean-action-btn secondary" onclick="addToCartFromWishlist('<%= item.san_pham_id %>')" title="Thêm vào giỏ">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="ocean-remove-btn" onclick="removeFromFavorites('<%= item.san_pham_id %>')" title="Xóa">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    <% } else { %>
+        <!-- Ocean Empty State -->
+        <div class="ocean-products-section" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <div class="ocean-empty-state">
+                <div class="ocean-empty-icon">
+                    <i class="fas fa-heart-broken"></i>
+                </div>
+                <h2 class="ocean-empty-title">Chưa có sản phẩm yêu thích</h2>
+                <p class="ocean-empty-text">
+                    Bạn chưa thêm sản phẩm nào vào danh sách yêu thích.<br>
+                    Hãy khám phá và thêm những sản phẩm bạn quan tâm!
+                </p>
+                <div class="ocean-empty-actions">
+                    <a href="/khach_hang/danh_sach" class="ocean-empty-btn">
+                        <i class="fas fa-shopping-bag"></i>Khám phá sản phẩm
+                    </a>
+                    <a href="/khach_hang/dashboard" class="ocean-empty-btn secondary">
+                        <i class="fas fa-home"></i>Về dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<!-- Image Gallery Modal -->
+<div class="modal fade" id="imageGalleryModal" tabindex="-1" aria-labelledby="imageGalleryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content" style="background: #1a1a2e; border: 2px solid var(--liquid-blue);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(0, 212, 255, 0.3);">
+                <h5 class="modal-title text-white" id="imageGalleryModalLabel">Thư viện hình ảnh</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner" id="galleryCarouselInner">
+                        <!-- Images will be loaded here -->
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+                <div class="mt-3">
+                    <div class="row" id="galleryThumbnails">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Variant Selection Modal -->
+<div class="modal fade" id="variantModal" tabindex="-1" aria-labelledby="variantModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" id="variantModalDialog">
+        <div class="modal-content" style="background: #1a1a2e; border: 2px solid var(--liquid-blue);">
+            <div class="modal-header draggable-header" style="border-bottom: 1px solid rgba(0, 212, 255, 0.3); cursor: move; user-select: none;">
+                <h5 class="modal-title text-white" id="variantModalLabel">
+                    <i class="fas fa-arrows-alt me-2 text-muted1"></i>Chọn loại sản phẩm
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="variantModalBody">
+                <!-- Variant content will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+// Store image data for gallery
+const productImages = {};
+
+<% if (yeuThichList && yeuThichList.length > 0) { %>
+<% yeuThichList.forEach(function(item) { %>
+    productImages[<%= item.san_pham_id %>] = {
+        name: `<%= item.ten_san_pham.replace(/`/g, '\\`').replace(/\\/g, '\\\\') %>`,
+        images: [
+            <% if (item.tat_ca_hinh_anh && item.tat_ca_hinh_anh.length > 0) { %>
+                <% item.tat_ca_hinh_anh.forEach(function(hinh, imgIndex) { %>
+                    {
+                        src: `<%= hinh.duong_dan_hinh %>`,
+                        title: `<%= (hinh.ten_hinh || 'Hình ảnh sản phẩm').replace(/`/g, '\\`').replace(/\\/g, '\\\\') %>`,
+                        isMain: <%= hinh.la_hinh_chinh === 1 ? 'true' : 'false' %>
+                    }<%= imgIndex < item.tat_ca_hinh_anh.length - 1 ? ',' : '' %>
+                <% }); %>
+            <% } else { %>
+                {
+                    src: `<%= item.hinh_anh_chinh || '/images/products/default.jpg' %>`,
+                    title: `<%= (item.ten_hinh_chinh || 'Hình ảnh sản phẩm').replace(/`/g, '\\`').replace(/\\/g, '\\\\') %>`,
+                    isMain: true
+                }
+            <% } %>
+        ]
+    };
+<% }); %>
+<% } %>
+
+// View toggle functionality
+document.getElementById('gridView').addEventListener('click', function() {
+    document.getElementById('productGrid').style.display = 'block';
+    document.getElementById('productList').style.display = 'none';
+    this.classList.add('active');
+    document.getElementById('listView').classList.remove('active');
+});
+
+document.getElementById('listView').addEventListener('click', function() {
+    document.getElementById('productList').style.display = 'block';
+    document.getElementById('productGrid').style.display = 'none';
+    this.classList.add('active');
+    document.getElementById('gridView').classList.remove('active');
+});
+
+// Search functionality
+document.getElementById('searchInput').addEventListener('input', function() {
+    filterProducts();
+});
+
+// Sort functionality
+document.getElementById('sortSelect').addEventListener('change', function() {
+    sortProducts(this.value);
+});
+
+function filterProducts() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const items = document.querySelectorAll('.product-item');
+    
+    items.forEach(item => {
+        const name = item.dataset.name;
+        if (name.includes(searchTerm)) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+function sortProducts(sortType) {
+    const gridContainer = document.getElementById('productGrid');
+    const listContainer = document.getElementById('productList');
+    const gridItems = Array.from(gridContainer.querySelectorAll('.product-item'));
+    const listItems = Array.from(listContainer.querySelectorAll('.product-item'));
+    
+    function sortFunction(a, b) {
+        switch(sortType) {
+            case 'newest':
+                return parseInt(b.dataset.date) - parseInt(a.dataset.date);
+            case 'oldest':
+                return parseInt(a.dataset.date) - parseInt(b.dataset.date);
+            case 'name-asc':
+                return a.dataset.name.localeCompare(b.dataset.name);
+            case 'name-desc':
+                return b.dataset.name.localeCompare(a.dataset.name);
+            case 'price-asc':
+                return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+            case 'price-desc':
+                return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+            default:
+                return 0;
+        }
+    }
+    
+    // Sort and reorder grid items
+    gridItems.sort(sortFunction);
+    gridItems.forEach(item => gridContainer.appendChild(item));
+    
+    // Sort and reorder list items
+    listItems.sort(sortFunction);
+    listItems.forEach(item => listContainer.appendChild(item));
+}
+
+// Show image gallery modal
+function showImageGallery(productId) {
+    const product = productImages[productId];
+    if (!product) return;
+    
+    const carouselInner = document.getElementById('galleryCarouselInner');
+    const thumbnails = document.getElementById('galleryThumbnails');
+    
+    // Clear existing content
+    carouselInner.innerHTML = '';
+    thumbnails.innerHTML = '';
+    
+    // Set modal title
+    document.getElementById('imageGalleryModalLabel').textContent = `Hình ảnh: ${product.name}`;
+    
+    // Add carousel items
+    product.images.forEach((image, index) => {
+        // Carousel item
+        const carouselItem = document.createElement('div');
+        carouselItem.className = `carousel-item ${index === 0 ? 'active' : ''}`;
+        carouselItem.innerHTML = `
+            <div class="text-center">
+                <img src="${image.src}" alt="${image.title}" class="img-fluid" style="max-height: 60vh; object-fit: contain;">
+                <div class="mt-2">
+                    <h6 class="text-white">${image.title}</h6>
+                    ${image.isMain ? '<span class="badge bg-primary">Hình chính</span>' : ''}
+                </div>
+            </div>
+        `;
+        carouselInner.appendChild(carouselItem);
+        
+        // Thumbnail
+        const thumbnailCol = document.createElement('div');
+        thumbnailCol.className = 'col-2 mb-2';
+        thumbnailCol.innerHTML = `
+            <img src="${image.src}" alt="${image.title}" 
+                 class="img-thumbnail w-100 ${index === 0 ? 'active' : ''}"
+                 style="height: 60px; object-fit: cover; cursor: pointer; border-color: ${index === 0 ? 'var(--liquid-blue)' : 'rgba(255,255,255,0.3)'};"
+                 onclick="goToSlide(${index})"
+                 title="${image.title}">
+        `;
+        thumbnails.appendChild(thumbnailCol);
+    });
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('imageGalleryModal')).show();
+}
+
+// Go to specific slide
+function goToSlide(slideIndex) {
+    const carousel = new bootstrap.Carousel(document.getElementById('galleryCarousel'));
+    carousel.to(slideIndex);
+    
+    // Update thumbnail active state
+    document.querySelectorAll('#galleryThumbnails img').forEach((img, index) => {
+        if (index === slideIndex) {
+            img.classList.add('active');
+            img.style.borderColor = 'var(--liquid-blue)';
+        } else {
+            img.classList.remove('active');
+            img.style.borderColor = 'rgba(255,255,255,0.3)';
+        }
+    });
+}
+
+// Add to cart from wishlist
+function addToCartFromWishlist(productId) {
+    showProductVariantsModal(productId);
+}
+
+// Show product variants modal for selection
+function showProductVariantsModal(productId) {
+    fetch(`/khach_hang/san_pham/bien_the/${productId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.variants.length > 0) {
+                if (data.variants.length === 1) {
+                    addVariantToCart(data.variants[0].id, 1);
+                } else {
+                    showVariantSelectionModal(data.product, data.variants);
+                }
+            } else {
+                showAlert('error', 'Không tìm thấy biến thể sản phẩm để thêm vào giỏ hàng');
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching variants:', error);
+            showAlert('error', 'Có lỗi xảy ra khi tải thông tin sản phẩm');
+        });
+}
+
+// Show variant selection modal
+function showVariantSelectionModal(product, variants) {
+    const modalBody = document.getElementById('variantModalBody');
+    
+    let modalHtml = `
+        <div class="mb-3">
+            <h6 class="text-white">Chọn loại sản phẩm: <strong>${product.ten_san_pham}</strong></h6>
+        </div>
+        <div class="row">
+    `;
+    
+    variants.forEach(variant => {
+        // Tạo tên biến thể từ vật liệu và đơn vị
+        const variantName = `${variant.ten_vat_lieu || 'Không xác định'} - ${variant.ten_don_vi || 'Không xác định'}`;
+        const discountBadge = variant.has_promotion ? 
+            `<span class="badge bg-danger ms-2">-${variant.promotion.gia_tri_giam}%</span>` : '';
+        
+        modalHtml += `
+            <div class="col-md-6 mb-3">
+                <div class="ocean-product-card variant-card" style="cursor: pointer; padding: 1rem; border: 2px solid rgba(0, 212, 255, 0.3); transition: all 0.3s ease;" onclick="selectVariant(${variant.id}, this)">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div style="flex: 1;">
+                            <h6 class="text-white mb-1">${variantName}${discountBadge}</h6>
+                            <div class="price-display">
+                                ${variant.has_promotion ? 
+                                    `<span class="text-warning fw-bold">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(variant.gia_sau_giam)}</span>
+                                     <small class="text-muted1 text-decoration-line-through ms-2">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(variant.gia_ban)}</small>` :
+                                    `<span class="text-warning fw-bold">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(variant.gia_ban)}</span>`
+                                }
+                            </div>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="selectedVariant" id="variant${variant.id}" value="${variant.id}">
+                        </div>
+                    </div>
+                    <small class="text-muted1">Tồn kho: ${variant.so_luong_ton_kho || 0}</small>
+                    ${variant.ma_sku ? `<small class="text-info d-block">SKU: ${variant.ma_sku}</small>` : ''}
+                </div>
+            </div>
+        `;
+    });
+    
+    modalHtml += `
+        </div>
+        <div class="mt-3">
+            <label for="quantity" class="form-label text-white">Số lượng:</label>
+            <div class="input-group" style="max-width: 150px;">
+                <button class="btn btn-outline-light" type="button" onclick="decreaseQuantity()">-</button>
+                <input type="number" class="form-control text-center" id="quantity" value="1" min="1" max="999" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: white;">
+                <button class="btn btn-outline-light" type="button" onclick="increaseQuantity()">+</button>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+            <button type="button" class="ocean-action-btn" onclick="addSelectedVariantToCart()">
+                <i class="fas fa-shopping-cart me-1"></i>Thêm vào giỏ hàng
+            </button>
+        </div>
+    `;
+    
+    modalBody.innerHTML = modalHtml;
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('variantModal'));
+    modal.show();
+}
+
+// Select variant
+function selectVariant(variantId, cardElement) {
+    document.querySelectorAll('.variant-card').forEach(card => {
+        card.style.borderColor = 'rgba(0, 212, 255, 0.3)';
+        card.style.background = 'rgba(26, 26, 46, 0.8)';
+    });
+    
+    cardElement.style.borderColor = 'var(--liquid-blue)';
+    cardElement.style.background = 'rgba(15, 52, 96, 0.9)';
+    
+    document.getElementById(`variant${variantId}`).checked = true;
+}
+
+// Quantity controls
+function increaseQuantity() {
+    const input = document.getElementById('quantity');
+    const currentValue = parseInt(input.value);
+    if (currentValue < 999) {
+        input.value = currentValue + 1;
+    }
+}
+
+function decreaseQuantity() {
+    const input = document.getElementById('quantity');
+    const currentValue = parseInt(input.value);
+    if (currentValue > 1) {
+        input.value = currentValue - 1;
+    }
+}
+
+// Add selected variant to cart
+function addSelectedVariantToCart() {
+    const selectedVariant = document.querySelector('input[name="selectedVariant"]:checked');
+    const quantity = parseInt(document.getElementById('quantity').value);
+    
+    if (!selectedVariant) {
+        showAlert('error', 'Vui lòng chọn loại sản phẩm');
+        return;
+    }
+    
+    if (quantity < 1) {
+        showAlert('error', 'Số lượng phải lớn hơn 0');
+        return;
+    }
+    
+    addVariantToCart(selectedVariant.value, quantity);
+    
+    const modal = bootstrap.Modal.getInstance(document.getElementById('variantModal'));
+    modal.hide();
+}
+
+// Add variant to cart
+function addVariantToCart(variantId, quantity = 1) {
+    fetch('/khach_hang/gio_hang/them', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify({
+            bien_the_san_pham_id: variantId,
+            so_luong: quantity
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showAlert('success', `Đã thêm sản phẩm vào giỏ hàng`);
+            updateCartCount();
+        } else {
+            showAlert('error', data.message || 'Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showAlert('error', 'Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng');
+    });
+}
+
+// Remove from favorites
+function removeFromFavorites(productId) {
+    if (confirm('Bạn có chắc chắn muốn bỏ sản phẩm này khỏi danh sách yêu thích?')) {
+        fetch(`/khach_hang/yeu_thich/xoa/${productId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Remove item from DOM
+                document.querySelectorAll(`.product-item`).forEach(item => {
+                    if (item.querySelector(`[onclick*="${productId}"]`)) {
+                        item.style.transform = 'scale(0)';
+                        item.style.opacity = '0';
+                        setTimeout(() => item.remove(), 300);
+                    }
+                });
+                
+                // Update count
+                const countBadge = document.querySelector('.ocean-count-badge');
+                if (countBadge) {
+                    const currentCount = parseInt(countBadge.textContent.match(/\d+/)[0]);
+                    countBadge.innerHTML = `<i class="fas fa-heart me-2"></i>${currentCount - 1} sản phẩm`;
+                }
+                
+                showAlert('success', 'Đã xóa sản phẩm khỏi danh sách yêu thích');
+                
+                // Check if no items left
+                setTimeout(() => {
+                    if (document.querySelectorAll('.product-item').length === 0) {
+                        location.reload();
+                    }
+                }, 500);
+            } else {
+                showAlert('error', data.message || 'Có lỗi xảy ra khi xóa sản phẩm');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showAlert('error', 'Có lỗi xảy ra khi xóa sản phẩm');
+        });
+    }
+}
+
+// Update cart count
+function updateCartCount() {
+    fetch('/khach_hang/gio_hang/api/count')
+        .then(response => response.json())
+        .then(data => {
+            const cartCountElements = document.querySelectorAll('.cart-count');
+            cartCountElements.forEach(element => {
+                element.textContent = data.count || 0;
+            });
+        })
+        .catch(error => {
+            console.error('Error updating cart count:', error);
+        });
+}
+
+// Show alert
+function showAlert(type, message) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `ocean-alert ${type}`;
+    alertDiv.innerHTML = `
+        <div class="ocean-alert-content">
+            <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'} ocean-alert-icon"></i>
+            <span>${message}</span>
+        </div>
+        <button class="ocean-alert-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    const wrapper = document.querySelector('.ocean-wishlist-wrapper');
+    wrapper.insertBefore(alertDiv, wrapper.children[1]);
+    
+    // Auto hide after 5 seconds
+    setTimeout(() => {
+        if (alertDiv.parentElement) {
+            alertDiv.style.transform = 'translateY(-100%)';
+            alertDiv.style.opacity = '0';
+            setTimeout(() => alertDiv.remove(), 300);
+        }
+    }, 5000);
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Set default view to list
+    document.getElementById('listView').click();
+    
+    // Set default sort
+    sortProducts('newest');
+    
+    // Handle carousel events in gallery modal
+    const galleryCarousel = document.getElementById('galleryCarousel');
+    if (galleryCarousel) {
+        galleryCarousel.addEventListener('slide.bs.carousel', function(event) {
+            const slideIndex = event.to;
+            document.querySelectorAll('#galleryThumbnails img').forEach((img, index) => {
+                if (index === slideIndex) {
+                    img.classList.add('active');
+                    img.style.borderColor = 'var(--liquid-blue)';
+                } else {
+                    img.classList.remove('active');
+                    img.style.borderColor = 'rgba(255,255,255,0.3)';
+                }
+            });
+        });
+    }
+    
+    // Initialize AOS animation library if available
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    }
+    
+    // Initialize modal dragging functionality
+    initModalDragging();
+});
+
+// Modal dragging functionality
+function initModalDragging() {
+    const modal = document.getElementById('variantModal');
+    const modalDialog = document.getElementById('variantModalDialog');
+    const header = modal.querySelector('.draggable-header');
+    
+    if (!header || !modalDialog) return;
+    
+    let isDragging = false;
+    let currentX = 0;
+    let currentY = 0;
+    let initialX = 0;
+    let initialY = 0;
+    let xOffset = 0;
+    let yOffset = 0;
+    
+    // Mouse events
+    header.addEventListener('mousedown', dragStart);
+    document.addEventListener('mousemove', drag);
+    document.addEventListener('mouseup', dragEnd);
+    
+    // Touch events for mobile
+    header.addEventListener('touchstart', dragStart);
+    document.addEventListener('touchmove', drag);
+    document.addEventListener('touchend', dragEnd);
+    
+    function dragStart(e) {
+        if (e.type === 'touchstart') {
+            initialX = e.touches[0].clientX - xOffset;
+            initialY = e.touches[0].clientY - yOffset;
+        } else {
+            initialX = e.clientX - xOffset;
+            initialY = e.clientY - yOffset;
+        }
+        
+        if (e.target === header || header.contains(e.target)) {
+            isDragging = true;
+            modalDialog.style.transition = 'none';
+            modalDialog.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            
+            // Add visual feedback
+            header.style.backgroundColor = 'rgba(0, 212, 255, 0.1)';
+            header.style.borderBottom = '1px solid var(--liquid-blue)';
+        }
+    }
+    
+    function drag(e) {
+        if (isDragging) {
+            e.preventDefault();
+            
+            if (e.type === 'touchmove') {
+                currentX = e.touches[0].clientX - initialX;
+                currentY = e.touches[0].clientY - initialY;
+            } else {
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+            }
+            
+            xOffset = currentX;
+            yOffset = currentY;
+            
+            // Constrain to viewport
+            const modalRect = modalDialog.getBoundingClientRect();
+            const maxX = window.innerWidth - modalRect.width - 20;
+            const maxY = window.innerHeight - modalRect.height - 20;
+            const minX = -modalRect.width + 100; // Allow partial off-screen
+            const minY = 0;
+            
+            xOffset = Math.max(minX, Math.min(maxX, xOffset));
+            yOffset = Math.max(minY, Math.min(maxY, yOffset));
+            
+            modalDialog.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+        }
+    }
+    
+    function dragEnd(e) {
+        if (isDragging) {
+            isDragging = false;
+            
+            // Remove visual feedback
+            header.style.backgroundColor = '';
+            header.style.borderBottom = '1px solid rgba(0, 212, 255, 0.3)';
+            
+            // Restore transition for smooth animations
+            setTimeout(() => {
+                modalDialog.style.transition = '';
+            }, 100);
+        }
+    }
+    
+    // Reset position when modal is closed
+    modal.addEventListener('hidden.bs.modal', function () {
+        xOffset = 0;
+        yOffset = 0;
+        modalDialog.style.transform = '';
+        modalDialog.style.transition = '';
+    });
+    
+    // Add keyboard shortcut to reset position
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
+            xOffset = 0;
+            yOffset = 0;
+            modalDialog.style.transform = '';
+        }
+    });
+}
+</script>

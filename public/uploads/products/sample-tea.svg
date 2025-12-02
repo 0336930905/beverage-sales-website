@@ -1,0 +1,42 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#2E8B57;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#3CB371;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="cup" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#F0F0F0;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    
+    <!-- Background -->
+    <rect width="400" height="300" fill="url(#bg)"/>
+    
+    <!-- Tea Cup -->
+    <ellipse cx="200" cy="200" rx="80" ry="60" fill="url(#cup)" stroke="#333" stroke-width="3"/>
+    <ellipse cx="200" cy="180" rx="70" ry="50" fill="#228B22"/>
+    <ellipse cx="200" cy="175" rx="60" ry="40" fill="#32CD32"/>
+    
+    <!-- Handle -->
+    <path d="M 280 180 Q 320 180 320 220 Q 320 260 280 260" 
+          fill="none" stroke="#333" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Tea Leaves -->
+    <ellipse cx="180" cy="160" rx="8" ry="15" fill="#228B22" transform="rotate(-30 180 160)"/>
+    <ellipse cx="220" cy="160" rx="8" ry="15" fill="#228B22" transform="rotate(30 220 160)"/>
+    <ellipse cx="200" cy="150" rx="8" ry="15" fill="#228B22"/>
+    
+    <!-- Steam -->
+    <path d="M 170 120 Q 175 100 170 80 Q 165 60 170 40" 
+          fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 200 120 Q 205 100 200 80 Q 195 60 200 40" 
+          fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 230 120 Q 235 100 230 80 Q 225 60 230 40" 
+          fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    
+    <!-- Text -->
+    <text x="200" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#FFF" font-weight="bold">
+        Sample Tea
+    </text>
+</svg>

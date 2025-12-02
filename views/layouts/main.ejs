@@ -1,0 +1,1315 @@
+<!-- filepath: e:\TieuLuan\Nghi2\beverage-sales-website\views\layouts\main.ejs -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Beverage Store' %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.0.19/dist/lenis.css">
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Beverage Store - Hệ thống phân phối nước uống chuyên nghiệp, đa dạng đơn vị bán từ chai lẻ đến thùng lớn">
+    <meta name="keywords" content="nước uống, nước suối, nước ngọt, nước tăng lực, chai, lốc, thùng, beverage">
+    <meta name="author" content="Beverage Store">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="<%= title || 'Beverage Store' %>">
+    <meta property="og:description" content="Hệ thống phân phối nước uống chuyên nghiệp">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= 'http://localhost:3000' + (typeof(currentUrl) !== 'undefined' ? currentUrl : '') %>">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="navbar navbar-expand-lg sticky-top" id="mainHeader">
+        <!-- Animated Background -->
+        <div class="header-bg-animation"></div>
+        <div class="header-overlay"></div>
+        
+        <div class="container position-relative">
+            <!-- Brand Logo -->
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/" data-aos="fade-right">
+                <div class="logo-container">
+                    <i class="fas fa-tint logo-icon"></i>
+                    <div class="logo-ripple"></div>
+                </div>
+                <span class="brand-text">
+                    <span class="brand-main">Beverage</span>
+                    <span class="brand-sub">Store</span>
+                </span>
+            </a>
+            
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="toggler-line"></span>
+                <span class="toggler-line"></span>
+                <span class="toggler-line"></span>
+            </button>
+            
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item" data-aos="fade-down" data-aos-delay="100">
+                        <a class="nav-link nav-link-modern <% if (typeof(currentPage) !== 'undefined' && currentPage === 'home') { %>active<% } %>" href="/">
+                            <i class="fas fa-home nav-icon"></i>
+                            <span>Trang chủ</span>
+                            <div class="nav-underline"></div>
+                        </a>
+                    </li>
+                
+                    
+                </ul>
+                
+                <!-- Right Side Menu -->
+                <ul class="navbar-nav">
+                    <!-- Search Button -->
+                   
+                    
+                  
+                        <li class="nav-item" data-aos="fade-left" data-aos-delay="300">
+                            <a class="btn btn-outline-light btn-login me-2" href="/dang_nhap">
+                                <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập
+                            </a>
+                        </li>
+                        <li class="nav-item" data-aos="fade-left" data-aos-delay="400">
+                            <a class="btn btn-light btn-register" href="/dang_ky">
+                                <i class="fas fa-user-plus me-1"></i>Đăng ký
+                            </a>
+                        </li>
+                 
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <%- body %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="modern-footer" id="mainFooter">
+        <!-- Wave Animation -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+        
+        <div class="footer-content">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Company Info -->
+                    <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="footer-brand">
+                            <div class="brand-logo-footer">
+                                <i class="fas fa-tint"></i>
+                                <span class="brand-name">Beverage Store</span>
+                            </div>
+                            <p class="footer-description">
+                                Hệ thống phân phối nước uống chuyên nghiệp hàng đầu Việt Nam. 
+                                Cam kết mang đến sản phẩm chất lượng cao và dịch vụ tận tâm.
+                            </p>
+                            
+                            <!-- Social Media -->
+                            <div class="social-media-links">
+                                <h6 class="social-title">Kết nối với chúng tôi</h6>
+                                <div class="social-icons">
+                                    <a href="#" class="social-icon facebook" data-bs-toggle="tooltip" title="Facebook">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="social-icon instagram" data-bs-toggle="tooltip" title="Instagram">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="social-icon youtube" data-bs-toggle="tooltip" title="YouTube">
+                                        <i class="fab fa-youtube"></i>
+                                    </a>
+                                    <a href="#" class="social-icon zalo" data-bs-toggle="tooltip" title="Zalo">
+                                        <i class="fab fa-telegram"></i>
+                                    </a>
+                                    <a href="#" class="social-icon tiktok" data-bs-toggle="tooltip" title="TikTok">
+                                        <i class="fab fa-tiktok"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Categories -->
+                    <div class="col-lg-2 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="footer-section">
+                            <h6 class="footer-title">
+                                <i class="fas fa-cube me-2"></i>Sản phẩm
+                            </h6>
+                            <ul class="footer-links">
+                                <li><a href="/danh-muc/nuoc-suoi" class="footer-link">
+                                    <i class="fas fa-tint text-info me-2"></i>Nước suối
+                                </a></li>
+                                <li><a href="/danh-muc/nuoc-ngot" class="footer-link">
+                                    <i class="fas fa-glass-cheers text-warning me-2"></i>Nước ngọt
+                                </a></li>
+                                <li><a href="/danh-muc/nuoc-tang-luc" class="footer-link">
+                                    <i class="fas fa-bolt text-danger me-2"></i>Nước tăng lực
+                                </a></li>
+                                <li><a href="/danh-muc/nuoc-trai-cay" class="footer-link">
+                                    <i class="fas fa-apple-alt text-success me-2"></i>Nước trái cây
+                                </a></li>
+                                <li><a href="/danh-muc/tra-sua" class="footer-link">
+                                    <i class="fas fa-coffee text-secondary me-2"></i>Trà sữa
+                                </a></li>
+                                <li><a href="/san-pham" class="footer-link-special">
+                                    <i class="fas fa-arrow-right me-1"></i>Xem tất cả
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Services -->
+                    <div class="col-lg-2 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="footer-section">
+                            <h6 class="footer-title">
+                                <i class="fas fa-cogs me-2"></i>Dịch vụ
+                            </h6>
+                            <ul class="footer-links">
+                                <li><a href="/dich-vu/giao-hang" class="footer-link">
+                                    <i class="fas fa-shipping-fast me-2"></i>Giao hàng nhanh
+                                </a></li>
+                                <li><a href="/dich-vu/tu-van" class="footer-link">
+                                    <i class="fas fa-user-tie me-2"></i>Tư vấn chuyên nghiệp
+                                </a></li>
+                                <li><a href="/dich-vu/ho-tro" class="footer-link">
+                                    <i class="fas fa-headset me-2"></i>Hỗ trợ 24/7
+                                </a></li>
+                                <li><a href="/dich-vu/doi-tra" class="footer-link">
+                                    <i class="fas fa-sync-alt me-2"></i>Đổi trả dễ dàng
+                                </a></li>
+                                <li><a href="/dich-vu/bao-hanh" class="footer-link">
+                                    <i class="fas fa-shield-alt me-2"></i>Bảo hành chất lượng
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                        <div class="footer-section">
+                            <h6 class="footer-title">
+                                <i class="fas fa-map-marker-alt me-2"></i>Thông tin liên hệ
+                            </h6>
+                            <div class="contact-info-modern">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <strong>Trụ sở chính:</strong>
+                                        <span>123 Đường Nguyễn Văn Linh, Quận 7, TP.HCM</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <strong>Hotline:</strong>
+                                        <a href="tel:0123456789" class="contact-link">0123 456 789</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <strong>Email:</strong>
+                                        <a href="mailto:info@beveragestore.com" class="contact-link">info@beveragestore.com</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <strong>Giờ làm việc:</strong>
+                                        <span>8:00 - 22:00 (Hàng ngày)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Newsletter Signup -->
+                            <div class="newsletter-signup mt-4">
+                                <h6 class="newsletter-title">Đăng ký nhận tin</h6>
+                                <form class="newsletter-form">
+                                    <div class="input-group">
+                                        <input type="email" class="form-control newsletter-input" placeholder="Email của bạn...">
+                                        <button class="btn btn-primary newsletter-btn" type="submit">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Footer -->
+                <div class="footer-bottom">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <p class="copyright-text">
+                                © 2024 <strong>Beverage Store Professional</strong>. 
+                                Tất cả quyền được bảo lưu.
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="footer-bottom-links">
+                                <a href="/chinh-sach-bao-mat" class="footer-bottom-link">Chính sách bảo mật</a>
+                                <a href="/dieu-khoan-su-dung" class="footer-bottom-link">Điều khoản sử dụng</a>
+                                <a href="/sitemap" class="footer-bottom-link">Sơ đồ trang</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="floating-bubble bubble-1"></div>
+            <div class="floating-bubble bubble-2"></div>
+            <div class="floating-bubble bubble-3"></div>
+        </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <form id="searchForm">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" id="searchInput" placeholder="Nhập tên sản phẩm, thương hiệu..." autocomplete="off">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i> Tìm kiếm
+                            </button>
+                        </div>
+                    </form>
+                    <div id="searchResults" class="search-results" style="display: none;">
+                        <!-- Search results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Modal -->
+    <div class="modal fade" id="newsletterModal" tabindex="-1" aria-labelledby="newsletterModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="newsletterModalLabel">
+                        <i class="fas fa-envelope me-2"></i>Đăng ký nhận tin
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Đăng ký để nhận thông tin về sản phẩm mới và chương trình khuyến mãi hấp dẫn!</p>
+                    <form id="newsletterForm">
+                        <div class="mb-3">
+                            <label for="newsletterEmail" class="form-label">Địa chỉ email</label>
+                            <input type="email" class="form-control" id="newsletterEmail" placeholder="Nhập email của bạn" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Đăng ký ngay
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1060;">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fas fa-info-circle text-primary me-2"></i>
+                <strong class="me-auto">Thông báo</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                <!-- Toast message will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button type="button" class="btn-floating back-to-top" id="backToTop" style="display: none;">
+        <i class="fas fa-arrow-up"></i>
+        <div class="btn-ripple"></div>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.19/dist/lenis.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS (Animate On Scroll)
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                offset: 100
+            });
+
+            // Initialize Lenis for smooth scrolling
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Header scroll effect
+            const header = document.getElementById('mainHeader');
+            const scrollProgress = document.getElementById('scrollProgress');
+            
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (scrolled / documentHeight) * 100;
+                
+                // Header background effect
+                if (scrolled > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Update progress bar
+                scrollProgress.style.width = progress + '%';
+                
+                // Back to top button
+                const backToTop = document.getElementById('backToTop');
+                if (scrolled > 300) {
+                    backToTop.style.display = 'flex';
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.style.display = 'none';
+                    backToTop.classList.remove('show');
+                }
+            });
+            
+            // Back to top functionality
+            document.getElementById('backToTop').addEventListener('click', function() {
+                lenis.scrollTo(0);
+            });
+
+            // Search modal focus
+            const searchModal = document.getElementById('searchModal');
+            searchModal.addEventListener('shown.bs.modal', function() {
+                document.getElementById('searchInput').focus();
+            });
+
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Newsletter form submission
+            document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                if (email) {
+                    showToast('Cảm ơn bạn đã đăng ký nhận tin!', 'success');
+                    this.reset();
+                }
+            });
+
+            // Floating animation for footer bubbles
+            const bubbles = document.querySelectorAll('.floating-bubble');
+            bubbles.forEach((bubble, index) => {
+                const delay = index * 2;
+                bubble.style.animationDelay = delay + 's';
+            });
+
+            // Cart count update
+            updateCartCount();
+        });
+
+        // Update cart count function
+        function updateCartCount() {
+            const cartCount = localStorage.getItem('cartCount') || 0;
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement) {
+                cartCountElement.textContent = cartCount;
+                if (cartCount > 0) {
+                    cartCountElement.classList.add('animate-bounce');
+                }
+            }
+        }
+
+        // Add to cart function (global)
+        window.addToCart = function(productId, quantity = 1) {
+            console.log('Adding to cart:', productId, quantity);
+            
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                const currentCount = parseInt(localStorage.getItem('cartCount') || 0);
+                localStorage.setItem('cartCount', currentCount + quantity);
+                updateCartCount();
+                
+                showToast('Đã thêm sản phẩm vào giỏ hàng!', 'success');
+                
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1000);
+        };
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+            const toastId = 'toast-' + Date.now();
+            
+            const toastHTML = `
+                <div class="toast align-items-center text-white bg-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'primary'} border-0 toast-modern" 
+                     role="alert" aria-live="assertive" aria-atomic="true" id="${toastId}">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+            
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, { delay: 5000 });
+            toast.show();
+            
+            toastElement.addEventListener('hidden.bs.toast', function() {
+                toastElement.remove();
+            });
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.className = 'toast-container position-fixed top-0 end-0 p-3';
+            container.style.zIndex = '1060';
+            document.body.appendChild(container);
+            return container;
+        }
+    </script>
+    <!-- Enhanced CSS for Modern Design -->
+    <style>
+        /* Root Variables */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow-soft: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --border-radius: 15px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Font Optimization */
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-display: swap;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        #mainHeader {
+            background: var(--primary-gradient);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+            z-index: 1050;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #mainHeader.scrolled {
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Animated Background */
+        .header-bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #667eea, #764ba2);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            opacity: 0.8;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Logo Styles */
+        .logo-container {
+            position: relative;
+            margin-right: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: #fff;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .logo-ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes ripple {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+        }
+
+        /* Brand Text */
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand-main {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-sub {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: -3px;
+        }
+
+        /* Custom Navbar Toggler */
+        .custom-toggler {
+            border: none;
+            background: none;
+            padding: 8px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .toggler-line {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 5px 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .custom-toggler[aria-expanded="true"] .toggler-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .custom-toggler[aria-expanded="true"] .toggler-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .custom-toggler[aria-expanded="true"] .toggler-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Navigation Links */
+        .nav-link-modern {
+            position: relative;
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 12px 16px !important;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link-modern:hover {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-link-modern.active {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-icon {
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .nav-link-modern:hover .nav-icon {
+            transform: scale(1.1);
+        }
+
+        .nav-underline {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link-modern:hover .nav-underline,
+        .nav-link-modern.active .nav-underline {
+            width: 80%;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            padding: 8px;
+            margin-top: 8px;
+        }
+
+        .dropdown-menu-modern .dropdown-item {
+            border-radius: 8px;
+            padding: 10px 12px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-menu-modern .dropdown-item:hover {
+            background: var(--accent-gradient);
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        /* Button Styles */
+        .btn-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-login, .btn-register {
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-login:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-register {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border: 2px solid transparent;
+        }
+
+        .btn-register:hover {
+            background: #fff;
+            color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Cart Badge */
+        .cart-badge {
+            font-size: 0.7rem;
+            min-width: 18px;
+            height: 18px;
+            line-height: 18px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-bounce {
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transition: width 0.1s ease;
+            z-index: 10;
+        }
+
+        /* Modern Footer */
+        .modern-footer {
+            background: var(--dark-gradient);
+            position: relative;
+            overflow: hidden;
+            margin-top: 4rem;
+        }
+
+        /* Footer Wave */
+        .footer-wave {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .footer-wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+
+        .footer-wave .shape-fill {
+            fill: #f8f9fa;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 2;
+            padding-top: 4rem;
+            padding-bottom: 2rem;
+        }
+
+        /* Footer Brand */
+        .footer-brand {
+            margin-bottom: 2rem;
+        }
+
+        .brand-logo-footer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .brand-logo-footer i {
+            font-size: 2rem;
+            color: #4facfe;
+            margin-right: 12px;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Social Media */
+        .social-title {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .social-icon.facebook::before { background: #1877F2; }
+        .social-icon.instagram::before { background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D); }
+        .social-icon.youtube::before { background: #FF0000; }
+        .social-icon.zalo::before { background: #0068FF; }
+        .social-icon.tiktok::before { background: #000; }
+
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer Sections */
+        .footer-section {
+            margin-bottom: 2rem;
+        }
+
+        .footer-title {
+            color: #fff;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-title i {
+            color: #4facfe;
+            margin-right: 8px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .footer-link:hover {
+            color: #4facfe;
+            transform: translateX(10px);
+        }
+
+        .footer-link-special {
+            color: #4facfe;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-link-special:hover {
+            color: #fff;
+            transform: translateX(10px);
+        }
+
+        /* Contact Info */
+        .contact-info-modern {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #4facfe;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-details strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .contact-details span {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+        }
+
+        .contact-link {
+            color: #4facfe;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            color: #fff;
+        }
+
+        /* Newsletter */
+        .newsletter-signup {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-title {
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .newsletter-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 25px 0 0 25px;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4facfe;
+            color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+        }
+
+        .newsletter-btn {
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 0 25px 25px 0;
+            padding: 0 20px;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright-text {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+            justify-content: end;
+        }
+
+        .footer-bottom-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-bottom-link:hover {
+            color: #4facfe;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-bubble {
+            position: absolute;
+            background: rgba(79, 172, 254, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bubble-1 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bubble-2 {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .bubble-3 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(-10px) rotate(240deg); }
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .back-to-top.show {
+            display: flex;
+            animation: slideInUp 0.5s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+        }
+
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Toast Styles */
+        .toast-modern {
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .brand-text {
+                display: none;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .footer-bottom-links {
+                justify-content: center;
+                margin-top: 1rem;
+            }
+            
+            .contact-item {
+                padding: 10px;
+            }
+            
+            .nav-link-modern span {
+                display: none;
+            }
+            
+            .nav-link-modern {
+                padding: 10px !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-content {
+                padding-top: 2rem;
+            }
+            
+            .newsletter-signup {
+                padding: 15px;
+            }
+            
+            .floating-bubble {
+                display: none;
+            }
+        }
+    </style>
+</body>
+</html>

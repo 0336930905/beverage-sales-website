@@ -1,0 +1,928 @@
+<!-- Ocean Support Create - Ocean Theme -->
+<style>
+/* Modal backdrop disable */
+.modal-backdrop.fade.show {
+    display: none !important;
+}
+
+/* Ocean Support Create Styles */
+.ocean-support-create-wrapper {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Support Create Header */
+.ocean-support-create-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--liquid-blue);
+    box-shadow: var(--shadow-3d), var(--glow-primary);
+}
+
+.ocean-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-header-bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ocean-header-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 25% 25%, var(--bubble-color), rgba(0, 212, 255, 0.3));
+    animation: oceanBubbleFloat 8s ease-in-out infinite;
+}
+
+.hb1 { width: 12px; height: 12px; top: 20%; left: 10%; animation-delay: 0s; }
+.hb2 { width: 8px; height: 8px; top: 60%; left: 85%; animation-delay: 2s; }
+.hb3 { width: 10px; height: 10px; top: 80%; left: 30%; animation-delay: 4s; }
+
+.ocean-support-create-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-support-create-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-view-list-btn {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 20px;
+    color: var(--liquid-blue);
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+}
+
+.ocean-view-list-btn:hover {
+    color: #feca57;
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.9);
+}
+
+/* Ocean Content Grid */
+.ocean-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+/* Ocean Form Card */
+.ocean-form-card {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-form-header {
+    background: rgba(15, 52, 96, 0.8);
+    color: white;
+    padding: 1.5rem;
+    margin: -2rem -2rem 2rem;
+    border-radius: 25px 25px 0 0;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-form-title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-form-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+/* Ocean Form Controls */
+.ocean-form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-form-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.ocean-form-label i {
+    color: var(--liquid-blue);
+    font-size: 0.9rem;
+}
+
+.ocean-form-control {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 15px;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+.ocean-form-control:focus {
+    outline: none;
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.9);
+}
+
+.ocean-form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.ocean-form-control option {
+    background: #1a1a2e;
+    color: white;
+}
+
+.ocean-form-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.ocean-char-count {
+    color: var(--liquid-blue);
+    font-weight: 600;
+}
+
+/* Ocean Info Alert */
+.ocean-info-alert {
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 15px;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-info-alert-header {
+    color: var(--liquid-blue);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-info-alert-list {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.ocean-info-alert-list li {
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+}
+
+.ocean-info-alert-list strong {
+    color: var(--liquid-blue);
+    font-weight: 600;
+}
+
+/* Ocean Button Group */
+.ocean-button-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+}
+
+.ocean-btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.ocean-btn-primary {
+    background: var(--can-primary);
+    border-color: var(--liquid-blue);
+    color: white;
+    box-shadow: var(--glow-primary);
+}
+
+.ocean-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+    color: #feca57;
+}
+
+.ocean-btn-secondary {
+    background: rgba(26, 26, 46, 0.8);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.ocean-btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: white;
+    background: rgba(26, 26, 46, 0.9);
+}
+
+.ocean-btn-info {
+    background: rgba(0, 212, 255, 0.2);
+    border-color: var(--liquid-blue);
+    color: var(--liquid-blue);
+    backdrop-filter: blur(10px);
+}
+
+.ocean-btn-info:hover {
+    background: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+    color: white;
+}
+
+/* Ocean Sidebar Cards */
+.ocean-sidebar-card {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+    margin-bottom: 2rem;
+}
+
+.ocean-sidebar-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-sidebar-header {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-sidebar-header.primary {
+    background: rgba(59, 130, 246, 0.8);
+}
+
+.ocean-sidebar-header.warning {
+    background: rgba(254, 202, 87, 0.8);
+    color: #1a1a2e;
+}
+
+.ocean-sidebar-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-sidebar-body {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-contact-item {
+    margin-bottom: 1.5rem;
+}
+
+.ocean-contact-item:last-child {
+    margin-bottom: 0;
+}
+
+.ocean-contact-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-contact-value {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.ocean-contact-note {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+.ocean-contact-divider {
+    height: 1px;
+    background: rgba(0, 212, 255, 0.2);
+    margin: 1.2rem 0;
+}
+
+/* Ocean FAQ Accordion */
+.ocean-accordion {
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-accordion-item {
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    background: rgba(26, 26, 46, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+.ocean-accordion-button {
+    background: rgba(15, 52, 96, 0.8);
+    border: none;
+    color: white;
+    padding: 1rem 1.5rem;
+    width: 100%;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.ocean-accordion-button:hover {
+    background: rgba(15, 52, 96, 1);
+    color: var(--liquid-blue);
+}
+
+.ocean-accordion-button.collapsed .ocean-accordion-icon {
+    transform: rotate(0deg);
+}
+
+.ocean-accordion-button:not(.collapsed) .ocean-accordion-icon {
+    transform: rotate(180deg);
+}
+
+.ocean-accordion-icon {
+    transition: transform 0.3s ease;
+    color: var(--liquid-blue);
+}
+
+.ocean-accordion-collapse {
+    transition: height 0.3s ease;
+}
+
+.ocean-accordion-body {
+    padding: 1rem 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+/* Ocean Alerts */
+.ocean-alert {
+    border: 2px solid;
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.ocean-alert.danger {
+    background: rgba(255, 107, 107, 0.1);
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.ocean-alert.success {
+    background: rgba(0, 184, 148, 0.1);
+    border-color: #00b894;
+    color: #00b894;
+}
+
+.ocean-alert.info {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: var(--liquid-blue);
+    color: var(--liquid-blue);
+}
+
+.ocean-alert-icon {
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.ocean-alert-close {
+    background: none;
+    border: none;
+    color: currentColor;
+    font-size: 1.2rem;
+    margin-left: auto;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.ocean-alert-close:hover {
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-support-create-wrapper {
+        padding: 1rem;
+    }
+    
+    .ocean-support-create-header {
+        padding: 1.5rem;
+    }
+    
+    .ocean-support-create-title {
+        font-size: 1.5rem;
+    }
+    
+    .ocean-content-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .ocean-button-group {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .ocean-btn {
+        text-align: center;
+        justify-content: center;
+    }
+}
+</style>
+
+<div class="ocean-support-create-wrapper">
+    <!-- Ocean Support Create Header -->
+    <div class="ocean-support-create-header" data-aos="fade-down" data-aos-duration="800">
+        <div class="ocean-header-bg"></div>
+        <div class="ocean-header-bubbles">
+            <div class="ocean-header-bubble hb1"></div>
+            <div class="ocean-header-bubble hb2"></div>
+            <div class="ocean-header-bubble hb3"></div>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center">
+            <div style="position: relative; z-index: 2;">
+                <h1 class="ocean-support-create-title">
+                    <i class="fas fa-headset ocean-form-icon me-2"></i>
+                    Gửi yêu cầu hỗ trợ
+                </h1>
+                <p class="ocean-support-create-subtitle">Chúng tôi sẵn sàng hỗ trợ bạn 24/7</p>
+            </div>
+            <a href="/khach_hang/ho_tro/danh_sach" class="ocean-view-list-btn">
+                <i class="fas fa-list me-2"></i>Danh sách yêu cầu
+            </a>
+        </div>
+    </div>
+
+    <!-- Ocean Error/Success Messages -->
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="ocean-alert danger" data-aos="fade-in">
+            <i class="fas fa-exclamation-triangle ocean-alert-icon"></i>
+            <span><%= error %></span>
+            <button class="ocean-alert-close" onclick="this.parentElement.style.display='none'">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    <% } %>
+
+    <% if (typeof session !== 'undefined' && session.flashMessage) { %>
+        <div class="ocean-alert <%= session.flashMessage.type === 'error' ? 'danger' : session.flashMessage.type %>" data-aos="fade-in">
+            <i class="fas fa-<%= session.flashMessage.type === 'error' ? 'exclamation-triangle' : 'check-circle' %> ocean-alert-icon"></i>
+            <span><%= session.flashMessage.message %></span>
+            <button class="ocean-alert-close" onclick="this.parentElement.style.display='none'">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <% delete session.flashMessage; %>
+    <% } %>
+
+    <!-- Ocean Content Grid -->
+    <div class="ocean-content-grid" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+        <!-- Ocean Form Card -->
+        <div class="ocean-form-card">
+            <div class="ocean-form-header">
+                <h5 class="ocean-form-title">
+                    <i class="fas fa-edit ocean-form-icon"></i>
+                    Thông tin yêu cầu hỗ trợ
+                </h5>
+            </div>
+            
+            <form action="/khach_hang/ho_tro/tao_moi" method="POST" id="oceanSupportForm">
+                <div class="ocean-form-group">
+                    <label for="loai_ho_tro" class="ocean-form-label">
+                        <i class="fas fa-tags"></i>
+                        Loại yêu cầu *
+                    </label>
+                    <select class="ocean-form-control" id="loai_ho_tro" name="loai_ho_tro" required>
+                        <option value="">-- Chọn loại yêu cầu --</option>
+                        <% Object.entries(supportTypes).forEach(([value, text]) => { %>
+                            <option value="<%= value %>" 
+                                    <%= (typeof formData !== 'undefined' && formData.loai_ho_tro == value) ? 'selected' : '' %>>
+                                <%= text %>
+                            </option>
+                        <% }) %>
+                    </select>
+                    <div class="ocean-form-text">
+                        <strong>Khiếu nại:</strong> Phản ánh vấn đề về sản phẩm, dịch vụ<br>
+                        <strong>Góp ý:</strong> Đóng góp ý kiến cải thiện<br>
+                        <strong>Hỏi đáp:</strong> Câu hỏi về sản phẩm, đơn hàng
+                    </div>
+                </div>
+
+                <div class="ocean-form-group">
+                    <label for="tieu_de" class="ocean-form-label">
+                        <i class="fas fa-heading"></i>
+                        Tiêu đề *
+                    </label>
+                    <input type="text" class="ocean-form-control" id="tieu_de" name="tieu_de" 
+                           maxlength="200" required
+                           value="<%= (typeof formData !== 'undefined' && formData.tieu_de) || '' %>"
+                           placeholder="Nhập tiêu đề ngắn gọn, súc tích">
+                    <div class="ocean-form-text">
+                        <span class="ocean-char-count" id="titleCount">0</span>/200 ký tự
+                    </div>
+                </div>
+
+                <div class="ocean-form-group">
+                    <label for="noi_dung" class="ocean-form-label">
+                        <i class="fas fa-comment-alt"></i>
+                        Nội dung chi tiết *
+                    </label>
+                    <textarea class="ocean-form-control" id="noi_dung" name="noi_dung" rows="8" 
+                              maxlength="2000" required
+                              placeholder="Mô tả chi tiết vấn đề của bạn. Càng chi tiết, chúng tôi càng hỗ trợ hiệu quả."><%= (typeof formData !== 'undefined' && formData.noi_dung) || '' %></textarea>
+                    <div class="ocean-form-text">
+                        <span class="ocean-char-count" id="contentCount">0</span>/2000 ký tự
+                    </div>
+                </div>
+
+                <div class="ocean-info-alert">
+                    <div class="ocean-info-alert-header">
+                        <i class="fas fa-info-circle"></i>
+                        Lưu ý quan trọng:
+                    </div>
+                    <ul class="ocean-info-alert-list">
+                        <li>Chúng tôi sẽ phản hồi trong vòng <strong>24 giờ</strong></li>
+                        <li>Đối với khiếu nại khẩn cấp, vui lòng gọi hotline: <strong>1900-xxxx</strong></li>
+                        <li>Cung cấp đầy đủ thông tin để được hỗ trợ nhanh nhất</li>
+                        <li>Tất cả thông tin của bạn sẽ được bảo mật tuyệt đối</li>
+                    </ul>
+                </div>
+
+                <div class="ocean-button-group">
+                    <button type="submit" class="ocean-btn ocean-btn-primary">
+                        <i class="fas fa-paper-plane"></i>Gửi yêu cầu
+                    </button>
+                    <button type="reset" class="ocean-btn ocean-btn-secondary">
+                        <i class="fas fa-redo"></i>Làm lại
+                    </button>
+                    <a href="/khach_hang/ho_tro/danh_sach" class="ocean-btn ocean-btn-info">
+                        <i class="fas fa-list"></i>Xem danh sách
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Ocean Sidebar -->
+        <div>
+            <!-- Ocean Contact Info Card -->
+            <div class="ocean-sidebar-card">
+                <div class="ocean-sidebar-header primary">
+                    <h5 class="ocean-sidebar-title">
+                        <i class="fas fa-phone-alt"></i>
+                        Thông tin liên hệ
+                    </h5>
+                </div>
+                <div class="ocean-sidebar-body">
+                    <div class="ocean-contact-item">
+                        <h6 class="ocean-contact-label">
+                            <i class="fas fa-phone" style="color: #00b894;"></i>Hotline
+                        </h6>
+                        <p class="ocean-contact-value">1900-xxxx</p>
+                        <small class="ocean-contact-note">24/7 - Miễn phí</small>
+                    </div>
+                    
+                    <div class="ocean-contact-divider"></div>
+                    
+                    <div class="ocean-contact-item">
+                        <h6 class="ocean-contact-label">
+                            <i class="fas fa-envelope" style="color: var(--liquid-blue);"></i>Email
+                        </h6>
+                        <p class="ocean-contact-value">support@beverage.com</p>
+                        <small class="ocean-contact-note">Phản hồi trong 24h</small>
+                    </div>
+                    
+                    <div class="ocean-contact-divider"></div>
+                    
+                    <div class="ocean-contact-item">
+                        <h6 class="ocean-contact-label">
+                            <i class="fab fa-facebook" style="color: #3b82f6;"></i>Facebook
+                        </h6>
+                        <p class="ocean-contact-value">fb.com/beverage.support</p>
+                        <small class="ocean-contact-note">Chat trực tuyến</small>
+                    </div>
+                    
+                    <div class="ocean-contact-divider"></div>
+                    
+                    <div class="ocean-contact-item">
+                        <h6 class="ocean-contact-label">
+                            <i class="fas fa-clock" style="color: #feca57;"></i>Giờ làm việc
+                        </h6>
+                        <p class="ocean-contact-value">T2-T6: 8:00 - 18:00</p>
+                        <p class="ocean-contact-value">T7-CN: 9:00 - 17:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ocean FAQ Card -->
+            <div class="ocean-sidebar-card">
+                <div class="ocean-sidebar-header warning">
+                    <h5 class="ocean-sidebar-title">
+                        <i class="fas fa-question-circle"></i>
+                        Câu hỏi thường gặp
+                    </h5>
+                </div>
+                <div class="ocean-sidebar-body">
+                    <div class="ocean-accordion" id="oceanFaqAccordion">
+                        <div class="ocean-accordion-item">
+                            <button class="ocean-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Làm sao để theo dõi đơn hàng?
+                                <i class="fas fa-chevron-down ocean-accordion-icon"></i>
+                            </button>
+                            <div id="faq1" class="ocean-accordion-collapse collapse" data-bs-parent="#oceanFaqAccordion">
+                                <div class="ocean-accordion-body">
+                                    Bạn có thể theo dõi đơn hàng tại mục "Đơn hàng" trong tài khoản của mình hoặc sử dụng mã đơn hàng để tra cứu.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ocean-accordion-item">
+                            <button class="ocean-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Chính sách đổi trả như thế nào?
+                                <i class="fas fa-chevron-down ocean-accordion-icon"></i>
+                            </button>
+                            <div id="faq2" class="ocean-accordion-collapse collapse" data-bs-parent="#oceanFaqAccordion">
+                                <div class="ocean-accordion-body">
+                                    Sản phẩm có thể đổi trả trong 7 ngày với điều kiện còn nguyên seal và không ảnh hưởng đến chất lượng.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ocean-accordion-item">
+                            <button class="ocean-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Thời gian giao hàng bao lâu?
+                                <i class="fas fa-chevron-down ocean-accordion-icon"></i>
+                            </button>
+                            <div id="faq3" class="ocean-accordion-collapse collapse" data-bs-parent="#oceanFaqAccordion">
+                                <div class="ocean-accordion-body">
+                                    Nội thành: 2-4 giờ. Ngoại thành: 1-2 ngày. Tỉnh xa: 2-3 ngày. Thời gian có thể thay đổi tùy tình hình thực tế.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ocean-accordion-item">
+                            <button class="ocean-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Làm thế nào để hủy đơn hàng?
+                                <i class="fas fa-chevron-down ocean-accordion-icon"></i>
+                            </button>
+                            <div id="faq4" class="ocean-accordion-collapse collapse" data-bs-parent="#oceanFaqAccordion">
+                                <div class="ocean-accordion-body">
+                                    Bạn có thể hủy đơn hàng trong vòng 30 phút sau khi đặt. Sau thời gian này, vui lòng liên hệ hotline để được hỗ trợ.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Character counters
+document.getElementById('tieu_de').addEventListener('input', function() {
+    document.getElementById('titleCount').textContent = this.value.length;
+});
+
+document.getElementById('noi_dung').addEventListener('input', function() {
+    document.getElementById('contentCount').textContent = this.value.length;
+});
+
+// Initialize counters on page load
+window.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('titleCount').textContent = document.getElementById('tieu_de').value.length;
+    document.getElementById('contentCount').textContent = document.getElementById('noi_dung').value.length;
+});
+
+// Form validation
+document.getElementById('oceanSupportForm').addEventListener('submit', function(e) {
+    const loaiHoTro = document.getElementById('loai_ho_tro').value;
+    const tieuDe = document.getElementById('tieu_de').value.trim();
+    const noiDung = document.getElementById('noi_dung').value.trim();
+    
+    if (!loaiHoTro) {
+        e.preventDefault();
+        showOceanAlert('Vui lòng chọn loại yêu cầu hỗ trợ', 'danger');
+        return;
+    }
+    
+    if (!tieuDe || tieuDe.length < 5) {
+        e.preventDefault();
+        showOceanAlert('Tiêu đề phải có ít nhất 5 ký tự', 'danger');
+        return;
+    }
+    
+    if (!noiDung || noiDung.length < 20) {
+        e.preventDefault();
+        showOceanAlert('Nội dung phải có ít nhất 20 ký tự', 'danger');
+        return;
+    }
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Đang gửi...';
+    submitBtn.disabled = true;
+    
+    // Re-enable button after timeout (in case of network issues)
+    setTimeout(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }, 10000);
+});
+
+// Ocean alert function
+function showOceanAlert(message, type = 'info') {
+    const alertTypes = {
+        'danger': 'fas fa-exclamation-triangle',
+        'success': 'fas fa-check-circle',
+        'info': 'fas fa-info-circle'
+    };
+    
+    const alert = document.createElement('div');
+    alert.className = `ocean-alert ${type}`;
+    alert.innerHTML = `
+        <i class="${alertTypes[type]} ocean-alert-icon"></i>
+        <span>${message}</span>
+        <button class="ocean-alert-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    // Insert after header
+    const header = document.querySelector('.ocean-support-create-header');
+    header.parentNode.insertBefore(alert, header.nextSibling);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        if (alert.parentNode) {
+            alert.style.opacity = '0';
+            alert.style.transform = 'translateY(-20px)';
+            setTimeout(() => alert.remove(), 300);
+        }
+    }, 5000);
+}
+
+// Form reset handler
+document.querySelector('button[type="reset"]').addEventListener('click', function() {
+    setTimeout(() => {
+        document.getElementById('titleCount').textContent = '0';
+        document.getElementById('contentCount').textContent = '0';
+    }, 50);
+});
+
+// Enhanced accordion functionality
+document.querySelectorAll('.ocean-accordion-button').forEach(button => {
+    button.addEventListener('click', function() {
+        const icon = this.querySelector('.ocean-accordion-icon');
+        // Bootstrap handles the collapse, just manage icon rotation
+        setTimeout(() => {
+            if (this.getAttribute('aria-expanded') === 'true') {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }, 10);
+    });
+});
+
+// Close alert function
+function closeAlert(alertElement) {
+    alertElement.style.opacity = '0';
+    alertElement.style.transform = 'translateY(-20px)';
+    setTimeout(() => {
+        alertElement.style.display = 'none';
+    }, 300);
+}
+
+// Add click handlers for alert close buttons
+document.querySelectorAll('.ocean-alert-close').forEach(btn => {
+    btn.addEventListener('click', function() {
+        closeAlert(this.parentElement);
+    });
+});
+
+// Auto-expand first FAQ on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Optional: Auto-expand first FAQ
+    // const firstFaq = document.querySelector('#faq1');
+    // if (firstFaq) {
+    //     const button = document.querySelector('[data-bs-target="#faq1"]');
+    //     if (button) {
+    //         button.click();
+    //     }
+    // }
+});
+</script>

@@ -1,0 +1,797 @@
+<!-- Modern Dashboard Header -->
+<div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+    <div>
+        <h1 class="dashboard-title h3 mb-0 fw-bold text-gradient">
+            <i class="fas fa-tags me-3 text-primary"></i>
+            Quản lý danh mục
+        </h1>
+        <p class="text-muted mb-0 mt-2">Quản lý danh mục sản phẩm trong hệ thống - Dữ liệu được cập nhật theo thời gian thực</p>
+    </div>
+    <div class="dashboard-actions">
+        <a href="/admin/danh_muc/them" class="btn btn-primary btn-modern me-2">
+            <i class="fas fa-plus me-2"></i>Thêm danh mục
+        </a>
+        <button class="btn btn-outline-primary btn-modern" onclick="refreshData()">
+            <i class="fas fa-sync-alt me-2"></i>Làm mới
+        </button>
+    </div>
+</div>
+
+<!-- Enhanced Success/Error Messages -->
+<% if (typeof query !== 'undefined' && query.success) { %>
+    <div class="alert alert-success alert-modern alert-dismissible fade show" role="alert" data-aos="slide-down">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle me-3 fa-lg"></i>
+            <div class="flex-grow-1">
+                <strong>Thành công!</strong>
+                <%= decodeURIComponent(query.success) %>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+<% } %>
+
+<% if (typeof query !== 'undefined' && query.error) { %>
+    <div class="alert alert-danger alert-modern alert-dismissible fade show" role="alert" data-aos="slide-down">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle me-3 fa-lg"></i>
+            <div class="flex-grow-1">
+                <strong>Lỗi!</strong>
+                <%= decodeURIComponent(query.error) %>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+<% } %>
+
+<!-- Modern Stats Cards -->
+<div class="row g-4 mb-5" data-aos="fade-up" data-aos-delay="100">
+    <div class="col-xl-4 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <p class="stats-label text-muted text-uppercase fw-semibold mb-2">
+                            <i class="fas fa-list me-2"></i>Tổng danh mục
+                        </p>
+                        <h3 class="stats-value mb-0 fw-bold text-primary">
+                            <%= locals.stats ? (stats.tong_danh_muc + stats.danh_muc_da_xoa) : 0 %>
+                        </h3>
+                        <div class="stats-trend mt-2">
+                            <span class="badge bg-primary-subtle text-primary">
+                                <i class="fas fa-chart-bar me-1"></i>Tất cả
+                            </span>
+                            <small class="text-muted ms-2">danh mục trong hệ thống</small>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-primary-subtle text-primary">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <p class="stats-label text-muted text-uppercase fw-semibold mb-2">
+                            <i class="fas fa-check-circle me-2"></i>Đang hoạt động
+                        </p>
+                        <h3 class="stats-value mb-0 fw-bold text-success">
+                            <%= locals.stats ? stats.tong_danh_muc : 0 %>
+                        </h3>
+                        <div class="stats-trend mt-2">
+                            <span class="badge bg-success-subtle text-success">
+                                <i class="fas fa-arrow-up me-1"></i>Hoạt động
+                            </span>
+                            <small class="text-muted ms-2">danh mục có thể sử dụng</small>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-success-subtle text-success">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <p class="stats-label text-muted text-uppercase fw-semibold mb-2">
+                            <i class="fas fa-trash me-2"></i>Đã xóa
+                        </p>
+                        <h3 class="stats-value mb-0 fw-bold text-warning">
+                            <%= locals.stats ? stats.danh_muc_da_xoa : 0 %>
+                        </h3>
+                        <div class="stats-trend mt-2">
+                            <span class="badge bg-warning-subtle text-warning">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Đã xóa
+                            </span>
+                            <small class="text-muted ms-2">danh mục tạm thời bị ẩn</small>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-warning-subtle text-warning">
+                            <i class="fas fa-archive"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modern Filters Section -->
+<div class="card dashboard-card border-0 mb-4" data-aos="fade-up" data-aos-delay="200">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="card-title mb-0 fw-semibold">
+                <i class="fas fa-filter me-2 text-primary"></i>Bộ lọc & Tìm kiếm
+            </h5>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="resetFilters()">
+                    <i class="fas fa-undo me-1"></i>Đặt lại
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="applyFilters()">
+                    <i class="fas fa-search me-1"></i>Áp dụng
+                </button>
+            </div>
+        </div>
+
+        <form id="filterForm" method="GET" class="row g-3">
+            <!-- Tìm kiếm theo tên -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold text-muted">
+                    <i class="fas fa-search me-2"></i>Tìm kiếm theo tên
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="fas fa-search text-muted"></i>
+                    </span>
+                    <input type="text" 
+                           class="form-control border-start-0 ps-0" 
+                           name="search" 
+                           placeholder="Tên danh mục, mô tả..."
+                           value="<%= locals.search || '' %>">
+                </div>
+            </div>
+
+            <!-- Hiển thị trạng thái -->
+            <div class="col-md-3">
+                <label class="form-label fw-semibold text-muted">
+                    <i class="fas fa-toggle-on me-2"></i>Hiển thị trạng thái
+                </label>
+                <select class="form-select" name="deleted" onchange="this.form.submit()">
+                    <option value="false" <%= !locals.showDeleted ? 'selected' : '' %>>
+                        Danh mục hoạt động
+                    </option>
+                    <option value="true" <%= locals.showDeleted ? 'selected' : '' %>>
+                        Danh mục đã xóa
+                    </option>
+                </select>
+            </div>
+
+            <!-- Button tìm kiếm -->
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-modern">
+                        <i class="fas fa-search me-2"></i>Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modern Categories Table -->
+<div class="card dashboard-card border-0" data-aos="fade-up" data-aos-delay="300">
+    <div class="card-header bg-transparent border-0 pb-0">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0 fw-semibold">
+                <i class="fas fa-table me-2 text-primary"></i>
+                <%= locals.showDeleted ? 'Danh mục đã xóa' : 'Danh sách danh mục hoạt động' %>
+            </h5>
+            <div class="d-flex align-items-center">
+                <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2">
+                    <i class="fas fa-list-ul me-1"></i><%= categories.length %> mục
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <% if (categories.length > 0) { %>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-header-modern">
+                        <tr>
+                            <th class="border-0 text-muted fw-semibold">#</th>
+                            <th class="border-0 text-muted fw-semibold">Thông tin danh mục</th>
+                            <th class="border-0 text-muted fw-semibold">Mô tả</th>
+                            <th class="border-0 text-muted fw-semibold text-center">Sản phẩm</th>
+                            <th class="border-0 text-muted fw-semibold text-center">Trạng thái</th>
+                            <th class="border-0 text-muted fw-semibold text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% categories.forEach((category, index) => { %>
+                            <% 
+                            // Đảm bảo trang_thai là số nguyên
+                            const trangThai = parseInt(category.trang_thai) || 0;
+                            %>
+                            <tr class="table-row-modern <%= trangThai === 0 ? 'row-deleted' : '' %>">
+                                <td class="border-0">
+                                    <div class="row-number">
+                                        <%= index + 1 %>
+                                    </div>
+                                </td>
+                                <td class="border-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="category-icon me-3">
+                                            <div class="icon-wrapper <%= trangThai === 1 ? 'bg-primary-subtle text-primary' : 'bg-light text-muted' %>">
+                                                <i class="fas fa-tag"></i>
+                                            </div>
+                                        </div>
+                                        <div class="category-info">
+                                            <div class="category-name fw-bold <%= trangThai === 0 ? 'text-muted' : 'text-dark' %>">
+                                                <%= category.ten_danh_muc %>
+                                            </div>
+                                            <small class="text-muted">
+                                                ID: <%= category.id %>
+                                                <% if (category.created_at) { %>
+                                                    | Tạo: <%= new Date(category.created_at).toLocaleDateString('vi-VN') %>
+                                                <% } %>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="border-0">
+                                    <div class="description-text">
+                                        <% if (category.mo_ta) { %>
+                                            <span class="<%= trangThai === 0 ? 'text-muted' : 'text-body' %>">
+                                                <%= category.mo_ta.length > 100 ? category.mo_ta.substring(0, 100) + '...' : category.mo_ta %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="text-muted fst-italic">Không có mô tả</span>
+                                        <% } %>
+                                    </div>
+                                </td>
+                                <td class="border-0 text-center">
+                                    <div class="product-count">
+                                        <span class="badge <%= trangThai === 1 ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' %> fs-6 px-3 py-2">
+                                            <i class="fas fa-box me-1"></i><%= category.so_luong_san_pham || 0 %>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="border-0 text-center">
+                                    <% if (trangThai === 1) { %>
+                                        <span class="status-badge badge bg-success-subtle text-success px-3 py-2">
+                                            <i class="fas fa-check-circle me-1"></i>Hoạt động
+                                        </span>
+                                    <% } else { %>
+                                        <span class="status-badge badge bg-danger-subtle text-danger px-3 py-2">
+                                            <i class="fas fa-times-circle me-1"></i>Đã xóa
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="border-0 text-center">
+                                    <% if (locals.showDeleted) { %>
+                                        <!-- Nút khôi phục cho danh mục đã xóa -->
+                                        <button type="button" class="btn btn-sm btn-success btn-modern" 
+                                                onclick="restoreCategory(<%= category.id %>)" 
+                                                title="Khôi phục danh mục">
+                                            <i class="fas fa-undo me-1"></i>Khôi phục
+                                        </button>
+                                    <% } else { %>
+                                        <!-- Các nút cho danh mục hoạt động -->
+                                        <div class="btn-group action-buttons" role="group">
+                                            <a href="/admin/danh_muc/chi_tiet/<%= category.id %>" 
+                                               class="btn btn-sm btn-outline-info btn-modern" 
+                                               title="Xem chi tiết"
+                                               data-bs-toggle="tooltip">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="/admin/danh_muc/sua/<%= category.id %>" 
+                                               class="btn btn-sm btn-outline-warning btn-modern" 
+                                               title="Chỉnh sửa"
+                                               data-bs-toggle="tooltip">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" 
+                                                    class="btn btn-sm btn-outline-danger btn-modern" 
+                                                    onclick="deleteCategory(<%= category.id %>)" 
+                                                    title="<%= (category.so_luong_san_pham > 0) ? 'Không thể xóa danh mục có sản phẩm' : 'Xóa danh mục' %>"
+                                                    data-bs-toggle="tooltip"
+                                                    <%= (category.so_luong_san_pham > 0) ? 'disabled' : '' %>>
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    <% } %>
+                                </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <!-- Modern Empty State -->
+                <div class="empty-state text-center py-5" data-aos="fade-up">
+                    <div class="empty-icon mb-4">
+                        <div class="icon-wrapper bg-light text-muted mx-auto" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            <i class="fas fa-folder-open fa-2x"></i>
+                        </div>
+                    </div>
+                    <h5 class="text-muted mb-3">
+                        <%= locals.showDeleted ? 'Không có danh mục đã xóa' : 'Không có danh mục hoạt động' %>
+                    </h5>
+                    <p class="text-muted mb-4">
+                        <%= locals.showDeleted ? 'Chưa có danh mục nào bị xóa trong hệ thống.' : 'Chưa có danh mục nào đang hoạt động hoặc không tìm thấy kết quả phù hợp với bộ lọc.' %>
+                    </p>
+                    <% if (!locals.showDeleted) { %>
+                        <a href="/admin/danh_muc/them" class="btn btn-primary btn-modern">
+                            <i class="fas fa-plus me-2"></i>Tạo danh mục đầu tiên
+                        </a>
+                    <% } %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Modern JavaScript Functions -->
+<script>
+// Enhanced delete category function
+function deleteCategory(id) {
+    // Show modern confirmation dialog
+    const result = confirm(`🗑️ Xác nhận xóa danh mục
+    
+Bạn có chắc chắn muốn xóa danh mục này không?
+
+⚠️ Lưu ý: 
+- Danh mục sẽ được chuyển sang trạng thái "Đã xóa"
+- Không thể xóa danh mục đang có sản phẩm
+- Có thể khôi phục danh mục sau khi xóa`);
+    
+    if (result) {
+        // Show loading state
+        const button = event.target.closest('button');
+        const originalHTML = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        button.disabled = true;
+        
+        fetch(`/admin/danh_muc/xoa/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show success message and reload
+                showNotification('success', 'Xóa danh mục thành công!');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                showNotification('error', data.message || 'Có lỗi xảy ra khi xóa danh mục');
+                button.innerHTML = originalHTML;
+                button.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('error', 'Có lỗi xảy ra khi xóa danh mục');
+            button.innerHTML = originalHTML;
+            button.disabled = false;
+        });
+    }
+}
+
+// Enhanced restore category function
+function restoreCategory(id) {
+    const result = confirm(`🔄 Xác nhận khôi phục danh mục
+    
+Bạn có chắc chắn muốn khôi phục danh mục này không?
+
+✅ Danh mục sẽ được chuyển về trạng thái "Hoạt động" và có thể sử dụng bình thường.`);
+    
+    if (result) {
+        // Show loading state
+        const button = event.target.closest('button');
+        const originalHTML = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        button.disabled = true;
+        
+        fetch(`/admin/danh_muc/khoi_phuc/${id}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showNotification('success', 'Khôi phục danh mục thành công!');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                showNotification('error', data.message || 'Có lỗi xảy ra khi khôi phục danh mục');
+                button.innerHTML = originalHTML;
+                button.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('error', 'Có lỗi xảy ra khi khôi phục danh mục');
+            button.innerHTML = originalHTML;
+            button.disabled = false;
+        });
+    }
+}
+
+// Modern utility functions
+function showNotification(type, message) {
+    const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+    const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+    
+    const notification = document.createElement('div');
+    notification.className = `alert ${alertClass} alert-modern alert-dismissible fade show position-fixed`;
+    notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas ${iconClass} me-3 fa-lg"></i>
+            <div class="flex-grow-1">${message}</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 5000);
+}
+
+function refreshData() {
+    location.reload();
+}
+
+function resetFilters() {
+    const form = document.getElementById('filterForm');
+    if (form) {
+        form.reset();
+        window.location.href = '/admin/danh_muc';
+    }
+}
+
+function applyFilters() {
+    const form = document.getElementById('filterForm');
+    if (form) {
+        form.submit();
+    }
+}
+
+// Initialize tooltips and interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+    
+    // Auto-submit search form on Enter
+    const searchInput = document.querySelector('input[name="search"]');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                applyFilters();
+            }
+        });
+    }
+});
+</script>
+
+<!-- Modern Category Management CSS -->
+<style>
+/* Stats cards với gradient và glassmorphism */
+.stats-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #74b9ff, #00cec9);
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.stats-info .stats-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.stats-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stats-icon .icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-pattern {
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(45deg, rgba(116, 185, 255, 0.1) 0%, rgba(0, 206, 201, 0.1) 100%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+/* Dashboard card styling */
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Modern button styles */
+.btn-modern {
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-modern:hover::before {
+    left: 100%;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Modern form controls */
+.form-control, .form-select {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #74b9ff;
+    box-shadow: 0 0 0 0.2rem rgba(116, 185, 255, 0.25);
+    background: white;
+}
+
+.input-group-text {
+    border: 2px solid #e9ecef;
+    border-radius: 12px 0 0 12px;
+}
+
+/* Modern table styling */
+.table-header-modern th {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+}
+
+.table-row-modern {
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.table-row-modern:hover {
+    background: linear-gradient(135deg, rgba(116, 185, 255, 0.05) 0%, rgba(0, 206, 201, 0.05) 100%);
+    transform: translateX(2px);
+}
+
+.table-row-modern.row-deleted {
+    background: rgba(255, 193, 7, 0.1);
+    opacity: 0.8;
+}
+
+.table-row-modern td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.row-number {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.category-icon .icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-info .category-name {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.description-text {
+    max-width: 300px;
+    line-height: 1.5;
+}
+
+.product-count .badge {
+    font-size: 0.875rem;
+    border-radius: 8px;
+}
+
+.status-badge {
+    font-size: 0.875rem;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Action buttons */
+.action-buttons .btn {
+    border-radius: 8px;
+    padding: 0.5rem;
+    margin: 0 1px;
+    transition: all 0.3s ease;
+}
+
+.action-buttons .btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Enhanced alert styling */
+.alert-modern {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(0, 184, 148, 0.9) 0%, rgba(85, 239, 196, 0.9) 100%);
+    color: white;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.9) 0%, rgba(255, 159, 67, 0.9) 100%);
+    color: white;
+}
+
+/* Empty state styling */
+.empty-state {
+    padding: 4rem 2rem;
+}
+
+/* Color variations */
+.bg-primary-subtle {
+    background-color: rgba(116, 185, 255, 0.1) !important;
+}
+
+.text-primary {
+    color: #74b9ff !important;
+}
+
+.bg-success-subtle {
+    background-color: rgba(0, 184, 148, 0.1) !important;
+}
+
+.text-success {
+    color: #00b894 !important;
+}
+
+.bg-warning-subtle {
+    background-color: rgba(253, 203, 110, 0.1) !important;
+}
+
+.text-warning {
+    color: #fdcb6e !important;
+}
+
+.bg-danger-subtle {
+    background-color: rgba(255, 107, 107, 0.1) !important;
+}
+
+.text-danger {
+    color: #ff6b6b !important;
+}
+
+.bg-secondary-subtle {
+    background-color: rgba(108, 117, 125, 0.1) !important;
+}
+
+.text-secondary {
+    color: #6c757d !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .stats-value {
+        font-size: 2rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+        margin: 0;
+    }
+}
+</style>

@@ -1,0 +1,105 @@
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">
+                <i class="fas fa-chart-bar text-primary me-2"></i>
+                Thống kê tài khoản chi tiết
+            </h1>
+            <p class="mb-0 text-muted">Xem chi tiết các hoạt động và giao dịch của bạn</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Thống kê đơn hàng -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shopping-cart me-2"></i>
+                        Thống kê đơn hàng
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center mb-4">
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3">
+                                <h4 class="text-success mb-1"><%= stats.completed || 0 %></h4>
+                                <small class="text-muted">Hoàn thành</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3">
+                                <h4 class="text-warning mb-1"><%= stats.pending || 0 %></h4>
+                                <small class="text-muted">Đang chờ</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3">
+                                <h4 class="text-info mb-1"><%= stats.shipping || 0 %></h4>
+                                <small class="text-muted">Đang giao</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3">
+                                <h4 class="text-danger mb-1"><%= stats.cancelled || 0 %></h4>
+                                <small class="text-muted">Đã hủy</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <h6><i class="fas fa-money-bill-wave me-2"></i>Tổng chi tiêu từ đơn hàng hoàn thành</h6>
+                        <h3 class="mb-0">
+                            <%= stats.totalSpent ? 
+                                new Intl.NumberFormat('vi-VN', {
+                                    style: 'currency',
+                                    currency: 'VND',
+                                    minimumFractionDigits: 0
+                                }).format(stats.totalSpent) : '0₫' %>
+                        </h3>
+                        <small class="text-muted">Không bao gồm đơn hàng bị hủy hoặc đang chờ xử lý</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thông tin khác -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Thông tin thống kê
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Đơn hàng trung bình</small>
+                        <h5 class="mb-0">
+                            <%= stats.avgOrderValue ? 
+                                new Intl.NumberFormat('vi-VN', {
+                                    style: 'currency',
+                                    currency: 'VND',
+                                    minimumFractionDigits: 0
+                                }).format(stats.avgOrderValue) : '0₫' %>
+                        </h5>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Đơn hàng gần nhất</small>
+                        <h6 class="mb-0">
+                            <%= stats.lastOrderDate ? 
+                                new Date(stats.lastOrderDate).toLocaleDateString('vi-VN') : 'Chưa có' %>
+                        </h6>
+                    </div>
+
+                    <hr>
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-shield-alt me-1"></i>
+                        Chỉ đơn hàng hoàn thành mới được tính vào thống kê chi tiêu và điểm tích lũy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

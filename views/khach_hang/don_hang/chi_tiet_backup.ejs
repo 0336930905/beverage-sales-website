@@ -1,0 +1,525 @@
+<div class="container-fluid">
+    <!-- Page header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">
+                <i class="fas fa-receipt text-primary me-2"></i>
+                Chi tiết đơn hàng #<%= order.ma_don_hang %>
+            </h1>
+            <p class="mb-0 text-muted">Thông tin chi tiết về đơn hàng của bạn</p>
+        </div>
+        <a href="/khach_hang/don_hang" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+        </a>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <% if (error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <div class="row">
+        <!-- Thông tin đơn hàng -->
+        <div class="col-lg-8">
+            <!-- Thông tin cơ bản -->
+            <div class="card shadow mb-4">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Thông tin đơn hàng
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Mã đơn hàng:</strong> <span class="text-primary fw-bold"><%= order.ma_don_hang %></span></p>
+                            <p><strong>Ngày đặt hàng:</strong> 
+                                <%= new Date(order.ngay_dat_hang).toLocaleDateString('vi-VN', {
+                                    weekday: 'long',
+                                    day: '2-digit',
+                                    month: '2-digit',
+                                    year: 'numeric'
+                                }) %>
+                                <br>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>
+                                    <%= new Date(order.ngay_dat_hang).toLocaleTimeString('vi-VN') %>
+                                </small>
+                            </p>
+                            <p><strong>Phương thức thanh toán:</strong><br>
+                                <% if (order.phuong_thuc_thanh_toan === 1) { %>
+                                    <span class="badge bg-info fs-6 px-3 py-2">
+                                        <i class="fas fa-hand-holding-usd me-1"></i>Thanh toán khi nhận hàng
+                                    </span>
+                                <% } else if (order.phuong_thuc_thanh_toan === 2) { %>
+                                    <span class="badge bg-primary fs-6 px-3 py-2">
+                                        <i class="fas fa-credit-card me-1"></i>VNPay
+                                    </span>
+                                <% } else if (order.phuong_thuc_thanh_toan === 3) { %>
+                                    <span class="badge bg-danger fs-6 px-3 py-2">
+                                        <i class="fas fa-mobile-alt me-1"></i>MoMo
+                                    </span>
+                                <% } else if (order.phuong_thuc_thanh_toan === 4) { %>
+                                    <span class="badge bg-success fs-6 px-3 py-2">
+                                        <i class="fas fa-university me-1"></i>Chuyển khoản ngân hàng
+                                    </span>
+                                <% } else { %>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2">
+                                        <i class="fas fa-question-circle me-1"></i>Khác
+                                    </span>
+                                <% } %>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Trạng thái:</strong><br>
+                                <% if (order.trang_thai_don_hang === 1) { %>
+                                    <span class="badge bg-warning fs-6 px-3 py-2">
+                                        <i class="fas fa-clock me-1"></i>Chờ xử lý
+                                    </span>
+                                <% } else if (order.trang_thai_don_hang === 2) { %>
+                                    <span class="badge bg-info fs-6 px-3 py-2">
+                                        <i class="fas fa-cogs me-1"></i>Đang xử lý
+                                    </span>
+                                <% } else if (order.trang_thai_don_hang === 3) { %>
+                                    <span class="badge bg-primary fs-6 px-3 py-2">
+                                        <i class="fas fa-truck me-1"></i>Đang giao hàng
+                                    </span>
+                                <% } else if (order.trang_thai_don_hang === 4) { %>
+                                    <span class="badge bg-success fs-6 px-3 py-2">
+                                        <i class="fas fa-check me-1"></i>Hoàn thành
+                                    </span>
+                                <% } else if (order.trang_thai_don_hang === 5) { %>
+                                    <span class="badge bg-danger fs-6 px-3 py-2">
+                                        <i class="fas fa-times me-1"></i>Đã hủy
+                                    </span>
+                                <% } %>
+                            </p>
+                            <p><strong>Trạng thái thanh toán:</strong><br>
+                                <% if (order.trang_thai_thanh_toan === 0) { %>
+                                    <span class="badge bg-warning fs-6 px-3 py-2">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>Chưa thanh toán
+                                    </span>
+                                <% } else { %>
+                                    <span class="badge bg-success fs-6 px-3 py-2">
+                                        <i class="fas fa-check-circle me-1"></i>Đã thanh toán
+                                    </span>
+                                <% } %>
+                            </p>
+                            <% if (order.ghi_chu) { %>
+                                <p><strong>Ghi chú:</strong><br>
+                                    <span class="text-muted fst-italic">"<%= order.ghi_chu %>"</span>
+                                </p>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <!-- Lý do hủy (nếu đơn hàng đã bị hủy) -->
+                    <% if (order.trang_thai_don_hang === 5 && order.ly_do_huy) { %>
+                        <hr>
+                        <div class="alert alert-danger">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-times-circle me-2"></i>
+                                Lý do hủy đơn hàng:
+                            </h6>
+                            <p class="mb-2 fst-italic">"<%= order.ly_do_huy %>"</p>
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>
+                                Hủy lúc: <%= new Date(order.ngay_cap_nhat || order.ngay_dat_hang).toLocaleString('vi-VN') %>
+                            </small>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Địa chỉ giao hàng -->
+            <div class="card shadow mb-4">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        Địa chỉ giao hàng
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-user me-1"></i>Người nhận:</strong><br>
+                                <span class="fs-6"><%= order.ten_nguoi_nhan %></span>
+                            </p>
+                            <p><strong><i class="fas fa-phone me-1"></i>Số điện thoại:</strong><br>
+                                <a href="tel:<%= order.sdt_nhan_hang %>" class="text-decoration-none">
+                                    <%= order.sdt_nhan_hang %>
+                                </a>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-map-marker-alt me-1"></i>Địa chỉ:</strong></p>
+                            <address class="text-muted">
+                                <%= order.dia_chi_chi_tiet %><br>
+                                <%= order.phuong_xa %>, <%= order.quan_huyen %><br>
+                                <%= order.tinh_thanh %>
+                            </address>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chi tiết sản phẩm -->
+            <div class="card shadow mb-4">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-list me-2"></i>
+                        Chi tiết sản phẩm
+                    </h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="px-4 py-3">Sản phẩm</th>
+                                    <th class="px-4 py-3 text-center">Đơn giá</th>
+                                    <th class="px-4 py-3 text-center">Số lượng</th>
+                                    <th class="px-4 py-3 text-end">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% orderDetails.forEach(item => { %>
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <div>
+                                                <h6 class="mb-1 fw-bold"><%= item.ten_san_pham %></h6>
+                                                <small class="text-muted d-block">
+                                                    <i class="fas fa-box me-1"></i><%= item.ten_don_vi %>
+                                                    • <i class="fas fa-cube me-1"></i><%= item.ten_vat_lieu %>
+                                                    <% if (item.ma_sku) { %>
+                                                        • SKU: <%= item.ma_sku %>
+                                                    <% } %>
+                                                </small>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-center">
+                                            <% if (item.gia_giam > 0) { %>
+                                                <div>
+                                                    <div class="price-original currency-small mb-1">
+                                                        <%= new Intl.NumberFormat('vi-VN', {
+                                                            style: 'currency',
+                                                            currency: 'VND',
+                                                            minimumFractionDigits: 0
+                                                        }).format(item.gia_ban) %>
+                                                    </div>
+                                                    <div class="price-sale currency currency-medium">
+                                                        <%= new Intl.NumberFormat('vi-VN', {
+                                                            style: 'currency',
+                                                            currency: 'VND',
+                                                            minimumFractionDigits: 0
+                                                        }).format(item.gia_ban - item.gia_giam) %>
+                                                    </div>
+                                                    <small class="badge bg-success mt-1">
+                                                        <i class="fas fa-gift me-1"></i>
+                                                        -<%= new Intl.NumberFormat('vi-VN', {
+                                                            style: 'currency',
+                                                            currency: 'VND',
+                                                            minimumFractionDigits: 0
+                                                        }).format(item.gia_giam) %>
+                                                    </small>
+                                                </div>
+                                            <% } else { %>
+                                                <span class="currency currency-medium fw-bold">
+                                                    <%= new Intl.NumberFormat('vi-VN', {
+                                                        style: 'currency',
+                                                        currency: 'VND',
+                                                        minimumFractionDigits: 0
+                                                    }).format(item.gia_ban) %>
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                        <td class="px-4 py-3 text-center">
+                                            <span class="badge bg-secondary fs-6 px-3 py-2">
+                                                <%= item.so_luong %>
+                                            </span>
+                                        </td>
+                                        <td class="px-4 py-3 text-end">
+                                            <span class="currency currency-large price-final">
+                                                <%= new Intl.NumberFormat('vi-VN', {
+                                                    style: 'currency',
+                                                    currency: 'VND',
+                                                    minimumFractionDigits: 0
+                                                }).format(item.thanh_tien) %>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tóm tắt đơn hàng -->
+        <div class="col-lg-4">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-calculator me-2"></i>
+                        Tóm tắt đơn hàng
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span><i class="fas fa-shopping-cart me-1"></i>Tạm tính:</span>
+                            <span class="currency currency-medium fw-bold">
+                                <%= new Intl.NumberFormat('vi-VN', {
+                                    style: 'currency',
+                                    currency: 'VND',
+                                    minimumFractionDigits: 0
+                                }).format(order.tong_tien) %>
+                            </span>
+                        </div>
+                        <% if (order.tien_giam_gia > 0) { %>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-success">
+                                    <i class="fas fa-gift me-1"></i>Giảm giá:
+                                </span>
+                                <span class="currency currency-medium text-success">
+                                    -<%= new Intl.NumberFormat('vi-VN', {
+                                        style: 'currency',
+                                        currency: 'VND',
+                                        minimumFractionDigits: 0
+                                    }).format(order.tien_giam_gia) %>
+                                </span>
+                            </div>
+                        <% } %>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span><i class="fas fa-shipping-fast me-1"></i>Phí vận chuyển:</span>
+                            <% if (order.phi_van_chuyen > 0) { %>
+                                <span class="currency currency-medium">
+                                    <%= new Intl.NumberFormat('vi-VN', {
+                                        style: 'currency',
+                                        currency: 'VND',
+                                        minimumFractionDigits: 0
+                                    }).format(order.phi_van_chuyen) %>
+                                </span>
+                            <% } else { %>
+                                <span class="text-success fw-bold">
+                                    <i class="fas fa-gift me-1"></i>Miễn phí
+                                </span>
+                            <% } %>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <span class="h5 fw-bold">
+                                <i class="fas fa-money-bill-wave me-2"></i>Tổng cộng:
+                            </span>
+                            <span class="currency currency-large text-currency-success">
+                                <%= new Intl.NumberFormat('vi-VN', {
+                                    style: 'currency',
+                                    currency: 'VND',
+                                    minimumFractionDigits: 0
+                                }).format(order.tong_thanh_toan) %>
+                            </span>
+                        </div>
+                        
+                        <!-- Hiển thị thông báo tiết kiệm -->
+                        <% if (order.tien_giam_gia > 0) { %>
+                            <div class="alert alert-success mt-3 py-2 px-3" role="alert">
+                                <i class="fas fa-piggy-bank me-2"></i>
+                                <strong>Tiết kiệm:</strong> 
+                                <span class="currency fw-bold">
+                                    <%= new Intl.NumberFormat('vi-VN', {
+                                        style: 'currency',
+                                        currency: 'VND',
+                                        minimumFractionDigits: 0
+                                    }).format(order.tien_giam_gia) %>
+                                </span>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="d-grid gap-2">
+                        <% if (order.trang_thai_don_hang === 1) { %>
+                            <button class="btn btn-danger" onclick="showCancelModal(<%= order.id %>)">
+                                <i class="fas fa-times me-2"></i>Hủy đơn hàng
+                            </button>
+                        <% } %>
+                        <a href="/khach_hang/don_hang" class="btn btn-outline-primary">
+                            <i class="fas fa-list me-2"></i>Xem tất cả đơn hàng
+                        </a>
+                        <a href="/khach_hang/san_pham/danh_sach" class="btn btn-outline-success">
+                            <i class="fas fa-shopping-cart me-2"></i>Tiếp tục mua sắm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal hủy đơn hàng -->
+<div class="modal fade" id="cancelOrderModal" tabindex="-1" aria-labelledby="cancelOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cancelOrderModalLabel">
+                    <i class="fas fa-times-circle text-danger me-2"></i>
+                    Hủy đơn hàng
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Lưu ý:</strong> Sau khi hủy đơn hàng, bạn sẽ không thể khôi phục lại. Vui lòng cân nhắc kỹ trước khi thực hiện.
+                </div>
+                
+                <form id="cancelOrderForm">
+                    <div class="mb-3">
+                        <label for="cancelReason" class="form-label">
+                            <strong>Lý do hủy đơn hàng <span class="text-danger">*</span></strong>
+                        </label>
+                        <select class="form-select" id="cancelReasonSelect" onchange="handleReasonChange()">
+                            <option value="">-- Chọn lý do --</option>
+                            <option value="Đặt nhầm sản phẩm">Đặt nhầm sản phẩm</option>
+                            <option value="Không còn nhu cầu sử dụng">Không còn nhu cầu sử dụng</option>
+                            <option value="Sản phẩm không đúng mô tả">Sản phẩm không đúng mô tả</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" id="otherReasonDiv" style="display: none;">
+                        <label for="otherReason" class="form-label">
+                            <strong>Lý do khác:</strong>
+                        </label>
+                        <textarea class="form-control" id="otherReason" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cancelNote" class="form-label">
+                            <strong>Ghi chú (tuỳ chọn):</strong>
+                        </label>
+                        <textarea class="form-control" id="cancelNote" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-danger" id="confirmCancelButton">
+                    <i class="fas fa-times-circle me-2"></i>
+                    Xác nhận hủy đơn hàng
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Hiển thị modal hủy đơn hàng
+function showCancelModal(orderId) {
+    // Đặt lại giá trị cho form hủy đơn hàng
+    document.getElementById('cancelOrderForm').reset();
+    document.getElementById('otherReasonDiv').style.display = 'none';
+    
+    // Lưu trữ orderId vào modal để sử dụng khi xác nhận hủy
+    const modal = new bootstrap.Modal(document.getElementById('cancelOrderModal'));
+    modal.show();
+    
+    document.getElementById('confirmCancelButton').onclick = async function() {
+        const reasonSelect = document.getElementById('cancelReasonSelect');
+        const otherReason = document.getElementById('otherReason').value.trim();
+        const cancelNote = document.getElementById('cancelNote').value.trim();
+        
+        let cancelReason = reasonSelect.value;
+        
+        // Nếu chọn lý do "Khác" và có nhập lý do khác, thì sử dụng lý do khác
+        if (cancelReason === "Khác" && otherReason) {
+            cancelReason = otherReason;
+        }
+        
+        if (!cancelReason) {
+            return alert('Vui lòng chọn hoặc nhập lý do hủy đơn hàng');
+        }
+        
+        if (!confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')) {
+            return;
+        }
+        
+        try {
+            const response = await fetch(`/khach_hang/don_hang/${orderId}/huy`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    ly_do_huy: cancelReason,
+                    ghi_chu: cancelNote
+                })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert('Đã hủy đơn hàng thành công!');
+                location.reload();
+            } else {
+                alert(result.message || 'Đã xảy ra lỗi khi hủy đơn hàng');
+            }
+        } catch (error) {
+            console.error('Error cancelling order:', error);
+            alert('Đã xảy ra lỗi khi hủy đơn hàng');
+        }
+    }
+}
+
+// Xử lý thay đổi lý do hủy đơn hàng
+function handleReasonChange() {
+    const reasonSelect = document.getElementById('cancelReasonSelect');
+    const otherReasonDiv = document.getElementById('otherReasonDiv');
+    
+    if (reasonSelect.value === "Khác") {
+        otherReasonDiv.style.display = 'block';
+    } else {
+        otherReasonDiv.style.display = 'none';
+    }
+}
+</script>
+
+<style>
+.currency {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+.currency-large {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.currency-medium {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.currency-small {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+.price-original {
+    text-decoration: line-through;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+.price-sale {
+    color: #dc3545;
+    font-weight: 700;
+}
+.price-final {
+    color: #198754;
+    font-weight: 700;
+}
+.text-currency-success {
+    color: #198754 !important;
+    font-weight: 600;
+}
+</style>

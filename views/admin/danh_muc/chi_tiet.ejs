@@ -1,0 +1,592 @@
+<!-- Modern Dashboard Header -->
+<div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+    <div>
+        <h1 class="dashboard-title h3 mb-0 fw-bold text-gradient">
+            <i class="fas fa-tag me-3 text-primary"></i>
+            Chi tiết danh mục: <%= category.ten_danh_muc %>
+        </h1>
+        <nav aria-label="breadcrumb" class="mt-2">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="/admin/dashboard" class="text-decoration-none">
+                        <i class="fas fa-home me-1"></i>Dashboard
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="/admin/danh_muc/danh_sach" class="text-decoration-none">
+                        <i class="fas fa-tags me-1"></i>Danh mục
+                    </a>
+                </li>
+                <li class="breadcrumb-item active text-muted"><%= category.ten_danh_muc %></li>
+            </ol>
+        </nav>
+    </div>
+    <div class="dashboard-actions">
+        <% if (category.trang_thai == 1) { %>
+            <a href="/admin/danh_muc/sua/<%= category.id %>" class="btn btn-warning btn-modern me-2">
+                <i class="fas fa-edit me-2"></i>Chỉnh sửa
+            </a>
+        <% } else { %>
+            <button type="button" class="btn btn-success btn-modern me-2" onclick="restoreCategory(<%= category.id %>)">
+                <i class="fas fa-undo me-2"></i>Khôi phục
+            </button>
+        <% } %>
+        <a href="/admin/danh_muc/danh_sach" class="btn btn-outline-secondary btn-modern">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại
+        </a>
+    </div>
+</div>
+
+<!-- Enhanced Status Alert -->
+<% if (category.trang_thai == 0) { %>
+    <div class="alert alert-warning alert-modern alert-dismissible fade show mb-4" role="alert" data-aos="slide-down">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle me-3 fa-lg"></i>
+            <div class="flex-grow-1">
+                <strong>Chú ý:</strong> Danh mục này đã bị xóa (trang_thai = 0). Các sản phẩm thuộc danh mục này sẽ không hiển thị cho khách hàng.
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+<% } %>
+
+<!-- Main content -->
+<div class="row g-4">
+    <div class="col-lg-8">
+        <!-- Category Info Card -->
+        <div class="card dashboard-card border-0 mb-4" data-aos="fade-up">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="card-title mb-0 fw-semibold">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>Thông tin danh mục
+                    </h5>
+                    <span class="badge <%= category.trang_thai == 1 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' %> fs-6 px-3 py-2">
+                        <% if (category.trang_thai == 1) { %>
+                            <i class="fas fa-check-circle me-1"></i>Hoạt động
+                        <% } else { %>
+                            <i class="fas fa-times-circle me-1"></i>Đã xóa
+                        <% } %>
+                    </span>
+                </div>
+
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center">
+                        <div class="category-avatar mb-3">
+                            <div class="icon-wrapper <%= category.trang_thai == 1 ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary' %> mx-auto">
+                                <i class="fas fa-tag fa-2x"></i>
+                            </div>
+                        </div>
+                        <h5 class="mb-2 <%= category.trang_thai == 0 ? 'text-muted' : 'text-dark' %>">
+                            <%= category.ten_danh_muc %>
+                        </h5>
+                        <p class="text-muted mb-0">ID: <%= category.id %></p>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="category-details">
+                            <div class="detail-row mb-3">
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <span class="detail-label fw-semibold text-muted">
+                                            <i class="fas fa-tag me-2"></i>Tên danh mục:
+                                        </span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <span class="detail-value"><%= category.ten_danh_muc %></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="detail-row mb-3">
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <span class="detail-label fw-semibold text-muted">
+                                            <i class="fas fa-align-left me-2"></i>Mô tả:
+                                        </span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <% if (category.mo_ta) { %>
+                                            <span class="detail-value"><%= category.mo_ta %></span>
+                                        <% } else { %>
+                                            <span class="detail-value text-muted fst-italic">Không có mô tả</span>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="detail-row mb-3">
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <span class="detail-label fw-semibold text-muted">
+                                            <i class="fas fa-box me-2"></i>Số lượng sản phẩm:
+                                        </span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <span class="badge <%= category.trang_thai == 1 ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' %> fs-6 px-3 py-2">
+                                            <i class="fas fa-box me-1"></i><%= category.so_luong_san_pham || 0 %> sản phẩm
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="detail-row">
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <span class="detail-label fw-semibold text-muted">
+                                            <i class="fas fa-toggle-on me-2"></i>Trạng thái:
+                                        </span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <% if (category.trang_thai == 1) { %>
+                                            <span class="badge bg-success-subtle text-success fs-6 px-3 py-2">
+                                                <i class="fas fa-check-circle me-1"></i>Đang hoạt động
+                                            </span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger-subtle text-danger fs-6 px-3 py-2">
+                                                <i class="fas fa-times-circle me-1"></i>Đã xóa
+                                            </span>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products in Category -->
+        <% if (category.so_luong_san_pham > 0) { %>
+            <div class="card dashboard-card border-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="card-title mb-0 fw-semibold">
+                            <i class="fas fa-box me-2 text-success"></i>
+                            Sản phẩm trong danh mục
+                        </h5>
+                        <span class="badge bg-success-subtle text-success fs-6 px-3 py-2">
+                            <i class="fas fa-list-ul me-1"></i><%= category.so_luong_san_pham %> sản phẩm
+                        </span>
+                    </div>
+
+                    <% if (category.trang_thai == 0) { %>
+                        <div class="alert alert-warning alert-modern mb-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <span>Do danh mục đã bị xóa, các sản phẩm này sẽ không hiển thị cho khách hàng.</span>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <p class="text-muted mb-4">Hiển thị các sản phẩm thuộc danh mục này trong hệ thống</p>
+                    
+                    <div class="d-grid">
+                        <a href="/admin/san_pham/danh_sach?danh_muc_id=<%= category.id %>" class="btn btn-outline-primary btn-modern">
+                            <i class="fas fa-external-link-alt me-2"></i>Xem tất cả sản phẩm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Enhanced Sidebar -->
+    <div class="col-lg-4">
+        <!-- Quick Actions Card -->
+        <div class="card dashboard-card border-0 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4 fw-semibold">
+                    <i class="fas fa-bolt me-2 text-warning"></i>Thao tác nhanh
+                </h5>
+                
+                <div class="d-grid gap-3">
+                    <% if (category.trang_thai == 1) { %>
+                        <!-- Danh mục đang hoạt động -->
+                        <a href="/admin/danh_muc/sua/<%= category.id %>" class="btn btn-warning btn-modern">
+                            <i class="fas fa-edit me-2"></i>Chỉnh sửa danh mục
+                        </a>
+                        
+                        <a href="/admin/san_pham/them?danh_muc_id=<%= category.id %>" class="btn btn-success btn-modern">
+                            <i class="fas fa-plus me-2"></i>Thêm sản phẩm mới
+                        </a>
+                        
+                        <% if (category.so_luong_san_pham == 0) { %>
+                            <button type="button" class="btn btn-danger btn-modern" 
+                                    onclick="deleteCategory(<%= category.id %>)">
+                                <i class="fas fa-trash me-2"></i>Xóa danh mục
+                            </button>
+                        <% } else { %>
+                            <button type="button" class="btn btn-outline-secondary btn-modern" disabled 
+                                    title="Không thể xóa danh mục có sản phẩm">
+                                <i class="fas fa-trash me-2"></i>Xóa danh mục
+                            </button>
+                            <small class="text-muted fst-italic">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Không thể xóa danh mục có sản phẩm
+                            </small>
+                        <% } %>
+                    <% } else { %>
+                        <!-- Danh mục đã xóa -->
+                        <button type="button" class="btn btn-success btn-modern" 
+                                onclick="restoreCategory(<%= category.id %>)">
+                            <i class="fas fa-undo me-2"></i>Khôi phục danh mục
+                        </button>
+                        
+                        <div class="alert alert-info alert-modern">
+                            <small>
+                                <i class="fas fa-info-circle me-2"></i>
+                                Danh mục đã bị xóa. Khôi phục để có thể chỉnh sửa và thêm sản phẩm.
+                            </small>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modern Category Stats -->
+        <div class="card dashboard-card border-0 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4 fw-semibold">
+                    <i class="fas fa-chart-pie me-2 text-info"></i>Thống kê chi tiết
+                </h5>
+                
+                <div class="row g-3">
+                    <div class="col-4">
+                        <div class="stat-item-mini text-center p-3 rounded-3 bg-primary-subtle">
+                            <div class="stat-number h4 mb-1 text-primary fw-bold">
+                                <%= category.so_luong_san_pham || 0 %>
+                            </div>
+                            <small class="text-muted fw-medium">Sản phẩm</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-item-mini text-center p-3 rounded-3 <%= category.trang_thai == 1 ? 'bg-success-subtle' : 'bg-danger-subtle' %>">
+                            <div class="stat-number h4 mb-1 <%= category.trang_thai == 1 ? 'text-success' : 'text-danger' %> fw-bold">
+                                <%= category.trang_thai %>
+                            </div>
+                            <small class="text-muted fw-medium">Trạng thái</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-item-mini text-center p-3 rounded-3 bg-info-subtle">
+                            <div class="stat-number h4 mb-1 text-info fw-bold">
+                                <%= category.id %>
+                            </div>
+                            <small class="text-muted fw-medium">ID</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Categories -->
+        <div class="card dashboard-card border-0" data-aos="fade-up" data-aos-delay="400">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4 fw-semibold">
+                    <i class="fas fa-link me-2 text-secondary"></i>Danh mục liên quan
+                </h5>
+                
+                <p class="text-muted mb-4">Các danh mục khác trong hệ thống quản lý</p>
+                
+                <div class="d-grid gap-2">
+                    <a href="/admin/danh_muc/danh_sach" class="btn btn-outline-secondary btn-modern">
+                        <i class="fas fa-list me-2"></i>Xem tất cả danh mục
+                    </a>
+                    <a href="/admin/danh_muc/danh_sach?deleted=true" class="btn btn-outline-warning btn-modern">
+                        <i class="fas fa-trash-restore me-2"></i>Danh mục đã xóa
+                    </a>
+                    <a href="/admin/danh_muc/them" class="btn btn-outline-primary btn-modern">
+                        <i class="fas fa-plus me-2"></i>Tạo danh mục mới
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced JavaScript with Modern Features -->
+<script>
+// Enhanced delete category function
+function deleteCategory(id) {
+    const result = confirm(`🗑️ Xác nhận xóa danh mục
+    
+Bạn có chắc chắn muốn xóa danh mục này không?
+
+⚠️ Lưu ý:
+- Danh mục sẽ chuyển sang trạng thái "Đã xóa"
+- Có thể khôi phục danh mục sau khi xóa`);
+    
+    if (result) {
+        showLoading('Đang xóa danh mục...');
+        
+        fetch(`/admin/danh_muc/xoa/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            hideLoading();
+            if (data.success) {
+                showNotification('success', 'Xóa danh mục thành công!');
+                setTimeout(() => {
+                    window.location.href = '/admin/danh_muc/danh_sach?success=' + encodeURIComponent('Xóa danh mục thành công');
+                }, 1000);
+            } else {
+                showNotification('error', data.message || 'Có lỗi xảy ra khi xóa danh mục');
+            }
+        })
+        .catch(error => {
+            hideLoading();
+            console.error('Error:', error);
+            showNotification('error', 'Có lỗi xảy ra khi xóa danh mục');
+        });
+    }
+}
+
+// Enhanced restore category function
+function restoreCategory(id) {
+    const result = confirm(`🔄 Xác nhận khôi phục danh mục
+    
+Bạn có chắc chắn muốn khôi phục danh mục này không?
+
+✅ Danh mục sẽ được chuyển về trạng thái "Hoạt động" và có thể sử dụng bình thường.`);
+    
+    if (result) {
+        showLoading('Đang khôi phục danh mục...');
+        
+        fetch(`/admin/danh_muc/khoi_phuc/${id}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            hideLoading();
+            if (data.success) {
+                showNotification('success', 'Khôi phục danh mục thành công!');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                showNotification('error', data.message || 'Có lỗi xảy ra khi khôi phục danh mục');
+            }
+        })
+        .catch(error => {
+            hideLoading();
+            console.error('Error:', error);
+            showNotification('error', 'Có lỗi xảy ra khi khôi phục danh mục');
+        });
+    }
+}
+
+// Utility functions
+function showNotification(type, message) {
+    const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+    const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+    
+    const notification = document.createElement('div');
+    notification.className = `alert ${alertClass} alert-modern alert-dismissible fade show position-fixed`;
+    notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas ${iconClass} me-3 fa-lg"></i>
+            <div class="flex-grow-1">${message}</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 5000);
+}
+
+function showLoading(message = 'Đang xử lý...') {
+    const loading = document.createElement('div');
+    loading.id = 'loadingOverlay';
+    loading.className = 'position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center';
+    loading.style.cssText = 'background: rgba(0,0,0,0.5); z-index: 9999; backdrop-filter: blur(5px);';
+    loading.innerHTML = `
+        <div class="text-center text-white">
+            <div class="spinner-border text-primary mb-3" role="status"></div>
+            <div class="fw-semibold">${message}</div>
+        </div>
+    `;
+    
+    document.body.appendChild(loading);
+}
+
+function hideLoading() {
+    const loading = document.getElementById('loadingOverlay');
+    if (loading) loading.remove();
+}
+</script>
+
+<!-- Modern CSS Styles -->
+<style>
+/* Import dashboard styles */
+.dashboard-title {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2rem;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.btn-modern {
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-modern:hover::before {
+    left: 100%;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.category-avatar .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.detail-row {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-size: 0.9rem;
+}
+
+.detail-value {
+    font-size: 1rem;
+    color: #495057;
+}
+
+.stat-item-mini {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat-item-mini:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.alert-modern {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* Color variations */
+.bg-primary-subtle {
+    background-color: rgba(116, 185, 255, 0.1) !important;
+}
+
+.text-primary {
+    color: #74b9ff !important;
+}
+
+.bg-success-subtle {
+    background-color: rgba(0, 184, 148, 0.1) !important;
+}
+
+.text-success {
+    color: #00b894 !important;
+}
+
+.bg-warning-subtle {
+    background-color: rgba(253, 203, 110, 0.1) !important;
+}
+
+.text-warning {
+    color: #fdcb6e !important;
+}
+
+.bg-danger-subtle {
+    background-color: rgba(255, 107, 107, 0.1) !important;
+}
+
+.text-danger {
+    color: #ff6b6b !important;
+}
+
+.bg-info-subtle {
+    background-color: rgba(129, 236, 236, 0.1) !important;
+}
+
+.text-info {
+    color: #81ecec !important;
+}
+
+.bg-secondary-subtle {
+    background-color: rgba(108, 117, 125, 0.1) !important;
+}
+
+.text-secondary {
+    color: #6c757d !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+    
+    .category-avatar .icon-wrapper {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .stat-item-mini {
+        padding: 0.75rem !important;
+    }
+}
+</style>

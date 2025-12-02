@@ -1,0 +1,893 @@
+<%
+// VND formatting helper function
+function formatVND(amount) {
+    const numAmount = parseFloat(amount) || 0;
+    return new Intl.NumberFormat('vi-VN', {
+        style: 'currency', 
+        currency: 'VND',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }).format(numAmount);
+}
+
+// Status mapping for orders
+function getStatusInfo(status) {
+    const statusMap = {
+        1: { label: 'Chờ xử lý', class: 'warning', icon: 'fas fa-clock' },
+        2: { label: 'Đã xác nhận', class: 'info', icon: 'fas fa-check-circle' },
+        3: { label: 'Đang giao hàng', class: 'primary', icon: 'fas fa-truck' },
+        4: { label: 'Đã giao hàng', class: 'success', icon: 'fas fa-check-double' },
+        5: { label: 'Đã hủy', class: 'danger', icon: 'fas fa-times-circle' }
+    };
+    return statusMap[status] || { label: 'Không xác định', class: 'secondary', icon: 'fas fa-question' };
+}
+
+// Payment method mapping
+function getPaymentMethodInfo(method) {
+    const methodMap = {
+        'cod': { label: 'Thanh toán khi nhận hàng', icon: 'fas fa-hand-holding-usd', class: 'info' },
+        'vnpay': { label: 'VNPay', icon: 'fas fa-credit-card', class: 'primary' },
+        'momo': { label: 'MoMo', icon: 'fas fa-mobile-alt', class: 'danger' },
+        'bank': { label: 'Chuyển khoản ngân hàng', icon: 'fas fa-university', class: 'success' }
+    };
+    return methodMap[method] || { label: 'Khác', icon: 'fas fa-question-circle', class: 'secondary' };
+}
+%>
+
+<!-- Ocean Checkout Styles -->
+<style>
+/* Ocean Checkout Main Wrapper */
+.ocean-checkout-wrapper {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Checkout Header */
+.ocean-checkout-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--liquid-blue);
+    box-shadow: var(--shadow-3d), var(--glow-primary);
+}
+
+.ocean-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-checkout-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-checkout-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0;
+}
+
+.ocean-back-btn {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 20px;
+    color: var(--liquid-blue);
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+}
+
+.ocean-back-btn:hover {
+    color: #feca57;
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+    background: rgba(15, 52, 96, 0.9);
+}
+
+/* Ocean Cards */
+.ocean-card {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.ocean-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(254, 202, 87, 0.04) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-primary);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-card-header {
+    background: rgba(15, 52, 96, 0.8);
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-card-title {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-card-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.ocean-card-body {
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ocean Form Elements */
+.ocean-form-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-form-select, .ocean-form-control {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 15px;
+    color: white;
+    padding: 0.8rem 1rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.ocean-form-select:focus, .ocean-form-control:focus {
+    background: rgba(15, 52, 96, 0.9);
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    color: white;
+}
+
+.ocean-form-select option {
+    background: #1a1a2e;
+    color: white;
+}
+
+/* Ocean Alert */
+.ocean-alert {
+    background: rgba(255, 107, 107, 0.2);
+    border: 2px solid #ff6b6b;
+    border-radius: 15px;
+    color: #ff6b6b;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+/* Ocean Address Display */
+.ocean-address-display {
+    background: rgba(26, 26, 46, 0.6);
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    backdrop-filter: blur(20px);
+}
+
+.ocean-address-name {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.ocean-address-badge {
+    background: var(--can-accent);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ocean-address-info {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.5rem;
+}
+
+.ocean-edit-btn {
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid var(--liquid-blue);
+    border-radius: 10px;
+    color: var(--liquid-blue);
+    padding: 0.4rem 0.8rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.ocean-edit-btn:hover {
+    background: var(--liquid-blue);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Ocean Table */
+.ocean-table-wrapper {
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(26, 26, 46, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.ocean-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    margin-bottom: 0;
+}
+
+.ocean-table th {
+    background: rgba(15, 52, 96, 0.8);
+    color: white;
+    padding: 1rem;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.ocean-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ocean-table tr:hover {
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.ocean-product-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.ocean-product-name {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-product-info {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+.ocean-price {
+    color: #feca57;
+    font-weight: 700;
+}
+
+.ocean-price-original {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: line-through;
+    font-size: 0.9rem;
+}
+
+.ocean-quantity-badge {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--liquid-blue);
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-weight: 700;
+    border: 1px solid var(--liquid-blue);
+}
+
+/* Ocean Payment Methods */
+.ocean-payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.ocean-payment-option {
+    background: rgba(26, 26, 46, 0.6);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.ocean-payment-option:hover {
+    border-color: var(--liquid-blue);
+    background: rgba(15, 52, 96, 0.8);
+}
+
+.ocean-payment-option.selected {
+    border-color: var(--liquid-blue);
+    background: rgba(0, 212, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-payment-icon {
+    font-size: 1.5rem;
+    margin-right: 0.8rem;
+}
+
+.ocean-payment-title {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.ocean-payment-desc {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+/* Ocean Summary Card */
+.ocean-summary-card {
+    position: sticky;
+    top: 100px;
+}
+
+.ocean-summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ocean-summary-total {
+    border-top: 2px solid rgba(0, 212, 255, 0.3);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.ocean-summary-price {
+    color: #feca57;
+    font-weight: 700;
+}
+
+.ocean-summary-final {
+    color: var(--liquid-blue);
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Ocean Buttons */
+.ocean-btn {
+    border-radius: 20px;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid;
+    position: relative;
+    overflow: hidden;
+}
+
+.ocean-btn-primary {
+    background: var(--can-primary);
+    border-color: var(--liquid-blue);
+    color: white;
+    box-shadow: var(--glow-primary);
+}
+
+.ocean-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+    color: #feca57;
+}
+
+.ocean-btn-secondary {
+    background: rgba(26, 26, 46, 0.8);
+    border-color: rgba(0, 212, 255, 0.4);
+    color: var(--liquid-blue);
+    backdrop-filter: blur(10px);
+}
+
+.ocean-btn-secondary:hover {
+    background: rgba(15, 52, 96, 0.9);
+    border-color: var(--liquid-blue);
+    color: #feca57;
+}
+
+/* Ocean Security Info */
+.ocean-security-info {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.ocean-security-icon {
+    color: var(--can-accent);
+    margin-right: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-checkout-wrapper {
+        padding: 1rem;
+    }
+    
+    .ocean-checkout-header {
+        padding: 1.5rem;
+    }
+    
+    .ocean-checkout-title {
+        font-size: 1.5rem;
+    }
+    
+    .ocean-payment-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ocean-summary-card {
+        position: static;
+    }
+}
+</style>
+
+<div class="ocean-checkout-wrapper">
+    <!-- Ocean Checkout Header -->
+    <div class="ocean-checkout-header" data-aos="fade-down" data-aos-duration="800">
+        <div class="ocean-header-bg"></div>
+        <div class="ocean-header-bubbles">
+            <div class="ocean-header-bubble hb1"></div>
+            <div class="ocean-header-bubble hb2"></div>
+            <div class="ocean-header-bubble hb3"></div>
+            <div class="ocean-header-bubble hb4"></div>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="ocean-checkout-title mb-2">💳 Thanh toán đơn hàng</h1>
+                <p class="ocean-checkout-subtitle">Xem lại thông tin và hoàn tất đơn hàng của bạn</p>
+            </div>
+            <a href="/khach_hang/gio_hang/danh_sach" class="ocean-back-btn">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại giỏ hàng
+            </a>
+        </div>
+    </div>
+
+    <!-- Ocean Error Messages -->
+    <% if (error) { %>
+        <div class="ocean-alert" data-aos="fade-up" data-aos-duration="600">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= error %>
+        </div>
+    <% } %>
+
+    <form action="/khach_hang/thanh_toan" method="POST" id="checkoutForm">
+        <div class="row">
+            <!-- Thông tin đơn hàng -->
+            <div class="col-lg-8">
+                <!-- Địa chỉ giao hàng -->
+                <div class="ocean-card mb-4" data-aos="fade-up" data-aos-duration="600">
+                    <div class="ocean-card-header">
+                        <h5 class="ocean-card-title">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            Địa chỉ giao hàng
+                        </h5>
+                    </div>
+                    <div class="ocean-card-body">
+                        <div class="mb-3">
+                            <label for="addressSelect" class="form-label">Chọn địa chỉ:</label>
+                            <select class="form-select" id="addressSelect" name="dia_chi_giao_hang_id" required onchange="changeCheckoutAddress()">
+                                <% addresses.forEach(addr => { %>
+                                    <option value="<%= addr.id %>" 
+                                            <%= selectedAddress.id == addr.id ? 'selected' : '' %>
+                                            data-name="<%= addr.ten_nguoi_nhan %>"
+                                            data-phone="<%= addr.so_dien_thoai %>"
+                                            data-detail="<%= addr.dia_chi_chi_tiet %>"
+                                            data-ward="<%= addr.phuong_xa %>"
+                                            data-district="<%= addr.quan_huyen %>"
+                                            data-province="<%= addr.tinh_thanh %>"
+                                            data-default="<%= addr.la_dia_chi_mac_dinh %>">
+                                        <%= addr.ten_nguoi_nhan %> - <%= addr.so_dien_thoai %>
+                                        <% if (addr.la_dia_chi_mac_dinh) { %> (Mặc định)<% } %>
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </div>
+
+                        <!-- Chi tiết địa chỉ -->
+                        <div id="selectedAddressDetails" class="border rounded p-3 bg-light">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <strong id="addr-name"><%= selectedAddress.ten_nguoi_nhan %></strong>
+                                    <span id="addr-default-badge" class="badge bg-success ms-2" 
+                                          style="<%= selectedAddress.la_dia_chi_mac_dinh ? '' : 'display: none;' %>">Mặc định</span>
+                                </div>
+                                <a href="/khach_hang/dia_chi" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-edit"></i> Sửa
+                                </a>
+                            </div>
+                            <div class="text-muted small mb-1">
+                                <i class="fas fa-phone me-1"></i>
+                                <span id="addr-phone"><%= selectedAddress.so_dien_thoai %></span>
+                            </div>
+                            <div class="text-muted small">
+                                <i class="fas fa-home me-1"></i>
+                                <span id="addr-detail"><%= selectedAddress.dia_chi_chi_tiet %></span>,<br>
+                                <span id="addr-ward"><%= selectedAddress.phuong_xa %></span>, 
+                                <span id="addr-district"><%= selectedAddress.quan_huyen %></span>,<br>
+                                <span id="addr-province"><%= selectedAddress.tinh_thanh %></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm trong đơn hàng -->
+                <div class="ocean-card mb-4" data-aos="fade-up" data-aos-duration="600">
+                    <div class="ocean-card-header">
+                        <h5 class="ocean-card-title">
+                            <i class="fas fa-shopping-cart me-2"></i>
+                            Sản phẩm đặt hàng (<%= cartCount %>)
+                        </h5>
+                    </div>
+                    <div class="ocean-card-body p-0">
+                        <div class="ocean-table-wrapper">
+                            <table class="ocean-table">
+                                <thead class="ocean-table-header">
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th>Đơn giá</th>
+                                        <th>Số lượng</th>
+                                        <th>Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="ocean-table-body">
+                                    <% cartItems.forEach(item => { %>
+                                        <tr class="ocean-table-row">
+                                            <td class="ocean-table-cell">
+                                                <div class="ocean-product-info">
+                                                    <img src="<%= item.hinh_anh %>" 
+                                                         alt="<%= item.ten_san_pham %>" 
+                                                         class="ocean-product-image">
+                                                    <div class="ocean-product-details">
+                                                        <h6 class="ocean-product-name"><%= item.ten_san_pham %></h6>
+                                                        <small class="ocean-product-meta">
+                                                            <i class="fas fa-box me-1"></i><%= item.ten_don_vi %> 
+                                                            • <i class="fas fa-cube me-1"></i><%= item.ten_vat_lieu %>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="ocean-table-cell">
+                                                <% if (item.has_promotion) { %>
+                                                    <div class="ocean-price-section">
+                                                        <span class="ocean-discount-badge">-<%= item.promotion.gia_tri_giam %>%</span>
+                                                        <div class="ocean-price-original">
+                                                            <%= formatVND(item.gia_goc) %>
+                                                        </div>
+                                                        <div class="ocean-price-sale">
+                                                            <%= formatVND(item.gia_sau_giam) %>
+                                                        </div>
+                                                        <div class="ocean-price-savings">
+                                                            Tiết kiệm: <%= formatVND(item.tien_giam_gia_item) %>
+                                                        </div>
+                                                    </div>
+                                                <% } else { %>
+                                                    <div class="ocean-price-normal">
+                                                        <%= formatVND(item.gia_goc) %>
+                                                    </div>
+                                                <% } %>
+                                            </td>
+                                            <td class="ocean-table-cell">
+                                                <div class="ocean-quantity">
+                                                    <span class="ocean-quantity-value"><%= item.so_luong %></span>
+                                                </div>
+                                            </td>
+                                            <td class="ocean-table-cell">
+                                                <% if (item.has_promotion) { %>
+                                                    <div class="ocean-subtotal-section">
+                                                        <div class="ocean-subtotal-original">
+                                                            <%= formatVND(item.tong_tien_goc) %>
+                                                        </div>
+                                                        <div class="ocean-subtotal-sale">
+                                                            <%= formatVND(item.tong_tien_sau_giam) %>
+                                                        </div>
+                                                    </div>
+                                                <% } else { %>
+                                                    <div class="ocean-subtotal-normal">
+                                                        <%= formatVND(item.tong_tien_goc) %>
+                                                    </div>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phương thức thanh toán -->
+                <div class="ocean-card mb-4" data-aos="fade-up" data-aos-duration="600">
+                    <div class="ocean-card-header">
+                        <h5 class="ocean-card-title">
+                            <i class="fas fa-money-bill-wave me-2"></i>
+                            Phương thức thanh toán
+                        </h5>
+                    </div>
+                    <div class="ocean-card-body">
+                        <div class="ocean-payment-methods">
+                            <div class="ocean-payment-option">
+                                <div class="ocean-radio-wrapper">
+                                    <input class="ocean-radio-input" type="radio" name="phuong_thuc_thanh_toan" id="cod" value="cod" checked>
+                                    <label class="ocean-radio-label" for="cod">
+                                        <div class="ocean-payment-icon">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="ocean-payment-details">
+                                            <strong>Thanh toán khi nhận hàng (COD)</strong>
+                                            <small>Thanh toán bằng tiền mặt khi nhận hàng</small>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="ocean-payment-option">
+                                <div class="ocean-radio-wrapper">
+                                    <input class="ocean-radio-input" type="radio" name="phuong_thuc_thanh_toan" id="vnpay" value="vnpay">
+                                    <label class="ocean-radio-label" for="vnpay">
+                                        <div class="ocean-payment-icon">
+                                            <i class="fas fa-credit-card"></i>
+                                        </div>
+                                        <div class="ocean-payment-details">
+                                            <strong>VNPay</strong>
+                                            <small>Thanh toán qua ví điện tử VNPay</small>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="ocean-payment-option">
+                                <div class="ocean-radio-wrapper">
+                                    <input class="ocean-radio-input" type="radio" name="phuong_thuc_thanh_toan" id="momo" value="momo">
+                                    <label class="ocean-radio-label" for="momo">
+                                        <div class="ocean-payment-icon">
+                                            <i class="fas fa-mobile-alt"></i>
+                                        </div>
+                                        <div class="ocean-payment-details">
+                                            <strong>MoMo</strong>
+                                            <small>Thanh toán qua ví điện tử MoMo</small>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="ocean-payment-option">
+                                <div class="ocean-radio-wrapper">
+                                    <input class="ocean-radio-input" type="radio" name="phuong_thuc_thanh_toan" id="bank" value="bank">
+                                    <label class="ocean-radio-label" for="bank">
+                                        <div class="ocean-payment-icon">
+                                            <i class="fas fa-university"></i>
+                                        </div>
+                                        <div class="ocean-payment-details">
+                                            <strong>Chuyển khoản ngân hàng</strong>
+                                            <small>Chuyển khoản qua ngân hàng</small>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ghi chú -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-sticky-note me-2"></i>
+                            Ghi chú đơn hàng
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="form-control" name="ghi_chu" rows="3" 
+                                  placeholder="Ghi chú thêm cho đơn hàng (không bắt buộc)"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tóm tắt đơn hàng -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm position-sticky" style="top: 100px;">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calculator me-2"></i>
+                            Tóm tắt đơn hàng
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tạm tính (<%= cartCount %> sản phẩm):</span>
+                                <span class="fw-bold"><%= formatVND(totalOriginalAmount) %></span>
+                            </div>
+                            
+                            <!-- Hiển thị tiền giảm giá từ khuyến mãi nếu có -->
+                            <% if (totalDiscountAmount > 0) { %>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-success">
+                                        <i class="fas fa-gift me-1"></i>Giảm giá khuyến mãi:
+                                    </span>
+                                    <span class="text-success fw-bold">-<%= formatVND(totalDiscountAmount) %></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Tổng sau giảm giá:</span>
+                                    <span class="fw-bold text-primary"><%= formatVND(totalFinalAmount) %></span>
+                                </div>
+                            <% } %>
+                            
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Phí vận chuyển:</span>
+                                <% if (shippingFee > 0) { %>
+                                    <span class="text-warning"><%= formatVND(shippingFee) %></span>
+                                <% } else { %>
+                                    <span class="text-success">Miễn phí</span>
+                                <% } %>
+                            </div>
+                            
+                            <!-- Mã giảm giá -->
+                          
+
+                            <hr>
+                            
+                            <!-- Tổng tiết kiệm (nếu có) -->
+                            <% if (totalDiscountAmount > 0) { %>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-success">
+                                        <i class="fas fa-piggy-bank me-1"></i>Tổng tiết kiệm:
+                                    </span>
+                                    <span class="text-success fw-bold">
+                                        <%= formatVND(totalDiscountAmount) %>
+                                    </span>
+                                </div>
+                            <% } %>
+                            
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="h5">Tổng thanh toán:</span>
+                                <span class="h5 text-primary fw-bold">
+                                    <%= formatVND(grandTotal) %>
+                                </span>
+                            </div>
+                            
+                            <!-- Hiển thị thông tin tiết kiệm -->
+                            <% if (totalDiscountAmount > 0) { %>
+                                <div class="alert alert-success py-2 px-3 small">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    Bạn đã tiết kiệm được <strong><%= formatVND(totalDiscountAmount) %></strong> 
+                                    từ các chương trình khuyến mãi!
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check me-2"></i>
+                                Đặt hàng ngay
+                            </button>
+                            <a href="/khach_hang/gio_hang/danh_sach" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Quay lại giỏ hàng
+                            </a>
+                        </div>
+
+                        <!-- Thông tin bảo mật -->
+                        <div class="mt-3 text-center">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt text-success me-1"></i>
+                                Thanh toán an toàn và bảo mật
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Loading Spinner -->
+<div id="loadingSpinner" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex justify-content-center align-items-center" style="z-index: 9999;">
+    <div class="spinner-border text-light" role="status">
+        <span class="visually-hidden">Đang xử lý...</span>
+    </div>
+</div>
+
+<script>
+// Thay đổi địa chỉ checkout
+async function changeCheckoutAddress() {
+    const select = document.getElementById('addressSelect');
+    const selectedOption = select.options[select.selectedIndex];
+    const addressId = selectedOption.value;
+    
+    if (!addressId) return;
+    
+    try {
+        const response = await fetch('/khach_hang/thanh_toan/api/change-address', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                address_id: parseInt(addressId)
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            updateAddressDisplay(selectedOption);
+        }
+    } catch (error) {
+        console.error('Error changing address:', error);
+    }
+}
+
+// Cập nhật hiển thị địa chỉ
+function updateAddressDisplay(selectedOption) {
+    document.getElementById('addr-name').textContent = selectedOption.dataset.name;
+    document.getElementById('addr-phone').textContent = selectedOption.dataset.phone;
+    document.getElementById('addr-detail').textContent = selectedOption.dataset.detail;
+    document.getElementById('addr-ward').textContent = selectedOption.dataset.ward;
+    document.getElementById('addr-district').textContent = selectedOption.dataset.district;
+    document.getElementById('addr-province').textContent = selectedOption.dataset.province;
+    
+    const defaultBadge = document.getElementById('addr-default-badge');
+    if (selectedOption.dataset.default === '1') {
+        defaultBadge.style.display = 'inline';
+    } else {
+        defaultBadge.style.display = 'none';
+    }
+}
+
+// Xử lý submit form
+document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+    document.getElementById('loadingSpinner').classList.remove('d-none');
+});
+</script>

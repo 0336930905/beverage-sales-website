@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Beverage Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css" rel="stylesheet">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, #6f42c1 0%, #9a63d9 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #6f42c1;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .stats-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #6f42c1;
+            margin-bottom: 8px;
+        }
+        
+        .stats-label {
+            color: #6c757d;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 450px;
+        }
+        
+        .chart-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .table-modern {
+            border-radius: 8px;
+            overflow: hidden;
+            border: none;
+        }
+        
+        .table-modern thead {
+            background: linear-gradient(45deg, #6f42c1, #9a63d9);
+            color: white;
+        }
+        
+        .table-modern th {
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            padding: 15px;
+        }
+        
+        .table-modern td {
+            border: none;
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .table-modern tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .btn-modern {
+            background: linear-gradient(45deg, #6f42c1, #9a63d9);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(111,66,193,0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(111,66,193,0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #6f42c1;
+            box-shadow: 0 0 0 0.2rem rgba(111,66,193,0.25);
+        }
+        
+        .stock-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .stock-high {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .stock-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .stock-low {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .stock-out {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .alert-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header Section -->
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2">
+                        <i class="fas fa-warehouse me-3"></i>
+                        Báo cáo tồn kho
+                    </h1>
+                    <p class="mb-0 opacity-75">
+                        Quản lý và theo dõi tình trạng kho hàng
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="text-white">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Section -->
+        <div class="alert-container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="alert alert-warning d-flex align-items-center" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <div>
+                            <strong>Cảnh báo!</strong> Có <span id="lowStockCount">0</span> sản phẩm sắp hết hàng.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert alert-danger d-flex align-items-center" role="alert">
+                        <i class="fas fa-times-circle me-2"></i>
+                        <div>
+                            <strong>Hết hàng!</strong> Có <span id="outOfStockCount">0</span> sản phẩm đã hết hàng.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+     
+
+        <!-- Overview Statistics -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="totalProducts">0</div>
+                    <div class="stats-label">Tổng sản phẩm trong kho</div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="totalStock">0</div>
+                    <div class="stats-label">Tổng số lượng tồn kho</div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="totalValue">0 VNĐ</div>
+                    <div class="stats-label">Giá trị tồn kho (VNĐ)</div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="totalSold">0</div>
+                    <div class="stats-label">Đã bán trong tháng</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Phân bố tồn kho theo danh mục
+                    </h5>
+                    <div style="position: relative; height: 350px;">
+                        <canvas id="stockByCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-chart-pie me-2"></i>
+                        Trạng thái tồn kho
+                    </h5>
+                    <div style="position: relative; height: 350px;">
+                        <canvas id="stockStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Details Table -->
+        <div class="table-container">
+            <h5 class="chart-title">
+                <i class="fas fa-list me-2"></i>
+                Chi tiết tồn kho
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-modern" id="stockTable">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên sản phẩm</th>
+                            <th>SKU</th>
+                            <th>Danh mục</th>
+                            <th>Tồn kho</th>
+                            <th>Đã bán</th>
+                            <th>Giá trị tồn</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTableBody">
+                        <tr>
+                            <td colspan="8" class="text-center py-4">
+                                <div class="spinner-border text-purple" role="status">
+                                    <span class="visually-hidden">Đang tải...</span>
+                                </div>
+                                <p class="mt-2 text-muted">Đang tải dữ liệu...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('vi-VN');
+        
+        let stockByCategoryChart, stockStatusChart;
+        
+        // Initialize charts
+        function initCharts() {
+            // Stock by category chart
+            const ctx1 = document.getElementById('stockByCategoryChart').getContext('2d');
+            stockByCategoryChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Số lượng tồn kho',
+                        data: [],
+                        backgroundColor: 'rgba(111, 66, 193, 0.7)',
+                        borderColor: 'rgba(111, 66, 193, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    size: 10
+                                },
+                                maxRotation: 45,
+                                minRotation: 0
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Stock status chart
+            const ctx2 = document.getElementById('stockStatusChart').getContext('2d');
+            stockStatusChart = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Đầy đủ', 'Trung bình', 'Sắp hết', 'Hết hàng'],
+                    datasets: [{
+                        data: [0, 0, 0, 0],
+                        backgroundColor: [
+                            '#28a745', '#ffc107', '#fd7e14', '#dc3545'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 11
+                                },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Load stock data
+        async function loadStockData() {
+            try {
+                const response = await fetch('/admin/bao_cao/api/ton_kho');
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    const { thongKe, chiTiet } = result.data;
+                    
+                    // Update overview statistics
+                    document.getElementById('totalProducts').textContent = thongKe.tong_san_pham || 0;
+                    document.getElementById('totalStock').textContent = (thongKe.tong_ton_kho || 0).toLocaleString('vi-VN');
+                    document.getElementById('totalValue').textContent = Math.round(thongKe.gia_tri_ton_kho || 0).toLocaleString('vi-VN') ;
+                    document.getElementById('totalSold').textContent = (thongKe.tong_da_ban || 0).toLocaleString('vi-VN');
+                    document.getElementById('lowStockCount').textContent = thongKe.san_pham_sap_het || 0;
+                    document.getElementById('outOfStockCount').textContent = thongKe.san_pham_het_hang || 0;
+                    
+                    // Update stock table
+                    const stockTableBody = document.getElementById('stockTableBody');
+                    if (chiTiet && chiTiet.length > 0) {
+                        stockTableBody.innerHTML = '';
+                        
+                        // Count status for chart
+                        let statusCounts = { 'Đầy đủ': 0, 'Trung bình': 0, 'Sắp hết': 0, 'Hết hàng': 0 };
+                        let categoryData = {};
+                        
+                        chiTiet.forEach((item, index) => {
+                            const stock = parseInt(item.so_luong_ton_kho) || 0;
+                            const sold = parseInt(item.so_luong_da_ban) || 0;
+                            const price = parseFloat(item.gia_ban) || 0;
+                            const value = stock * price;
+                            
+                            // Count by status
+                            statusCounts[item.trang_thai_kho]++;
+                            
+                            // Count by category for chart
+                            const category = item.ten_danh_muc || 'Khác';
+                            if (!categoryData[category]) {
+                                categoryData[category] = 0;
+                            }
+                            categoryData[category] += stock;
+                            
+                            // Determine status class and badge
+                            let statusClass, badgeClass;
+                            switch(item.trang_thai_kho) {
+                                case 'Hết hàng':
+                                    statusClass = 'stock-out';
+                                    badgeClass = 'bg-danger';
+                                    break;
+                                case 'Sắp hết':
+                                    statusClass = 'stock-low';
+                                    badgeClass = 'bg-warning';
+                                    break;
+                                case 'Trung bình':
+                                    statusClass = 'stock-medium';
+                                    badgeClass = 'bg-info';
+                                    break;
+                                default:
+                                    statusClass = 'stock-high';
+                                    badgeClass = 'bg-success';
+                            }
+                            
+                            const row = `
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td>
+                                        <div class="fw-bold">${item.ten_san_pham || 'N/A'}</div>
+                                        <small class="text-muted">${item.thuong_hieu || ''}</small>
+                                        <div><small class="text-muted">${item.ten_don_vi || ''} - ${item.ten_vat_lieu || ''}</small></div>
+                                    </td>
+                                    <td>
+                                        <code>${item.ma_sku || 'N/A'}</code>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">${item.ten_danh_muc || 'N/A'}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary fs-6">${stock}</span>
+                                        <div><small class="text-muted">Tối thiểu: ${item.so_luong_toi_thieu || 10}</small></div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">${sold}</span>
+                                    </td>
+                                    <td class="fw-bold text-purple">
+                                        ${value.toLocaleString('vi-VN')} VNĐ
+                                        <div><small class="text-muted">@${price.toLocaleString('vi-VN')} VNĐ</small></div>
+                                    </td>
+                                    <td>
+                                        <span class="badge ${badgeClass}">${item.trang_thai_kho}</span>
+                                    </td>
+                                </tr>
+                            `;
+                            stockTableBody.innerHTML += row;
+                        });
+                        
+                        // Update charts
+                        const categoryLabels = Object.keys(categoryData);
+                        const categoryValues = Object.values(categoryData);
+                        
+                        stockByCategoryChart.data.labels = categoryLabels;
+                        stockByCategoryChart.data.datasets[0].data = categoryValues;
+                        stockByCategoryChart.update();
+                        
+                        stockStatusChart.data.datasets[0].data = [
+                            statusCounts['Đầy đủ'] || 0,
+                            statusCounts['Trung bình'] || 0,
+                            statusCounts['Sắp hết'] || 0,
+                            statusCounts['Hết hàng'] || 0
+                        ];
+                        stockStatusChart.update();
+                        
+                    } else {
+                        stockTableBody.innerHTML = `
+                            <tr>
+                                <td colspan="8" class="text-center py-4">
+                                    <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">Chưa có dữ liệu tồn kho</p>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                } else {
+                    throw new Error('Invalid response format');
+                }
+            } catch (error) {
+                console.error('Error loading stock data:', error);
+                document.getElementById('stockTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-danger">
+                            <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                            <p>Lỗi khi tải dữ liệu tồn kho</p>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        // Load all reports
+        function loadReports() {
+            loadStockData();
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+            loadReports();
+        });
+    </script>
+</body>
+</html>

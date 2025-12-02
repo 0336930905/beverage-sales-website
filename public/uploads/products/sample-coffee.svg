@@ -1,0 +1,37 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#A0522D;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="cup" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#F0F0F0;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    
+    <!-- Background -->
+    <rect width="400" height="300" fill="url(#bg)"/>
+    
+    <!-- Coffee Cup -->
+    <ellipse cx="200" cy="200" rx="80" ry="60" fill="url(#cup)" stroke="#333" stroke-width="3"/>
+    <ellipse cx="200" cy="180" rx="70" ry="50" fill="#6B4423"/>
+    <ellipse cx="200" cy="175" rx="60" ry="40" fill="#8B4513"/>
+    
+    <!-- Handle -->
+    <path d="M 280 180 Q 320 180 320 220 Q 320 260 280 260" 
+          fill="none" stroke="#333" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Steam -->
+    <path d="M 170 120 Q 175 100 170 80 Q 165 60 170 40" 
+          fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 200 120 Q 205 100 200 80 Q 195 60 200 40" 
+          fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 230 120 Q 235 100 230 80 Q 225 60 230 40" 
+          fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    
+    <!-- Text -->
+    <text x="200" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#FFF" font-weight="bold">
+        Sample Coffee
+    </text>
+</svg>

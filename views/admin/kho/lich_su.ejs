@@ -1,0 +1,1685 @@
+<div class="container-fluid">
+    <!-- Modern History Header with Purple-Blue Gradient -->
+    <div class="modern-history-header d-flex justify-content-between align-items-center mb-5 p-5 rounded-4 shadow-lg position-relative overflow-hidden" data-aos="fade-down">
+        <!-- Animated Background Elements -->
+        <div class="floating-icon floating-icon-1">
+            <i class="fas fa-history"></i>
+        </div>
+        <div class="floating-icon floating-icon-2">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="floating-icon floating-icon-3">
+            <i class="fas fa-database"></i>
+        </div>
+        
+        <div class="z-3 position-relative">
+            <h1 class="dashboard-title h2 mb-0 fw-bold text-white">
+                <div class="header-icon-wrapper d-inline-block me-3">
+                    <i class="fas fa-clipboard-list header-main-icon"></i>
+                    <div class="icon-pulse"></div>
+                </div>
+                Lịch sử kho hàng
+            </h1>
+            <p class="text-white-50 mb-0 mt-2 fs-6">
+                <i class="fas fa-search me-2"></i>
+                Theo dõi và phân tích toàn bộ hoạt động kho hàng với báo cáo chi tiết
+            </p>
+        </div>
+        <div class="dashboard-actions z-3 position-relative">
+            <div class="btn-group shadow-lg">
+                <button type="button" class="btn btn-light btn-modern btn-glow" id="refreshBtn">
+                    <i class="fas fa-sync-alt me-2 icon-bounce"></i>
+                    <span>Làm mới</span>
+                    <div class="btn-sparkle"></div>
+                </button>
+                <a href="/admin/kho/ton_kho" class="btn btn-outline-light btn-modern btn-glass">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    <span>Quay lại tồn kho</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo -->
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert" style="border-radius: 12px;">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% } %>
+
+    <!-- Modern Statistics Cards with Enhanced Gradients -->
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card modern-card border-0 h-100 shadow-lg position-relative overflow-hidden">
+                <div class="card-body p-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="floating-stats-icon position-absolute" style="top: 15px; right: 15px; opacity: 0.2;">
+                        <i class="fas fa-history fa-3x text-white"></i>
+                    </div>
+                    <div class="position-relative z-3">
+                        <div class="text-white-50 text-uppercase fw-bold mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">
+                            <i class="fas fa-database me-2"></i>Tổng số bản ghi
+                        </div>
+                        <div class="h2 mb-0 fw-bold text-white">
+                            <%= stats.total %>
+                        </div>
+                        <div class="text-white-50 mt-2">
+                            <i class="fas fa-chart-line me-1"></i>
+                            <small>Toàn bộ hoạt động</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card modern-card border-0 h-100 shadow-lg position-relative overflow-hidden">
+                <div class="card-body p-4" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="floating-stats-icon position-absolute" style="top: 15px; right: 15px; opacity: 0.2;">
+                        <i class="fas fa-arrow-down fa-3x text-white"></i>
+                    </div>
+                    <div class="position-relative z-3">
+                        <div class="text-white-50 text-uppercase fw-bold mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">
+                            <i class="fas fa-plus-circle me-2"></i>Lần nhập kho
+                        </div>
+                        <div class="h2 mb-0 fw-bold text-white">
+                            <%= stats.totalNhap %>
+                        </div>
+                        <div class="text-white-50 mt-2">
+                            <i class="fas fa-truck-loading me-1"></i>
+                            <small>Giao dịch nhập</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card modern-card border-0 h-100 shadow-lg position-relative overflow-hidden">
+                <div class="card-body p-4" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                    <div class="floating-stats-icon position-absolute" style="top: 15px; right: 15px; opacity: 0.2;">
+                        <i class="fas fa-arrow-up fa-3x text-white"></i>
+                    </div>
+                    <div class="position-relative z-3">
+                        <div class="text-white-50 text-uppercase fw-bold mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">
+                            <i class="fas fa-minus-circle me-2"></i>Lần xuất kho
+                        </div>
+                        <div class="h2 mb-0 fw-bold text-white">
+                            <%= stats.totalXuat %>
+                        </div>
+                        <div class="text-white-50 mt-2">
+                            <i class="fas fa-shipping-fast me-1"></i>
+                            <small>Giao dịch xuất</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card modern-card border-0 h-100 shadow-lg position-relative overflow-hidden">
+                <div class="card-body p-4" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="floating-stats-icon position-absolute" style="top: 15px; right: 15px; opacity: 0.2;">
+                        <i class="fas fa-cog fa-3x text-white"></i>
+                    </div>
+                    <div class="position-relative z-3">
+                        <div class="text-white-50 text-uppercase fw-bold mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">
+                            <i class="fas fa-tools me-2"></i>Thao tác khác
+                        </div>
+                        <div class="h2 mb-0 fw-bold text-white">
+                            <%= stats.totalKhac %>
+                        </div>
+                        <div class="text-white-50 mt-2">
+                            <i class="fas fa-wrench me-1"></i>
+                            <small>Hoạt động khác</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Filter Form -->
+    <div class="card modern-card border-0 h-100 shadow-lg mb-4">
+        <div class="card-header border-0 p-4 modern-gradient-header position-relative overflow-hidden">
+            <!-- Header Background Animation -->
+            <div class="header-wave"></div>
+            <div class="header-particles">
+                <div class="particle particle-1"></div>
+                <div class="particle particle-2"></div>
+                <div class="particle particle-3"></div>
+                <div class="particle particle-4"></div>
+                <div class="particle particle-5"></div>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center position-relative z-3">
+                <div>
+                    <h5 class="card-title fw-bold mb-1 text-white">
+                        <div class="header-icon-wrapper d-inline-block me-2">
+                            <i class="fas fa-filter rotating-icon"></i>
+                        </div>
+                        Bộ lọc dữ liệu
+                    </h5>
+                    <p class="text-white-50 mb-0">
+                        <i class="fas fa-search me-2 pulse-icon"></i>
+                        Tìm kiếm và lọc dữ liệu theo tiêu chí cụ thể
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <form action="/admin/kho/lich_su" method="GET" id="filterForm">
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <label for="filter" class="form-label fw-semibold text-muted text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.5px;">
+                            <i class="fas fa-tags me-1"></i>Loại thao tác
+                        </label>
+                        <select class="form-select search-input-glow" id="filter" name="filter">
+                            <option value="all" <%= filter === 'all' ? 'selected' : '' %>>🔍 Tất cả</option>
+                            <option value="nhap" <%= filter === 'nhap' ? 'selected' : '' %>>⬇️ Nhập kho</option>
+                            <option value="xuat" <%= filter === 'xuat' ? 'selected' : '' %>>⬆️ Xuất kho</option>
+                            <option value="khac" <%= filter === 'khac' ? 'selected' : '' %>>⚙️ Thao tác khác</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="from_date" class="form-label fw-semibold text-muted text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.5px;">
+                            <i class="fas fa-calendar-alt me-1"></i>Từ ngày
+                        </label>
+                        <input type="date" class="form-control search-input-glow" id="from_date" name="from_date" value="<%= fromDate %>">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="to_date" class="form-label fw-semibold text-muted text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.5px;">
+                            <i class="fas fa-calendar-check me-1"></i>Đến ngày
+                        </label>
+                        <input type="date" class="form-control search-input-glow" id="to_date" name="to_date" value="<%= toDate %>">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="product_id" class="form-label fw-semibold text-muted text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.5px;">
+                            <i class="fas fa-box me-1"></i>Sản phẩm
+                        </label>
+                        <select class="form-select search-input-glow" id="product_id" name="product_id">
+                            <option value="">🎯 Tất cả sản phẩm</option>
+                            <% variants.forEach(variant => { %>
+                                <option value="<%= variant.bien_the_san_pham_id %>" 
+                                        <%= productId == variant.bien_the_san_pham_id ? 'selected' : '' %>>
+                                    📦 <%= variant.ten_san_pham %> - <%= variant.ma_sku %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-3">
+                    <div class="col-md-6">
+                        <label for="limit" class="form-label fw-semibold text-muted text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.5px;">
+                            <i class="fas fa-list-ol me-1"></i>Số lượng hiển thị
+                        </label>
+                        <select class="form-select search-input-glow" id="limit" name="limit">
+                            <option value="25" <%= limit == 25 ? 'selected' : '' %>>25 bản ghi</option>
+                            <option value="50" <%= limit == 50 ? 'selected' : '' %>>50 bản ghi</option>
+                            <option value="100" <%= limit == 100 ? 'selected' : '' %>>100 bản ghi</option>
+                            <option value="200" <%= limit == 200 ? 'selected' : '' %>>200 bản ghi</option>
+                            <option value="all" <%= limit == 'all' ? 'selected' : '' %>>Tất cả</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end gap-2">
+                        <button type="submit" class="btn btn-success-modern btn-modern flex-fill">
+                            <i class="fas fa-filter me-2"></i>
+                            <span>Lọc dữ liệu</span>
+                            <div class="btn-sparkle"></div>
+                        </button>
+                        <button type="button" class="btn btn-glow btn-modern" id="clearFilterBtn">
+                            <i class="fas fa-times me-2"></i>
+                            <span>Xóa bộ lọc</span>
+                        </button>
+                        <button type="button" class="btn btn-glass btn-modern" id="exportBtn">
+                            <i class="fas fa-download me-2"></i>
+                            <span>Xuất Excel</span>
+                        </button>
+                    </div>
+                </div>
+
+                <script>
+                // Filter form handling JavaScript
+                $(document).ready(function() {
+                    // Initialize filter form functionality
+                    initializeFilterForm();
+                    
+                    function initializeFilterForm() {
+                        // Auto-submit on filter change
+                        $('#filter, #product_id, #limit').on('change', function() {
+                            const fieldName = $(this).attr('name');
+                            const value = $(this).val();
+                            
+                            // Visual feedback
+                            $(this).addClass('field-changing');
+                            
+                            // Show loading state
+                            showFilterLoading();
+                            
+                            // Auto-submit form after short delay
+                            setTimeout(() => {
+                                $('#filterForm').submit();
+                            }, 300);
+                            
+                            console.log(`Filter changed: ${fieldName} = ${value}`);
+                        });
+                        
+                        // Date range validation
+                        $('#from_date, #to_date').on('change', function() {
+                            validateDateRange();
+                        });
+                        
+                        // Clear filter button
+                        $('#clearFilterBtn').on('click', function() {
+                            clearAllFilters();
+                        });
+                        
+                        // Export button enhanced functionality
+                        $('#exportBtn').on('click', function() {
+                            exportToExcel();
+                        });
+                        
+                        // Form submission handling
+                        $('#filterForm').on('submit', function(e) {
+                            e.preventDefault();
+                            
+                            // Validate form before submission
+                            if (!validateForm()) {
+                                return false;
+                            }
+                            
+                            // Show loading state
+                            showFilterLoading();
+                            
+                            // Submit form
+                            setTimeout(() => {
+                                this.submit();
+                            }, 500);
+                        });
+                        
+                        // Real-time search functionality
+                        let searchTimeout;
+                        $('#historyTable_filter input').on('input', function() {
+                            clearTimeout(searchTimeout);
+                            const searchTerm = $(this).val();
+                            
+                            searchTimeout = setTimeout(() => {
+                                performRealTimeSearch(searchTerm);
+                            }, 300);
+                        });
+                        
+                        // Keyboard shortcuts
+                        $(document).on('keydown', function(e) {
+                            handleKeyboardShortcuts(e);
+                        });
+                        
+                        // Initialize tooltips for filter elements
+                        initializeFilterTooltips();
+                    }
+                    
+                    // Date range validation
+                    function validateDateRange() {
+                        const fromDate = $('#from_date').val();
+                        const toDate = $('#to_date').val();
+                        
+                        if (fromDate && toDate) {
+                            const from = new Date(fromDate);
+                            const to = new Date(toDate);
+                            
+                            if (from > to) {
+                                showNotification('Ngày bắt đầu không thể lớn hơn ngày kết thúc!', 'error');
+                                $('#to_date').addClass('is-invalid');
+                                return false;
+                            } else {
+                                $('#to_date').removeClass('is-invalid');
+                                showNotification('Khoảng thời gian hợp lệ', 'success');
+                                return true;
+                            }
+                        }
+                        return true;
+                    }
+                    
+                    // Form validation
+                    function validateForm() {
+                        let isValid = true;
+                        
+                        // Clear previous validation states
+                        $('.form-control, .form-select').removeClass('is-invalid');
+                        
+                        // Validate date range
+                        if (!validateDateRange()) {
+                            isValid = false;
+                        }
+                        
+                        // Validate product selection
+                        const productId = $('#product_id').val();
+                        if (productId && productId.length > 0 && isNaN(productId)) {
+                            $('#product_id').addClass('is-invalid');
+                            showNotification('Vui lòng chọn sản phẩm hợp lệ', 'error');
+                            isValid = false;
+                        }
+                        
+                        return isValid;
+                    }
+                    
+                    // Clear all filters
+                    function clearAllFilters() {
+                        // Show confirmation dialog
+                        if (confirm('Bạn có chắc muốn xóa tất cả bộ lọc?')) {
+                            // Reset form fields
+                            $('#filter').val('all');
+                            $('#from_date').val('');
+                            $('#to_date').val('');
+                            $('#product_id').val('');
+                            $('#limit').val('25');
+                            
+                            // Remove validation classes
+                            $('.form-control, .form-select').removeClass('is-invalid field-changing');
+                            
+                            // Show loading animation
+                            showFilterLoading();
+                            
+                            // Submit form
+                            setTimeout(() => {
+                                $('#filterForm').submit();
+                            }, 500);
+                            
+                            showNotification('Đã xóa tất cả bộ lọc', 'success');
+                        }
+                    }
+                    
+                    // Export to Excel functionality
+                    function exportToExcel() {
+                        const originalHtml = $('#exportBtn').html();
+                        
+                        // Show loading state
+                        $('#exportBtn').html('<i class="fas fa-spinner fa-spin me-2"></i>Đang xuất...');
+                        $('#exportBtn').prop('disabled', true);
+                        
+                        // Build export URL with current filters
+                        let exportUrl = '/admin/kho/lich_su/export?';
+                        const params = new URLSearchParams();
+                        
+                        // Add filter parameters
+                        params.append('filter', $('#filter').val());
+                        if ($('#from_date').val()) params.append('from_date', $('#from_date').val());
+                        if ($('#to_date').val()) params.append('to_date', $('#to_date').val());
+                        if ($('#product_id').val()) params.append('product_id', $('#product_id').val());
+                        params.append('limit', $('#limit').val());
+                        
+                        exportUrl += params.toString();
+                        
+                        // Create download link
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = exportUrl;
+                        downloadLink.download = `lich_su_kho_${new Date().toISOString().split('T')[0]}.xlsx`;
+                        document.body.appendChild(downloadLink);
+                        downloadLink.click();
+                        document.body.removeChild(downloadLink);
+                        
+                        // Reset button state
+                        setTimeout(() => {
+                            $('#exportBtn').html(originalHtml);
+                            $('#exportBtn').prop('disabled', false);
+                            showNotification('Xuất file thành công!', 'success');
+                        }, 2000);
+                    }
+                    
+                    // Show loading state for filters
+                    function showFilterLoading() {
+                        const loadingOverlay = `
+                            <div class="filter-loading-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" 
+                                 style="background: rgba(255, 255, 255, 0.8); z-index: 1000; border-radius: 12px;">
+                                <div class="text-center">
+                                    <div class="spinner-border text-primary mb-2" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <div class="text-muted">Đang lọc dữ liệu...</div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        $('.card-body').first().css('position', 'relative').append(loadingOverlay);
+                        
+                        // Remove loading overlay after 3 seconds (fallback)
+                        setTimeout(() => {
+                            $('.filter-loading-overlay').remove();
+                        }, 3000);
+                    }
+                    
+                    // Real-time search functionality
+                    function performRealTimeSearch(searchTerm) {
+                        const table = $('#historyTable').DataTable();
+                        
+                        if (searchTerm.length > 0) {
+                            table.search(searchTerm).draw();
+                            
+                            // Show search stats
+                            const filteredCount = table.rows({search: 'applied'}).count();
+                            const totalCount = table.rows().count();
+                            
+                            showNotification(`Tìm thấy ${filteredCount} / ${totalCount} bản ghi`, 'info');
+                        } else {
+                            table.search('').draw();
+                        }
+                    }
+                    
+                    // Keyboard shortcuts
+                    function handleKeyboardShortcuts(e) {
+                        // Ctrl+Enter to submit form
+                        if (e.ctrlKey && e.key === 'Enter') {
+                            e.preventDefault();
+                            $('#filterForm').submit();
+                        }
+                        
+                        // Ctrl+R to reset filters
+                        if (e.ctrlKey && e.key === 'r') {
+                            e.preventDefault();
+                            clearAllFilters();
+                        }
+                        
+                        // Ctrl+E to export
+                        if (e.ctrlKey && e.key === 'e') {
+                            e.preventDefault();
+                            exportToExcel();
+                        }
+                    }
+                    
+                    // Initialize tooltips for filter elements
+                    function initializeFilterTooltips() {
+                        $('#filter').attr('title', 'Chọn loại thao tác để lọc (Ctrl+1)');
+                        $('#from_date').attr('title', 'Chọn ngày bắt đầu (Ctrl+2)');
+                        $('#to_date').attr('title', 'Chọn ngày kết thúc (Ctrl+3)');
+                        $('#product_id').attr('title', 'Chọn sản phẩm cụ thể (Ctrl+4)');
+                        $('#limit').attr('title', 'Số lượng bản ghi hiển thị (Ctrl+5)');
+                        
+                        // Initialize Bootstrap tooltips
+                        $('[title]').tooltip();
+                    }
+                    
+                    // Notification system
+                    function showNotification(message, type = 'info') {
+                        const alertTypes = {
+                            'success': 'alert-success',
+                            'error': 'alert-danger',
+                            'warning': 'alert-warning',
+                            'info': 'alert-info'
+                        };
+                        
+                        const notification = `
+                            <div class="alert ${alertTypes[type]} alert-dismissible fade show position-fixed" 
+                                 style="top: 20px; right: 20px; z-index: 9999; min-width: 300px;" 
+                                 role="alert">
+                                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                                ${message}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `;
+                        
+                        $('body').append(notification);
+                        
+                        // Auto-dismiss after 5 seconds
+                        setTimeout(() => {
+                            $('.alert').alert('close');
+                        }, 5000);
+                    }
+                    
+                    // URL parameter handling
+                    function updateUrlParams() {
+                        const params = new URLSearchParams();
+                        
+                        if ($('#filter').val() !== 'all') params.append('filter', $('#filter').val());
+                        if ($('#from_date').val()) params.append('from_date', $('#from_date').val());
+                        if ($('#to_date').val()) params.append('to_date', $('#to_date').val());
+                        if ($('#product_id').val()) params.append('product_id', $('#product_id').val());
+                        if ($('#limit').val() !== '25') params.append('limit', $('#limit').val());
+                        
+                        const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+                        window.history.replaceState({}, '', newUrl);
+                    }
+                    
+                    // Initialize on page load
+                    console.log('🎯 Filter form initialized with enhanced functionality!');
+                });
+                </script>
+
+                <style>
+                /* Enhanced Filter Form Styles */
+                .field-changing {
+                    border-color: var(--history-primary) !important;
+                    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15) !important;
+                    animation: field-pulse 0.5s ease-in-out;
+                }
+
+                .filter-loading-overlay {
+                    backdrop-filter: blur(2px);
+                    border-radius: 12px;
+                }
+
+                .is-invalid {
+                    border-color: #dc3545 !important;
+                    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.15) !important;
+                }
+
+                @keyframes field-pulse {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.02); }
+                    100% { transform: scale(1); }
+                }
+
+                /* Button hover effects */
+                .btn-modern:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                }
+
+                .btn-success-modern:hover {
+                    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+                }
+
+                /* Form responsiveness */
+                @media (max-width: 768px) {
+                    .col-md-6 {
+                        margin-top: 1rem;
+                    }
+                    
+                    .d-flex.gap-2 {
+                        flex-direction: column;
+                    }
+                    
+                    .btn-modern {
+                        width: 100%;
+                        margin-bottom: 0.5rem;
+                    }
+                }
+                </style>
+               
+            </form>
+        </div>
+    </div>
+
+    <!-- Modern History Table Section -->
+    <div class="card modern-card border-0 h-100 shadow-lg">
+        <div class="card-header border-0 p-4 modern-gradient-header position-relative overflow-hidden">
+            <!-- Header Background Animation -->
+            <div class="header-wave"></div>
+            <div class="header-particles">
+                <div class="particle particle-1"></div>
+                <div class="particle particle-2"></div>
+                <div class="particle particle-3"></div>
+                <div class="particle particle-4"></div>
+                <div class="particle particle-5"></div>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center position-relative z-3">
+                <div>
+                    <h5 class="card-title fw-bold mb-1 text-white">
+                        <div class="header-icon-wrapper d-inline-block me-2">
+                            <i class="fas fa-table rotating-icon"></i>
+                        </div>
+                        Bảng lịch sử kho hàng
+                    </h5>
+                    <p class="text-white-50 mb-0">
+                        <i class="fas fa-chart-bar me-2 pulse-icon"></i>
+                        Danh sách chi tiết các giao dịch và hoạt động kho
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-modern table-hover mb-0" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th class="text-center">
+                                <i class="fas fa-hashtag me-1"></i>ID
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-calendar me-1"></i>Ngày thực hiện
+                            </th>
+                            <th>
+                                <i class="fas fa-box me-1"></i>Sản phẩm
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-barcode me-1"></i>SKU
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-cube me-1"></i>Vật liệu
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-toggle-on me-1"></i>Trạng thái SP
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-tags me-1"></i>Loại
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-sort-amount-up me-1"></i>Số lượng
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-user me-1"></i>Người thực hiện
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-comment me-1"></i>Ghi chú
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% history.forEach((item, index) => { %>
+                            <tr class="table-row-hover">
+                                <td class="text-center">
+                                    <div class="import-id-badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px;">
+                                        
+                                        <span class="badge bg-gradient text-white px-3 py-2" >
+                                            #<%= item.id %>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="date-display">
+                                        <div class="date-value fw-bold text-primary" style="font-size: 0.9rem;">
+                                            <%= item.ngay_thuc_hien ? new Date(item.ngay_thuc_hien).toLocaleDateString('vi-VN') : 'N/A' %>
+                                        </div>
+                                        <div class="time-value text-muted" style="font-size: 0.8rem;">
+                                            <%= item.ngay_thuc_hien ? new Date(item.ngay_thuc_hien).toLocaleTimeString('vi-VN') : '' %>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="product-avatar rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                                            <i class="fas fa-box text-white"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="product-name fw-bold mb-1" style="font-size: 0.95rem;">
+                                                <a href="/admin/kho/lich_su/<%= item.bien_the_san_pham_id %>" class="text-decoration-none">
+                                                    <%= item.ten_san_pham %>
+                                                </a>
+                                            </div>
+                                            <div class="product-meta d-flex align-items-center gap-2">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-tag me-1"></i>ID: <%= item.bien_the_san_pham_id %>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="sku-tooltip-container position-relative d-inline-block">
+                                        <button type="button" 
+                                                class="btn btn-link p-0 text-decoration-none sku-icon-btn"
+                                                data-bs-toggle="tooltip" 
+                                                data-bs-placement="top" 
+                                                data-bs-html="true"
+                                                data-bs-custom-class="custom-tooltip"
+                                                title="<div class='tooltip-content'><i class='fas fa-barcode text-info me-2'></i><strong>Mã SKU:</strong><br><span class='tooltip-text'><%= item.ma_sku %></span><br><small class='text-white-50 mt-1 d-block'><i class='fas fa-info-circle me-1'></i>Mã định danh sản phẩm</small></div>">
+                                            <i class="fas fa-qrcode text-primary fs-5 sku-hover-icon"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <% if (item.ten_vat_lieu) { %>
+                                        <% if (item.ten_vat_lieu === 'thiếc') { %>
+                                            <span class="badge bg-secondary text-white px-3 py-2 modern-badge">
+                                                <i class="fas fa-industry me-1"></i><%= item.ten_vat_lieu %>
+                                            </span>
+                                        <% } else if (item.ten_vat_lieu === 'nhựa') { %>
+                                            <span class="badge bg-info text-white px-3 py-2 modern-badge">
+                                                <i class="fas fa-cube me-1"></i><%= item.ten_vat_lieu %>
+                                            </span>
+                                        <% } else if (item.ten_vat_lieu === 'thủy tinh') { %>
+                                            <span class="badge bg-primary text-white px-3 py-2 modern-badge">
+                                                <i class="fas fa-wine-bottle me-1"></i><%= item.ten_vat_lieu %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="badge bg-light text-dark px-3 py-2 modern-badge">
+                                                <i class="fas fa-question me-1"></i><%= item.ten_vat_lieu %>
+                                            </span>
+                                        <% } %>
+                                    <% } else { %>
+                                        <span class="badge bg-secondary px-3 py-2 modern-badge">
+                                            <i class="fas fa-question me-1"></i>N/A
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="text-center">
+                                    <% 
+                                        // Xử lý trạng thái từ Buffer
+                                        let isActive = false;
+                                        if (item.trang_thai && typeof item.trang_thai === 'object' && item.trang_thai.length) {
+                                            isActive = item.trang_thai[0] === 1;
+                                        } else if (typeof item.trang_thai === 'number') {
+                                            isActive = item.trang_thai === 1;
+                                        } else if (typeof item.trang_thai === 'boolean') {
+                                            isActive = item.trang_thai;
+                                        }
+                                    %>
+                                    <% if (isActive) { %>
+                                        <span class="badge bg-success text-white px-3 py-2 modern-badge">
+                                            <i class="fas fa-check-circle me-1"></i>Hoạt động
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge bg-secondary text-white px-3 py-2 modern-badge">
+                                            <i class="fas fa-times-circle me-1"></i>Ngưng bán
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="text-center">
+                                    <% if (item.loai === 'nhap') { %>
+                                        <span class="badge text-white px-3 py-2 modern-badge" style="background: var(--success-gradient) !important;">
+                                            <i class="fas fa-arrow-down me-1"></i>Nhập kho
+                                        </span>
+                                    <% } else if (item.loai === 'xuat') { %>
+                                        <span class="badge text-white px-3 py-2 modern-badge" style="background: var(--warning-gradient) !important;">
+                                            <i class="fas fa-arrow-up me-1"></i>Xuất kho
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge bg-info text-white px-3 py-2 modern-badge">
+                                            <i class="fas fa-cog me-1"></i>Khác
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="text-center">
+                                    <div class="quantity-display d-flex align-items-center justify-content-center">
+                                        <span class="quantity-number fw-bold text-success" style="font-size: 1.1rem;">
+                                            <%= item.so_luong %>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="user-display">
+                                        <div class="user-name fw-semibold text-dark" style="font-size: 0.9rem;">
+                                            <i class="fas fa-user-circle me-1 text-primary"></i>
+                                            <span style="color: #000;"><%= item.ten_nguoi_thuc_hien || 'Không xác định' %></span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <% if (item.ghi_chu && item.ghi_chu.trim()) { %>
+                                        <div class="note-tooltip-container position-relative d-inline-block">
+                                            <button type="button" 
+                                                    class="btn btn-link p-0 text-decoration-none note-icon-btn"
+                                                    data-bs-toggle="tooltip" 
+                                                    data-bs-placement="top" 
+                                                    data-bs-html="true"
+                                                    data-bs-custom-class="custom-tooltip"
+                                                    title="<div class='tooltip-content'><i class='fas fa-sticky-note text-warning me-2'></i><strong>Ghi chú:</strong><br><span class='tooltip-text'><%= item.ghi_chu %></span></div>">
+                                                <i class="fas fa-comment-alt text-info fs-5 note-hover-icon"></i>
+                                            </button>
+                                        </div>
+                                    <% } else { %>
+                                        <span class="text-muted">
+                                            <i class="fas fa-minus"></i>
+                                        </span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+                
+                <!-- Empty State -->
+                <% if (history.length === 0) { %>
+                    <div class="text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                            <h5 class="text-muted">Không có dữ liệu</h5>
+                            <p class="text-muted">Không tìm thấy lịch sử kho hàng nào phù hợp với tiêu chí lọc.</p>
+                            <a href="/admin/kho/lich_su" class="btn btn-glow btn-modern">
+                                <i class="fas fa-refresh me-2"></i>Làm mới
+                            </a>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        // Initialize modern DataTable with enhanced features
+        const table = $('#historyTable').DataTable({
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Vietnamese.json"
+            },
+            "pageLength": 25,
+            "order": [[ 1, "desc" ]],
+            "columnDefs": [
+                { "orderable": false, "targets": [3, 9] } // SKU and Notes columns
+            ],
+            "dom": '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rtip',
+            "language": {
+                "search": "",
+                "searchPlaceholder": "🔍 Tìm kiếm trong bảng...",
+                "lengthMenu": "Hiển thị _MENU_ dòng",
+                "info": "Hiển thị _START_ đến _END_ của _TOTAL_ bản ghi",
+                "infoEmpty": "Hiển thị 0 đến 0 của 0 bản ghi",
+                "infoFiltered": "(được lọc từ _MAX_ tổng số bản ghi)",
+                "paginate": {
+                    "first": "Đầu",
+                    "last": "Cuối",
+                    "next": "Tiếp",
+                    "previous": "Trước"
+                }
+            }
+        });
+        
+        // Initialize Bootstrap tooltips for SKU and Notes
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+        
+        // Enhanced Export Excel functionality
+        $('#exportBtn').click(function() {
+            // Show loading animation
+            const originalHtml = $(this).html();
+            $(this).html('<i class="fas fa-spinner fa-spin me-2"></i>Đang xuất...');
+            $(this).prop('disabled', true);
+            
+            // Create URL with current filter parameters
+            let url = '/admin/kho/lich_su/export?';
+            url += 'filter=' + $('#filter').val();
+            if ($('#from_date').val()) url += '&from_date=' + $('#from_date').val();
+            if ($('#to_date').val()) url += '&to_date=' + $('#to_date').val();
+            if ($('#product_id').val()) url += '&product_id=' + $('#product_id').val();
+            url += '&limit=' + $('#limit').val();
+            
+            // Simulate loading delay for better UX
+            setTimeout(() => {
+                window.location.href = url;
+                // Reset button after download starts
+                setTimeout(() => {
+                    $('#exportBtn').html(originalHtml);
+                    $('#exportBtn').prop('disabled', false);
+                }, 1000);
+            }, 500);
+        });
+        
+        // Refresh button functionality
+        $('#refreshBtn').click(function() {
+            const originalHtml = $(this).html();
+            $(this).html('<i class="fas fa-spinner fa-spin me-2"></i>Đang tải...');
+            $(this).prop('disabled', true);
+            
+            setTimeout(() => {
+                window.location.reload();
+            }, 500);
+        });
+        
+        // Enhanced form submission with loading states
+        $('#filterForm').submit(function() {
+            const submitBtn = $(this).find('button[type="submit"]');
+            const originalHtml = submitBtn.html();
+            submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Đang lọc...');
+            submitBtn.prop('disabled', true);
+        });
+        
+        // Auto-refresh functionality (optional)
+        let autoRefreshInterval;
+        function startAutoRefresh() {
+            autoRefreshInterval = setInterval(() => {
+                if (!document.hidden) { // Only refresh if page is visible
+                    console.log('Auto-refreshing history data...');
+                    // You can implement AJAX refresh here if needed
+                }
+            }, 300000); // 5 minutes
+        }
+        
+        // Uncomment to enable auto-refresh
+        // startAutoRefresh();
+        
+        // Cleanup on page unload
+        $(window).on('beforeunload', function() {
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+            }
+        });
+        
+        // Enhanced search functionality
+        $('#historyTable_filter input').attr('placeholder', '🔍 Tìm kiếm lịch sử...');
+        $('#historyTable_filter input').addClass('search-input-glow');
+        
+        // Keyboard shortcuts
+        $(document).keydown(function(e) {
+            // Ctrl+F to focus search
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault();
+                $('#historyTable_filter input').focus();
+            }
+            
+            // ESC to clear search
+            if (e.key === 'Escape') {
+                $('#historyTable_filter input').val('').trigger('keyup');
+            }
+        });
+        
+        // Row click animation
+        $('#historyTable tbody').on('click', 'tr', function() {
+            $(this).addClass('table-row-clicked');
+            setTimeout(() => {
+                $(this).removeClass('table-row-clicked');
+            }, 300);
+        });
+        
+        console.log('📊 History management system initialized successfully!');
+    });
+</script>
+
+<!-- Enhanced History Management Styles with Purple-Blue Theme -->
+<style>
+/* Enhanced History Management Purple-Blue Color Scheme */
+:root {
+    --history-primary: #667eea;
+    --history-secondary: #764ba2;
+    --history-accent: #9f7aea;
+    --history-light: #f7fafc;
+    --history-gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --history-gradient-2: linear-gradient(135deg, #9f7aea 0%, #667eea 50%, #764ba2 100%);
+    --history-gradient-3: linear-gradient(45deg, #f7fafc 0%, #edf2f7 100%);
+    --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --warning-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    --info-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    --light-gray: #f8fafc;
+    --medium-gray: #e2e8f0;
+    --dark-gray: #475569;
+    --shadow-glow: 0 0 30px rgba(102, 126, 234, 0.3);
+    --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --border-radius-xl: 24px;
+}
+
+/* Modern History Header with Enhanced Gradient */
+.modern-history-header {
+    background: var(--history-gradient-1);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modern-history-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 3s infinite;
+    z-index: 1;
+}
+
+/* Floating Background Icons */
+.floating-icon {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.1);
+    font-size: 4rem;
+    z-index: 1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-icon-1 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 0s;
+}
+
+.floating-icon-2 {
+    bottom: 20%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.floating-icon-3 {
+    top: 50%;
+    right: 5%;
+    animation-delay: 4s;
+}
+
+/* Enhanced Header Icons */
+.header-icon-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.header-main-icon {
+    font-size: 2.5rem;
+    color: white;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    animation: pulse-glow 2s infinite;
+}
+
+.icon-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: pulse-ring 2s infinite;
+}
+
+/* Enhanced Button Styles */
+.btn-modern {
+    border-radius: var(--border-radius-lg) !important;
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    transition: var(--transition-bounce);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.875rem;
+}
+
+.btn-glow {
+    box-shadow: var(--shadow-glow);
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    color: var(--history-primary) !important;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-glow:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: var(--shadow-glow), var(--shadow-heavy);
+    background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px);
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+}
+
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-success-modern {
+    background: var(--success-gradient) !important;
+    border: none !important;
+    color: white !important;
+}
+
+.btn-success-modern:hover {
+    background: var(--success-gradient) !important;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+    color: white !important;
+}
+
+/* Button Sparkle Effect */
+.btn-sparkle {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: sparkle 3s infinite;
+}
+
+/* Enhanced Card Header Gradient */
+.modern-gradient-header {
+    background: var(--history-gradient-2) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.header-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: wave 4s linear infinite;
+    z-index: 1;
+}
+
+/* Header Particles Animation */
+.header-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: particle-float 8s infinite;
+}
+
+.particle-1 { top: 20%; left: 20%; animation-delay: 0s; }
+.particle-2 { top: 60%; left: 40%; animation-delay: 1.6s; }
+.particle-3 { top: 30%; left: 70%; animation-delay: 3.2s; }
+.particle-4 { top: 80%; left: 15%; animation-delay: 4.8s; }
+.particle-5 { top: 40%; left: 85%; animation-delay: 6.4s; }
+
+/* Enhanced Form Controls */
+.search-input-glow {
+    transition: var(--transition-smooth);
+    border-color: rgba(102, 126, 234, 0.3) !important;
+}
+
+.search-input-glow:focus {
+    border-color: var(--history-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25), 0 0 20px rgba(102, 126, 234, 0.3) !important;
+    transform: scale(1.02);
+    background: white !important;
+}
+
+.search-icon-animate {
+    animation: search-pulse 2s infinite;
+}
+
+/* Professional Table Styles */
+.table-modern {
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-light);
+}
+
+.table-modern th {
+    background: var(--history-gradient-1);
+    color: white !important;
+    border: none;
+    font-weight: 700;
+    padding: 1.5rem 1rem;
+    font-size: 0.875rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.table-modern th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--history-accent), var(--history-primary));
+}
+
+.table-modern td {
+    padding: 1.25rem 1rem;
+    vertical-align: middle;
+    border-top: 1px solid rgba(102, 126, 234, 0.1);
+    color: var(--dark-gray) !important;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.table-row-hover {
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.table-row-hover:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(159, 122, 234, 0.03));
+    transform: scale(1.005);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+}
+
+.table-row-clicked {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(159, 122, 234, 0.05)) !important;
+    transform: scale(1.01) !important;
+}
+
+/* Enhanced Product Elements */
+.product-avatar {
+    transition: var(--transition-bounce);
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    background: var(--history-gradient-3) !important;
+}
+
+.table-row-hover:hover .product-avatar {
+    transform: scale(1.15) rotate(5deg);
+    border-color: var(--history-primary);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+/* Professional Badges with Gradients */
+.modern-badge {
+    padding: 0.625rem 1rem;
+    border-radius: var(--border-radius-lg);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition-smooth);
+}
+
+.modern-badge:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Enhanced Icons */
+.icon-sm {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-bounce);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-light);
+}
+
+.rotating-icon {
+    animation: rotate-slow 10s linear infinite;
+}
+
+.pulse-icon {
+    animation: pulse-scale 2s infinite;
+}
+
+.icon-bounce {
+    animation: bounce-gentle 2s infinite;
+}
+
+/* Custom Tooltip Styles */
+.tooltip.custom-tooltip {
+    --bs-tooltip-max-width: 320px;
+    --bs-tooltip-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bs-tooltip-border-radius: 12px;
+    --bs-tooltip-padding-x: 1rem;
+    --bs-tooltip-padding-y: 0.75rem;
+    font-size: 0.875rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip.custom-tooltip .tooltip-inner {
+    background: var(--bs-tooltip-bg);
+    border-radius: var(--bs-tooltip-border-radius);
+    padding: var(--bs-tooltip-padding-y) var(--bs-tooltip-padding-x);
+    color: white;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tooltip-content {
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+.tooltip-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.95);
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.tooltip.custom-tooltip .tooltip-arrow::before {
+    border-top-color: #667eea;
+}
+
+/* Enhanced Note Tooltip Styles */
+.note-tooltip-container {
+    cursor: pointer;
+}
+
+.note-icon-btn {
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    transition: var(--transition-smooth);
+    padding: 0.5rem !important;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.note-icon-btn:hover {
+    background: rgba(102, 126, 234, 0.1) !important;
+    transform: scale(1.15);
+}
+
+.note-hover-icon {
+    transition: var(--transition-smooth);
+    filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+}
+
+.note-icon-btn:hover .note-hover-icon {
+    color: var(--history-primary) !important;
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.5));
+}
+
+/* Enhanced SKU Tooltip Styles */
+.sku-tooltip-container {
+    cursor: pointer;
+}
+
+.sku-icon-btn {
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    transition: var(--transition-smooth);
+    padding: 0.5rem !important;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sku-icon-btn:hover {
+    background: rgba(102, 126, 234, 0.1) !important;
+    transform: scale(1.15);
+}
+
+.sku-hover-icon {
+    transition: var(--transition-smooth);
+    filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+}
+
+.sku-icon-btn:hover .sku-hover-icon {
+    color: var(--history-primary) !important;
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.5));
+}
+
+/* Enhanced Statistics Cards */
+.floating-stats-icon {
+    animation: float-stats 6s ease-in-out infinite;
+}
+
+/* Enhanced Table Visual Improvements */
+.table-modern tbody tr {
+    border-bottom: 1px solid rgba(102, 126, 234, 0.05);
+}
+
+.table-modern tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Import ID Badge Styling */
+.import-id-badge .badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.import-id-badge .badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Product Information Styling */
+.product-name {
+    line-height: 1.3;
+    transition: var(--transition-smooth);
+}
+
+.product-meta {
+    font-size: 0.8rem;
+}
+
+.table-row-hover:hover .product-name {
+    color: var(--history-primary) !important;
+}
+
+/* Date Display Styling */
+.date-display {
+    transition: var(--transition-smooth);
+}
+
+.date-value, .time-value {
+    line-height: 1.2;
+    transition: var(--transition-smooth);
+}
+
+.table-row-hover:hover .date-display {
+    transform: scale(1.05);
+}
+
+.table-row-hover:hover .date-value {
+    color: var(--history-primary) !important;
+}
+
+/* Quantity Display Styling */
+.quantity-display {
+    transition: var(--transition-smooth);
+}
+
+.quantity-number {
+    line-height: 1.2;
+    transition: var(--transition-smooth);
+}
+
+.table-row-hover:hover .quantity-display {
+    transform: scale(1.05);
+}
+
+.table-row-hover:hover .quantity-number {
+    color: #0f5132 !important;
+}
+
+/* User Display Styling */
+.user-display {
+    transition: var(--transition-smooth);
+}
+
+.user-name {
+    line-height: 1.3;
+    transition: var(--transition-smooth);
+}
+
+.table-row-hover:hover .user-display {
+    transform: scale(1.05);
+}
+
+.table-row-hover:hover .user-name {
+    color: var(--history-primary) !important;
+}
+
+/* Enhanced Card Styles */
+.modern-card {
+    background: #fff;
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.modern-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-heavy);
+}
+
+/* Empty State Styling */
+.empty-state {
+    padding: 4rem;
+    border-radius: var(--border-radius-lg);
+    background: linear-gradient(135deg, var(--light-gray) 0%, var(--medium-gray) 100%);
+    text-align: center;
+}
+
+/* Form Controls Enhancement */
+.form-control, .form-select {
+    border-radius: var(--border-radius-md);
+    border: 2px solid var(--medium-gray);
+    padding: 0.875rem 1rem;
+    transition: var(--transition-smooth);
+    font-weight: 500;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--history-primary);
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+    transform: scale(1.02);
+}
+
+/* DataTable Enhancements */
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: var(--border-radius-lg);
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--medium-gray);
+    transition: var(--transition-smooth);
+}
+
+.dataTables_wrapper .dataTables_length select {
+    border-radius: var(--border-radius-md);
+    border: 2px solid var(--medium-gray);
+    padding: 0.5rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: var(--border-radius-md) !important;
+    margin: 0 2px;
+    transition: var(--transition-smooth);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--history-gradient-1) !important;
+    color: white !important;
+    border: none !important;
+    transform: translateY(-2px);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--history-gradient-1) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Animations */
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+@keyframes float-stats {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.2; }
+    50% { transform: translateY(-10px) rotate(5deg); opacity: 0.3; }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); }
+    50% { filter: drop-shadow(0 4px 16px rgba(102, 126, 234, 0.6)); }
+}
+
+@keyframes pulse-ring {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+}
+
+@keyframes sparkle {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes wave {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+
+@keyframes particle-float {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.6; }
+    50% { transform: translateY(-10px) translateX(5px); opacity: 1; }
+}
+
+@keyframes search-pulse {
+    0%, 100% { color: #6b7280; }
+    50% { color: var(--history-primary); transform: scale(1.1); }
+}
+
+@keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-scale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes bounce-gentle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .modern-history-header {
+        padding: 2rem 0 !important;
+    }
+    
+    .dashboard-title {
+        font-size: 1.8rem !important;
+    }
+    
+    .floating-icon {
+        font-size: 2.5rem;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-modern {
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+    
+    .table-responsive {
+        border-radius: var(--border-radius-md);
+    }
+}
+
+@media (max-width: 576px) {
+    .modern-history-header .dashboard-actions {
+        margin-top: 1rem;
+        width: 100%;
+    }
+    
+    .header-main-icon {
+        font-size: 2rem;
+    }
+    
+    .table-modern th,
+    .table-modern td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.875rem;
+    }
+}
+</style>

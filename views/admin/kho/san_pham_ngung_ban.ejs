@@ -1,0 +1,356 @@
+<%
+// Helper function để format tiền tệ
+function formatCurrency(amount) { 
+    const numAmount = parseFloat(amount) || 0;
+    return numAmount.toLocaleString('vi-VN', { 
+        maximumFractionDigits: 0 
+    }); 
+}
+
+// Helper function để lấy class trạng thái
+function getStatusClass(stock) {
+    if (stock > 0) return 'success';
+    return 'danger';
+}
+%>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800">
+            <i class="fas fa-pause-circle text-warning me-2"></i>
+            Sản phẩm ngừng bán tự động
+        </h1>
+        <p class="text-muted mb-0">Quản lý các sản phẩm đã bị ngừng bán tự động do hết hàng</p>
+    </div>
+    <div>
+        <a href="/admin/kho/ton_kho" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Quay lại tồn kho
+        </a>
+    </div>
+</div>
+
+<!-- Hiển thị thông báo -->
+<% if (typeof success !== 'undefined' && success) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i><%= success %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i><%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<!-- Stats -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="card-title text-uppercase text-muted mb-0">
+                            Tổng sản phẩm ngừng bán
+                        </h5>
+                        <span class="h2 font-weight-bold mb-0"><%= deactivatedProducts.length %></span>
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape bg-warning text-white rounded-circle shadow">
+                            <i class="fas fa-pause-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="card-title text-uppercase text-muted mb-0">
+                            Có thể kích hoạt lại
+                        </h5>
+                        <span class="h2 font-weight-bold mb-0">
+                            <%= deactivatedProducts.filter(p => parseInt(p.so_luong_ton_kho) > 0).length %>
+                        </span>
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape bg-success text-white rounded-circle shadow">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="card-title text-uppercase text-muted mb-0">
+                            Vẫn hết hàng
+                        </h5>
+                        <span class="h2 font-weight-bold mb-0">
+                            <%= deactivatedProducts.filter(p => parseInt(p.so_luong_ton_kho) <= 0).length %>
+                        </span>
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape bg-danger text-white rounded-circle shadow">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deactivated Products Table -->
+<div class="card shadow">
+    <div class="card-header border-0">
+        <div class="row align-items-center">
+            <div class="col">
+                <h3 class="mb-0">Danh sách sản phẩm ngừng bán</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table align-items-center table-flush">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">Sản phẩm</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Giá bán</th>
+                    <th scope="col">Tồn kho hiện tại</th>
+                    <th scope="col">Ngày ngừng bán</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (deactivatedProducts.length > 0) { %>
+                    <% deactivatedProducts.forEach(function(product, index) { %>
+                        <tr>
+                            <td>
+                                <div class="media align-items-center">
+                                    <div class="media-body">
+                                        <span class="mb-0 text-sm font-weight-bold"><%= product.ten_san_pham %></span>
+                                        <% if (product.ten_vat_lieu) { %>
+                                            <small class="d-block text-muted">
+                                                <i class="fas fa-cube me-1"></i><%= product.ten_vat_lieu %>
+                                            </small>
+                                        <% } %>
+                                        <% if (product.ten_don_vi) { %>
+                                            <small class="d-block text-muted">
+                                                <i class="fas fa-weight me-1"></i><%= product.ten_don_vi %>
+                                            </small>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-pill bg-light text-dark font-monospace">
+                                    <%= product.ma_sku || 'N/A' %>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="text-success font-weight-bold">
+                                    <%= formatCurrency(product.gia_ban) %>₫
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge badge-<%= getStatusClass(product.so_luong_ton_kho) %>">
+                                    <%= product.so_luong_ton_kho || 0 %> <small>/ <%= product.so_luong_toi_thieu || 0 %></small>
+                                </span>
+                            </td>
+                            <td>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>
+                                    <%= formatDate(product.updated_at) %>
+                                </small>
+                            </td>
+                            <td>
+                                <% if (parseInt(product.so_luong_ton_kho) > 0) { %>
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>
+                                        Có hàng, có thể kích hoạt
+                                    </span>
+                                <% } else { %>
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times-circle me-1"></i>
+                                        Vẫn hết hàng
+                                    </span>
+                                <% } %>
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <a class="btn btn-sm btn-icon-only text-light" href="#" role="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
+                                        <% if (parseInt(product.so_luong_ton_kho) > 0) { %>
+                                            <form action="/admin/kho/kich_hoat_lai/<%= product.id %>" method="POST" style="display: inline;">
+                                                <button type="submit" class="dropdown-item" 
+                                                        onclick="return confirm('Bạn có chắc chắn muốn kích hoạt lại sản phẩm này?')">
+                                                    <i class="fas fa-redo text-success me-2"></i>
+                                                    Kích hoạt lại
+                                                </button>
+                                            </form>
+                                        <% } else { %>
+                                            <a class="dropdown-item text-muted" href="/admin/kho/nhap_kho?bien_the_san_pham_id=<%= product.id %>">
+                                                <i class="fas fa-plus text-primary me-2"></i>
+                                                Nhập hàng trước
+                                            </a>
+                                        <% } %>
+                                        <a class="dropdown-item" href="/admin/san_pham/bien_the/chi_tiet/<%= product.id %>">
+                                            <i class="fas fa-eye text-info me-2"></i>
+                                            Xem chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            <div class="text-center">
+                                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                <h5 class="text-muted">Không có sản phẩm nào bị ngừng bán tự động</h5>
+                                <p class="text-muted mb-0">Tất cả sản phẩm đang hoạt động bình thường.</p>
+                            </div>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Hướng dẫn -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-info-circle text-info me-2"></i>
+            Hướng dẫn
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="text-primary">
+                    <i class="fas fa-robot me-2"></i>
+                    Tự động ngừng bán
+                </h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-arrow-right text-muted me-2"></i>
+                        Sản phẩm tự động ngừng bán khi tồn kho = 0
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-arrow-right text-muted me-2"></i>
+                        Ngăn khách hàng đặt mua sản phẩm hết hàng
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-arrow-right text-muted me-2"></i>
+                        Tự động ghi nhận lý do ngừng bán
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6 class="text-success">
+                    <i class="fas fa-redo me-2"></i>
+                    Tự động kích hoạt lại
+                </h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-arrow-right text-muted me-2"></i>
+                        Tự động kích hoạt khi nhập hàng trở lại
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-arrow-right text-muted me-2"></i>
+                        Có thể kích hoạt thủ công nếu cần
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-arrow-right text-muted me-2"></i>
+                        Đảm bảo tính liên tục của việc bán hàng
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.icon {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon i {
+    font-size: 1.25rem;
+}
+
+.badge-pill {
+    border-radius: 50px;
+}
+
+.font-monospace {
+    font-family: 'Courier New', monospace;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.media {
+    display: flex;
+    align-items: flex-start;
+}
+
+.media-body {
+    flex: 1;
+}
+
+.dropdown-menu-arrow::before {
+    position: absolute;
+    top: -0.3rem;
+    right: 1rem;
+    content: '';
+    border-left: 0.3rem solid transparent;
+    border-right: 0.3rem solid transparent;
+    border-bottom: 0.3rem solid rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu-arrow::after {
+    position: absolute;
+    top: -0.25rem;
+    right: 1rem;
+    content: '';
+    border-left: 0.3rem solid transparent;
+    border-right: 0.3rem solid transparent;
+    border-bottom: 0.3rem solid #fff;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto refresh every 30 seconds to show latest status
+    setInterval(function() {
+        // Only refresh if no modals are open
+        if (!document.querySelector('.modal.show')) {
+            window.location.reload();
+        }
+    }, 30000);
+});
+</script>

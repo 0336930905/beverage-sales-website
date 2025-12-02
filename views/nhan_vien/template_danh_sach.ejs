@@ -1,0 +1,1267 @@
+<!-- Staff Theme Management Page Template -->
+<style>
+    /* Staff Theme Enhanced Styles */
+    .page-header-staff {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: var(--border-radius-lg);
+        padding: 2rem;
+        border-left: 4px solid #10ac84;
+        box-shadow: var(--card-shadow);
+        animation: fadeInUp 0.6s ease;
+        margin-bottom: 2rem;
+    }
+
+    .page-title-staff {
+        color: #2f3640;
+        font-weight: 700;
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .text-staff-primary {
+        color: #10ac84 !important;
+    }
+
+    .badge-staff-info {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 0.6rem 1.2rem;
+        border-radius: 1.5rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* Staff Card Modern */
+    .card-staff-modern {
+        border: none;
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--card-shadow);
+        background: white;
+        position: relative;
+        overflow: hidden;
+        transition: var(--transition-smooth);
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .card-staff-modern::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--primary-gradient);
+        z-index: 1;
+    }
+
+    .card-staff-modern:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--card-hover-shadow);
+    }
+
+    .card-header-staff {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        padding: 1.5rem 2rem;
+        border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+        position: relative;
+    }
+
+    .card-header-staff h5 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.3rem;
+    }
+
+    .card-body-staff {
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.98);
+    }
+
+    /* Stats Cards */
+    .staff-stat-card {
+        transition: var(--transition-smooth);
+        border-radius: var(--border-radius-lg);
+        animation: fadeInUp 0.6s ease;
+        border: none;
+        box-shadow: var(--card-shadow);
+        background: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .staff-stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--primary-gradient);
+    }
+
+    .staff-stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--card-hover-shadow);
+    }
+
+    .stat-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-gradient);
+        color: white;
+        font-size: 1.5rem;
+        transition: var(--transition-smooth);
+    }
+
+    .staff-stat-card:hover .stat-icon-wrapper {
+        transform: scale(1.15) rotate(5deg);
+        box-shadow: 0 8px 25px rgba(16, 172, 132, 0.3);
+    }
+
+    /* Filter Container */
+    .filter-container-staff {
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.02), rgba(29, 209, 161, 0.02));
+        border-radius: var(--border-radius-lg);
+        padding: 1.5rem;
+        border: 1px solid rgba(16, 172, 132, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    /* Status Filter Tabs */
+    .status-tabs-wrapper {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
+        border-radius: 15px;
+        padding: 8px;
+        box-shadow: inset 0 2px 8px rgba(16, 172, 132, 0.08);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+
+    .status-tabs-container {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .status-tabs-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .status-tab {
+        flex: 1;
+        min-width: 140px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(16, 172, 132, 0.1);
+        border-radius: 12px;
+        text-decoration: none;
+        color: #2f3640;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .status-tab:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.95);
+        border-color: rgba(16, 172, 132, 0.3);
+        box-shadow: 0 8px 25px rgba(16, 172, 132, 0.15);
+        color: #2f3640;
+        text-decoration: none;
+    }
+
+    .status-tab.active {
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+        border-color: #10ac84;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 172, 132, 0.2);
+    }
+
+    .tab-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: white;
+        transition: var(--transition-smooth);
+        flex-shrink: 0;
+    }
+
+    .tab-icon.all { background: var(--dark-gradient); }
+    .tab-icon.warning { background: var(--warning-gradient); }
+    .tab-icon.info { background: var(--info-gradient); }
+    .tab-icon.primary { background: var(--primary-gradient); }
+    .tab-icon.success { background: var(--success-gradient); }
+    .tab-icon.danger { background: var(--danger-gradient); }
+
+    .tab-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .tab-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2f3640;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: var(--transition-smooth);
+    }
+
+    .tab-count {
+        font-size: 20px;
+        font-weight: 700;
+        color: #10ac84;
+        transition: var(--transition-smooth);
+        line-height: 1;
+    }
+
+    .status-tab:hover .tab-icon {
+        transform: scale(1.1);
+        box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+    }
+
+    .status-tab:hover .tab-count {
+        transform: scale(1.1);
+        text-shadow: 0 2px 8px rgba(16, 172, 132, 0.3);
+    }
+
+    /* Table Enhanced Styles */
+    .table-responsive-staff {
+        border-radius: var(--border-radius-lg);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        background: white;
+    }
+
+    .table-staff-modern {
+        margin: 0;
+        background: white;
+    }
+
+    .table-head-staff {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    }
+
+    .table-th-staff {
+        padding: 1.5rem 1.2rem;
+        font-weight: 700;
+        color: #10ac84;
+        border-bottom: 2px solid #10ac84;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+
+    .table-row-staff {
+        transition: var(--transition-smooth);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .table-row-staff:hover {
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.02), rgba(29, 209, 161, 0.02));
+        transform: scale(1.002);
+        box-shadow: 0 2px 8px rgba(16, 172, 132, 0.1);
+    }
+
+    .table-td-staff {
+        padding: 1.2rem;
+        vertical-align: middle;
+        border: none;
+    }
+
+    /* Button Styles */
+    .btn-staff-primary {
+        background: var(--primary-gradient);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-smooth);
+    }
+
+    .btn-staff-primary:hover {
+        background: var(--staff-accent);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+        color: white;
+    }
+
+    .btn-staff-outline {
+        border: 2px solid #10ac84;
+        color: #10ac84;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.6rem 1.4rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-smooth);
+    }
+
+    .btn-staff-outline:hover {
+        background: var(--primary-gradient);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+    }
+
+    /* Status Badges */
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 1.5rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: 2px solid transparent;
+        transition: var(--transition-smooth);
+    }
+
+    .status-badge.status-success {
+        background: linear-gradient(135deg, rgba(46, 213, 115, 0.1), rgba(125, 237, 159, 0.1));
+        color: #2ed573;
+        border-color: #2ed573;
+    }
+
+    .status-badge.status-warning {
+        background: linear-gradient(135deg, rgba(255, 168, 1, 0.1), rgba(255, 204, 0, 0.1));
+        color: #ffa801;
+        border-color: #ffa801;
+    }
+
+    .status-badge.status-info {
+        background: linear-gradient(135deg, rgba(55, 66, 250, 0.1), rgba(47, 53, 66, 0.1));
+        color: #3742fa;
+        border-color: #3742fa;
+    }
+
+    .status-badge.status-danger {
+        background: linear-gradient(135deg, rgba(255, 56, 56, 0.1), rgba(255, 71, 87, 0.1));
+        color: #ff3838;
+        border-color: #ff3838;
+    }
+
+    /* Action Buttons */
+    .action-buttons-group {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .action-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition-smooth);
+        font-size: 0.9rem;
+    }
+
+    .action-btn.btn-view {
+        background: linear-gradient(135deg, #3498db, #5dade2);
+        color: white;
+    }
+
+    .action-btn.btn-edit {
+        background: linear-gradient(135deg, #f39c12, #f1c40f);
+        color: white;
+    }
+
+    .action-btn.btn-delete {
+        background: linear-gradient(135deg, #e74c3c, #ec7063);
+        color: white;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px) scale(1.1);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Pagination Staff */
+    .pagination-staff-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .pagination-staff .page-link {
+        background: white;
+        border: 1px solid rgba(16, 172, 132, 0.2);
+        color: #10ac84;
+        padding: 0.75rem 1.2rem;
+        margin: 0 0.25rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: var(--transition-smooth);
+    }
+
+    .pagination-staff .page-link:hover {
+        background: var(--primary-gradient);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 172, 132, 0.3);
+    }
+
+    .pagination-staff .page-item.active .page-link {
+        background: var(--primary-gradient);
+        border-color: #10ac84;
+        color: white;
+        box-shadow: 0 4px 12px rgba(16, 172, 132, 0.3);
+    }
+
+    /* Empty State */
+    .empty-state-staff {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.02), rgba(29, 209, 161, 0.02));
+        border-radius: var(--border-radius-lg);
+        border: 2px dashed rgba(16, 172, 132, 0.2);
+    }
+
+    .empty-icon {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 2rem;
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: #10ac84;
+    }
+
+    .empty-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2f3640;
+        margin-bottom: 1rem;
+    }
+
+    .empty-description {
+        font-size: 1.1rem;
+        color: #6c757d;
+        max-width: 500px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .page-header-staff {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .page-header-staff .d-flex {
+            flex-direction: column;
+            align-items: center !important;
+            gap: 1rem;
+        }
+
+        .status-tabs-container {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .status-tab {
+            min-width: auto;
+            width: 100%;
+        }
+
+        .table-responsive-staff {
+            font-size: 0.875rem;
+        }
+
+        .action-buttons-group {
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            font-size: 0.8rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .staff-stat-card {
+            margin-bottom: 1rem;
+        }
+
+        .table-th-staff,
+        .table-td-staff {
+            padding: 0.75rem 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .status-tab {
+            padding: 12px 16px;
+        }
+
+        .tab-icon {
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
+        }
+
+        .tab-count {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<!-- Page Header với Staff Theme -->
+<div class="page-header-staff">
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="header-info">
+            <h1 class="page-title-staff mb-2">
+                <i class="fas fa-list-alt me-3 text-staff-primary"></i>
+                Quản lý Danh sách
+            </h1>
+            <div class="page-subtitle">
+                <span class="badge badge-staff-info">
+                    <i class="fas fa-database me-1"></i>
+                    Tổng: <strong><%= (typeof totalItems !== 'undefined') ? totalItems : (items ? items.length : 0) %></strong> mục
+                </span>
+                <small class="description-text ms-3 text-muted">Quản lý và theo dõi các mục trong hệ thống</small>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="/nhan_vien/dashboard" class="btn btn-staff-outline me-2">
+                <i class="fas fa-chart-line me-2"></i>Dashboard
+            </a>
+            <button class="btn btn-staff-primary" onclick="refreshPage()">
+                <i class="fas fa-sync-alt me-2"></i>Làm mới
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card staff-stat-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                            <i class="fas fa-chart-bar me-2 text-success"></i>Hoạt động
+                        </h6>
+                        <h3 class="mb-0 fw-bold text-dark">
+                            <%= (typeof statistics !== 'undefined' && statistics && statistics.active) ? statistics.active : 0 %>
+                        </h3>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="stat-icon-wrapper">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-arrow-up me-1 text-success"></i>Đang hoạt động
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card staff-stat-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                            <i class="fas fa-clock me-2 text-warning"></i>Chờ xử lý
+                        </h6>
+                        <h3 class="mb-0 fw-bold text-dark">
+                            <%= (typeof statistics !== 'undefined' && statistics && statistics.pending) ? statistics.pending : 0 %>
+                        </h3>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="stat-icon-wrapper" style="background: var(--warning-gradient);">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1 text-warning"></i>Cần xem xét
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card staff-stat-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                            <i class="fas fa-times-circle me-2 text-danger"></i>Không hoạt động
+                        </h6>
+                        <h3 class="mb-0 fw-bold text-dark">
+                            <%= (typeof statistics !== 'undefined' && statistics && statistics.inactive) ? statistics.inactive : 0 %>
+                        </h3>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="stat-icon-wrapper" style="background: var(--danger-gradient);">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-arrow-down me-1 text-danger"></i>Tạm dừng
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card staff-stat-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                            <i class="fas fa-list me-2 text-info"></i>Tổng cộng
+                        </h6>
+                        <h3 class="mb-0 fw-bold text-dark">
+                            <%= (typeof statistics !== 'undefined' && statistics && statistics.total) ? statistics.total : 0 %>
+                        </h3>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="stat-icon-wrapper" style="background: var(--info-gradient);">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-chart-line me-1 text-info"></i>Tất cả mục
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Status Filter Tabs -->
+<div class="card card-staff-modern mb-4">
+    <div class="card-header-staff">
+        <h5 class="mb-0">
+            <i class="fas fa-filter me-2"></i>Bộ lọc trạng thái
+        </h5>
+    </div>
+    <div class="card-body-staff">
+        <div class="status-tabs-wrapper">
+            <div class="status-tabs-container">
+                <a href="?status=" class="status-tab <%= (!status || status === '') ? 'active' : '' %>">
+                    <div class="tab-icon all">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-label">Tất cả</div>
+                        <div class="tab-count"><%= (typeof statistics !== 'undefined' && statistics && statistics.total) ? statistics.total : 0 %></div>
+                    </div>
+                </a>
+
+                <a href="?status=active" class="status-tab <%= (status === 'active') ? 'active' : '' %>">
+                    <div class="tab-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-label">Hoạt động</div>
+                        <div class="tab-count"><%= (typeof statistics !== 'undefined' && statistics && statistics.active) ? statistics.active : 0 %></div>
+                    </div>
+                </a>
+
+                <a href="?status=pending" class="status-tab <%= (status === 'pending') ? 'active' : '' %>">
+                    <div class="tab-icon warning">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-label">Chờ xử lý</div>
+                        <div class="tab-count"><%= (typeof statistics !== 'undefined' && statistics && statistics.pending) ? statistics.pending : 0 %></div>
+                    </div>
+                </a>
+
+                <a href="?status=inactive" class="status-tab <%= (status === 'inactive') ? 'active' : '' %>">
+                    <div class="tab-icon danger">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-label">Không hoạt động</div>
+                        <div class="tab-count"><%= (typeof statistics !== 'undefined' && statistics && statistics.inactive) ? statistics.inactive : 0 %></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search and Filters -->
+<div class="card card-staff-modern mb-4">
+    <div class="card-header-staff">
+        <h5 class="mb-0">
+            <i class="fas fa-search me-2"></i>Tìm kiếm và Bộ lọc
+        </h5>
+    </div>
+    <div class="card-body-staff">
+        <form method="GET" id="filterForm">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="search" class="form-label fw-semibold">
+                        <i class="fas fa-search me-2 text-staff-primary"></i>Từ khóa tìm kiếm
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0 ps-0" id="search" name="search" 
+                               value="<%= (typeof search !== 'undefined' && search) ? search : '' %>" 
+                               placeholder="Nhập từ khóa tìm kiếm...">
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="category" class="form-label fw-semibold">
+                        <i class="fas fa-tags me-2 text-staff-primary"></i>Danh mục
+                    </label>
+                    <select class="form-select" id="category" name="category">
+                        <option value="">Tất cả danh mục</option>
+                        <% if (typeof categories !== 'undefined' && categories) { %>
+                            <% categories.forEach(cat => { %>
+                            <option value="<%= cat.id %>" <%= (typeof category !== 'undefined' && category && category == cat.id) ? 'selected' : '' %>>
+                                <%= cat.name %>
+                            </option>
+                            <% }); %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="sortBy" class="form-label fw-semibold">
+                        <i class="fas fa-sort me-2 text-staff-primary"></i>Sắp xếp theo
+                    </label>
+                    <select class="form-select" id="sortBy" name="sortBy">
+                        <option value="created_desc" <%= (typeof sortBy !== 'undefined' && sortBy === 'created_desc') ? 'selected' : '' %>>Mới nhất</option>
+                        <option value="created_asc" <%= (typeof sortBy !== 'undefined' && sortBy === 'created_asc') ? 'selected' : '' %>>Cũ nhất</option>
+                        <option value="name_asc" <%= (typeof sortBy !== 'undefined' && sortBy === 'name_asc') ? 'selected' : '' %>>Tên A-Z</option>
+                        <option value="name_desc" <%= (typeof sortBy !== 'undefined' && sortBy === 'name_desc') ? 'selected' : '' %>>Tên Z-A</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">&nbsp;</label>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-staff-primary">
+                            <i class="fas fa-search me-2"></i>Tìm kiếm
+                        </button>
+                        <button type="button" class="btn btn-staff-outline" onclick="clearFilters()">
+                            <i class="fas fa-times me-2"></i>Xóa bộ lọc
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Data Table -->
+<div class="card card-staff-modern">
+    <div class="card-header-staff d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="mb-1">
+                <i class="fas fa-table me-2"></i>Danh sách dữ liệu
+            </h5>
+            <small class="opacity-75">
+                <i class="fas fa-list-ol me-1"></i>
+                Hiển thị <%= (typeof items !== 'undefined' && items) ? items.length : 0 %> trong tổng số <%= (typeof totalItems !== 'undefined') ? totalItems : 0 %> mục
+            </small>
+        </div>
+        <div class="dropdown">
+            <button class="btn btn-light dropdown-toggle fw-semibold" type="button" 
+                    data-bs-toggle="dropdown" style="color: #10ac84;">
+                <i class="fas fa-download me-2"></i>Xuất dữ liệu
+            </button>
+            <ul class="dropdown-menu shadow border-0">
+                <li><a class="dropdown-item py-2" href="#" onclick="exportToCSV()">
+                    <i class="fas fa-file-csv me-2 text-success"></i>Xuất CSV
+                </a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel me-2 text-primary"></i>Xuất Excel
+                </a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="exportToPDF()">
+                    <i class="fas fa-file-pdf me-2 text-danger"></i>Xuất PDF
+                </a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="card-body-staff p-0">
+        <% if (typeof items !== 'undefined' && items && items.length > 0) { %>
+        <div class="table-responsive-staff">
+            <table class="table table-staff-modern mb-0">
+                <thead class="table-head-staff">
+                    <tr>
+                        <th class="table-th-staff" width="80">
+                            <i class="fas fa-hashtag me-1"></i>ID
+                        </th>
+                        <th class="table-th-staff">
+                            <i class="fas fa-tag me-1"></i>Tên
+                        </th>
+                        <th class="table-th-staff" width="150">
+                            <i class="fas fa-folder me-1"></i>Danh mục
+                        </th>
+                        <th class="table-th-staff" width="120">
+                            <i class="fas fa-flag me-1"></i>Trạng thái
+                        </th>
+                        <th class="table-th-staff" width="140">
+                            <i class="fas fa-calendar me-1"></i>Ngày tạo
+                        </th>
+                        <th class="table-th-staff text-center" width="180">
+                            <i class="fas fa-cogs me-1"></i>Thao tác
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% items.forEach(function(item, index) { %>
+                    <tr class="table-row-staff">
+                        <td class="table-td-staff">
+                            <strong class="text-dark">#<%= item.id %></strong>
+                        </td>
+                        <td class="table-td-staff">
+                            <div class="fw-semibold text-dark">
+                                <%= item.name || item.title || item.ten || 'N/A' %>
+                            </div>
+                            <% if (item.description || item.mo_ta) { %>
+                            <small class="text-muted d-block mt-1">
+                                <%= (item.description || item.mo_ta).substring(0, 50) %>
+                                <% if ((item.description || item.mo_ta).length > 50) { %>...
+                                <% } %>
+                            </small>
+                            <% } %>
+                        </td>
+                        <td class="table-td-staff">
+                            <span class="badge bg-light text-dark border">
+                                <%= item.category_name || item.ten_danh_muc || 'Chưa phân loại' %>
+                            </span>
+                        </td>
+                        <td class="table-td-staff">
+                            <% 
+                            let statusClass = 'success';
+                            let statusText = 'Hoạt động';
+                            let statusIcon = 'check-circle';
+                            if (item.status === 0 || item.trang_thai === 0) {
+                                statusClass = 'danger';
+                                statusText = 'Không hoạt động';
+                                statusIcon = 'ban';
+                            } else if (item.status === 2 || item.trang_thai === 2) {
+                                statusClass = 'warning';
+                                statusText = 'Chờ xử lý';
+                                statusIcon = 'hourglass-half';
+                            }
+                            %>
+                            <span class="status-badge status-<%= statusClass %>">
+                                <i class="fas fa-<%= statusIcon %> me-1"></i>
+                                <%= statusText %>
+                            </span>
+                        </td>
+                        <td class="table-td-staff">
+                            <div class="text-center">
+                                <div class="fw-semibold text-dark small">
+                                    <%= new Date(item.created_at || item.ngay_tao).toLocaleDateString('vi-VN') %>
+                                </div>
+                                <small class="text-muted">
+                                    <%= new Date(item.created_at || item.ngay_tao).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'}) %>
+                                </small>
+                            </div>
+                        </td>
+                        <td class="table-td-staff">
+                            <div class="action-buttons-group justify-content-center">
+                                <a href="/nhan_vien/[MODULE]/<%= item.id %>" 
+                                   class="action-btn btn-view" 
+                                   title="Xem chi tiết">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                
+                                <a href="/nhan_vien/[MODULE]/<%= item.id %>/edit" 
+                                   class="action-btn btn-edit" 
+                                   title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                
+                                <button class="action-btn btn-delete" 
+                                        onclick="confirmDelete(<%= item.id %>)" 
+                                        title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+        <div class="pagination-staff-container">
+            <nav aria-label="Page navigation">
+                <ul class="pagination pagination-staff mb-0">
+                    <% 
+                    const currentPageNum = typeof currentPage !== 'undefined' ? currentPage : 1;
+                    const searchParam = encodeURIComponent((typeof search !== 'undefined' && search) ? search : '');
+                    const statusParam = (typeof status !== 'undefined' && status) ? status : '';
+                    const categoryParam = (typeof category !== 'undefined' && category) ? category : '';
+                    const sortByParam = (typeof sortBy !== 'undefined' && sortBy) ? sortBy : '';
+                    %>
+                    
+                    <li class="page-item <%= currentPageNum === 1 ? 'disabled' : '' %>">
+                        <a class="page-link" 
+                           href="?page=<%= currentPageNum - 1 %>&search=<%= searchParam %>&status=<%= statusParam %>&category=<%= categoryParam %>&sortBy=<%= sortByParam %>">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                    
+                    <% for (let i = Math.max(1, currentPageNum - 2); i <= Math.min(totalPages, currentPageNum + 2); i++) { %>
+                    <li class="page-item <%= i === currentPageNum ? 'active' : '' %>">
+                        <a class="page-link" 
+                           href="?page=<%= i %>&search=<%= searchParam %>&status=<%= statusParam %>&category=<%= categoryParam %>&sortBy=<%= sortByParam %>">
+                            <%= i %>
+                        </a>
+                    </li>
+                    <% } %>
+                    
+                    <li class="page-item <%= currentPageNum === totalPages ? 'disabled' : '' %>">
+                        <a class="page-link" 
+                           href="?page=<%= currentPageNum + 1 %>&search=<%= searchParam %>&status=<%= statusParam %>&category=<%= categoryParam %>&sortBy=<%= sortByParam %>">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <% } %>
+
+        <% } else { %>
+        <!-- Empty State -->
+        <div class="empty-state-staff">
+            <div class="empty-icon">
+                <i class="fas fa-inbox"></i>
+            </div>
+            
+            <h4 class="empty-title">
+                <% if ((typeof search !== 'undefined' && search) || (typeof status !== 'undefined' && status) || (typeof category !== 'undefined' && category)) { %>
+                Không tìm thấy kết quả
+                <% } else { %>
+                Chưa có dữ liệu
+                <% } %>
+            </h4>
+            
+            <p class="empty-description">
+                <% if ((typeof search !== 'undefined' && search) || (typeof status !== 'undefined' && status) || (typeof category !== 'undefined' && category)) { %>
+                Không tìm thấy mục nào phù hợp với bộ lọc hiện tại. Hãy thử điều chỉnh tiêu chí tìm kiếm.
+                <% } else { %>
+                Hiện tại chưa có dữ liệu nào trong hệ thống. Hãy thêm mục đầu tiên để bắt đầu.
+                <% } %>
+            </p>
+            
+            <% if ((typeof search !== 'undefined' && search) || (typeof status !== 'undefined' && status) || (typeof category !== 'undefined' && category)) { %>
+            <button class="btn btn-staff-primary px-4 py-2" onclick="clearFilters()">
+                <i class="fas fa-undo me-2"></i>Xóa tất cả bộ lọc
+            </button>
+            <% } else { %>
+            <a href="/nhan_vien/[MODULE]/create" class="btn btn-staff-primary px-4 py-2">
+                <i class="fas fa-plus me-2"></i>Thêm mục đầu tiên
+            </a>
+            <% } %>
+        </div>
+        <% } %>
+    </div>
+</div>
+
+<!-- Success/Error Messages -->
+<% if (typeof success !== 'undefined' && success) { %>
+<div class="alert alert-success alert-dismissible fade show mt-4" role="alert">
+    <i class="fas fa-check-circle me-2"></i>
+    <%= success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<% } %>
+
+<% if (typeof error !== 'undefined' && error) { %>
+<div class="alert alert-danger alert-dismissible fade show mt-4" role="alert">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    <%= error %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<% } %>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2 text-warning"></i>Xác nhận xóa
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa mục này không?</p>
+                <p class="text-danger small">
+                    <i class="fas fa-warning me-1"></i>
+                    Hành động này không thể hoàn tác.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Hủy
+                </button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <i class="fas fa-trash me-1"></i>Xóa
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Clear filters function
+function clearFilters() {
+    document.getElementById('search').value = '';
+    document.getElementById('category').value = '';
+    document.getElementById('sortBy').value = 'created_desc';
+    document.getElementById('filterForm').submit();
+}
+
+// Refresh page function
+function refreshPage() {
+    location.reload();
+}
+
+// Delete confirmation
+let deleteItemId = null;
+
+function confirmDelete(itemId) {
+    deleteItemId = itemId;
+    const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    modal.show();
+}
+
+// Handle delete confirmation
+document.getElementById('confirmDeleteBtn').addEventListener('click', async function() {
+    if (!deleteItemId) return;
+    
+    try {
+        const response = await fetch(`/nhan_vien/[MODULE]/${deleteItemId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Thành công!',
+                    text: result.message,
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                alert(result.message);
+                location.reload();
+            }
+        } else {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire('Lỗi!', result.message, 'error');
+            } else {
+                alert('Lỗi: ' + result.message);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        if (typeof Swal !== 'undefined') {
+            Swal.fire('Lỗi!', 'Đã xảy ra lỗi khi xóa', 'error');
+        } else {
+            alert('Đã xảy ra lỗi khi xóa');
+        }
+    }
+    
+    bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+});
+
+// Export functions
+function exportToCSV() {
+    const table = document.querySelector('.table-staff-modern');
+    if (!table) {
+        alert('Không có dữ liệu để xuất');
+        return;
+    }
+    
+    let csv = [];
+    const rows = table.querySelectorAll('tr');
+    
+    for (let i = 0; i < rows.length; i++) {
+        const row = [];
+        const cols = rows[i].querySelectorAll('td, th');
+        
+        for (let j = 0; j < cols.length - 1; j++) { // Bỏ cột thao tác
+            let cellText = cols[j].innerText.trim().replace(/"/g, '""');
+            row.push('"' + cellText + '"');
+        }
+        csv.push(row.join(','));
+    }
+    
+    const csvContent = csv.join('\n');
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    
+    if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `danh_sach_${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+}
+
+function exportToExcel() {
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({
+            title: 'Đang phát triển',
+            text: 'Chức năng xuất Excel đang được phát triển',
+            icon: 'info',
+            timer: 2000,
+            showConfirmButton: false
+        });
+    } else {
+        alert('Chức năng xuất Excel đang được phát triển');
+    }
+}
+
+function exportToPDF() {
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({
+            title: 'Đang phát triển',
+            text: 'Chức năng xuất PDF đang được phát triển',
+            icon: 'info',
+            timer: 2000,
+            showConfirmButton: false
+        });
+    } else {
+        alert('Chức năng xuất PDF đang được phát triển');
+    }
+}
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof bootstrap !== 'undefined') {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+    
+    // Auto refresh every 5 minutes
+    setInterval(() => {
+        console.log('Auto refreshing data...');
+        // Optional: implement AJAX refresh instead of full page reload
+    }, 300000);
+});
+
+// Search on Enter key
+document.getElementById('search').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        document.getElementById('filterForm').submit();
+    }
+});
+
+// Status filter animations
+document.addEventListener('DOMContentLoaded', function() {
+    const statusTabs = document.querySelectorAll('.status-tab');
+    
+    statusTabs.forEach((tab, index) => {
+        tab.style.animationDelay = `${index * 0.1}s`;
+        tab.classList.add('animate__animated', 'animate__fadeInUp');
+        
+        tab.addEventListener('mouseenter', function() {
+            const icon = this.querySelector('.tab-icon');
+            const count = this.querySelector('.tab-count');
+            
+            if (icon) {
+                icon.style.transform = 'scale(1.1) rotate(5deg)';
+            }
+            if (count) {
+                count.style.transform = 'scale(1.1)';
+            }
+        });
+        
+        tab.addEventListener('mouseleave', function() {
+            const icon = this.querySelector('.tab-icon');
+            const count = this.querySelector('.tab-count');
+            
+            if (icon) {
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            }
+            if (count) {
+                count.style.transform = 'scale(1)';
+            }
+        });
+    });
+});
+</script>

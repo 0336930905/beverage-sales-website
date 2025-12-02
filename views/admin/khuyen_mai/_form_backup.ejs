@@ -1,0 +1,577 @@
+<!-- filepath: e:\TieuLuan\Nghi2\beverage-sales-website\views\admin\khuyen_mai\_form.ejs -->
+<div class="row">
+    <div class="col-md-12 mb-3">
+        <label for="ten_khuyen_mai" class="form-label">Tên khuyến mãi</label>
+        <input type="text" class="form-control" id="ten_khuyen_mai" name="ten_khuyen_mai" 
+               value="<%= typeof promotion !== 'undefined' ? promotion.ten_khuyen_mai : '' %>" required>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="gia_tri_giam" class="form-label">Giá trị giảm (%)</label>
+        <input type="number" class="form-control" id="gia_tri_giam" name="gia_tri_giam" 
+               min="1" max="100" step="0.01"
+               value="<%= typeof promotion !== 'undefined' ? promotion.gia_tri_giam : '' %>" required>
+        <div class="form-text">Nhập số từ 1 đến 100 (VD: 10 = giảm 10%)</div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="ngay_bat_dau" class="form-label">Ngày bắt đầu</label>
+        <input type="datetime-local" class="form-control" id="ngay_bat_dau" name="ngay_bat_dau" 
+               value="<%= typeof promotion !== 'undefined' ? new Date(promotion.ngay_bat_dau).toISOString().slice(0, 16) : '' %>" required>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="ngay_ket_thuc" class="form-label">Ngày kết thúc</label>
+        <input type="datetime-local" class="form-control" id="ngay_ket_thuc" name="ngay_ket_thuc" 
+               value="<%= typeof promotion !== 'undefined' ? new Date(promotion.ngay_ket_thuc).toISOString().slice(0, 16) : '' %>" required>
+    </div>
+</div>
+
+<!-- Phần chọn sản phẩm -->
+<div class="mb-3">
+    <label class="form-label">Sản phẩm áp dụng khuyến mãi</label>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#productSelectionModal">
+                <i class="fas fa-plus"></i> Chọn sản phẩm
+            </button>
+            <span id="selectedCount" class="ms-2 text-muted">(0 sản phẩm được chọn)</span>
+        </div>
+        <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearAllSelected()">
+            <i class="fas fa-trash"></i> Xóa tất cả
+        </button>
+    </div>
+    
+    <!-- Hiển thị sản phẩm đã chọn -->
+    <div id="selectedProducts" class="border rounded p-3" style="min-height: 100px; max-height: 300px; overflow-y: auto;">
+        <div id="noProductsMessage" class="text-muted text-center">
+            Chưa có sản phẩm nào được chọn
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end">
+    <a href="/admin/khuyen_mai/danh_sach" class="btn btn-secondary me-2">Hủy</a>
+    <button type="submit" class="btn btn-primary">Lưu</button>
+</div>
+
+<!-- Include modal sản phẩm -->
+<%- include('_product_modal') %>
+
+<!-- Include JavaScript cho modal -->
+<script src="/js/promotion-modal.js"></script>
+
+<script>
+// Set existing promotion products for edit mode
+<% if (typeof promotion !== 'undefined' && promotion.san_pham_list) { %>
+window.existingPromotionProducts = [
+    <% promotion.san_pham_list.forEach((p, index) => { %>
+        {
+            id: '<%= p.bien_the_san_pham_id %>',
+            name: '<%= p.ten_san_pham %>',
+            sku: '<%= p.ma_sku %>',
+            price: <%= p.gia_ban || 0 %>,
+            image: '<%= p.hinh_anh_chinh || "" %>',
+            category: '<%= p.ten_danh_muc || "" %>',
+            stock: <%= p.so_luong_ton_kho || 0 %>
+        }<%= index < promotion.san_pham_list.length - 1 ? ',' : '' %>
+    <% }); %>
+];
+<% } else { %>
+window.existingPromotionProducts = [];
+<% } %>
+
+// Form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    console.log('📝 Form submitting...');
+    
+    // Check for selected products
+    const hiddenInputs = document.querySelectorAll('input[name="san_pham_ids"]');
+    console.log('📦 Selected products count:', hiddenInputs.length);
+    
+    if (hiddenInputs.length === 0) {
+        const confirmNoProducts = confirm('Bạn chưa chọn sản phẩm nào. Bạn có muốn tạo khuyến mãi không áp dụng cho sản phẩm cụ thể không?');
+        if (!confirmNoProducts) {
+            e.preventDefault();
+            return false;
+        }
+    }
+    
+    // Validate dates
+    const startDate = document.getElementById('ngay_bat_dau').value;
+    const endDate = document.getElementById('ngay_ket_thuc').value;
+    
+    if (!startDate || !endDate) {
+        alert('Vui lòng chọn ngày bắt đầu và kết thúc!');
+        e.preventDefault();
+        return false;
+    }
+    
+    if (new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        e.preventDefault();
+        return false;
+    }
+    
+    return true;
+});
+
+// Date validation
+document.getElementById('ngay_ket_thuc').addEventListener('change', function() {
+    const startDate = document.getElementById('ngay_bat_dau').value;
+    const endDate = this.value;
+    
+    if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        this.value = '';
+    }
+});
+
+document.getElementById('ngay_bat_dau').addEventListener('change', function() {
+    const startDate = this.value;
+    const endDate = document.getElementById('ngay_ket_thuc').value;
+    
+    if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        document.getElementById('ngay_ket_thuc').value = '';
+    }
+});
+</script>
+
+<!-- Modal chọn sản phẩm -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productModalLabel">Chọn sản phẩm áp dụng khuyến mãi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Tìm kiếm -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="searchProduct" placeholder="Tìm kiếm sản phẩm...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">Tất cả danh mục</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="selectAllVisible()">Chọn tất cả</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="deselectAllVisible()">Bỏ chọn</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh sách sản phẩm -->
+                <div id="productList" style="max-height: 400px; overflow-y: auto;">
+                    <% if (typeof variants !== 'undefined' && variants.length > 0) { %>
+                        <div class="row">
+                            <% variants.forEach(variant => { %>
+                                <div class="col-md-6 col-lg-4 mb-3 product-item" 
+                                     data-category="<%= variant.ten_danh_muc || '' %>"
+                                     data-name="<%= (variant.ten_san_pham || '').toLowerCase() %> <%= (variant.ma_sku || '').toLowerCase() %>">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <div class="form-check">
+                                                <input class="form-check-input product-checkbox" 
+                                                       type="checkbox" 
+                                                       value="<%= variant.id %>" 
+                                                       id="modal_product_<%= variant.id %>"
+                                                       data-id="<%= variant.id %>"
+                                                       data-name="<%= variant.ten_san_pham %>"
+                                                       data-sku="<%= variant.ma_sku %>"
+                                                       data-price="<%= variant.gia_ban %>"
+                                                       data-image="<%= variant.hinh_anh_chinh || '' %>"
+                                                       <%= (typeof promotion !== 'undefined' && promotion.san_pham_list && promotion.san_pham_list.some(p => p.bien_the_san_pham_id == variant.id)) ? 'checked' : '' %>>
+                                                <label class="form-check-label w-100" for="modal_product_<%= variant.id %>">                                    <div class="d-flex">
+                                        <% if (variant.hinh_anh_chinh) { %>
+                                            <img src="<%= variant.hinh_anh_chinh %>" 
+                                                 alt="<%= variant.ten_san_pham %>" 
+                                                 class="me-2 rounded" 
+                                                 style="width: 60px; height: 60px; object-fit: cover;"
+                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <% } else { %>
+                                            
+                                        <% } %>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1"><%= variant.ten_san_pham %></h6>
+                                            <p class="mb-1 text-muted small">SKU: <%= variant.ma_sku %></p>
+                                            <p class="mb-1 fw-bold text-primary"><%= (variant.gia_ban || 0).toLocaleString('vi-VN') %>đ</p>
+                                            <p class="mb-1 text-muted small">Tồn kho: <%= variant.so_luong_ton_kho || 0 %></p>
+                                            <% if (variant.ten_danh_muc) { %>
+                                                <span class="badge bg-secondary small"><%= variant.ten_danh_muc %></span>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } else { %>
+                        <p class="text-muted text-center">Không có sản phẩm nào để chọn.</p>
+                    <% } %>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="applySelection()">Áp dụng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedProducts = new Map();
+
+// Load sản phẩm đã chọn khi load trang (cho trường hợp edit)
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM Content Loaded - Form Type:', window.location.pathname.includes('chinh_sua') ? 'Edit' : 'Add');
+    
+    // Kiểm tra variants có tồn tại không
+    const productItems = document.querySelectorAll('.product-item');
+    console.log('Number of product items found:', productItems.length);
+    
+    // Load sản phẩm đã chọn sẵn (cho trường hợp edit)
+    <% if (typeof promotion !== 'undefined' && promotion.san_pham_list) { %>
+        console.log('Loading existing selected products for edit');
+        <% promotion.san_pham_list.forEach(p => { %>
+            const productId = '<%= p.bien_the_san_pham_id %>';
+            selectedProducts.set(productId, {
+                id: productId,
+                name: '<%= p.ten_san_pham %>',
+                sku: '<%= p.ma_sku %>',
+                price: parseInt('<%= p.gia_ban %>') || 0,
+                image: '<%= p.hinh_anh_chinh || "" %>'
+            });
+            console.log('Loaded existing product:', productId);
+        <% }); %>
+        updateSelectedProductsDisplay();
+        console.log('Total existing products loaded:', selectedProducts.size);
+    <% } else { %>
+        console.log('No existing promotion data found - this is a new promotion');
+    <% } %>
+    
+    // Load categories cho filter
+    loadCategories();
+    
+    // Setup search
+    setupSearch();
+    
+    // Setup modal events
+    const productModal = document.getElementById('productModal');
+    if (productModal) {
+        productModal.addEventListener('shown.bs.modal', function() {
+            console.log('Modal opened');
+            // Focus vào search input khi modal mở
+            const searchInput = document.getElementById('searchProduct');
+            if (searchInput) {
+                searchInput.focus();
+            }
+        });
+        
+        productModal.addEventListener('hidden.bs.modal', function() {
+            console.log('Modal closed');
+            // Reset search khi đóng modal
+            const searchInput = document.getElementById('searchProduct');
+            const categoryFilter = document.getElementById('categoryFilter');
+            if (searchInput) searchInput.value = '';
+            if (categoryFilter) categoryFilter.value = '';
+            // Hiện lại tất cả sản phẩm
+            document.querySelectorAll('.product-item').forEach(item => {
+                item.style.display = 'block';
+            });
+        });
+    } else {
+        console.error('Product modal not found!');
+    }
+});
+
+function loadCategories() {
+    const categories = new Set();
+    const categoryFilter = document.getElementById('categoryFilter');
+    
+    document.querySelectorAll('.product-item').forEach(item => {
+        const category = item.dataset.category;
+        if (category && category.trim() !== '') {
+            categories.add(category);
+        }
+    });
+    
+    console.log('Found categories:', [...categories]);
+    
+    // Xóa options cũ trước khi thêm mới
+    while (categoryFilter.children.length > 1) {
+        categoryFilter.removeChild(categoryFilter.lastChild);
+    }
+    
+    // Sắp xếp categories theo alphabet
+    const sortedCategories = [...categories].sort();
+    sortedCategories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+    });
+}
+
+function setupSearch() {
+    const searchInput = document.getElementById('searchProduct');
+    const categoryFilter = document.getElementById('categoryFilter');
+    
+    function filterProducts() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        const selectedCategory = categoryFilter.value;
+        
+        console.log('Filtering with search term:', searchTerm, 'and category:', selectedCategory);
+        
+        let visibleCount = 0;
+        document.querySelectorAll('.product-item').forEach(item => {
+            const itemName = (item.dataset.name || '').toLowerCase();
+            const itemCategory = item.dataset.category || '';
+            
+            const matchesSearch = !searchTerm || itemName.includes(searchTerm);
+            const matchesCategory = !selectedCategory || itemCategory === selectedCategory;
+            
+            const shouldShow = matchesSearch && matchesCategory;
+            item.style.display = shouldShow ? 'block' : 'none';
+            
+            if (shouldShow) visibleCount++;
+        });
+        
+        console.log('Visible products after filter:', visibleCount);
+    }
+    
+    // Thêm debounce cho search để tránh lag
+    let searchTimeout;
+    searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(filterProducts, 300);
+    });
+    
+    categoryFilter.addEventListener('change', filterProducts);
+}
+
+function selectAllVisible() {
+    const visibleCheckboxes = document.querySelectorAll('.product-item:not([style*="display: none"]) .product-checkbox');
+    console.log('Selecting all visible checkboxes:', visibleCheckboxes.length);
+    visibleCheckboxes.forEach(checkbox => {
+        checkbox.checked = true;
+    });
+}
+
+function deselectAllVisible() {
+    const visibleCheckboxes = document.querySelectorAll('.product-item:not([style*="display: none"]) .product-checkbox');
+    console.log('Deselecting all visible checkboxes:', visibleCheckboxes.length);
+    visibleCheckboxes.forEach(checkbox => {
+        checkbox.checked = false;
+    });
+}
+
+function applySelection() {
+    selectedProducts.clear();
+    
+    // Lấy tất cả checkbox được chọn
+    const checkedBoxes = document.querySelectorAll('.product-checkbox:checked');
+    console.log('Found checked boxes:', checkedBoxes.length);
+    
+    checkedBoxes.forEach(checkbox => {
+        const productData = {
+            id: checkbox.dataset.id,
+            name: checkbox.dataset.name || 'N/A',
+            sku: checkbox.dataset.sku || 'N/A',
+            price: parseInt(checkbox.dataset.price || 0),
+            image: checkbox.dataset.image || ''
+        };
+        
+        selectedProducts.set(checkbox.dataset.id, productData);
+        console.log('Added product:', productData);
+    });
+    
+    console.log('Total selected products:', selectedProducts.size);
+    updateSelectedProductsDisplay();
+    
+    // Đóng modal
+    const modal = bootstrap.Modal.getInstance(document.getElementById('productModal'));
+    if (modal) {
+        modal.hide();
+    }
+}
+
+function updateSelectedProductsDisplay() {
+    const container = document.getElementById('selectedProducts');
+    const noProductsMessage = document.getElementById('noProductsMessage');
+    const selectedCount = document.getElementById('selectedCount');
+    
+    // Cập nhật số lượng
+    selectedCount.textContent = `(${selectedProducts.size} sản phẩm được chọn)`;
+    
+    if (selectedProducts.size === 0) {
+        noProductsMessage.style.display = 'block';
+        container.innerHTML = '<div id="noProductsMessage" class="text-muted text-center">Chưa có sản phẩm nào được chọn</div>';
+        return;
+    }
+    
+    noProductsMessage.style.display = 'none';
+    
+    let html = '<div class="row">';
+    selectedProducts.forEach(product => {
+        // Tạo đường dẫn hình ảnh
+        let imageHtml = '';
+        if (product.image && product.image.trim() !== '') {
+            imageHtml = `
+              
+               
+            `;
+        } else {
+            imageHtml = `
+              
+            `;
+        }
+        
+        html += `
+            <div class="col-md-6 col-lg-4 mb-2">
+                <div class="card">
+                    <div class="card-body p-2">
+                        <div class="d-flex align-items-center">
+                            ${imageHtml}
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 small">${product.name || 'N/A'}</h6>
+                                <p class="mb-1 text-muted small">SKU: ${product.sku || 'N/A'}</p>
+                                <p class="mb-0 fw-bold text-primary small">${formatPrice(product.price)}</p>
+                            </div>
+                            <button type="button" class="btn btn-outline-danger btn-sm ms-2" onclick="removeProduct('${product.id}')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" name="san_pham_ids" value="${product.id}">
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    container.innerHTML = html;
+}
+
+// Hàm định dạng giá VND
+function formatPrice(price) {
+    if (!price || isNaN(price)) return '0đ';
+    return parseInt(price).toLocaleString('vi-VN') + 'đ';
+}
+
+function removeProduct(productId) {
+    selectedProducts.delete(productId);
+    updateSelectedProductsDisplay();
+    
+    // Bỏ check trong modal nếu đang mở
+    const checkbox = document.getElementById(`modal_product_${productId}`);
+    if (checkbox) checkbox.checked = false;
+}
+
+function clearAllSelected() {
+    if (confirm('Bạn có chắc chắn muốn xóa tất cả sản phẩm đã chọn?')) {
+        selectedProducts.clear();
+        updateSelectedProductsDisplay();
+        
+        // Bỏ check tất cả checkbox trong modal
+        document.querySelectorAll('.product-checkbox').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+    }
+}
+
+// Validate ngày
+document.getElementById('ngay_ket_thuc').addEventListener('change', function() {
+    const startDate = document.getElementById('ngay_bat_dau').value;
+    const endDate = this.value;
+    
+    if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        this.value = '';
+    }
+});
+
+document.getElementById('ngay_bat_dau').addEventListener('change', function() {
+    const startDate = this.value;
+    const endDate = document.getElementById('ngay_ket_thuc').value;
+    
+    if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        document.getElementById('ngay_ket_thuc').value = '';
+    }
+});
+
+// Form validation trước khi submit
+document.querySelector('form').addEventListener('submit', function(e) {
+    console.log('Form submitting...');
+    
+    // Log tất cả input hidden có name="san_pham_ids"
+    const hiddenInputs = document.querySelectorAll('input[name="san_pham_ids"]');
+    console.log('Hidden inputs count:', hiddenInputs.length);
+    hiddenInputs.forEach((input, index) => {
+        console.log(`Hidden input ${index}:`, input.value);
+    });
+    
+    // Kiểm tra xem có sản phẩm nào được chọn không
+    if (hiddenInputs.length === 0) {
+        const confirmNoProducts = confirm('Bạn chưa chọn sản phẩm nào. Bạn có muốn tạo khuyến mãi không áp dụng cho sản phẩm cụ thể không?');
+        if (!confirmNoProducts) {
+            e.preventDefault();
+            return false;
+        }
+    }
+    
+    // Validate ngày
+    const startDate = document.getElementById('ngay_bat_dau').value;
+    const endDate = document.getElementById('ngay_ket_thuc').value;
+    
+    if (!startDate || !endDate) {
+        alert('Vui lòng chọn ngày bắt đầu và kết thúc!');
+        e.preventDefault();
+        return false;
+    }
+    
+    if (new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        e.preventDefault();
+        return false;
+    }
+    
+    return true;
+});
+</script>
+
+<style>
+.product-item .card {
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.product-item .card:hover {
+    border-color: #007bff;
+    box-shadow: 0 2px 4px rgba(0,123,255,.25);
+}
+
+.product-checkbox:checked + label .card {
+    border-color: #007bff;
+    background-color: #f8f9ff;
+}
+
+#selectedProducts .card {
+    border: 1px solid #dee2e6;
+}
+
+#selectedProducts .card:hover {
+    border-color: #adb5bd;
+}
+</style>

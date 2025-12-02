@@ -1,0 +1,4877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Beverage Store</title>
+    <!-- Enhanced 3D Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.0.19/dist/lenis.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/customer-dashboard.css">
+    
+    <!-- 3D Beverage Effects CSS -->
+    <style>
+        /* 3D Beverage Can Theme Variables */
+        :root {
+            --can-primary: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            --can-secondary: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            --can-accent: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+            --liquid-blue: #00d4ff;
+            --liquid-gradient: linear-gradient(135deg, #00d4ff 0%, #0099cc 50%, #0066aa 100%);
+            --bubble-color: rgba(255, 255, 255, 0.8);
+            --glow-primary: 0 0 30px rgba(0, 212, 255, 0.6);
+            --glow-secondary: 0 0 20px rgba(255, 107, 107, 0.4);
+            --shadow-3d: 0 15px 35px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(0, 0, 0, 0.07);
+        }
+
+        /* 3D Sidebar Styles */
+        .customer-sidebar {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            border-right: 3px solid var(--liquid-blue);
+            box-shadow: var(--shadow-3d);
+        }
+
+        .sidebar-bg-effects {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-can {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--liquid-blue);
+            opacity: 0.1;
+            animation: float3D 6s ease-in-out infinite;
+        }
+
+        .floating-can:nth-child(1) { top: 10%; left: 80%; animation-delay: 0s; }
+        .floating-can:nth-child(2) { top: 40%; left: 75%; animation-delay: 2s; }
+        .floating-can:nth-child(3) { top: 70%; left: 85%; animation-delay: 4s; }
+
+        .liquid-bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--bubble-color);
+            animation: bubbleFloat 8s infinite ease-in-out;
+        }
+
+        .bubble:nth-child(1) { width: 8px; height: 8px; left: 20%; animation-delay: 0s; }
+        .bubble:nth-child(2) { width: 12px; height: 12px; left: 60%; animation-delay: 2s; }
+        .bubble:nth-child(3) { width: 6px; height: 6px; left: 40%; animation-delay: 4s; }
+        .bubble:nth-child(4) { width: 10px; height: 10px; left: 80%; animation-delay: 1s; }
+
+        /* 3D Header Styles */
+        .sidebar-header-3d {
+            position: relative;
+            z-index: 10;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: var(--can-primary);
+            margin-bottom: 2rem;
+            margin-top: 2rem;
+            border-radius:  30px;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .brand-can-3d {
+            width: 80px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .can-body-3d {
+            width: 100%;
+            height: 100%;
+            background: var(--liquid-gradient);
+            border-radius: 10px 10px 15px 15px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCan 10s infinite linear;
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .can-label-3d {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .can-top-3d, .can-bottom-3d {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background: radial-gradient(ellipse, #c0c0c0 0%, #666 100%);
+            border-radius: 50%;
+            left: 0;
+        }
+
+        .can-top-3d { top: -7px; }
+        .can-bottom-3d { bottom: -7px; }
+
+        .brand-text-3d {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-subtitle-3d {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* 3D User Profile */
+        .user-profile-3d {
+            position: relative;
+            z-index: 10;
+            margin: 0 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-3d);
+        }
+
+        .user-avatar-3d {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            position: relative;
+            border-radius: 50%;
+            background: var(--can-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--glow-primary);
+            animation: pulse3D 3s infinite;
+        }
+
+        .user-name-3d {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .user-status-3d {
+            color: var(--liquid-blue);
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 3D Menu Items */
+        .menu-item-3d {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            border-radius: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+
+        .menu-item-3d:hover {
+            color: white;
+            transform: translateX(10px) translateZ(20px);
+            background: rgba(0, 212, 255, 0.2);
+            border-color: var(--liquid-blue);
+            box-shadow: var(--glow-primary);
+        }
+
+        .menu-item-3d .icon-3d {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            border-radius: 10px;
+            background: var(--can-primary);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item-3d:hover .icon-3d {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: var(--glow-primary);
+        }
+
+        .menu-text-3d {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .menu-item-3d.active {
+            background: var(--can-primary);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: var(--glow-primary);
+        }
+
+        /* Fresh Ocean Body Background */
+        body {
+            background: linear-gradient(145deg, 
+                #0f172a 0%,     /* Deep ocean dark */
+                #1e293b 15%,    /* Slate blue */
+                #334155 30%,    /* Ocean medium */
+                #475569 45%,    /* Ocean light */
+                #64748b 60%,    /* Cool gray */
+                #94a3b8 75%,    /* Light blue gray */
+                #cbd5e1 90%,    /* Very light */
+                #f1f5f9 100%    /* Fresh white */
+            );
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fresh Body Background Effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 60% 70%, rgba(14, 165, 233, 0.06) 0%, transparent 35%),
+                radial-gradient(circle at 30% 80%, rgba(2, 132, 199, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 90% 60%, rgba(59, 130, 246, 0.04) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: -2;
+            animation: bodyBgShift 30s ease-in-out infinite;
+        }
+
+        /* Floating Body Particles */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                radial-gradient(circle at 70% 30%, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 
+                200px 200px, 
+                300px 300px, 
+                250px 250px, 
+                180px 180px, 
+                220px 220px;
+            pointer-events: none;
+            z-index: -1;
+            animation: bodyParticleFloat 60s linear infinite;
+        }
+
+        /* Content Wrapper Fresh Style */
+        .content-wrapper-3d {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+        }
+
+        /* Content Background Particles Enhanced */
+        .content-bg-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(0, 212, 255, 0.6) 0%, 
+                rgba(56, 189, 248, 0.4) 50%, 
+                rgba(14, 165, 233, 0.2) 100%);
+            animation: freshParticleFloat 20s infinite linear;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .particle:nth-child(1) { 
+            width: 6px; height: 6px; 
+            left: 5%; 
+            animation-delay: 0s; 
+            animation-duration: 18s;
+        }
+        .particle:nth-child(2) { 
+            width: 4px; height: 4px; 
+            left: 20%; 
+            animation-delay: 4s; 
+            animation-duration: 22s;
+        }
+        .particle:nth-child(3) { 
+            width: 8px; height: 8px; 
+            left: 35%; 
+            animation-delay: 8s; 
+            animation-duration: 16s;
+        }
+        .particle:nth-child(4) { 
+            width: 5px; height: 5px; 
+            left: 50%; 
+            animation-delay: 12s; 
+            animation-duration: 24s;
+        }
+        .particle:nth-child(5) { 
+            width: 7px; height: 7px; 
+            left: 65%; 
+            animation-delay: 16s; 
+            animation-duration: 20s;
+        }
+        .particle:nth-child(6) { 
+            width: 3px; height: 3px; 
+            left: 80%; 
+            animation-delay: 2s; 
+            animation-duration: 19s;
+        }
+        .particle:nth-child(7) { 
+            width: 9px; height: 9px; 
+            left: 95%; 
+            animation-delay: 10s; 
+            animation-duration: 17s;
+        }
+
+        /* =============================================== */
+        /* ULTRA-PROFESSIONAL OCEAN 3D NAVIGATION CSS */
+        /* =============================================== */
+
+        /* Ocean Navigation Main Container */
+        .navbar-ocean-premium {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 85px;
+            margin-bottom: 0;
+            overflow: hidden;
+            background: transparent;
+            backdrop-filter: blur(25px);
+            border-bottom: 2px solid #00d4ff;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.15), 0 2px 8px rgba(26, 26, 46, 0.3);
+        }
+
+        /* Ocean Background Layers */
+        .nav-ocean-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .ocean-base-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #164e63 100%);
+            opacity: 0.95;
+        }
+
+        .ocean-gradient-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(30, 58, 138, 0.2) 0%, 
+                rgba(59, 130, 246, 0.15) 25%, 
+                rgba(0, 212, 255, 0.2) 50%, 
+                rgba(8, 145, 178, 0.15) 75%, 
+                rgba(22, 78, 99, 0.2) 100%);
+        }
+
+        .ocean-glass-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* Ocean Waves Container */
+        .ocean-waves-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ocean-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave-1 {
+            animation: oceanWaveFlow1 12s ease-in-out infinite;
+        }
+
+        .wave-2 {
+            animation: oceanWaveFlow2 16s ease-in-out infinite reverse;
+        }
+
+        .wave-3 {
+            animation: oceanWaveFlow3 10s ease-in-out infinite;
+        }
+
+        .wave-flow-1, .wave-flow-2, .wave-flow-3 {
+            animation: waveMove 8s ease-in-out infinite;
+        }
+
+        /* Ocean Bubbles System */
+        .ocean-bubbles-system {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .ocean-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(0, 212, 255, 0.4));
+            animation: oceanBubbleFloat 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .bubble-1 { width: 12px; height: 12px; left: 5%; top: 70%; animation-delay: 0s; }
+        .bubble-2 { width: 8px; height: 8px; left: 15%; top: 50%; animation-delay: 1s; }
+        .bubble-3 { width: 16px; height: 16px; left: 25%; top: 80%; animation-delay: 2s; }
+        .bubble-4 { width: 10px; height: 10px; left: 65%; top: 60%; animation-delay: 0.5s; }
+        .bubble-5 { width: 14px; height: 14px; left: 75%; top: 40%; animation-delay: 1.5s; }
+        .bubble-6 { width: 6px; height: 6px; left: 85%; top: 75%; animation-delay: 2.5s; }
+        .bubble-7 { width: 9px; height: 9px; left: 45%; top: 30%; animation-delay: 3s; }
+        .bubble-8 { width: 11px; height: 11px; left: 95%; top: 55%; animation-delay: 3.5s; }
+
+        /* Navigation Container */
+        .nav-ocean-container {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+        }
+
+        /* Ocean Brand Section */
+        .nav-ocean-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ocean-mobile-toggle {
+            background: rgba(26, 26, 46, 0.8);
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .ocean-mobile-toggle:hover {
+            background: #0f3460;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .toggle-ocean-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #164e63, #0891b2);
+            opacity: 0.3;
+        }
+
+        .toggle-waves {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 2;
+        }
+
+        .toggle-wave {
+            width: 20px;
+            height: 2px;
+            background: #00d4ff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .ocean-mobile-toggle:hover .wave-top {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .ocean-mobile-toggle:hover .wave-middle {
+            opacity: 0;
+        }
+
+        .ocean-mobile-toggle:hover .wave-bottom {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .toggle-bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .toggle-bubble {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: toggleBubbleFloat 3s ease-in-out infinite;
+        }
+
+        .tb1 { top: 20%; left: 20%; animation-delay: 0s; }
+        .tb2 { top: 70%; right: 20%; animation-delay: 1.5s; }
+
+        /* Ocean Brand Container */
+        .ocean-brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ocean-logo-sphere {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-ocean-rings {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ocean-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid;
+        }
+
+        .ring-outer {
+            width: 100%;
+            height: 100%;
+            border-color: rgba(0, 212, 255, 0.4);
+            animation: oceanRingRotate1 8s linear infinite;
+        }
+
+        .ring-middle {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            border-color: rgba(59, 130, 246, 0.6);
+            animation: oceanRingRotate2 6s linear infinite reverse;
+        }
+
+        .ring-inner {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-color: rgba(254, 202, 87, 0.8);
+            animation: oceanRingRotate3 4s linear infinite;
+        }
+
+        .logo-ocean-core {
+            position: relative;
+            z-index: 5;
+            background: radial-gradient(circle, #164e63, #0f3460);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .logo-ocean-core i {
+            color: #00d4ff;
+            font-size: 1.4rem;
+            animation: logoIconPulse 3s ease-in-out infinite;
+        }
+
+        .core-ocean-sparkles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ocean-sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #feca57;
+            border-radius: 50%;
+            animation: oceanSparkle 2s ease-in-out infinite;
+        }
+
+        .sp1 { top: 20%; left: 80%; animation-delay: 0s; }
+        .sp2 { top: 80%; left: 20%; animation-delay: 0.7s; }
+        .sp3 { top: 50%; right: 10%; animation-delay: 1.4s; }
+
+        .logo-ocean-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: calc(100% + 20px);
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent);
+            border-radius: 50%;
+            animation: logoGlowPulse 4s ease-in-out infinite;
+        }
+
+        /* Ocean Brand Text */
+        .ocean-brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand-ocean-title {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .title-ocean-beverage {
+            color: #00d4ff;
+            font-weight: 800;
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+            animation: titleShimmer 3s ease-in-out infinite;
+        }
+
+        .title-ocean-store {
+            color: #feca57;
+            font-weight: 800;
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px rgba(254, 202, 87, 0.5);
+            animation: titleShimmer 3s ease-in-out infinite 1.5s;
+        }
+
+        .brand-ocean-subtitle {
+            position: relative;
+        }
+
+        .subtitle-ocean-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle-ocean-flow {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            animation: subtitleFlow 4s ease-in-out infinite;
+        }
+
+        /* Ocean Cart Icon System */
+        .nav-ocean-cart {
+            padding-left: 750px;
+            position: relative;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            animation: oceanCartFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes oceanCartFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+
+        .ocean-cart-btn {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                rgba(0,188,212,0.15) 0%, 
+                rgba(0,150,136,0.15) 100%);
+            border-radius: 50%;
+            border: 2px solid rgba(0,188,212,0.3);
+            text-decoration: none;
+            color: var(--ocean-primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .ocean-cart-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(135deg, 
+                rgba(0,188,212,0.25) 0%, 
+                rgba(0,150,136,0.25) 100%);
+            border-color: rgba(0,188,212,0.5);
+            box-shadow: 0 15px 40px rgba(0,188,212,0.4);
+            color: var(--ocean-primary);
+            text-decoration: none;
+        }
+
+        .cart-ocean-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, 
+                rgba(0,188,212,0.05) 0%, 
+                transparent 70%);
+            border-radius: 50%;
+            animation: oceanCartPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes oceanCartPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .ocean-cart-icon-system {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ocean-cart-rings {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .ocean-cart-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(0,188,212,0.3);
+            border-radius: 50%;
+            animation: oceanCartRing 4s linear infinite;
+        }
+
+        .ocean-cart-ring.ring-1 {
+            width: 40px;
+            height: 40px;
+            transform: translate(-50%, -50%);
+            animation-delay: 0s;
+        }
+
+        .ocean-cart-ring.ring-2 {
+            width: 60px;
+            height: 60px;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        @keyframes oceanCartRing {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.3; }
+            100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+        }
+
+        .ocean-cart-core {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--ocean-primary);
+            z-index: 2;
+        }
+
+        .ocean-cart-bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .cart-bubble {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0,188,212,0.6);
+            border-radius: 50%;
+            animation: oceanCartBubble 3s ease-in-out infinite;
+        }
+
+        .cart-bubble.cb1 {
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .cart-bubble.cb2 {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes oceanCartBubble {
+            0%, 100% { transform: translateY(0px) scale(0.8); opacity: 0.6; }
+            50% { transform: translateY(-8px) scale(1.2); opacity: 1; }
+        }
+
+        .ocean-cart-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, 
+                rgba(0,188,212,0.3) 0%, 
+                transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: oceanCartGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes oceanCartGlow {
+            0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.8); }
+            100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .ocean-cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, 
+                #FF6B6B 0%, 
+                #FF8E8E 50%, 
+                #FF4757 100%);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            z-index: 4;
+            animation: oceanCartBadgeFloat 2s ease-in-out infinite;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes oceanCartBadgeFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .badge-ocean-count {
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .badge-ocean-pulse {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border: 2px solid rgba(255,107,107,0.5);
+            border-radius: 50%;
+            animation: oceanCartBadgePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes oceanCartBadgePulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 0.4; }
+        }
+
+        .ocean-cart-wave-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(0,188,212,0.1) 50%, 
+                transparent 70%);
+            transform: rotate(0deg);
+            animation: oceanCartWave 4s linear infinite;
+            opacity: 0;
+        }
+
+        .ocean-cart-btn:hover .ocean-cart-wave-effect {
+            opacity: 1;
+            animation: oceanCartWave 2s linear infinite;
+        }
+
+        @keyframes oceanCartWave {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Ocean Cart Responsive Design */
+        @media (max-width: 768px) {
+            .nav-ocean-cart {
+                margin-right: 15px;
+            }
+            
+            .ocean-cart-btn {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .ocean-cart-core {
+                font-size: 18px;
+            }
+            
+            .ocean-cart-badge {
+                min-width: 20px;
+                height: 20px;
+                font-size: 11px;
+            }
+        }
+
+        /* Ocean User Section */
+        .nav-ocean-user {
+            position: relative;
+        }
+
+        .ocean-user-container {
+            position: relative;
+        }
+
+        .ocean-user-btn {
+            background: rgba(26, 26, 46, 0.9);
+            border: 2px solid #00d4ff;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ocean-user-btn:hover, .ocean-user-btn:focus {
+            background: #0f3460;
+            border-color: #feca57;
+            color: #feca57;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.3), 0 6px 25px rgba(254, 202, 87, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .user-ocean-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #164e63, #0891b2, #0ea5e9);
+            opacity: 0.1;
+            animation: userBgShift 6s ease-in-out infinite;
+        }
+
+        /* Ocean Avatar System */
+        .ocean-avatar-system {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ocean-avatar-rings {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .ocean-avatar-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid;
+        }
+
+        .ring-1 {
+            width: 35px;
+            height: 35px;
+            top: -17.5px;
+            left: -17.5px;
+            border-color: rgba(0, 212, 255, 0.4);
+            animation: avatarRing1 4s linear infinite;
+        }
+
+        .ring-2 {
+            width: 25px;
+            height: 25px;
+            top: -12.5px;
+            left: -12.5px;
+            border-color: rgba(254, 202, 87, 0.6);
+            animation: avatarRing2 3s linear infinite reverse;
+        }
+
+        .ocean-avatar-core {
+            position: relative;
+            z-index: 3;
+        }
+
+        .ocean-avatar-core i {
+            color: #00d4ff;
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+            animation: avatarIconFloat 3s ease-in-out infinite;
+        }
+
+        .ocean-avatar-bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .avatar-bubble {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: avatarBubbleFloat 2s ease-in-out infinite;
+        }
+
+        .ab1 { top: 20%; left: 80%; animation-delay: 0s; }
+        .ab2 { top: 80%; left: 20%; animation-delay: 1s; }
+
+        .ocean-avatar-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.3), transparent);
+            border-radius: 50%;
+            animation: avatarGlow 4s ease-in-out infinite;
+        }
+
+        /* Ocean User Info */
+        .ocean-user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .ocean-user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .ocean-user-name {
+            position: relative;
+        }
+
+        .name-ocean-gradient {
+            background: linear-gradient(90deg, #ffffff, #00d4ff, #feca57);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 0.95rem;
+            animation: nameGradientShift 4s ease-in-out infinite;
+        }
+
+        .name-ocean-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            animation: nameWaveFlow 3s ease-in-out infinite;
+        }
+
+        .ocean-user-status {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-ocean-premium {
+            color: #feca57;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .status-ocean-premium i {
+            color: #feca57;
+            filter: drop-shadow(0 0 4px rgba(254, 202, 87, 0.6));
+            animation: crownFloat 2s ease-in-out infinite;
+        }
+
+        /* Ocean Dropdown Arrow */
+        .ocean-dropdown-arrow {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ocean-dropdown-arrow i {
+            color: #00d4ff;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 4px rgba(0, 212, 255, 0.5));
+        }
+
+        .ocean-user-btn:hover .ocean-dropdown-arrow i {
+            color: #feca57;
+            transform: rotate(180deg);
+        }
+
+        .arrow-ocean-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent);
+            border-radius: 50%;
+            animation: arrowGlow 3s ease-in-out infinite;
+        }
+
+        /* Ocean Button Wave Effect */
+        .ocean-btn-wave-effect {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .ocean-user-btn:hover .ocean-btn-wave-effect {
+            left: 100%;
+        }
+
+        /* Ocean Dropdown Menu */
+        .ocean-dropdown-menu.dropdown-menu {
+            background: transparent;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.15), 0 5px 15px rgba(26, 26, 46, 0.3);
+            padding: 0;
+            margin-top: 10px;
+            min-width: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ocean-dropdown-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .dropdown-ocean-glass {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 80%, #164e63 100%);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            opacity: 0.95;
+        }
+
+        .dropdown-ocean-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(0, 212, 255, 0.1) 0%, 
+                rgba(59, 130, 246, 0.05) 25%, 
+                rgba(254, 202, 87, 0.08) 50%, 
+                rgba(8, 145, 178, 0.06) 75%, 
+                rgba(22, 78, 99, 0.1) 100%);
+            animation: dropdownWaveShift 8s ease-in-out infinite;
+        }
+
+        .dropdown-ocean-bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dd-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6), rgba(0, 212, 255, 0.2));
+            animation: dropdownBubbleFloat 4s ease-in-out infinite;
+        }
+
+        .db1 { width: 8px; height: 8px; top: 20%; left: 85%; animation-delay: 0s; }
+        .db2 { width: 6px; height: 6px; top: 60%; left: 90%; animation-delay: 1.5s; }
+        .db3 { width: 10px; height: 10px; top: 80%; left: 5%; animation-delay: 3s; }
+
+        /* Ocean Dropdown Items */
+        .ocean-dropdown-item {
+            color: white;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin: 8px 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+            text-decoration: none;
+            overflow: hidden;
+        }
+
+        .ocean-dropdown-item:hover, .ocean-dropdown-item:focus {
+            color: #feca57;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .ocean-item-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .profile-ocean-icon {
+            background: linear-gradient(135deg, #164e63, #0891b2);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+        }
+
+        .logout-ocean-icon {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            border: 2px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .ocean-item-icon i {
+            color: white;
+            font-size: 1rem;
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .ocean-dropdown-item:hover .ocean-item-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .ocean-dropdown-item:hover .profile-ocean-icon {
+            background: linear-gradient(135deg, #0891b2, #00d4ff);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .ocean-dropdown-item:hover .logout-ocean-icon {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+        }
+
+        .icon-ocean-ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .ocean-dropdown-item:hover .icon-ocean-ripple {
+            width: 150%;
+            height: 150%;
+            opacity: 0;
+        }
+
+        .ocean-item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .ocean-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: inherit;
+        }
+
+        .ocean-item-desc {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        .ocean-item-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #feca57);
+            transition: width 0.4s ease;
+        }
+
+        .ocean-dropdown-item:hover .ocean-item-wave {
+            width: 100%;
+        }
+
+        .ocean-dropdown-divider {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+            margin: 8px 20px;
+        }
+
+        /* Ocean Enhancement System */
+        .ocean-enhancement-system {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .ocean-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: oceanShimmer 8s ease-in-out infinite;
+        }
+
+        .ocean-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ocean-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: oceanParticleFloat 10s linear infinite;
+            opacity: 0.6;
+        }
+
+        .op1 { left: 10%; animation-delay: 0s; }
+        .op2 { left: 30%; animation-delay: 2.5s; }
+        .op3 { left: 70%; animation-delay: 5s; }
+        .op4 { left: 90%; animation-delay: 7.5s; }
+
+        /* Ocean Animations */
+        @keyframes oceanWaveFlow1 {
+            0%, 100% { transform: translateX(0px) scaleY(1); }
+            50% { transform: translateX(-20px) scaleY(1.1); }
+        }
+
+        @keyframes oceanWaveFlow2 {
+            0%, 100% { transform: translateX(0px) scaleY(1); }
+            50% { transform: translateX(30px) scaleY(0.9); }
+        }
+
+        @keyframes oceanWaveFlow3 {
+            0%, 100% { transform: translateX(0px) scaleY(1); }
+            50% { transform: translateX(-15px) scaleY(1.05); }
+        }
+
+        @keyframes waveMove {
+            0%, 100% { d: path("M0,40 C300,80 600,10 900,45 C1050,60 1150,20 1200,40 L1200,0 L0,0 Z"); }
+            50% { d: path("M0,30 C300,70 600,20 900,35 C1050,50 1150,30 1200,30 L1200,0 L0,0 Z"); }
+        }
+
+        @keyframes oceanBubbleFloat {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-15px) scale(1.2); opacity: 1; }
+        }
+
+        @keyframes toggleBubbleFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-8px) scale(1.3); }
+        }
+
+        @keyframes oceanRingRotate1 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes oceanRingRotate2 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        @keyframes oceanRingRotate3 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes logoIconPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.9)); }
+        }
+
+        @keyframes oceanSparkle {
+            0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 1; }
+        }
+
+        @keyframes logoGlowPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 30px rgba(254, 202, 87, 0.4); }
+        }
+
+        @keyframes subtitleFlow {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        @keyframes userBgShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes avatarRing1 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes avatarRing2 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+
+        @keyframes avatarIconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        @keyframes avatarBubbleFloat {
+            0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 0.8; }
+        }
+
+        @keyframes avatarGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.6; }
+        }
+
+        @keyframes nameGradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes nameWaveFlow {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-2px) rotate(10deg); }
+        }
+
+        @keyframes arrowGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.5; }
+        }
+
+        @keyframes dropdownWaveShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes dropdownBubbleFloat {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+        }
+
+        @keyframes oceanShimmer {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        @keyframes oceanParticleFloat {
+            0% { transform: translateY(100px) translateX(0px); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-20px) translateX(30px); opacity: 0; }
+        }
+
+        /* Responsive Design for Ocean Navigation */
+        @media (max-width: 768px) {
+            .navbar-ocean-premium {
+                height: 70px;
+                padding: 0.5rem 1rem;
+            }
+            
+            .ocean-brand-container {
+                gap: 8px;
+            }
+            
+            .ocean-logo-sphere {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .logo-ocean-core {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .logo-ocean-core i {
+                font-size: 1.1rem;
+            }
+            
+            .title-ocean-beverage, .title-ocean-store {
+                font-size: 1.1rem;
+            }
+            
+            .subtitle-ocean-text {
+                font-size: 0.65rem;
+            }
+            
+            .ocean-user-btn {
+                padding: 6px 12px 6px 8px;
+                gap: 6px;
+            }
+            
+            .ocean-avatar-core i {
+                font-size: 1.5rem;
+            }
+            
+            .ocean-dropdown-menu.dropdown-menu {
+                min-width: 250px;
+                margin-top: 8px;
+            }
+            
+            .ocean-dropdown-item {
+                padding: 10px 16px;
+                margin: 6px 10px;
+            }
+        }
+
+        /* Ocean Footer with Oxygen Bubbles */
+        .footer-3d {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 30%, #0f3460 60%, #164e63 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0 1rem;
+            border-top: 3px solid #00d4ff;
+            box-shadow: 0 -10px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        /* Ocean Footer Background Layers */
+        .footer-ocean-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .footer-ocean-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+        }
+
+        .footer-wave-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #0891b2 0%, #00d4ff 50%, #38bdf8 100%);
+            border-radius: 0 0 50% 50%;
+            animation: footerWaveFloat 8s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        .footer-wave-secondary {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #164e63 0%, #0284c7 50%, #0ea5e9 100%);
+            border-radius: 0 0 60% 40%;
+            animation: footerWaveFloat 10s ease-in-out infinite reverse;
+            opacity: 0.6;
+        }
+
+        /* Ocean Oxygen Bubbles System */
+        .footer-ocean-bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .footer-oxygen-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 25% 25%, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(0, 212, 255, 0.7) 30%, 
+                rgba(56, 189, 248, 0.5) 60%, 
+                rgba(14, 165, 233, 0.3) 100%);
+            animation: footerOxygenBubble 12s ease-in-out infinite;
+            opacity: 0.8;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3), 
+                        0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Large Oxygen Bubbles */
+        .footer-oxygen-bubble.large {
+            width: 25px;
+            height: 25px;
+        }
+
+        .footer-oxygen-bubble.large:nth-child(1) { left: 5%; bottom: 20%; animation-delay: 0s; animation-duration: 15s; }
+        .footer-oxygen-bubble.large:nth-child(2) { left: 15%; bottom: 60%; animation-delay: 3s; animation-duration: 18s; }
+        .footer-oxygen-bubble.large:nth-child(3) { left: 35%; bottom: 30%; animation-delay: 6s; animation-duration: 14s; }
+        .footer-oxygen-bubble.large:nth-child(4) { left: 55%; bottom: 70%; animation-delay: 9s; animation-duration: 16s; }
+        .footer-oxygen-bubble.large:nth-child(5) { left: 75%; bottom: 40%; animation-delay: 12s; animation-duration: 17s; }
+        .footer-oxygen-bubble.large:nth-child(6) { left: 85%; bottom: 15%; animation-delay: 2s; animation-duration: 13s; }
+        .footer-oxygen-bubble.large:nth-child(7) { left: 95%; bottom: 55%; animation-delay: 8s; animation-duration: 19s; }
+
+        /* Medium Oxygen Bubbles */
+        .footer-oxygen-bubble.medium {
+            width: 15px;
+            height: 15px;
+        }
+
+        .footer-oxygen-bubble.medium:nth-child(8) { left: 10%; bottom: 45%; animation-delay: 1s; animation-duration: 12s; }
+        .footer-oxygen-bubble.medium:nth-child(9) { left: 25%; bottom: 80%; animation-delay: 4s; animation-duration: 11s; }
+        .footer-oxygen-bubble.medium:nth-child(10) { left: 45%; bottom: 10%; animation-delay: 7s; animation-duration: 13s; }
+        .footer-oxygen-bubble.medium:nth-child(11) { left: 65%; bottom: 50%; animation-delay: 10s; animation-duration: 14s; }
+        .footer-oxygen-bubble.medium:nth-child(12) { left: 80%; bottom: 75%; animation-delay: 5s; animation-duration: 10s; }
+        .footer-oxygen-bubble.medium:nth-child(13) { left: 90%; bottom: 35%; animation-delay: 11s; animation-duration: 15s; }
+
+        /* Small Oxygen Bubbles */
+        .footer-oxygen-bubble.small {
+            width: 8px;
+            height: 8px;
+        }
+
+        .footer-oxygen-bubble.small:nth-child(14) { left: 8%; bottom: 65%; animation-delay: 0.5s; animation-duration: 8s; }
+        .footer-oxygen-bubble.small:nth-child(15) { left: 18%; bottom: 25%; animation-delay: 2.5s; animation-duration: 9s; }
+        .footer-oxygen-bubble.small:nth-child(16) { left: 28%; bottom: 85%; animation-delay: 4.5s; animation-duration: 7s; }
+        .footer-oxygen-bubble.small:nth-child(17) { left: 38%; bottom: 5%; animation-delay: 6.5s; animation-duration: 10s; }
+        .footer-oxygen-bubble.small:nth-child(18) { left: 48%; bottom: 60%; animation-delay: 8.5s; animation-duration: 8.5s; }
+        .footer-oxygen-bubble.small:nth-child(19) { left: 58%; bottom: 90%; animation-delay: 10.5s; animation-duration: 9.5s; }
+        .footer-oxygen-bubble.small:nth-child(20) { left: 68%; bottom: 20%; animation-delay: 1.5s; animation-duration: 7.5s; }
+        .footer-oxygen-bubble.small:nth-child(21) { left: 78%; bottom: 65%; animation-delay: 3.5s; animation-duration: 11s; }
+        .footer-oxygen-bubble.small:nth-child(22) { left: 88%; bottom: 45%; animation-delay: 5.5s; animation-duration: 8s; }
+        .footer-oxygen-bubble.small:nth-child(23) { left: 98%; bottom: 85%; animation-delay: 7.5s; animation-duration: 9s; }
+
+        /* Micro Bubbles for Depth Effect */
+        .footer-oxygen-bubble.micro {
+            width: 4px;
+            height: 4px;
+        }
+
+        .footer-oxygen-bubble.micro:nth-child(24) { left: 12%; bottom: 55%; animation-delay: 0.2s; animation-duration: 6s; }
+        .footer-oxygen-bubble.micro:nth-child(25) { left: 22%; bottom: 15%; animation-delay: 1.2s; animation-duration: 5s; }
+        .footer-oxygen-bubble.micro:nth-child(26) { left: 32%; bottom: 75%; animation-delay: 2.2s; animation-duration: 7s; }
+        .footer-oxygen-bubble.micro:nth-child(27) { left: 42%; bottom: 35%; animation-delay: 3.2s; animation-duration: 6.5s; }
+        .footer-oxygen-bubble.micro:nth-child(28) { left: 52%; bottom: 95%; animation-delay: 4.2s; animation-duration: 5.5s; }
+        .footer-oxygen-bubble.micro:nth-child(29) { left: 62%; bottom: 25%; animation-delay: 5.2s; animation-duration: 8s; }
+        .footer-oxygen-bubble.micro:nth-child(30) { left: 72%; bottom: 85%; animation-delay: 6.2s; animation-duration: 6s; }
+
+        .footer-can-3d {
+            position: absolute;
+            top: 20px;
+            right: 5%;
+            width: 60px;
+            height: 90px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0891b2 50%, #164e63 100%);
+            border-radius: 8px 8px 12px 12px;
+            animation: footerCanRotate 20s infinite linear;
+            opacity: 0.7;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .footer-section-3d {
+            position: relative;
+            z-index: 10;
+            padding: 2rem 0;
+        }
+
+        .footer-title-3d {
+            color: var(--liquid-blue);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .footer-title-3d::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--can-primary);
+            border-radius: 2px;
+        }
+
+        .footer-link-3d {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-link-3d:hover {
+            color: var(--liquid-blue);
+            transform: translateX(10px);
+            text-shadow: 0 0 10px var(--liquid-blue);
+        }
+
+        .footer-link-3d::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--liquid-blue);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link-3d:hover::before {
+            width: 5px;
+        }
+
+        /* Animations */
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-20px) rotateZ(180deg); }
+        }
+
+        @keyframes bubbleFloat {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        @keyframes rotateCan {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        @keyframes pulse3D {
+            0%, 100% { box-shadow: var(--glow-primary); }
+            50% { box-shadow: 0 0 50px rgba(0, 212, 255, 0.8); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        /* Ocean Footer Animations */
+        @keyframes footerOxygenBubble {
+            0% { 
+                transform: translateY(0px) scale(0.8); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 0.8; 
+            }
+            50% { 
+                transform: translateY(-30px) scale(1.2); 
+                opacity: 1; 
+            }
+            90% { 
+                opacity: 0.6; 
+            }
+            100% { 
+                transform: translateY(-60px) scale(0.5); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes footerWaveFloat {
+            0%, 100% { 
+                transform: translateY(0px) scaleX(1); 
+            }
+            50% { 
+                transform: translateY(-8px) scaleX(1.02); 
+            }
+        }
+
+        @keyframes footerCanRotate {
+            0% { 
+                transform: rotateY(0deg) rotateZ(0deg); 
+            }
+            100% { 
+                transform: rotateY(360deg) rotateZ(10deg); 
+            }
+        }
+
+        /* Fresh Body Background Animations */
+        @keyframes bodyBgShift {
+            0%, 100% { 
+                background-position: 0% 0%, 100% 100%, 50% 50%, 25% 75%, 75% 25%; 
+            }
+            25% { 
+                background-position: 25% 25%, 75% 75%, 75% 25%, 50% 50%, 100% 0%; 
+            }
+            50% { 
+                background-position: 50% 50%, 50% 50%, 100% 0%, 75% 25%, 25% 75%; 
+            }
+            75% { 
+                background-position: 75% 75%, 25% 25%, 25% 75%, 100% 0%, 50% 50%; 
+            }
+        }
+
+        @keyframes bodyParticleFloat {
+            0% { 
+                background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px; 
+            }
+            100% { 
+                background-position: 200px 200px, -300px 300px, 250px -250px, -180px 180px, 220px -220px; 
+            }
+        }
+
+        @keyframes freshParticleFloat {
+            0% { 
+                transform: translateY(100vh) translateX(0px) scale(0); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 0.6; 
+                transform: translateY(90vh) translateX(10px) scale(0.5); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: translateY(50vh) translateX(25px) scale(1); 
+            }
+            90% { 
+                opacity: 0.4; 
+                transform: translateY(10vh) translateX(40px) scale(0.8); 
+            }
+            100% { 
+                transform: translateY(-10vh) translateX(50px) scale(0); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes waveFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .customer-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                position: fixed;
+                z-index: 1000;
+                width: 280px;
+            }
+            
+            .customer-sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .content-wrapper-3d {
+                margin-left: 0;
+            }
+        }
+
+        /* =============================================== */
+        /* ULTRA-PROFESSIONAL 3D NAVIGATION CSS STYLES */
+        /* =============================================== */
+
+        /* Navigation Main Container */
+        .navbar-super-premium {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 90px;
+            margin-bottom: 0;
+            overflow: hidden;
+            background: transparent;
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Background Layers */
+        .nav-bg-layers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .nav-glass-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-gradient-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.15) 0%, 
+                rgba(255, 107, 107, 0.1) 25%, 
+                rgba(168, 230, 207, 0.12) 50%, 
+                rgba(69, 183, 209, 0.15) 75%, 
+                rgba(254, 202, 87, 0.1) 100%);
+        }
+
+        .nav-mesh-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(168, 230, 207, 0.08) 0%, transparent 50%);
+        }
+
+        /* Liquid Waves */
+        .nav-liquid-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .liquid-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave-1 {
+            animation: waveMove1 8s ease-in-out infinite;
+        }
+
+        .wave-2 {
+            animation: waveMove2 10s ease-in-out infinite reverse;
+        }
+
+        .wave-path {
+            animation: waveFlow 12s ease-in-out infinite;
+        }
+
+        /* Floating Elements */
+        .nav-floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-sphere {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .sphere-1 {
+            top: 20%;
+            left: 15%;
+            animation: floatSphere1 6s ease-in-out infinite;
+        }
+
+        .sphere-2 {
+            top: 60%;
+            left: 85%;
+            animation: floatSphere2 8s ease-in-out infinite;
+        }
+
+        .sphere-3 {
+            top: 40%;
+            left: 50%;
+            animation: floatSphere3 7s ease-in-out infinite;
+        }
+
+        .sphere-core {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(255, 107, 107, 0.2));
+        }
+
+        .sphere-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .floating-can {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(0, 212, 255, 0.2);
+        }
+
+        .can-1 {
+            top: 15%;
+            left: 25%;
+            animation: floatCan1 9s ease-in-out infinite;
+        }
+
+        .can-2 {
+            top: 70%;
+            left: 75%;
+            animation: floatCan2 11s ease-in-out infinite;
+        }
+
+        .can-sparkle {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        /* Navigation Container */
+        .nav-container {
+            height: 90px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Brand Section */
+        .nav-brand-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-menu-toggle {
+            width: 50px;
+            height: 50px;
+            background: transparent;
+            border: none;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .toggle-bg-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 107, 107, 0.1));
+            border-radius: 15px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover .toggle-bg-effect {
+            opacity: 1;
+        }
+
+        .hamburger-menu {
+            position: relative;
+            z-index: 2;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: linear-gradient(135deg, #00d4ff, #ff6b6b);
+            margin: 5px auto;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-ring-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            opacity: 0;
+            animation: ringPulse 2s ease-in-out infinite;
+        }
+
+        /* Premium Brand Logo */
+        .brand-logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-3d-container {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        .logo-sphere-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-sphere-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.2) 0%, 
+                rgba(255, 107, 107, 0.15) 50%, 
+                rgba(168, 230, 207, 0.2) 100%);
+            border-radius: 50%;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-icon-3d {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            color: #00d4ff;
+            z-index: 3;
+            animation: logoSpin 20s linear infinite;
+        }
+
+        .icon-glow-rings {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .glow-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .ring-1 {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: -35px;
+            animation: ringRotate1 8s linear infinite;
+        }
+
+        .ring-2 {
+            width: 85px;
+            height: 85px;
+            top: -42.5px;
+            left: -42.5px;
+            animation: ringRotate2 12s linear infinite reverse;
+        }
+
+        .ring-3 {
+            width: 100px;
+            height: 100px;
+            top: -50px;
+            left: -50px;
+            animation: ringRotate3 16s linear infinite;
+        }
+
+        .logo-particles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+
+        .p1 { top: 10%; left: 50%; animation: particleOrbit1 4s linear infinite; }
+        .p2 { top: 25%; left: 75%; animation: particleOrbit2 5s linear infinite; }
+        .p3 { top: 50%; left: 90%; animation: particleOrbit3 6s linear infinite; }
+        .p4 { top: 75%; left: 75%; animation: particleOrbit4 4.5s linear infinite; }
+        .p5 { top: 90%; left: 50%; animation: particleOrbit5 5.5s linear infinite; }
+        .p6 { top: 75%; left: 25%; animation: particleOrbit6 6.5s linear infinite; }
+
+        /* Brand Text */
+        .brand-text-premium {
+            flex: 1;
+        }
+
+        .brand-title-3d {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .word {
+            display: inline-flex;
+        }
+
+        .letter {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .word-beverage .letter {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .word-store .letter {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .brand-title-3d:hover .letter {
+            transform: translateY(-2px) scale(1.05);
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand-subtitle-3d {
+            position: relative;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle-text {
+            background: linear-gradient(135deg, #a8e6cf, #88d8c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .subtitle-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmerMove 3s ease-in-out infinite;
+        }
+
+        .brand-features {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            color: #00d4ff;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Action Menu Center */
+        .nav-actions-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .action-menu-3d {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .action-sphere {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sphere-btn {
+            width: 55px;
+            height: 55px;
+            border: none;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .sphere-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-bg {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 153, 204, 0.15));
+        }
+
+        .cart-bg {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(238, 90, 36, 0.15));
+        }
+
+        .notification-bg {
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.2), rgba(255, 159, 243, 0.15));
+        }
+
+        .favorites-bg {
+            background: linear-gradient(135deg, rgba(168, 230, 207, 0.2), rgba(136, 216, 192, 0.15));
+        }
+
+        .sphere-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            color: #00d4ff;
+            font-size: 1.2rem;
+        }
+
+        .content-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.2);
+            animation: contentPulse 2s ease-in-out infinite;
+        }
+
+        .cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            border-radius: 50%;
+            animation: notificationPulse 1.5s ease-in-out infinite;
+        }
+
+        .sphere-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 50%;
+            animation: orbitRotate 10s linear infinite;
+        }
+
+        .orbit-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+
+        .op1 {
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .op2 {
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .action-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .sphere-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .sphere-btn:hover .sphere-bg {
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* User Profile Section */
+        .nav-user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-profile-3d {
+            position: relative;
+        }
+
+        .user-btn-3d {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.25rem;
+            background: transparent;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .user-btn-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.15) 0%, 
+                rgba(255, 107, 107, 0.1) 50%, 
+                rgba(168, 230, 207, 0.15) 100%);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar-3d {
+            position: relative;
+            width: 45px;
+            height: 45px;
+        }
+
+        .avatar-ring-system {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .avatar-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .ring-outer {
+            width: 55px;
+            height: 55px;
+            top: -27.5px;
+            left: -27.5px;
+            animation: avatarRing1 8s linear infinite;
+        }
+
+        .ring-middle {
+            width: 65px;
+            height: 65px;
+            top: -32.5px;
+            left: -32.5px;
+            animation: avatarRing2 12s linear infinite reverse;
+        }
+
+        .ring-inner {
+            width: 75px;
+            height: 75px;
+            top: -37.5px;
+            left: -37.5px;
+            animation: avatarRing3 16s linear infinite;
+        }
+
+        .avatar-core {
+            position: relative;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 107, 107, 0.15));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar-core i {
+            font-size: 1.5rem;
+            color: #00d4ff;
+        }
+
+        .avatar-status {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .online {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        .avatar-glow-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, transparent 70%);
+            animation: avatarGlow 3s ease-in-out infinite;
+        }
+
+        .user-info-3d {
+            flex: 1;
+            text-align: left;
+        }
+
+        .user-name-3d {
+            position: relative;
+            margin-bottom: 0.25rem;
+        }
+
+        .name-text {
+            font-weight: 600;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .name-highlight {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #00d4ff, #ff6b6b);
+            transition: width 0.3s ease;
+        }
+
+        .user-btn-3d:hover .name-highlight {
+            width: 100%;
+        }
+
+        .user-badges {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .user-badge {
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .vip-badge {
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.2), rgba(255, 159, 243, 0.15));
+            color: #feca57;
+            border: 1px solid rgba(254, 202, 87, 0.3);
+        }
+
+        .status-badge {
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.2), rgba(0, 160, 133, 0.15));
+            color: #00b894;
+            border: 1px solid rgba(0, 184, 148, 0.3);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00b894;
+            animation: statusDotPulse 1.5s ease-in-out infinite;
+        }
+        .container-fluid{
+            padding-left: 0px !important;
+        }
+.content-wrapper-3d{
+    padding: 0 !important;
+}
+        .dropdown-arrow-3d {
+            position: relative;
+            margin-left: 0.5rem;
+        }
+
+        .dropdown-arrow-3d i {
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .arrow-highlight {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .user-btn-3d:hover .arrow-highlight {
+            opacity: 1;
+        }
+
+        .user-btn-ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .user-btn-3d:active .user-btn-ripple {
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu-3d {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 20px !important;
+            padding: 0 !important;
+            margin-top: 1rem !important;
+            min-width: 320px !important;
+            backdrop-filter: blur(30px) !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+            overflow: hidden !important;
+        }
+
+        .menu-bg-effects {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .menu-glass-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-gradient-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 25%, 
+                rgba(168, 230, 207, 0.08) 50%, 
+                rgba(254, 202, 87, 0.06) 75%, 
+                rgba(0, 212, 255, 0.1) 100%);
+            border-radius: 20px;
+        }
+
+        .menu-particle-system {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .menu-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+
+        .mp1 {
+            top: 20%;
+            left: 80%;
+            animation: menuParticle1 8s ease-in-out infinite;
+        }
+
+        .mp2 {
+            top: 60%;
+            left: 20%;
+            animation: menuParticle2 10s ease-in-out infinite;
+        }
+
+        .mp3 {
+            top: 80%;
+            left: 70%;
+            animation: menuParticle3 6s ease-in-out infinite;
+        }
+
+        /* Menu Header */
+        .menu-header-3d {
+            position: relative;
+            padding: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.15) 0%, 
+                rgba(255, 107, 107, 0.1) 50%, 
+                rgba(168, 230, 207, 0.15) 100%);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-avatar {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(255, 107, 107, 0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header-avatar i {
+            font-size: 1.5rem;
+            color: #00d4ff;
+        }
+
+        .header-avatar-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, transparent 70%);
+            animation: headerAvatarGlow 3s ease-in-out infinite;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-name span {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .header-level {
+            margin-bottom: 0.75rem;
+        }
+
+        .level-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.25rem;
+        }
+
+        .level-progress {
+            height: 100%;
+            background: linear-gradient(135deg, #00d4ff, #feca57);
+            border-radius: 3px;
+            animation: progressShine 3s ease-in-out infinite;
+        }
+
+        .level-text {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #00d4ff;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Menu Items */
+        .menu-item-3d {
+            position: relative;
+            display: flex !important;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem !important;
+            text-decoration: none !important;
+            border-radius: 0 !important;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .item-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-icon {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 153, 204, 0.15));
+        }
+
+        .orders-icon {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(238, 90, 36, 0.15));
+        }
+
+        .favorites-icon {
+            background: linear-gradient(135deg, rgba(168, 230, 207, 0.2), rgba(136, 216, 192, 0.15));
+        }
+
+        .points-icon {
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.2), rgba(255, 159, 243, 0.15));
+        }
+
+        .settings-icon {
+            background: linear-gradient(135deg, rgba(116, 185, 255, 0.2), rgba(98, 163, 234, 0.15));
+        }
+
+        .logout-icon {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(238, 90, 36, 0.15));
+        }
+
+        .icon-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            color: #ffffff !important;
+        }
+
+        .item-desc {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        .item-badge {
+            padding: 2px 8px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            margin-right: 0.5rem;
+        }
+
+        .points {
+            background: linear-gradient(135deg, #feca57, #ff9ff3) !important;
+        }
+
+        .item-arrow {
+            color: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .item-hover-bg {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 50%, 
+                rgba(168, 230, 207, 0.1) 100%);
+            transition: all 0.4s ease;
+        }
+
+        .menu-item-3d:hover .item-hover-bg {
+            left: 0;
+        }
+
+        .menu-item-3d:hover .icon-glow {
+            opacity: 1;
+        }
+
+        .menu-item-3d:hover .item-arrow {
+            color: #00d4ff;
+            transform: translateX(5px);
+        }
+
+        .menu-item-3d:hover {
+            transform: translateX(5px);
+        }
+
+        .logout-item:hover {
+            color: #ff6b6b !important;
+        }
+
+        .logout-item:hover .item-title {
+            color: #ff6b6b !important;
+        }
+
+        .menu-divider-3d {
+            margin: 0.5rem 1.5rem !important;
+            border: none !important;
+            height: 1px !important;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+        }
+
+        /* Enhancement Effects */
+        .nav-enhancement-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .enhancement-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: enhancementShimmer 8s ease-in-out infinite;
+        }
+
+        .enhancement-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .enh-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+
+        .ep1 { top: 20%; left: 10%; animation: enhParticle1 12s ease-in-out infinite; }
+        .ep2 { top: 40%; left: 30%; animation: enhParticle2 15s ease-in-out infinite; }
+        .ep3 { top: 60%; left: 70%; animation: enhParticle3 10s ease-in-out infinite; }
+        .ep4 { top: 80%; left: 50%; animation: enhParticle4 18s ease-in-out infinite; }
+        .ep5 { top: 30%; left: 90%; animation: enhParticle5 14s ease-in-out infinite; }
+
+        /* ==================== */
+        /* ANIMATION KEYFRAMES */
+        /* ==================== */
+
+        @keyframes waveMove1 {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(-20px) translateY(-5px); }
+        }
+
+        @keyframes waveMove2 {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(15px) translateY(3px); }
+        }
+
+        @keyframes waveFlow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.9; }
+        }
+
+        @keyframes floatSphere1 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            33% { transform: translateY(-10px) translateX(5px); }
+            66% { transform: translateY(5px) translateX(-3px); }
+        }
+
+        @keyframes floatSphere2 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-8px) translateX(-7px); }
+        }
+
+        @keyframes floatSphere3 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-6px) translateX(4px); }
+            75% { transform: translateY(4px) translateX(-2px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        @keyframes floatCan1 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        @keyframes floatCan2 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(-8deg); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes ringPulse {
+            0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        @keyframes logoSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes ringRotate1 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes ringRotate2 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+
+        @keyframes ringRotate3 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes particleOrbit1 {
+            0% { transform: rotate(0deg) translateX(25px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(25px) rotate(-360deg); }
+        }
+
+        @keyframes particleOrbit2 {
+            0% { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+            100% { transform: rotate(-360deg) translateX(30px) rotate(360deg); }
+        }
+
+        @keyframes particleOrbit3 {
+            0% { transform: rotate(0deg) translateX(35px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(35px) rotate(-360deg); }
+        }
+
+        @keyframes particleOrbit4 {
+            0% { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+            100% { transform: rotate(-360deg) translateX(30px) rotate(360deg); }
+        }
+
+        @keyframes particleOrbit5 {
+            0% { transform: rotate(0deg) translateX(28px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(28px) rotate(-360deg); }
+        }
+
+        @keyframes particleOrbit6 {
+            0% { transform: rotate(0deg) translateX(32px) rotate(0deg); }
+            100% { transform: rotate(-360deg) translateX(32px) rotate(360deg); }
+        }
+
+        @keyframes shimmerMove {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes contentPulse {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.8); }
+            50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        @keyframes notificationPulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes orbitRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes avatarRing1 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes avatarRing2 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+
+        @keyframes avatarRing3 {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes avatarGlow {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes statusDotPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes menuParticle1 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-20px) translateX(10px); opacity: 0.8; }
+        }
+
+        @keyframes menuParticle2 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.4; }
+            50% { transform: translateY(15px) translateX(-8px); opacity: 0.7; }
+        }
+
+        @keyframes menuParticle3 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+            50% { transform: translateY(-10px) translateX(5px); opacity: 0.9; }
+        }
+
+        @keyframes headerAvatarGlow {
+            0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        @keyframes progressShine {
+            0%, 100% { box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1); }
+            50% { box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3); }
+        }
+
+        @keyframes enhancementShimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes enhParticle1 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+            50% { transform: translateY(-25px) translateX(15px); opacity: 0.8; }
+        }
+
+        @keyframes enhParticle2 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(20px) translateX(-10px); opacity: 0.7; }
+        }
+
+        @keyframes enhParticle3 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.25; }
+            50% { transform: translateY(-15px) translateX(8px); opacity: 0.9; }
+        }
+
+        @keyframes enhParticle4 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.4; }
+            50% { transform: translateY(30px) translateX(-20px); opacity: 0.6; }
+        }
+
+        @keyframes enhParticle5 {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.35; }
+            50% { transform: translateY(-18px) translateX(12px); opacity: 0.8; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-actions-center {
+                display: none !important;
+            }
+            
+            .brand-features {
+                display: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .user-info-3d {
+                display: none !important;
+            }
+            
+            .brand-subtitle-3d {
+                display: none;
+            }
+            
+            .navbar-super-premium {
+                height: 70px;
+            }
+            
+            .nav-container {
+                height: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .brand-title-3d .word {
+                font-size: 1.2rem;
+            }
+            
+            .dropdown-menu-3d {
+                min-width: 280px !important;
+            }
+            
+            /* Hide ocean stats on mobile */
+            .ocean-stats-hidden-container {
+                display: none;
+            }
+        }
+
+        /* Disable Modal Backdrop Completely */
+        .modal-backdrop {
+            display: none !important;
+        }
+        
+        .modal.show {
+            background: none !important;
+        }
+        
+        /* Hide any potential backdrop elements */
+        .modal-backdrop.fade,
+        .modal-backdrop.show {
+            display: none !important;
+        }
+    </style>
+   
+</head>
+  
+<body>
+
+    <div class="container-fluid" id="customer-wrapper">
+       <div class="row">
+         <!-- Customer Sidebar -->
+        <div class="customer-sidebar col-md-3 col-lg-2" id="customer-sidebar" data-aos="fade-right" data-aos-duration="1000">
+            <!-- 3D Background Effects -->
+            <div class="sidebar-bg-effects">
+                <div class="floating-can">
+                    <i class="fas fa-wine-bottle"></i>
+                </div>
+                <div class="floating-can">
+                    <i class="fas fa-glass-whiskey"></i>
+                </div>
+                <div class="floating-can">
+                    <i class="fas fa-cocktail"></i>
+                </div>
+                <div class="liquid-bubbles">
+                    <div class="bubble"></div>
+                    <div class="bubble"></div>
+                    <div class="bubble"></div>
+                    <div class="bubble"></div>
+                </div>
+            </div>
+
+            <!-- 3D Sidebar Header -->
+            <div class="sidebar-header-3d" data-aos="zoom-in" data-aos-delay="300">
+                <div class="brand-can-3d">
+                    <div class="can-body-3d">
+                        <div class="can-top-3d"></div>
+                        <div class="can-label-3d">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="can-bottom-3d"></div>
+                    </div>
+                </div>
+                <h4 class="brand-text-3d">Beverage Store</h4>
+                <div class="brand-subtitle-3d">
+                    <i class="fas fa-star me-1"></i>
+                    Nước uống cao cấp #1 Việt Nam
+                </div>
+            </div>
+
+            <!-- 3D User Profile -->
+            <div class="user-profile-3d" data-aos="fade-up" data-aos-delay="500">
+                <div class="user-avatar-3d">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h6 class="user-name-3d"><%= locals.user ? user.ho_ten : 'Khách hàng VIP' %></h6>
+            </div>
+            
+            <!-- 3D Sidebar Menu -->
+            <div class="sidebar-menu-3d">
+                <a href="/" class="menu-item-3d" data-aos="fade-right" data-aos-delay="500">
+                    <div class="icon-3d">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <span class="menu-text-3d">Trang chủ</span>
+                </a>
+                
+                <a href="/khach_hang/dashboard" class="menu-item-3d" data-aos="fade-right" data-aos-delay="600">
+                    <div class="icon-3d">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="menu-text-3d">Tổng quan</div>
+                </a>
+                
+                <a href="/khach_hang/san_pham/danh_sach" class="menu-item-3d" data-aos="fade-right" data-aos-delay="700">
+                    <div class="icon-3d">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="menu-text-3d">Cửa hàng nước uống</div>
+                </a>
+                
+                <a href="/khach_hang/ho_so" class="menu-item-3d" data-aos="fade-right" data-aos-delay="800">
+                    <div class="icon-3d">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <div class="menu-text-3d">Hồ sơ cá nhân</div>
+                </a>
+                
+                <a href="/khach_hang/don_hang" class="menu-item-3d" data-aos="fade-right" data-aos-delay="900">
+                    <div class="icon-3d">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="menu-text-3d">Lịch sử đơn hàng</div>
+                </a>
+                
+                <a href="/khach_hang/dia_chi" class="menu-item-3d" data-aos="fade-right" data-aos-delay="1000">
+                    <div class="icon-3d">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="menu-text-3d">Địa chỉ giao hàng</div>
+                </a>
+                
+                <a href="/khach_hang/yeu_thich" class="menu-item-3d" data-aos="fade-right" data-aos-delay="1100">
+                    <div class="icon-3d">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="menu-text-3d">Sản phẩm yêu thích</div>
+                </a>
+                
+                <a href="/khach_hang/ho_tro/danh_sach" class="menu-item-3d" data-aos="fade-right" data-aos-delay="1200">
+                    <div class="icon-3d">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="menu-text-3d">Hỗ trợ khách hàng</div>
+                </a>
+                
+                <div style="margin: 2rem 1rem;"></div>
+                
+                <a href="/dang_xuat" class="menu-item-3d logout-link" data-aos="fade-right" data-aos-delay="1300">
+                    <div class="icon-3d" style="background: var(--can-secondary);">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="menu-text-3d">Đăng xuất</div>
+                </a>
+            </div>
+        </div>
+        <!-- Main Content Wrapper -->
+        <div class="flex-fill col-md-9 ms-sm-auto col-lg-10 content-wrapper-3d" data-aos="fade-left" data-aos-duration="1000">
+            <!-- 3D Background Particles -->
+            <div class="content-bg-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+
+            <!-- Ultra-Professional Ocean-Themed 3D Navigation -->
+            <nav class="navbar-ocean-premium" data-aos="fade-down" data-aos-delay="200">
+                <!-- Ocean Wave Background Layers -->
+                <div class="nav-ocean-background">
+                    <div class="ocean-base-layer"></div>
+                    <div class="ocean-gradient-layer"></div>
+                    <div class="ocean-glass-layer"></div>
+                </div>
+                
+                <!-- Animated Ocean Waves -->
+                <div class="ocean-waves-container">
+                    <svg class="ocean-wave wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="oceanWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:0.8" />
+                                <stop offset="25%" style="stop-color:#3b82f6;stop-opacity:0.6" />
+                                <stop offset="50%" style="stop-color:#00d4ff;stop-opacity:0.7" />
+                                <stop offset="75%" style="stop-color:#0891b2;stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#164e63;stop-opacity:0.8" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,60 C300,100 600,20 900,65 C1050,80 1150,40 1200,60 L1200,0 L0,0 Z" fill="url(#oceanWave1)" class="wave-flow-1"></path>
+                    </svg>
+                    
+                    <svg class="ocean-wave wave-2" viewBox="0 0 1200 80" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="oceanWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#0c4a6e;stop-opacity:0.5" />
+                                <stop offset="50%" style="stop-color:#0284c7;stop-opacity:0.4" />
+                                <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:0.5" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,35 C250,70 750,10 1200,45 L1200,0 L0,0 Z" fill="url(#oceanWave2)" class="wave-flow-2"></path>
+                    </svg>
+                    
+                    <svg class="ocean-wave wave-3" viewBox="0 0 1200 60" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="oceanWave3" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:0.4" />
+                                <stop offset="50%" style="stop-color:#00d4ff;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#7dd3fc;stop-opacity:0.4" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,25 C200,50 800,5 1200,30 L1200,0 L0,0 Z" fill="url(#oceanWave3)" class="wave-flow-3"></path>
+                    </svg>
+                </div>
+
+                <!-- Floating Ocean Bubbles -->
+                <div class="ocean-bubbles-system">
+                    <div class="ocean-bubble bubble-1"></div>
+                    <div class="ocean-bubble bubble-2"></div>
+                    <div class="ocean-bubble bubble-3"></div>
+                    <div class="ocean-bubble bubble-4"></div>
+                    <div class="ocean-bubble bubble-5"></div>
+                    <div class="ocean-bubble bubble-6"></div>
+                    <div class="ocean-bubble bubble-7"></div>
+                    <div class="ocean-bubble bubble-8"></div>
+                </div>
+
+                <!-- Navigation Content -->
+                <div class="container-fluid nav-ocean-container">
+                    <div class="d-flex align-items-center justify-content-between h-100">
+                        
+                        <!-- Enhanced Ocean Brand Section -->
+                        <div class="nav-ocean-brand">
+                            <!-- Mobile Toggle -->
+                            <button class="ocean-mobile-toggle d-lg-none" id="sidebarToggle">
+                                <div class="toggle-ocean-bg"></div>
+                                <div class="toggle-waves">
+                                    <span class="toggle-wave wave-top"></span>
+                                    <span class="toggle-wave wave-middle"></span>
+                                    <span class="toggle-wave wave-bottom"></span>
+                                </div>
+                                <div class="toggle-bubbles">
+                                    <div class="toggle-bubble tb1"></div>
+                                    <div class="toggle-bubble tb2"></div>
+                                </div>
+                            </button>
+                            
+                            <!-- Premium Ocean Brand Logo -->
+                            <div class="ocean-brand-container">
+                                <div class="ocean-logo-sphere">
+                                    <div class="logo-ocean-rings">
+                                        <div class="ocean-ring ring-outer"></div>
+                                        <div class="ocean-ring ring-middle"></div>
+                                        <div class="ocean-ring ring-inner"></div>
+                                    </div>
+                                    <div class="logo-ocean-core">
+                                        <i class="fas fa-glass-cheers"></i>
+                                        <div class="core-ocean-sparkles">
+                                            <div class="ocean-sparkle sp1"></div>
+                                            <div class="ocean-sparkle sp2"></div>
+                                            <div class="ocean-sparkle sp3"></div>
+                                        </div>
+                                    </div>
+                                    <div class="logo-ocean-glow"></div>
+                                </div>
+                                
+                                <div class="ocean-brand-text">
+                                    <div class="brand-ocean-title">
+                                        <span class="title-ocean-beverage">Beverage</span>
+                                        <span class="title-ocean-store">Store</span>
+                                    </div>
+                                    <div class="brand-ocean-subtitle">
+                                        <span class="subtitle-ocean-text">🌊 Premium Ocean Experience</span>
+                                        <div class="subtitle-ocean-flow"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                      
+  <!-- Ocean Cart Icon -->
+                        <div class="nav-ocean-cart">
+                            <a href="/khach_hang/gio_hang/danh_sach" class="ocean-cart-btn" id="oceanCartBtn">
+                                <div class="cart-ocean-background"></div>
+                                
+                                <!-- Ocean Cart Icon System -->
+                                <div class="ocean-cart-icon-system">
+                                    <div class="ocean-cart-rings">
+                                        <div class="ocean-cart-ring ring-1"></div>
+                                        <div class="ocean-cart-ring ring-2"></div>
+                                    </div>
+                                    <div class="ocean-cart-core">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <div class="ocean-cart-bubbles">
+                                            <div class="cart-bubble cb1"></div>
+                                            <div class="cart-bubble cb2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="ocean-cart-glow"></div>
+                                </div>
+
+                             
+
+                                <!-- Ocean Cart Wave Effect -->
+                                <div class="ocean-cart-wave-effect"></div>
+                            </a>
+                        </div>
+                        <!-- Simplified Ocean User Profile -->
+                        <div class="nav-ocean-user">
+                            
+                            <div class="ocean-user-container dropdown">
+                                <!-- Ocean User Button -->
+                                <button class="ocean-user-btn dropdown-toggle" id="oceanUserDropdown" data-bs-toggle="dropdown">
+                                    <div class="user-ocean-background"></div>
+                                    
+                                    <!-- Ocean Avatar System -->
+                                    <div class="ocean-avatar-system">
+                                        <div class="ocean-avatar-rings">
+                                            <div class="ocean-avatar-ring ring-1"></div>
+                                            <div class="ocean-avatar-ring ring-2"></div>
+                                        </div>
+                                        <div class="ocean-avatar-core">
+                                            <i class="fas fa-user-circle"></i>
+                                            <div class="ocean-avatar-bubbles">
+                                                <div class="avatar-bubble ab1"></div>
+                                                <div class="avatar-bubble ab2"></div>
+                                            </div>
+                                        </div>
+                                        <div class="ocean-avatar-glow"></div>
+                                    </div>
+
+                                    <!-- Ocean User Info -->
+                                    <div class="ocean-user-info d-none d-md-flex">
+                                        <div class="ocean-user-details">
+                                            <div class="ocean-user-name">
+                                                <span class="name-ocean-gradient"><%= locals.user ? user.ho_ten : 'Khách hàng VIP' %></span>
+                                                <div class="name-ocean-wave"></div>
+                                            </div>
+                                            <div class="ocean-user-status">
+                                                <span class="status-ocean-premium">
+                                                    <i class="fas fa-crown"></i>
+                                                    Ocean Premium
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Ocean Dropdown Arrow -->
+                                    <div class="ocean-dropdown-arrow">
+                                        <i class="fas fa-chevron-down"></i>
+                                        <div class="arrow-ocean-glow"></div>
+                                    </div>
+
+                                    <!-- Ocean Button Wave Effect -->
+                                    <div class="ocean-btn-wave-effect"></div>
+                                </button>
+
+                                <!-- Ocean Dropdown Menu -->
+                                <ul class="ocean-dropdown-menu dropdown-menu dropdown-menu-end">
+                                    <div class="ocean-dropdown-bg">
+                                        <div class="dropdown-ocean-glass"></div>
+                                        <div class="dropdown-ocean-waves"></div>
+                                        <div class="dropdown-ocean-bubbles">
+                                            <div class="dd-bubble db1"></div>
+                                            <div class="dd-bubble db2"></div>
+                                            <div class="dd-bubble db3"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Profile Menu Item -->
+                                    <li>
+                                        <a class="ocean-dropdown-item profile-ocean-item" href="/khach_hang/ho_so">
+                                            <div class="ocean-item-icon profile-ocean-icon">
+                                                <i class="fas fa-user"></i>
+                                                <div class="icon-ocean-ripple"></div>
+                                            </div>
+                                            <div class="ocean-item-content">
+                                                <div class="ocean-item-title">🎭 Hồ sơ cá nhân</div>
+                                                <div class="ocean-item-desc">Quản lý thông tin tài khoản</div>
+                                            </div>
+                                            <div class="ocean-item-wave"></div>
+                                        </a>
+                                    </li>
+
+                                    <li><hr class="ocean-dropdown-divider"></li>
+
+                                    <!-- Logout Menu Item -->
+                                    <li>
+                                        <a class="ocean-dropdown-item logout-ocean-item" href="/dang_xuat">
+                                            <div class="ocean-item-icon logout-ocean-icon">
+                                                <i class="fas fa-sign-out-alt"></i>
+                                                <div class="icon-ocean-ripple"></div>
+                                            </div>
+                                            <div class="ocean-item-content">
+                                                <div class="ocean-item-title">🌊 Đăng xuất an toàn</div>
+                                                <div class="ocean-item-desc">Thoát khỏi tài khoản</div>
+                                            </div>
+                                            <div class="ocean-item-wave"></div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ocean Enhancement Effects -->
+                <div class="ocean-enhancement-system">
+                    <div class="ocean-shimmer"></div>
+                    <div class="ocean-particles">
+                        <div class="ocean-particle op1"></div>
+                        <div class="ocean-particle op2"></div>
+                        <div class="ocean-particle op3"></div>
+                        <div class="ocean-particle op4"></div>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- 3D Main Content -->
+            <div class="main-content" style="position: relative; z-index: 10;">
+                <div class="container-fluid p-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <!-- Enhanced 3D Alert Messages -->
+                            <% if (locals.error) { %>
+                                <div class="alert alert-danger alert-dismissible fade show position-relative overflow-hidden" role="alert" 
+                                     style="border: none; border-radius: 20px; background: var(--can-secondary); color: white; box-shadow: var(--shadow-3d);" 
+                                     data-aos="slide-down" data-aos-duration="600">
+                                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); animation: shimmer 2s infinite;"></div>
+                                    <div class="d-flex align-items-center position-relative">
+                                        <div class="me-3" style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <strong>Có lỗi xảy ra!</strong>
+                                            <div><%= error %></div>
+                                        </div>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                                    </div>
+                                </div>
+                            <% } %>
+                            
+                            <% if (locals.success) { %>
+                                <div class="alert alert-success alert-dismissible fade show position-relative overflow-hidden" role="alert" 
+                                     style="border: none; border-radius: 20px; background: linear-gradient(135deg, #00b894, #00a085); color: white; box-shadow: var(--shadow-3d);" 
+                                     data-aos="slide-down" data-aos-duration="600">
+                                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); animation: shimmer 2s infinite;"></div>
+                                    <div class="d-flex align-items-center position-relative">
+                                        <div class="me-3" style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <strong>Thành công!</strong>
+                                            <div><%= success %></div>
+                                        </div>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                                    </div>
+                                </div>
+                            <% } %>
+                            
+                            <!-- Enhanced Page Content Container -->
+                            <div class="page-content-container" style="position: relative; z-index: 10;" data-aos="fade-up" data-aos-delay="400">
+                                <%- body %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       </div>
+    </div>
+
+    <!-- Enhanced Ocean Footer -->
+    <footer class="footer-3d" data-aos="fade-up" data-aos-duration="1000">
+        <!-- Ocean Footer Background Effects -->
+        <div class="footer-ocean-background">
+            <!-- Ocean Wave Layers -->
+            <div class="footer-ocean-waves">
+                <div class="footer-wave-top"></div>
+                <div class="footer-wave-secondary"></div>
+            </div>
+            
+            <!-- Ocean Oxygen Bubbles System -->
+            <div class="footer-ocean-bubbles">
+                <!-- Large Oxygen Bubbles -->
+                <div class="footer-oxygen-bubble large"></div>
+                <div class="footer-oxygen-bubble large"></div>
+                <div class="footer-oxygen-bubble large"></div>
+                <div class="footer-oxygen-bubble large"></div>
+                <div class="footer-oxygen-bubble large"></div>
+                <div class="footer-oxygen-bubble large"></div>
+                <div class="footer-oxygen-bubble large"></div>
+                
+                <!-- Medium Oxygen Bubbles -->
+                <div class="footer-oxygen-bubble medium"></div>
+                <div class="footer-oxygen-bubble medium"></div>
+                <div class="footer-oxygen-bubble medium"></div>
+                <div class="footer-oxygen-bubble medium"></div>
+                <div class="footer-oxygen-bubble medium"></div>
+                <div class="footer-oxygen-bubble medium"></div>
+                
+                <!-- Small Oxygen Bubbles -->
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                <div class="footer-oxygen-bubble small"></div>
+                
+                <!-- Micro Bubbles for Depth -->
+                <div class="footer-oxygen-bubble micro"></div>
+                <div class="footer-oxygen-bubble micro"></div>
+                <div class="footer-oxygen-bubble micro"></div>
+                <div class="footer-oxygen-bubble micro"></div>
+                <div class="footer-oxygen-bubble micro"></div>
+                <div class="footer-oxygen-bubble micro"></div>
+                <div class="footer-oxygen-bubble micro"></div>
+            </div>
+        </div>
+        
+        <!-- Enhanced 3D Floating Can -->
+        <div class="footer-can-3d"></div>
+        
+        <div class="footer-section-3d">
+            <div class="container">
+                <div class="row">
+                    <!-- Enhanced Brand Section with 3D Effects -->
+                    <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="footer-brand-section">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="brand-icon-3d me-3" style="width: 50px; height: 50px; background: var(--can-primary); border-radius: 15px; display: flex; align-items: center; justify-content: center; animation: pulse3D 3s infinite;">
+                                    <i class="fas fa-glass-cheers text-white fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-white fw-bold mb-0">Beverage Store</h5>
+                                    <small style="color: var(--liquid-blue);">Premium Quality Drinks</small>
+                                </div>
+                            </div>
+                            <p class="text-light mb-4" style="line-height: 1.6;">
+                                Cửa hàng nước uống cao cấp hàng đầu Việt Nam. Chúng tôi mang đến 
+                                những thức uống tươi ngon với công nghệ 3D hiện đại và chất lượng 
+                                đảm bảo 100%.
+                            </p>
+                            <div class="brand-stats">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="stat-item text-center p-2" style="background: rgba(0, 212, 255, 0.1); border-radius: 10px; border: 1px solid rgba(0, 212, 255, 0.3);">
+                                            <div style="color: var(--liquid-blue); font-weight: bold;">50K+</div>
+                                            <small class="text-light">Khách hàng</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item text-center p-2" style="background: rgba(255, 107, 107, 0.1); border-radius: 10px; border: 1px solid rgba(255, 107, 107, 0.3);">
+                                            <div style="color: #ff6b6b; font-weight: bold;">4.8★</div>
+                                            <small class="text-light">Đánh giá</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Quick Links -->
+                    <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                        <h6 class="footer-title-3d">
+                            <i class="fas fa-link me-2"></i>
+                            Liên kết nhanh
+                        </h6>
+                        <ul class="list-unstyled">
+                            <li><a href="/khach_hang/san_pham/danh_sach" class="footer-link-3d">
+                                <i class="fas fa-wine-bottle me-2" style="color: var(--liquid-blue);"></i>
+                                Sản phẩm nước uống
+                            </a></li>
+                            <li><a href="/khach_hang/khuyen_mai" class="footer-link-3d">
+                                <i class="fas fa-tags me-2" style="color: #feca57;"></i>
+                                Khuyến mãi hấp dẫn
+                                <span class="badge ms-2" style="background: var(--can-accent); font-size: 0.7rem;">HOT</span>
+                            </a></li>
+                            <li><a href="/khach_hang/tin_tuc" class="footer-link-3d">
+                                <i class="fas fa-newspaper me-2" style="color: #ff6b6b;"></i>
+                                Tin tức & Xu hướng
+                            </a></li>
+                            <li><a href="/khach_hang/ho_tro" class="footer-link-3d">
+                                <i class="fas fa-headset me-2" style="color: #00b894;"></i>
+                                Hỗ trợ 24/7
+                            </a></li>
+                            <li><a href="/khach_hang/lien_he" class="footer-link-3d">
+                                <i class="fas fa-envelope me-2" style="color: var(--liquid-blue);"></i>
+                                Liên hệ chúng tôi
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enhanced Customer Services -->
+                    <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="600">
+                        <h6 class="footer-title-3d">
+                            <i class="fas fa-concierge-bell me-2"></i>
+                            Dịch vụ khách hàng
+                        </h6>
+                        <ul class="list-unstyled">
+                            <li><a href="/khach_hang/huong_dan_dat_hang" class="footer-link-3d">
+                                <i class="fas fa-shopping-cart me-2" style="color: var(--liquid-blue);"></i>
+                                Hướng dẫn đặt hàng
+                            </a></li>
+                            <li><a href="/khach_hang/chinh_sach_giao_hang" class="footer-link-3d">
+                                <i class="fas fa-shipping-fast me-2" style="color: #00b894;"></i>
+                                Giao hàng siêu tốc
+                            </a></li>
+                            <li><a href="/khach_hang/chinh_sach_doi_tra" class="footer-link-3d">
+                                <i class="fas fa-sync-alt me-2" style="color: #feca57;"></i>
+                                Đổi trả dễ dàng
+                            </a></li>
+                            <li><a href="/khach_hang/bao_mat" class="footer-link-3d">
+                                <i class="fas fa-shield-alt me-2" style="color: #ff6b6b;"></i>
+                                Bảo mật thông tin
+                            </a></li>
+                            <li><a href="/khach_hang/dieu_khoan" class="footer-link-3d">
+                                <i class="fas fa-file-contract me-2" style="color: var(--liquid-blue);"></i>
+                                Điều khoản sử dụng
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enhanced Contact & Social -->
+                    <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="800">
+                        <h6 class="footer-title-3d">
+                            <i class="fas fa-address-book me-2"></i>
+                            Liên hệ & Kết nối
+                        </h6>
+                        <div class="contact-info-3d mb-4">
+                            <div class="contact-item-3d d-flex align-items-center mb-3">
+                                <div class="contact-icon-wrapper me-3" style="width: 40px; height: 40px; background: var(--can-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="text-light">Địa chỉ</small>
+                                    <div class="text-white">123 Đường ABC, Quận XYZ, TP.HCM</div>
+                                </div>
+                            </div>
+                            <div class="contact-item-3d d-flex align-items-center mb-3">
+                                <div class="contact-icon-wrapper me-3" style="width: 40px; height: 40px; background: var(--can-accent); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="text-light">Hotline</small>
+                                    <div class="text-white">0123 456 789</div>
+                                </div>
+                            </div>
+                            <div class="contact-item-3d d-flex align-items-center mb-3">
+                                <div class="contact-icon-wrapper me-3" style="width: 40px; height: 40px; background: var(--can-secondary); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="text-light">Email</small>
+                                    <div class="text-white">support@beveragestore.com</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Social Links -->
+                        <div class="social-section">
+                            <h6 class="text-white mb-3">
+                                <i class="fas fa-share-alt me-2" style="color: var(--liquid-blue);"></i>
+                                Theo dõi chúng tôi
+                            </h6>
+                            <div class="social-links-3d d-flex gap-3">
+                                <a href="#" class="social-btn-3d facebook" style="width: 45px; height: 45px; background: #3b5998; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" data-bs-toggle="tooltip" title="Facebook">
+                                    <i class="fab fa-facebook-f text-white"></i>
+                                </a>
+                                <a href="#" class="social-btn-3d instagram" style="width: 45px; height: 45px; background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" data-bs-toggle="tooltip" title="Instagram">
+                                    <i class="fab fa-instagram text-white"></i>
+                                </a>
+                                <a href="#" class="social-btn-3d youtube" style="width: 45px; height: 45px; background: #ff0000; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" data-bs-toggle="tooltip" title="YouTube">
+                                    <i class="fab fa-youtube text-white"></i>
+                                </a>
+                                <a href="#" class="social-btn-3d tiktok" style="width: 45px; height: 45px; background: #000000; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" data-bs-toggle="tooltip" title="TikTok">
+                                    <i class="fab fa-tiktok text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Footer Bottom -->
+                <div class="footer-bottom mt-5 pt-4" style="border-top: 1px solid rgba(0, 212, 255, 0.3);" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="copyright-info d-flex align-items-center">
+                                <div class="copyright-icon me-3" style="width: 40px; height: 40px; background: var(--can-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-copyright text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white fw-bold">© 2024 Beverage Store</div>
+                                    <small class="text-light">Tất cả quyền được bảo lưu. Thiết kế với ❤️</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <div class="payment-methods-3d">
+                                <div class="text-white fw-bold mb-2">Phương thức thanh toán</div>
+                                <div class="payment-icons d-flex justify-content-md-end gap-2">
+                                    <div class="payment-icon" style="width: 45px; height: 35px; background: #1a1f71; border-radius: 8px; display: flex; align-items: center; justify-content: center;" data-bs-toggle="tooltip" title="Visa">
+                                        <i class="fab fa-cc-visa text-white"></i>
+                                    </div>
+                                    <div class="payment-icon" style="width: 45px; height: 35px; background: #eb001b; border-radius: 8px; display: flex; align-items: center; justify-content: center;" data-bs-toggle="tooltip" title="Mastercard">
+                                        <i class="fab fa-cc-mastercard text-white"></i>
+                                    </div>
+                                    <div class="payment-icon" style="width: 45px; height: 35px; background: #00b894; border-radius: 8px; display: flex; align-items: center; justify-content: center;" data-bs-toggle="tooltip" title="Tiền mặt">
+                                        <i class="fas fa-money-bill-wave text-white"></i>
+                                    </div>
+                                    <div class="payment-icon" style="width: 45px; height: 35px; background: var(--liquid-blue); border-radius: 8px; display: flex; align-items: center; justify-content: center;" data-bs-toggle="tooltip" title="Mobile Banking">
+                                        <i class="fas fa-mobile-alt text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced 3D JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.19/dist/lenis.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS (Animate On Scroll) with enhanced settings
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-out-cubic',
+                once: false,
+                mirror: true,
+                offset: 50,
+                delay: 100
+            });
+
+            // Initialize Smooth Scrolling with Lenis
+            const lenis = new Lenis({
+                duration: 1.5,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1.2,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Add shimmer animation CSS
+            const shimmerStyle = document.createElement('style');
+            shimmerStyle.textContent = `
+                @keyframes shimmer {
+                    0% { transform: translateX(-100%); }
+                    100% { transform: translateX(100%); }
+                }
+                
+                .social-btn-3d:hover {
+                    transform: translateY(-3px) scale(1.1);
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+                }
+                
+                .payment-icon:hover {
+                    transform: translateY(-2px) scale(1.05);
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                }
+            `;
+            document.head.appendChild(shimmerStyle);
+
+            // Enhanced 3D Menu Interactions
+            document.querySelectorAll('.menu-item-3d').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(15px) translateZ(10px) scale(1.02)';
+                    this.style.boxShadow = '0 10px 30px rgba(0, 212, 255, 0.4)';
+                    
+                    const icon = this.querySelector('.icon-3d');
+                    if (icon) {
+                        icon.style.transform = 'rotateY(360deg) scale(1.15)';
+                        icon.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.6)';
+                    }
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0) translateZ(0) scale(1)';
+                    this.style.boxShadow = 'none';
+                    
+                    const icon = this.querySelector('.icon-3d');
+                    if (icon) {
+                        icon.style.transform = 'rotateY(0) scale(1)';
+                        icon.style.boxShadow = 'none';
+                    }
+                });
+            });
+
+            // Highlight current menu item with enhanced 3D effects
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.menu-item-3d').forEach(item => {
+                if(item.getAttribute('href') === currentPath) {
+                    item.classList.add('active');
+                    item.style.background = 'var(--can-primary)';
+                    item.style.color = 'white';
+                    item.style.transform = 'translateX(8px)';
+                    item.style.boxShadow = '0 0 25px rgba(0, 212, 255, 0.5)';
+                    
+                    const icon = item.querySelector('.icon-3d');
+                    if (icon) {
+                        icon.style.background = 'rgba(255, 255, 255, 0.2)';
+                        icon.style.color = 'white';
+                    }
+                }
+            });
+
+            // Enhanced Sidebar Toggle with 3D effects
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('customer-sidebar');
+            
+            if (sidebarToggle && sidebar) {
+                sidebarToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('show');
+                    
+                    // Add rotation effect to toggle button
+                    this.style.transform = 'rotate(90deg) scale(1.1)';
+                    this.style.color = 'var(--liquid-blue)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'rotate(0deg) scale(1)';
+                    }, 300);
+                });
+                
+                // Close sidebar when clicking outside on mobile
+                document.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768 && 
+                        !sidebar.contains(e.target) && 
+                        !sidebarToggle.contains(e.target)) {
+                        sidebar.classList.remove('show');
+                    }
+                });
+            }
+
+            // 3D Rotating Can Animation
+            function animate3DCans() {
+                const cans = document.querySelectorAll('.can-body-3d, .footer-can-3d');
+                cans.forEach((can, index) => {
+                    let rotation = 0;
+                    setInterval(() => {
+                        rotation += 1;
+                        can.style.transform = `rotateY(${rotation}deg) rotateX(${Math.sin(rotation * 0.01) * 5}deg)`;
+                    }, 50);
+                });
+            }
+            animate3DCans();
+
+            // Floating Bubble Animation
+            function createFloatingBubbles() {
+                const bubbleContainer = document.querySelector('.liquid-bubbles');
+                if (bubbleContainer) {
+                    setInterval(() => {
+                        const bubble = document.createElement('div');
+                        bubble.className = 'bubble';
+                        bubble.style.left = Math.random() * 100 + '%';
+                        bubble.style.width = bubble.style.height = (Math.random() * 10 + 5) + 'px';
+                        bubble.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                        bubbleContainer.appendChild(bubble);
+                        
+                        setTimeout(() => {
+                            if (bubble.parentNode) {
+                                bubble.parentNode.removeChild(bubble);
+                            }
+                        }, 8000);
+                    }, 2000);
+                }
+            }
+            createFloatingBubbles();
+
+            // Particle System Animation
+            function animateParticles() {
+                const particles = document.querySelectorAll('.particle');
+                particles.forEach((particle, index) => {
+                    setInterval(() => {
+                        particle.style.transform = `translateY(${Math.sin(Date.now() * 0.001 + index) * 20}px) translateX(${Math.cos(Date.now() * 0.0008 + index) * 15}px)`;
+                        particle.style.opacity = Math.sin(Date.now() * 0.002 + index) * 0.5 + 0.3;
+                    }, 16);
+                });
+            }
+            animateParticles();
+
+            // Enhanced Alert Animations
+            document.querySelectorAll('.alert').forEach(alert => {
+                // Add entrance animation
+                alert.style.animation = 'slideInFromTop 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                const closeBtn = alert.querySelector('.btn-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function() {
+                        alert.style.animation = 'slideOutToTop 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+                    });
+                }
+                
+                // Auto-hide with enhanced animation
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.style.animation = 'slideOutToTop 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+                        setTimeout(() => {
+                            if (alert.parentNode) {
+                                alert.remove();
+                            }
+                        }, 600);
+                    }
+                }, 6000);
+            });
+
+            // Add alert animations CSS
+            const alertAnimations = document.createElement('style');
+            alertAnimations.textContent = `
+                @keyframes slideInFromTop {
+                    0% { 
+                        transform: translateY(-100px) scale(0.8); 
+                        opacity: 0; 
+                    }
+                    60% { 
+                        transform: translateY(10px) scale(1.02); 
+                    }
+                    100% { 
+                        transform: translateY(0) scale(1); 
+                        opacity: 1; 
+                    }
+                }
+                
+                @keyframes slideOutToTop {
+                    0% { 
+                        transform: translateY(0) scale(1); 
+                        opacity: 1; 
+                    }
+                    100% { 
+                        transform: translateY(-100px) scale(0.8); 
+                        opacity: 0; 
+                    }
+                }
+            `;
+            document.head.appendChild(alertAnimations);
+
+            // Enhanced Logout Confirmation with Premium 3D Modal
+            const logoutLinks = document.querySelectorAll('a[href="/dang_xuat"]');
+            logoutLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Create ultra-modern 3D confirmation modal
+                    const confirmModal = document.createElement('div');
+                    confirmModal.className = 'modal fade';
+                    confirmModal.innerHTML = `
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg position-relative overflow-hidden" style="border-radius: 25px; background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);">
+                                <!-- Liquid Wave Background -->
+                                <div class="position-absolute top-0 start-0 w-100" style="height: 100px; background: var(--can-primary); border-radius: 25px 25px 0 0;">
+                                    <svg class="position-absolute bottom-0" viewBox="0 0 400 40" style="width: 100%; height: 40px;">
+                                        <path d="M0,40 Q100,0 200,20 T400,40 L400,0 L0,0 Z" fill="rgba(255,255,255,0.1)"></path>
+                                    </svg>
+                                </div>
+                                
+                                <div class="modal-header border-0 position-relative" style="padding: 2rem 2rem 1rem; z-index: 10;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3" style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                                            <i class="fas fa-sign-out-alt text-white fs-3"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="modal-title fw-bold text-white mb-1">Xác nhận đăng xuất</h4>
+                                            <small class="text-white opacity-75">Beverage Store Dashboard</small>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
+                                </div>
+                                
+                                <div class="modal-body p-4 text-center">
+                                    <div class="mb-4">
+                                        <div class="logout-illustration mx-auto mb-3" style="width: 120px; height: 120px; background: linear-gradient(145deg, #ff6b6b, #ee5a24); border-radius: 30px; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);">
+                                            <i class="fas fa-sign-out-alt text-white" style="font-size: 3rem;"></i>
+                                            <div class="position-absolute" style="top: -5px; right: -5px; width: 30px; height: 30px; background: #feca57; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-exclamation text-white fs-6"></i>
+                                            </div>
+                                        </div>
+                                        <h5 class="fw-bold text-dark mb-2">Bạn có chắc chắn muốn đăng xuất?</h5>
+                                        <p class="text-muted mb-0">Bạn sẽ cần đăng nhập lại để tiếp tục sử dụng dịch vụ của chúng tôi</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="modal-footer border-0 p-4 pt-0">
+                                    <button type="button" class="btn btn-outline-secondary me-3 px-4 py-2" data-bs-dismiss="modal" style="border-radius: 15px; font-weight: 500;">
+                                        <i class="fas fa-times me-2"></i>Hủy bỏ
+                                    </button>
+                                    <button type="button" class="btn text-white px-4 py-2" onclick="window.location.href='/dang_xuat'" style="background: linear-gradient(145deg, #ff6b6b, #ee5a24); border: none; border-radius: 15px; font-weight: 500; box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất ngay
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(confirmModal);
+                    const modal = new bootstrap.Modal(confirmModal);
+                    modal.show();
+                    
+                    // Add entrance animation to modal
+                    const modalContent = confirmModal.querySelector('.modal-content');
+                    modalContent.style.animation = 'modalEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                    
+                    // Remove modal from DOM when hidden
+                    confirmModal.addEventListener('hidden.bs.modal', function() {
+                        document.body.removeChild(confirmModal);
+                    });
+                });
+            });
+
+            // Add modal animations
+            const modalAnimations = document.createElement('style');
+            modalAnimations.textContent = `
+                @keyframes modalEnter {
+                    0% { 
+                        transform: scale(0.7) translateY(-50px); 
+                        opacity: 0; 
+                    }
+                    100% { 
+                        transform: scale(1) translateY(0); 
+                        opacity: 1; 
+                    }
+                }
+            `;
+            document.head.appendChild(modalAnimations);
+
+            // Initialize Bootstrap tooltips with enhanced options
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl, {
+                    delay: { show: 300, hide: 100 },
+                    animation: true,
+                    html: true
+                });
+            });
+
+            // Enhanced 3D Ripple Effect System
+            function create3DRipple(event) {
+                const element = event.currentTarget;
+                const rect = element.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = event.clientX - rect.left - size / 2;
+                const y = event.clientY - rect.top - size / 2;
+                
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple3D 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+                    background: radial-gradient(circle, rgba(0, 212, 255, 0.6) 0%, transparent 70%);
+                    left: ${x}px;
+                    top: ${y}px;
+                    width: ${size}px;
+                    height: ${size}px;
+                    pointer-events: none;
+                    z-index: 1000;
+                `;
+                
+                // Remove existing ripples
+                element.querySelectorAll('.ripple-effect').forEach(r => r.remove());
+                
+                ripple.classList.add('ripple-effect');
+                element.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 800);
+            }
+
+            // Add 3D ripple effect styles
+            const rippleStyles = document.createElement('style');
+            rippleStyles.textContent = `
+                @keyframes ripple3D {
+                    0% {
+                        transform: scale(0);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: scale(3);
+                        opacity: 0;
+                    }
+                }
+                
+                .menu-item-3d, .social-btn-3d, .payment-icon {
+                    position: relative;
+                    overflow: hidden;
+                }
+            `;
+            document.head.appendChild(rippleStyles);
+
+            // Apply enhanced ripple effects
+            document.querySelectorAll('.menu-item-3d, .social-btn-3d, .payment-icon').forEach(element => {
+                element.addEventListener('click', create3DRipple);
+            });
+
+            // Advanced Toast Notification System
+            window.showToast3D = function(message, type = 'info', duration = 5000) {
+                const toastContainer = document.getElementById('toastContainer3D') || (() => {
+                    const container = document.createElement('div');
+                    container.id = 'toastContainer3D';
+                    container.className = 'position-fixed top-0 end-0 p-3';
+                    container.style.zIndex = '9999';
+                    document.body.appendChild(container);
+                    return container;
+                })();
+                
+                const toastId = 'toast-' + Date.now();
+                const toast = document.createElement('div');
+                toast.id = toastId;
+                toast.className = 'toast-3d mb-3';
+                
+                const bgColor = type === 'success' ? 'linear-gradient(135deg, #00b894, #00a085)' :
+                               type === 'error' ? 'linear-gradient(135deg, #ff6b6b, #ee5a24)' :
+                               'linear-gradient(135deg, #00d4ff, #0099cc)';
+                
+                const icon = type === 'success' ? 'check-circle' :
+                            type === 'error' ? 'exclamation-triangle' :
+                            'info-circle';
+                
+                toast.innerHTML = `
+                    <div class="toast-content-3d" style="background: ${bgColor}; padding: 1rem 1.5rem; border-radius: 15px; color: white; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); position: relative; overflow: hidden;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); animation: shimmer 2s infinite;"></div>
+                        <div class="d-flex align-items-center position-relative">
+                            <div class="toast-icon me-3" style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-${icon}"></i>
+                            </div>
+                            <div class="flex-grow-1 fw-medium">${message}</div>
+                            <button type="button" class="btn-close-3d ms-3" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: all 0.3s ease;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Add entrance animation
+                toast.style.cssText = `
+                    animation: toastSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                    transform-origin: top right;
+                `;
+                
+                toastContainer.appendChild(toast);
+                
+                // Close button functionality
+                const closeBtn = toast.querySelector('.btn-close-3d');
+                closeBtn.addEventListener('click', () => removeToast(toastId));
+                
+                // Hover effects
+                closeBtn.addEventListener('mouseenter', function() {
+                    this.style.background = 'rgba(255,255,255,0.2)';
+                    this.style.transform = 'scale(1.1)';
+                });
+                
+                closeBtn.addEventListener('mouseleave', function() {
+                    this.style.background = 'none';
+                    this.style.transform = 'scale(1)';
+                });
+                
+                // Auto remove
+                setTimeout(() => removeToast(toastId), duration);
+                
+                function removeToast(id) {
+                    const toastElement = document.getElementById(id);
+                    if (toastElement) {
+                        toastElement.style.animation = 'toastSlideOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+                        setTimeout(() => {
+                            if (toastElement.parentNode) {
+                                toastElement.parentNode.removeChild(toastElement);
+                            }
+                        }, 400);
+                    }
+                }
+            };
+
+            // Add toast animations
+            const toastAnimations = document.createElement('style');
+            toastAnimations.textContent = `
+                @keyframes toastSlideIn {
+                    0% { 
+                        transform: translateX(100%) scale(0.8); 
+                        opacity: 0; 
+                    }
+                    100% { 
+                        transform: translateX(0) scale(1); 
+                        opacity: 1; 
+                    }
+                }
+                
+                @keyframes toastSlideOut {
+                    0% { 
+                        transform: translateX(0) scale(1); 
+                        opacity: 1; 
+                    }
+                    100% { 
+                        transform: translateX(100%) scale(0.8); 
+                        opacity: 0; 
+                    }
+                }
+            `;
+            document.head.appendChild(toastAnimations);
+
+            // Smooth scroll enhancement for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        lenis.scrollTo(target, {
+                            duration: 2,
+                            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+                        });
+                    }
+                });
+            });
+
+            // Performance optimization - Intersection Observer for animations
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in-view');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '50px' });
+
+            // Observe elements for performance-optimized animations
+            document.querySelectorAll('[data-aos]').forEach(el => {
+                animationObserver.observe(el);
+            });
+
+            // Show welcome toast on page load
+            setTimeout(() => {
+                window.showToast3D && window.showToast3D('Chào mừng bạn đến với Beverage Store! 🍹', 'success', 4000);
+            }, 1500);
+
+            // Ocean Cart Icon System
+            const oceanCartSystem = {
+                init() {
+                    this.cartBtn = document.getElementById('oceanCartBtn');
+                    this.cartBadge = document.getElementById('oceanCartBadge');
+                    this.cartCount = this.cartBadge?.querySelector('.badge-ocean-count');
+                    
+                    this.setupEventListeners();
+                    this.updateCartCount();
+                    this.startCartAnimation();
+                },
+
+                setupEventListeners() {
+                    if (this.cartBtn) {
+                        this.cartBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            this.animateCartClick();
+                            setTimeout(() => {
+                                window.location.href = '/khach_hang/gio_hang/danh_sach';
+                            }, 300);
+                        });
+
+                        this.cartBtn.addEventListener('mouseenter', () => {
+                            this.enhanceHoverEffect();
+                        });
+
+                        this.cartBtn.addEventListener('mouseleave', () => {
+                            this.resetHoverEffect();
+                        });
+                    }
+                },
+
+                async updateCartCount() {
+                    try {
+                        const response = await fetch('/api/cart/count', {
+                            method: 'GET',
+                            credentials: 'include'
+                        });
+                        
+                        if (response.ok) {
+                            const data = await response.json();
+                            this.setCartCount(data.count || 0);
+                        }
+                    } catch (error) {
+                        console.log('Cart count update failed:', error);
+                        this.setCartCount(0);
+                    }
+                },
+
+                setCartCount(count) {
+                    if (this.cartCount) {
+                        this.cartCount.textContent = count;
+                        
+                        if (count > 0) {
+                            this.cartBadge.style.display = 'flex';
+                            this.cartBadge.classList.add('badge-update');
+                            setTimeout(() => {
+                                this.cartBadge.classList.remove('badge-update');
+                            }, 800);
+                        } else {
+                            this.cartBadge.style.display = 'none';
+                        }
+                    }
+                },
+
+                animateCartClick() {
+                    if (this.cartBtn) {
+                        this.cartBtn.classList.add('active');
+                        setTimeout(() => {
+                            this.cartBtn.classList.remove('active');
+                        }, 1000);
+                    }
+                },
+
+                enhanceHoverEffect() {
+                    if (this.cartBtn) {
+                        const rings = this.cartBtn.querySelectorAll('.ocean-cart-ring');
+                        rings.forEach(ring => {
+                            ring.style.borderColor = 'rgba(0,188,212,0.6)';
+                        });
+                    }
+                },
+
+                resetHoverEffect() {
+                    if (this.cartBtn) {
+                        const rings = this.cartBtn.querySelectorAll('.ocean-cart-ring');
+                        rings.forEach(ring => {
+                            ring.style.borderColor = 'rgba(0,188,212,0.3)';
+                        });
+                    }
+                },
+
+                startCartAnimation() {
+                    // Add subtle breathing animation to cart icon
+                    if (this.cartBtn) {
+                        setInterval(() => {
+                            const core = this.cartBtn.querySelector('.ocean-cart-core');
+                            if (core) {
+                                core.style.transform = 'scale(1.05)';
+                                setTimeout(() => {
+                                    core.style.transform = 'scale(1)';
+                                }, 200);
+                            }
+                        }, 4000);
+                    }
+                }
+            };
+
+            // Initialize Ocean Cart System
+            oceanCartSystem.init();
+
+            // Update cart count when storage changes
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'cartUpdated') {
+                    oceanCartSystem.updateCartCount();
+                }
+            });
+
+            // Custom event for cart updates
+            window.addEventListener('cartUpdated', () => {
+                oceanCartSystem.updateCartCount();
+            });
+
+            console.log('🍹 Beverage Store 3D Dashboard - Professional Edition Loaded Successfully! 🚀');
+        });
+    </script>
+</body>
+</html>

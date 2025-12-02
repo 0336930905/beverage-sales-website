@@ -1,0 +1,934 @@
+<!-- Professional Beverage Registration Page -->
+<div class="register-container">
+    <!-- Animated Background -->
+    <div class="register-bg-animation">
+        <div class="floating-drops">
+            <div class="drop drop-1">💧</div>
+            <div class="drop drop-2">🥤</div>
+            <div class="drop drop-3">💧</div>
+            <div class="drop drop-4">🧊</div>
+            <div class="drop drop-5">💧</div>
+            <div class="drop drop-6">🥤</div>
+        </div>
+        <div class="wave-animation">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="container-fluid py-4">
+        <div class="row justify-content-center">
+            <div class="col-11 col-md-10 col-lg-8 col-xl-7">
+                <!-- Registration Card -->
+                <div class="register-card" data-aos="zoom-in" data-aos-duration="800">
+                    <!-- Card Header with Brand -->
+                    <div class="register-header">
+                        <div class="brand-container">
+                            <div class="brand-icon">
+                                <i class="fas fa-tint"></i>
+                                <div class="icon-ripple"></div>
+                            </div>
+                            <div class="brand-text">
+                                <h1 class="brand-title">Hệ thống Nước uống</h1>
+                                <p class="brand-subtitle">Chuyên nghiệp</p>
+                            </div>
+                        </div>
+                        <h2 class="register-title">Đăng ký tài khoản</h2>
+                        <p class="register-subtitle">Tạo tài khoản mới để trải nghiệm dịch vụ</p>
+                    </div>
+
+                    <!-- Alert Messages -->
+                    <% if (locals.error) { %>
+                        <div class="alert alert-danger alert-modern" role="alert" data-aos="shake">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <%= error %>
+                        </div>
+                    <% } %>
+
+                    <!-- Registration Form -->
+                    <form action="/dang_ky" method="POST" class="register-form" id="registerForm">
+                        <div class="row">
+                            <!-- Personal Information -->
+                            <div class="col-md-6">
+                                <div class="form-section">
+                                    <h6 class="section-title">
+                                        <i class="fas fa-user me-2"></i>
+                                        Thông tin cá nhân
+                                    </h6>
+                                    
+                                    <div class="form-group">
+                                        <label for="ho_ten" class="form-label">Họ và tên</label>
+                                        <div class="input-group-modern">
+                                            <div class="input-icon">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <input type="text" class="form-control-modern" id="ho_ten" name="ho_ten" 
+                                                value="<%= locals.ho_ten || '' %>" required 
+                                                placeholder="Nhập họ và tên đầy đủ">
+                                            <div class="input-border"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email</label>
+                                        <div class="input-group-modern">
+                                            <div class="input-icon">
+                                                <i class="fas fa-envelope"></i>
+                                            </div>
+                                            <input type="email" class="form-control-modern" id="email" name="email" 
+                                                value="<%= locals.email || '' %>" required 
+                                                placeholder="example@gmail.com">
+                                            <div class="input-border"></div>
+                                        </div>
+                                        <small class="form-hint">Email sẽ được dùng để đăng nhập vào hệ thống</small>
+                                    </div>
+                                    
+                                 
+                                </div>
+                            </div>
+                            
+                            <!-- Security Information -->
+                            <div class="col-md-6">
+                                <div class="form-section">
+                                    <h6 class="section-title">
+                                        <i class="fas fa-shield-alt me-2"></i>
+                                        Thông tin bảo mật
+                                    </h6>
+                                    
+                                    <div class="form-group">
+                                        <label for="mat_khau" class="form-label">Mật khẩu</label>
+                                        <div class="input-group-modern">
+                                            <div class="input-icon">
+                                                <i class="fas fa-lock"></i>
+                                            </div>
+                                            <input type="password" class="form-control-modern" id="mat_khau" name="mat_khau" required 
+                                                placeholder="Nhập mật khẩu mạnh">
+                                            <button type="button" class="input-action" onclick="togglePassword('mat_khau')">
+                                                <i class="fas fa-eye" id="toggleIcon1"></i>
+                                            </button>
+                                            <div class="input-border"></div>
+                                        </div>
+                                        <div class="password-strength" id="passwordStrength">
+                                            <div class="strength-bar">
+                                                <div class="strength-fill" id="strengthFill"></div>
+                                            </div>
+                                            <small class="strength-text" id="strengthText">Nhập mật khẩu để kiểm tra độ mạnh</small>
+                                        </div>
+                                        <small class="form-hint">Mật khẩu phải có ít nhất 6 ký tự, bao gồm chữ và số</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="xac_nhan_mat_khau" class="form-label">Xác nhận mật khẩu</label>
+                                        <div class="input-group-modern">
+                                            <div class="input-icon">
+                                                <i class="fas fa-lock"></i>
+                                            </div>
+                                            <input type="password" class="form-control-modern" id="xac_nhan_mat_khau" name="xac_nhan_mat_khau" required 
+                                                placeholder="Nhập lại mật khẩu">
+                                            <button type="button" class="input-action" onclick="togglePassword('xac_nhan_mat_khau')">
+                                                <i class="fas fa-eye" id="toggleIcon2"></i>
+                                            </button>
+                                            <div class="input-border"></div>
+                                        </div>
+                                        <div class="password-match" id="passwordMatch"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="form-terms">
+                            <div class="form-check-modern">
+                                <input type="checkbox" class="form-check-input" id="dong_y" name="dong_y" required>
+                                <label class="form-check-label" for="dong_y">
+                                    <span class="checkmark"></span>
+                                    Tôi đồng ý với 
+                                    <a href="/dieu_khoan" target="_blank">điều khoản sử dụng</a> 
+                                    và 
+                                    <a href="/chinh_sach" target="_blank">chính sách bảo mật</a>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-register-modern" id="registerBtn">
+                            <span class="btn-text">Đăng ký tài khoản</span>
+                            <div class="btn-ripple"></div>
+                            <i class="fas fa-user-plus btn-icon"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="register-footer">
+                        <p>Đã có tài khoản? <a href="/dang_nhap" class="login-link">Đăng nhập ngay</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced CSS for Professional Beverage Registration -->
+<style>
+/* Root Variables from Main Layout */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    --beverage-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #4facfe 100%);
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --shadow-soft: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --border-radius: 15px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Register Container */
+.register-container {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: var(--beverage-gradient);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 50% 100%; }
+    75% { background-position: 0% 50%; }
+    100% { background-position: 50% 0%; }
+}
+
+/* Animated Background */
+.register-bg-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+/* Floating Drops */
+.floating-drops {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.drop {
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: none;
+    animation: floatDrop 12s infinite linear;
+    opacity: 0.7;
+}
+
+.drop-1 { left: 5%; animation-delay: 0s; }
+.drop-2 { left: 15%; animation-delay: 2s; }
+.drop-3 { left: 30%; animation-delay: 4s; }
+.drop-4 { left: 50%; animation-delay: 6s; }
+.drop-5 { left: 70%; animation-delay: 8s; }
+.drop-6 { left: 85%; animation-delay: 10s; }
+
+@keyframes floatDrop {
+    0% {
+        bottom: -100px;
+        transform: translateX(0px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        bottom: 100vh;
+        transform: translateX(-50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Wave Animation */
+.wave-animation {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+}
+
+.wave-animation svg {
+    position: relative;
+    display: block;
+    width: calc(130% + 1.3px);
+    height: 120px;
+    animation: waveMove 15s ease-in-out infinite;
+}
+
+.wave-animation .shape-fill {
+    fill: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes waveMove {
+    0%, 100% { transform: translateX(0%); }
+    50% { transform: translateX(-50px); }
+}
+
+/* Register Card */
+.register-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+    margin: 2rem 0;
+}
+
+.register-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent-gradient);
+    border-radius: 20px 20px 0 0;
+}
+
+/* Card Header */
+.register-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.brand-icon {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background: var(--accent-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+}
+
+.brand-icon i {
+    font-size: 1.8rem;
+    color: white;
+    animation: dropFloat 3s ease-in-out infinite;
+}
+
+.icon-ripple {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border: 2px solid rgba(79, 172, 254, 0.5);
+    border-radius: 50%;
+    animation: ripple 2s infinite;
+}
+
+@keyframes dropFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes ripple {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+}
+
+.brand-text {
+    text-align: left;
+}
+
+.brand-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.brand-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.register-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.register-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Alert Messages */
+.alert-modern {
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+}
+
+.alert-danger {
+    background: rgba(244, 67, 54, 0.9);
+    color: white;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+}
+
+/* Form Styles */
+.register-form {
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.input-group-modern {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.form-control-modern {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.form-control-modern::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-control-modern:focus {
+    outline: none;
+    border-color: rgba(79, 172, 254, 0.8);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+}
+
+.form-control-modern:focus + .input-border {
+    transform: scaleX(1);
+}
+
+.form-control-modern:focus ~ .input-icon {
+    color: #4facfe;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.input-action {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: var(--transition);
+    z-index: 2;
+}
+
+.input-action:hover {
+    color: #4facfe;
+    background: rgba(79, 172, 254, 0.1);
+}
+
+.input-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--accent-gradient);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    border-radius: 0 0 12px 12px;
+}
+
+.form-hint {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+/* Password Strength */
+.password-strength {
+    margin-top: 0.5rem;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.strength-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Password Match */
+.password-match {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.password-match.match {
+    color: #4caf50;
+}
+
+.password-match.no-match {
+    color: #f44336;
+}
+
+/* Terms */
+.form-terms {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.form-check-modern {
+    display: inline-flex;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.form-check-input {
+    display: none;
+}
+
+.form-check-label {
+    display: flex;
+    align-items: flex-start;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1.4;
+}
+
+.checkmark {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    margin-right: 0.75rem;
+    transition: var(--transition);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.checkmark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: var(--transition);
+}
+
+.form-check-input:checked + .form-check-label .checkmark {
+    background: var(--accent-gradient);
+    border-color: #4facfe;
+}
+
+.form-check-input:checked + .form-check-label .checkmark::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.form-check-label a {
+    color: #4facfe;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-check-label a:hover {
+    color: #00f2fe;
+    text-decoration: underline;
+}
+
+/* Register Button */
+.btn-register-modern {
+    width: 100%;
+    position: relative;
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+}
+
+.btn-register-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(79, 172, 254, 0.5);
+}
+
+.btn-register-modern:active {
+    transform: translateY(0);
+}
+
+.btn-register-modern:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-icon {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: var(--transition);
+    z-index: 2;
+}
+
+.btn-register-modern:hover .btn-icon {
+    transform: translateY(-50%) translateX(5px);
+}
+
+.btn-ripple {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-register-modern:active .btn-ripple {
+    width: 300px;
+    height: 300px;
+}
+
+/* Register Footer */
+.register-footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.register-footer p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.login-link {
+    color: #4facfe;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.login-link:hover {
+    color: #00f2fe;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .register-card {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+        border-radius: 15px;
+    }
+    
+    .brand-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .brand-text {
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .register-title {
+        font-size: 1.6rem;
+    }
+    
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .col-md-6 {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .brand-title {
+        font-size: 1.4rem;
+    }
+    
+    .register-title {
+        font-size: 1.4rem;
+    }
+    
+    .form-section {
+        margin-bottom: 1.5rem;
+    }
+}
+</style>
+
+<!-- JavaScript for Enhanced Functionality -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize AOS if available
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    }
+    
+    // Add floating effect to inputs
+    const inputs = document.querySelectorAll('.form-control-modern');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+    });
+    
+    // Password strength checker
+    const passwordInput = document.getElementById('mat_khau');
+    const strengthFill = document.getElementById('strengthFill');
+    const strengthText = document.getElementById('strengthText');
+    
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        const strength = calculatePasswordStrength(password);
+        
+        strengthFill.style.width = strength.percentage + '%';
+        strengthFill.style.background = strength.color;
+        strengthText.textContent = strength.text;
+    });
+    
+    // Password match checker
+    const confirmPasswordInput = document.getElementById('xac_nhan_mat_khau');
+    const passwordMatch = document.getElementById('passwordMatch');
+    
+    function checkPasswordMatch() {
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+        
+        if (confirmPassword === '') {
+            passwordMatch.textContent = '';
+            passwordMatch.className = 'password-match';
+            return;
+        }
+        
+        if (password === confirmPassword) {
+            passwordMatch.textContent = '✓ Mật khẩu khớp';
+            passwordMatch.className = 'password-match match';
+        } else {
+            passwordMatch.textContent = '✗ Mật khẩu không khớp';
+            passwordMatch.className = 'password-match no-match';
+        }
+    }
+    
+    passwordInput.addEventListener('input', checkPasswordMatch);
+    confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+    
+    // Form validation
+    const form = document.getElementById('registerForm');
+    const submitBtn = document.getElementById('registerBtn');
+    
+    form.addEventListener('submit', function(e) {
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+        
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            alert('Mật khẩu và xác nhận mật khẩu không khớp!');
+            return;
+        }
+        
+        if (password.length < 6) {
+            e.preventDefault();
+            alert('Mật khẩu phải có ít nhất 6 ký tự!');
+            return;
+        }
+        
+        // Add loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang đăng ký...';
+    });
+    
+    // Add ripple effect to button
+    submitBtn.addEventListener('click', function(e) {
+        const ripple = this.querySelector('.btn-ripple');
+        ripple.style.width = '0';
+        ripple.style.height = '0';
+        
+        setTimeout(() => {
+            ripple.style.width = '300px';
+            ripple.style.height = '300px';
+        }, 10);
+        
+        setTimeout(() => {
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+        }, 600);
+    });
+});
+
+// Toggle password visibility
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    const iconId = inputId === 'mat_khau' ? 'toggleIcon1' : 'toggleIcon2';
+    const icon = document.getElementById(iconId);
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+    } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+    }
+}
+
+// Calculate password strength
+function calculatePasswordStrength(password) {
+    if (password.length === 0) {
+        return { percentage: 0, color: '#ddd', text: 'Nhập mật khẩu để kiểm tra độ mạnh' };
+    }
+    
+    let score = 0;
+    
+    // Length check
+    if (password.length >= 6) score += 25;
+    if (password.length >= 8) score += 25;
+    
+    // Character variety
+    if (/[a-z]/.test(password)) score += 15;
+    if (/[A-Z]/.test(password)) score += 15;
+    if (/[0-9]/.test(password)) score += 10;
+    if (/[^A-Za-z0-9]/.test(password)) score += 10;
+    
+    if (score < 40) {
+        return { percentage: score, color: '#f44336', text: 'Mật khẩu yếu' };
+    } else if (score < 70) {
+        return { percentage: score, color: '#ff9800', text: 'Mật khẩu trung bình' };
+    } else {
+        return { percentage: score, color: '#4caf50', text: 'Mật khẩu mạnh' };
+    }
+}
+</script>

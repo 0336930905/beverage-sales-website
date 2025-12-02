@@ -1,0 +1,2051 @@
+<%
+// EJS Helper function to format VND currency
+function formatVND(amount) {
+    if (!amount || amount === 0) return '₫0';
+    return '₫' + new Intl.NumberFormat('vi-VN').format(Math.round(amount));
+}
+%>
+
+<!-- Ocean Product Detail - Ocean Theme -->
+<style>
+/* Modal backdrop disable */
+.modal-backdrop.fade.show {
+    display: none !important;
+}
+
+/* Ocean Product Detail Styles */
+.ocean-product-detail-wrapper {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Breadcrumb */
+.ocean-breadcrumb {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 1rem 2rem;
+    margin-bottom: 2rem;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+    position: relative;
+    overflow: hidden;
+}
+
+.ocean-breadcrumb::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-breadcrumb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-breadcrumb-item {
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.ocean-breadcrumb-item a {
+    color: var(--liquid-blue);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.ocean-breadcrumb-item a:hover {
+    color: #feca57;
+    text-shadow: 0 0 8px rgba(254, 202, 87, 0.6);
+}
+
+.ocean-breadcrumb-item.active {
+    color: white;
+    font-weight: 600;
+}
+
+.ocean-breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0.5rem;
+}
+
+/* Ocean Product Main */
+.ocean-product-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Ocean Image Section */
+.ocean-image-section {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-image-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(254, 202, 87, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-main-image-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.ocean-main-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.ocean-main-image:hover {
+    transform: scale(1.02);
+}
+
+.ocean-image-badges {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 3;
+}
+
+.ocean-image-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    border: 1px solid;
+}
+
+.ocean-image-badge.new {
+    background: rgba(255, 107, 107, 0.9);
+    color: white;
+    border-color: #ff6b6b;
+}
+
+.ocean-image-badge.hot {
+    background: rgba(254, 202, 87, 0.9);
+    color: #1a1a2e;
+    border-color: #feca57;
+}
+
+.ocean-image-badge.sale {
+    background: rgba(0, 184, 148, 0.9);
+    color: white;
+    border-color: #00b894;
+}
+
+.ocean-carousel-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--liquid-blue);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    z-index: 3;
+}
+
+.ocean-carousel-controls:hover {
+    background: var(--liquid-blue);
+    color: white;
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.ocean-carousel-prev {
+    left: 1rem;
+}
+
+.ocean-carousel-next {
+    right: 1rem;
+}
+
+.ocean-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.8rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-thumbnail {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.ocean-thumbnail:hover,
+.ocean-thumbnail.active {
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* Ocean Product Info */
+.ocean-info-section {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-info-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-product-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+.ocean-rating-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ocean-rating-stars {
+    display: flex;
+    gap: 0.2rem;
+}
+
+.ocean-rating-star {
+    color: #feca57;
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 4px rgba(254, 202, 87, 0.6));
+}
+
+.ocean-rating-star.empty {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.ocean-rating-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.ocean-rating-btn {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 12px;
+    color: var(--liquid-blue);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.ocean-rating-btn:hover {
+    color: #feca57;
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.9);
+}
+
+.ocean-product-details {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2rem;
+}
+
+.ocean-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ocean-detail-item {
+    background: rgba(26, 26, 46, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.ocean-detail-icon {
+    color: var(--liquid-blue);
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.6));
+}
+
+.ocean-detail-content {
+    flex: 1;
+}
+
+.ocean-detail-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+}
+
+.ocean-detail-value {
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.ocean-price-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2rem;
+    background: rgba(26, 26, 46, 0.6);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.ocean-price-main {
+    color: var(--liquid-blue);
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+    margin-bottom: 0.5rem;
+}
+
+.ocean-price-details {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ocean-price-original {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    text-decoration: line-through;
+}
+
+.ocean-discount-badge {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+    padding: 0.3rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ocean-stock-info {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-stock-status {
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ocean-stock-status.in-stock {
+    background: rgba(0, 184, 148, 0.2);
+    color: #00b894;
+    border: 1px solid #00b894;
+}
+
+.ocean-stock-status.low-stock {
+    background: rgba(254, 202, 87, 0.2);
+    color: #feca57;
+    border: 1px solid #feca57;
+}
+
+.ocean-stock-status.out-of-stock {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+}
+
+/* Ocean Variant Selection */
+.ocean-variant-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2rem;
+}
+
+.ocean-variant-title {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-variant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.8rem;
+}
+
+.ocean-variant-option {
+    background: rgba(26, 26, 46, 0.6);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    padding: 0.8rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ocean-variant-option:hover,
+.ocean-variant-option.active {
+    border-color: var(--liquid-blue);
+    background: rgba(15, 52, 96, 0.8);
+    color: #feca57;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-variant-name {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.ocean-variant-price {
+    color: var(--liquid-blue);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Ocean Action Buttons */
+.ocean-action-section {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ocean-quantity-selector {
+    display: flex;
+    align-items: center;
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.ocean-quantity-btn {
+    background: none;
+    border: none;
+    color: var(--liquid-blue);
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ocean-quantity-btn:hover {
+    background: var(--liquid-blue);
+    color: white;
+}
+
+.ocean-quantity-input {
+    background: none;
+    border: none;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    width: 60px;
+    padding: 0.8rem 0.5rem;
+}
+
+.ocean-add-cart-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    box-shadow: var(--glow-primary);
+    white-space: nowrap;
+}
+
+.ocean-add-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+    color: #feca57;
+}
+
+.ocean-wishlist-btn {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(255, 107, 107, 0.5);
+    border-radius: 15px;
+    color: #ff6b6b;
+    padding: 0.8rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.ocean-wishlist-btn:hover {
+    background: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+}
+
+/* Ocean Description Section */
+.ocean-description-section {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-description-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-section-header {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1.5rem;
+}
+
+.ocean-section-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-section-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.ocean-description-content {
+    position: relative;
+    z-index: 2;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* Ocean Reviews Section */
+.ocean-reviews-section {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-reviews-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-review-summary {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    background: rgba(26, 26, 46, 0.6);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.ocean-review-score {
+    text-align: center;
+}
+
+.ocean-review-avg {
+    color: var(--liquid-blue);
+    font-size: 3rem;
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+    margin-bottom: 0.5rem;
+}
+
+.ocean-review-stars-large {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-review-star-large {
+    color: #feca57;
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 6px rgba(254, 202, 87, 0.6));
+}
+
+.ocean-review-count {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.ocean-review-breakdown {
+    flex: 1;
+}
+
+.ocean-rating-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.ocean-rating-label {
+    color: rgba(255, 255, 255, 0.8);
+    min-width: 60px;
+    font-weight: 500;
+}
+
+.ocean-rating-progress {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ocean-rating-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #feca57 0%, #ff9ff3 100%);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.ocean-rating-count-small {
+    color: rgba(255, 255, 255, 0.6);
+    min-width: 30px;
+    font-size: 0.85rem;
+}
+
+.ocean-write-review-btn {
+    background: var(--can-secondary);
+    border: 2px solid #ff9ff3;
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2rem;
+}
+
+.ocean-write-review-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255, 159, 243, 0.6);
+    color: #feca57;
+}
+
+.ocean-reviews-list {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ocean-review-card {
+    background: rgba(26, 26, 46, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.ocean-review-card:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.ocean-review-header {
+    display: flex;
+    justify-content: between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.ocean-reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ocean-reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--can-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border: 2px solid var(--liquid-blue);
+}
+
+.ocean-reviewer-details {
+    flex: 1;
+}
+
+.ocean-reviewer-name {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.ocean-review-date {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+.ocean-review-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-review-content {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.ocean-review-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.ocean-review-action-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.ocean-review-action-btn:hover {
+    color: var(--liquid-blue);
+}
+
+/* Ocean Empty Reviews */
+.ocean-empty-reviews {
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-empty-icon {
+    color: rgba(0, 212, 255, 0.6);
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.3));
+}
+
+.ocean-empty-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.ocean-empty-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-product-detail-wrapper {
+        padding: 1rem;
+    }
+    
+    .ocean-product-main {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .ocean-breadcrumb {
+        padding: 1rem 1.5rem;
+    }
+    
+    .ocean-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ocean-action-section {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+    
+    .ocean-review-summary {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .ocean-variant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+
+<div class="ocean-product-detail-wrapper">
+    <!-- Ocean Breadcrumb -->
+    <nav class="ocean-breadcrumb" data-aos="fade-down" data-aos-duration="800">
+        <ol class="ocean-breadcrumb-list">
+            <li class="ocean-breadcrumb-item">
+                <a href="/khach_hang/dashboard">
+                    <i class="fas fa-home"></i>Trang chủ
+                </a>
+                <span class="ocean-breadcrumb-separator">/</span>
+            </li>
+            <li class="ocean-breadcrumb-item">
+                <a href="/khach_hang/san_pham/danh_sach">
+                    <i class="fas fa-shopping-bag"></i>Sản phẩm
+                </a>
+                <span class="ocean-breadcrumb-separator">/</span>
+            </li>
+            <li class="ocean-breadcrumb-item">
+                <%= product.category_name || 'Chưa phân loại' %>
+                <span class="ocean-breadcrumb-separator">/</span>
+            </li>
+            <li class="ocean-breadcrumb-item active">
+                <%= product.ten_san_pham %>
+            </li>
+        </ol>
+    </nav>
+
+    <!-- Ocean Product Main -->
+    <div class="ocean-product-main" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+        <!-- Ocean Image Section -->
+        <div class="ocean-image-section">
+            <div class="ocean-main-image-wrapper">
+                <% if (images && images.length > 0) { %>
+                    <img id="oceanMainImage" src="<%= images[0].duong_dan_hinh %>" alt="<%= product.ten_san_pham %>" class="ocean-main-image">
+                    
+                    <!-- Image Badges -->
+                    <div class="ocean-image-badges">
+                        <% if (product.is_new) { %>
+                            <span class="ocean-image-badge new">MỚI</span>
+                        <% } %>
+                        <% if (product.is_hot) { %>
+                            <span class="ocean-image-badge hot">HOT</span>
+                        <% } %>
+                        <% if (product.has_discount) { %>
+                            <span class="ocean-image-badge sale">-<%= product.discount_percent %>%</span>
+                        <% } %>
+                    </div>
+                    
+                    <!-- Carousel Controls -->
+                    <% if (images.length > 1) { %>
+                        <button class="ocean-carousel-controls ocean-carousel-prev" onclick="previousImage()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="ocean-carousel-controls ocean-carousel-next" onclick="nextImage()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    <% } %>
+                <% } else { %>
+                    <img id="oceanMainImage" src="/img/no-image.png" alt="<%= product.ten_san_pham %>" class="ocean-main-image">
+                <% } %>
+            </div>
+            
+            <!-- Ocean Thumbnails -->
+            <% if (images && images.length > 1) { %>
+                <div class="ocean-thumbnails">
+                    <% images.forEach((image, index) => { %>
+                        <img src="<%= image.duong_dan_hinh %>" 
+                             alt="<%= product.ten_san_pham %>" 
+                             class="ocean-thumbnail <%= index === 0 ? 'active' : '' %>"
+                             onclick="showOceanImage(<%= index %>)">
+                    <% }); %>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- Ocean Info Section -->
+        <div class="ocean-info-section">
+            <!-- Product Title -->
+            <h1 class="ocean-product-title"><%= product.ten_san_pham %></h1>
+            
+            <!-- Rating Section -->
+            <div class="ocean-rating-section">
+                <div class="ocean-rating-stars">
+                    <% for (let i = 1; i <= 5; i++) { %>
+                        <i class="fas fa-star ocean-rating-star <%= i <= (product.avg_rating || 0) ? '' : 'empty' %>"></i>
+                    <% } %>
+                </div>
+                <span class="ocean-rating-text">
+                    <%= product.avg_rating ? product.avg_rating.toFixed(1) : '0.0' %> (<%= product.review_count || 0 %> đánh giá)
+                </span>
+                <a href="#ocean-reviews" class="ocean-rating-btn" onclick="scrollToReviews()">
+                    <i class="fas fa-star me-1"></i><%= product.review_count > 0 ? 'Xem đánh giá' : 'Đánh giá đầu tiên' %>
+                </a>
+            </div>
+            
+            <!-- Product Details -->
+            <div class="ocean-product-details">
+                <div class="ocean-detail-grid">
+                    <div class="ocean-detail-item">
+                        <i class="fas fa-layer-group ocean-detail-icon"></i>
+                        <div class="ocean-detail-content">
+                            <div class="ocean-detail-label">Danh mục</div>
+                            <div class="ocean-detail-value"><%= product.category_name || 'Chưa phân loại' %></div>
+                        </div>
+                    </div>
+                    
+                    <div class="ocean-detail-item">
+                        <i class="fas fa-weight ocean-detail-icon"></i>
+                        <div class="ocean-detail-content">
+                            <div class="ocean-detail-label">Dung tích</div>
+                            <div class="ocean-detail-value"><%= product.dung_tich || 'N/A' %></div>
+                        </div>
+                    </div>
+                    
+                    <div class="ocean-detail-item">
+                        <i class="fas fa-industry ocean-detail-icon"></i>
+                        <div class="ocean-detail-content">
+                            <div class="ocean-detail-label">Nhà sản xuất</div>
+                            <div class="ocean-detail-value"><%= product.nha_san_xuat || 'N/A' %></div>
+                        </div>
+                    </div>
+                    
+                   
+                </div>
+            </div>
+            
+            <!-- Price Section -->
+            <div class="ocean-price-section">
+                <div class="ocean-price-main">
+                    <%= formatVND(product.current_price) %>
+                </div>
+                <div class="ocean-price-details">
+                    <% if (product.has_discount && product.original_price > product.current_price) { %>
+                        <span class="ocean-price-original"><%= formatVND(product.original_price) %></span>
+                        <span class="ocean-discount-badge">Tiết kiệm <%= Math.round(product.discount_percent || 0) %>%</span>
+                    <% } %>
+                </div>
+                <div class="ocean-stock-info">
+                    <i class="fas fa-boxes"></i>
+                    <span>Tình trạng:</span>
+                    <% 
+                    let stockStatus = 'out-of-stock';
+                    let stockText = 'Hết hàng';
+                    if (product.total_stock > 10) {
+                        stockStatus = 'in-stock';
+                        stockText = 'Còn hàng';
+                    } else if (product.total_stock > 0) {
+                        stockStatus = 'low-stock';
+                        stockText = `Còn ${product.total_stock} sản phẩm`;
+                    }
+                    %>
+                    <span class="ocean-stock-status <%= stockStatus %>"><%= stockText %></span>
+                </div>
+            </div>
+            
+            <!-- Variant Selection -->
+            <% if (variants && variants.length > 0) { %>
+                <div class="ocean-variant-section">
+                    <h3 class="ocean-variant-title">
+                        <i class="fas fa-tags ocean-section-icon"></i>
+                        Chọn phiên bản
+                    </h3>
+                    <div class="ocean-variant-grid">
+                        <% variants.forEach((variant, index) => { %>
+                            <div class="ocean-variant-option <%= index === 0 ? 'active' : '' %>" 
+                                 onclick="selectVariant(<%= variant.id %>, this)"
+                                 data-variant-id="<%= variant.id %>"
+                                 data-price="<%= variant.gia_sau_giam %>">
+                                <div class="ocean-variant-name">
+                                    <%= variant.chat_lieu %> - <%= variant.don_vi %>
+                                </div>
+                                <div class="ocean-variant-price">
+                                    <% if (variant.has_promotion) { %>
+                                        <span style="color: var(--liquid-blue);"><%= formatVND(variant.gia_sau_giam) %></span>
+                                        <span style="text-decoration: line-through; color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-left: 0.3rem;"><%= formatVND(variant.gia_ban) %></span>
+                                    <% } else { %>
+                                        <%= formatVND(variant.gia_ban) %>
+                                    <% } %>
+                                </div>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            <% } %>
+            
+           
+        </div>
+    </div>
+
+    <!-- Ocean Description Section -->
+    <div class="ocean-description-section" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+        <div class="ocean-section-header">
+            <h2 class="ocean-section-title">
+                <i class="fas fa-info-circle ocean-section-icon"></i>
+                Mô tả sản phẩm
+            </h2>
+        </div>
+        <div class="ocean-description-content">
+            <%= product.mo_ta || 'Chưa có mô tả cho sản phẩm này.' %>
+        </div>
+    </div>
+
+    <!-- Ocean Reviews Section -->
+    <div id="ocean-reviews" class="ocean-reviews-section" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+        <div class="ocean-section-header">
+            <h2 class="ocean-section-title">
+                <i class="fas fa-star-half-alt ocean-section-icon"></i>
+                Đánh giá khách hàng
+            </h2>
+        </div>
+        
+        <% if (reviews && reviews.length > 0) { %>
+            <!-- Review Summary -->
+            <div class="ocean-review-summary">
+                <div class="ocean-review-score">
+                    <div class="ocean-review-avg"><%= product.avg_rating ? product.avg_rating.toFixed(1) : '0.0' %></div>
+                    <div class="ocean-review-stars-large">
+                        <% for (let i = 1; i <= 5; i++) { %>
+                            <i class="fas fa-star ocean-rating-star <%= i <= (product.avg_rating || 0) ? '' : 'empty' %> ocean-review-star-large"></i>
+                        <% } %>
+                    </div>
+                    <div class="ocean-review-count"><%= product.review_count || 0 %> đánh giá</div>
+                </div>
+                
+                <div class="ocean-review-breakdown">
+                    <% 
+                    let ratingBreakdown = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+                    if (reviews) {
+                        reviews.forEach(review => {
+                            ratingBreakdown[review.diem_danh_gia] = (ratingBreakdown[review.diem_danh_gia] || 0) + 1;
+                        });
+                    }
+                    %>
+                    <% for (let i = 5; i >= 1; i--) { %>
+                        <div class="ocean-rating-bar">
+                            <span class="ocean-rating-label"><%= i %> sao</span>
+                            <div class="ocean-rating-progress">
+                                <div class="ocean-rating-fill" style="width: <%= reviews.length > 0 ? (ratingBreakdown[i] / reviews.length * 100) : 0 %>%"></div>
+                            </div>
+                            <span class="ocean-rating-count-small"><%= ratingBreakdown[i] %></span>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+            
+            <!-- Write Review Button -->
+            <a href="#" class="ocean-write-review-btn" onclick="showReviewModal()">
+                <i class="fas fa-pencil-alt"></i>Viết đánh giá
+            </a>
+            
+            <!-- Reviews List -->
+            <div class="ocean-reviews-list">
+                <% reviews.forEach((review, index) => { %>
+                    <div class="ocean-review-card" data-aos="fade-up" data-aos-delay="<%= 100 + index * 100 %>">
+                        <div class="ocean-review-header">
+                            <div class="ocean-reviewer-info">
+                                <div class="ocean-reviewer-avatar">
+                                    <%= review.ten_nguoi_dung ? review.ten_nguoi_dung.charAt(0).toUpperCase() : 'K' %>
+                                </div>
+                                <div class="ocean-reviewer-details">
+                                    <div class="ocean-reviewer-name"><%= review.ten_nguoi_dung || 'Khách hàng' %></div>
+                                    <div class="ocean-review-date">
+                                        <%= review.ngay_danh_gia ? new Date(review.ngay_danh_gia).toLocaleDateString('vi-VN') : '' %>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ocean-review-rating">
+                                <% for (let i = 1; i <= 5; i++) { %>
+                                    <i class="fas fa-star ocean-rating-star <%= i <= review.diem_danh_gia ? '' : 'empty' %>"></i>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <div class="ocean-review-content">
+                            <%= review.noi_dung_danh_gia %>
+                        </div>
+                        
+                        <div class="ocean-review-actions">
+                            <button class="ocean-review-action-btn" onclick="likeReview(<%= review.id %>)">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Hữu ích (<%= review.likes || 0 %>)</span>
+                            </button>
+                            <button class="ocean-review-action-btn" onclick="replyReview(<%= review.id %>)">
+                                <i class="fas fa-reply"></i>
+                                <span>Trả lời</span>
+                            </button>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <!-- Empty Reviews -->
+            <div class="ocean-empty-reviews">
+                <i class="fas fa-star ocean-empty-icon"></i>
+                <h3 class="ocean-empty-title">Chưa có đánh giá</h3>
+                <p class="ocean-empty-text">
+                    Sản phẩm này chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này!
+                </p>
+                <a href="#" class="ocean-write-review-btn" onclick="showReviewModal()">
+                    <i class="fas fa-pencil-alt"></i>Viết đánh giá đầu tiên
+                </a>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<!-- Ocean Review Modal -->
+<div id="oceanReviewModal" class="ocean-review-modal">
+    <div class="ocean-review-modal-backdrop" onclick="closeReviewModal()"></div>
+    <div class="ocean-review-modal-content">
+        <div class="ocean-review-modal-header">
+            <h3 class="ocean-review-modal-title">
+                <i class="fas fa-star"></i>
+                Đánh giá sản phẩm
+            </h3>
+            <button class="ocean-review-modal-close" onclick="closeReviewModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="ocean-review-modal-body">
+            <form id="reviewForm">
+                <input type="hidden" name="productId" value="<%= product.id %>">
+                <input type="hidden" name="rating" id="ratingValue" value="0">
+                
+                <!-- Product Info -->
+                <div class="ocean-review-product-info">
+                    <img src="<%= images && images.length > 0 ? images[0].duong_dan_hinh : '/img/no-image.png' %>" 
+                         alt="<%= product.ten_san_pham %>" class="ocean-review-product-image">
+                    <div class="ocean-review-product-details">
+                        <h4><%= product.ten_san_pham %></h4>
+                        <p class="ocean-review-product-price"><%= formatVND(product.current_price) %></p>
+                    </div>
+                </div>
+                
+                <!-- Rating Stars -->
+                <div class="ocean-review-rating-section">
+                    <label class="ocean-review-label">Đánh giá của bạn:</label>
+                    <div class="ocean-rating-stars">
+                        <% for (let i = 1; i <= 5; i++) { %>
+                            <button type="button" class="ocean-rating-star" onclick="setRating(<%= i %>)">
+                                <i class="fas fa-star"></i>
+                            </button>
+                        <% } %>
+                    </div>
+                    <div class="ocean-rating-text">
+                        <span id="ratingText">Chọn số sao</span>
+                    </div>
+                </div>
+                
+                <!-- Comment Section -->
+                <div class="ocean-review-comment-section">
+                    <label class="ocean-review-label" for="reviewComment">Nhận xét của bạn:</label>
+                    <textarea id="reviewComment" name="content" class="ocean-review-textarea" 
+                              placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm này..." 
+                              rows="4" required></textarea>
+                </div>
+                
+                <!-- Image Upload Section -->
+                <div class="ocean-review-image-section">
+                    <label class="ocean-review-label">Thêm hình ảnh (không bắt buộc):</label>
+                    <div class="ocean-review-image-upload">
+                        <input type="file" id="reviewImages" name="images" multiple accept="image/*" style="display: none;">
+                        <button type="button" class="ocean-review-upload-btn" onclick="document.getElementById('reviewImages').click()">
+                            <i class="fas fa-camera"></i>
+                            Chọn hình ảnh
+                        </button>
+                        <div id="imagePreview" class="ocean-review-image-preview"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="ocean-review-modal-footer">
+            <button type="button" class="ocean-cancel-review-btn" onclick="closeReviewModal()">
+                <i class="fas fa-times"></i>
+                Hủy bỏ
+            </button>
+            <button type="button" class="ocean-submit-review-btn" onclick="submitReview()">
+                <i class="fas fa-paper-plane"></i>
+                Gửi đánh giá
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Ocean Review Modal Styles */
+.ocean-review-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.ocean-review-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ocean-review-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.ocean-review-modal-content {
+    position: relative;
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 20px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+}
+
+.ocean-review-modal.show .ocean-review-modal-content {
+    transform: scale(1);
+}
+
+.ocean-review-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.ocean-review-modal-title {
+    color: #00d4ff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-review-modal-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.ocean-review-modal-close:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+}
+
+.ocean-review-modal-body {
+    padding: 1.5rem;
+}
+
+.ocean-review-product-info {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 212, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.ocean-review-product-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.ocean-review-product-details h4 {
+    color: white;
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.ocean-review-product-price {
+    color: #00d4ff;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ocean-review-rating-section {
+    margin-bottom: 1.5rem;
+}
+
+.ocean-review-label {
+    display: block;
+    color: #e2e8f0;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-rating-stars {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-rating-star {
+    background: none;
+    border: none;
+    color: #f4eb44;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0.25rem;
+    border-radius: 50%;
+}
+
+.ocean-rating-star:hover,
+.ocean-rating-star.active {
+    color: #fbbf24;
+    transform: scale(1.1);
+}
+
+.ocean-rating-text {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.ocean-review-comment-section {
+    margin-bottom: 1.5rem;
+}
+
+.ocean-review-textarea {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(0, 212, 255, 0.05);
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+    transition: all 0.3s ease;
+}
+
+.ocean-review-textarea:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.ocean-review-textarea::placeholder {
+    color: #64748b;
+}
+
+.ocean-review-image-section {
+    margin-bottom: 1.5rem;
+}
+
+.ocean-review-image-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ocean-review-upload-btn {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(59, 130, 246, 0.2));
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    color: #00d4ff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    width: fit-content;
+}
+
+.ocean-review-upload-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(59, 130, 246, 0.3));
+    transform: translateY(-2px);
+}
+
+.ocean-review-image-preview {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.ocean-review-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.ocean-cancel-review-btn,
+.ocean-submit-review-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+}
+
+.ocean-cancel-review-btn {
+    background: rgba(148, 163, 184, 0.1);
+    color: #94a3b8;
+    border-color: rgba(148, 163, 184, 0.3);
+}
+
+.ocean-cancel-review-btn:hover {
+    background: rgba(148, 163, 184, 0.2);
+    color: white;
+}
+
+.ocean-submit-review-btn {
+    background: linear-gradient(135deg, #00d4ff, #3b82f6);
+    color: white;
+    border-color: #00d4ff;
+}
+
+.ocean-submit-review-btn:hover {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-submit-review-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-review-modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+    
+    .ocean-review-modal-header,
+    .ocean-review-modal-body,
+    .ocean-review-modal-footer {
+        padding: 1rem;
+    }
+    
+    .ocean-review-product-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .ocean-rating-stars {
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+let currentImageIndex = 0;
+let productImages = [];
+let selectedVariantId = null;
+let currentPrice = <%= product.current_price || 0 %>;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    <% if (images && images.length > 0) { %>
+        productImages = [
+            <% images.forEach((image, index) => { %>
+                '<%= image.duong_dan_hinh %>'<%= index < images.length - 1 ? ',' : '' %>
+            <% }); %>
+        ];
+    <% } %>
+    
+    <% if (variants && variants.length > 0) { %>
+        selectedVariantId = <%= variants[0].id %>;
+        currentPrice = <%= variants[0].gia_sau_giam || variants[0].gia_ban || product.current_price || 0 %>;
+    <% } %>
+});
+
+// Enhanced Ocean Image Carousel System
+function showOceanImage(index) {
+    const mainImage = document.getElementById('oceanMainImage');
+    const thumbnails = document.querySelectorAll('.ocean-thumbnail');
+    
+    if (mainImage && productImages[index]) {
+        // Add fade effect
+        mainImage.style.opacity = '0';
+        mainImage.style.transform = 'scale(0.95)';
+        
+        setTimeout(() => {
+            mainImage.src = productImages[index];
+            mainImage.style.opacity = '1';
+            mainImage.style.transform = 'scale(1)';
+            
+            // Add shine effect
+            addShineEffect(mainImage);
+        }, 150);
+        
+        // Update thumbnails
+        thumbnails.forEach((thumb, i) => {
+            thumb.classList.toggle('active', i === index);
+        });
+        
+        currentImageIndex = index;
+    }
+}
+
+function previousImage() {
+    const prevIndex = currentImageIndex > 0 ? currentImageIndex - 1 : productImages.length - 1;
+    showOceanImage(prevIndex);
+    
+    // Add button animation
+    const prevBtn = document.querySelector('.ocean-carousel-prev');
+    if (prevBtn) {
+        prevBtn.style.transform = 'translateY(-50%) scale(0.9)';
+        setTimeout(() => {
+            prevBtn.style.transform = 'translateY(-50%) scale(1)';
+        }, 150);
+    }
+}
+
+function nextImage() {
+    const nextIndex = currentImageIndex < productImages.length - 1 ? currentImageIndex + 1 : 0;
+    showOceanImage(nextIndex);
+    
+    // Add button animation
+    const nextBtn = document.querySelector('.ocean-carousel-next');
+    if (nextBtn) {
+        nextBtn.style.transform = 'translateY(-50%) scale(0.9)';
+        setTimeout(() => {
+            nextBtn.style.transform = 'translateY(-50%) scale(1)';
+        }, 150);
+    }
+}
+
+// Add shine effect to images
+function addShineEffect(element) {
+    const shine = document.createElement('div');
+    shine.className = 'ocean-image-shine';
+    shine.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: oceanShine 0.8s ease-out;
+        pointer-events: none;
+        z-index: 1;
+    `;
+    
+    element.parentNode.style.position = 'relative';
+    element.parentNode.appendChild(shine);
+    
+    setTimeout(() => {
+        shine.remove();
+    }, 800);
+}
+
+// Auto-play carousel (optional)
+let autoPlayInterval;
+let isCarouselPaused = false;
+
+function startAutoPlay() {
+    if (productImages.length > 1) {
+        autoPlayInterval = setInterval(() => {
+            if (!isCarouselPaused) {
+                nextImage();
+            }
+        }, 5000);
+    }
+}
+
+function pauseAutoPlay() {
+    isCarouselPaused = true;
+}
+
+function resumeAutoPlay() {
+    isCarouselPaused = false;
+}
+
+// Initialize enhanced carousel
+document.addEventListener('DOMContentLoaded', function() {
+    const imageWrapper = document.querySelector('.ocean-main-image-wrapper');
+    if (imageWrapper) {
+        imageWrapper.addEventListener('mouseenter', pauseAutoPlay);
+        imageWrapper.addEventListener('mouseleave', resumeAutoPlay);
+    }
+    
+    // Add keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') {
+            previousImage();
+        } else if (e.key === 'ArrowRight') {
+            nextImage();
+        }
+    });
+    
+    // Start auto-play (uncomment if desired)
+    // startAutoPlay();
+});
+
+// Add enhanced CSS for carousel effects
+const carouselStyle = document.createElement('style');
+carouselStyle.textContent = `
+    @keyframes oceanShine {
+        0% { left: -100%; }
+        100% { left: 100%; }
+    }
+    
+    .ocean-main-image {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .ocean-carousel-controls {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .ocean-carousel-controls:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+    
+    .ocean-thumbnail {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    
+    .ocean-thumbnail:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+    }
+    
+    .ocean-thumbnail.active {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.5);
+    }
+`;
+document.head.appendChild(carouselStyle);
+
+// Variant selection
+function selectVariant(variantId, element) {
+    selectedVariantId = variantId;
+    currentPrice = parseFloat(element.dataset.price);
+    
+    // Update active state
+    document.querySelectorAll('.ocean-variant-option').forEach(option => {
+        option.classList.remove('active');
+    });
+    element.classList.add('active');
+    
+    // Update price display
+    document.querySelector('.ocean-price-main').textContent = '₫' + new Intl.NumberFormat('vi-VN').format(currentPrice);
+}
+
+// Quantity functions
+function decreaseQuantity() {
+    const input = document.getElementById('oceanQuantity');
+    const value = parseInt(input.value);
+    if (value > 1) {
+        input.value = value - 1;
+    }
+}
+
+function increaseQuantity() {
+    const input = document.getElementById('oceanQuantity');
+    const value = parseInt(input.value);
+    const max = parseInt(input.max);
+    if (value < max) {
+        input.value = value + 1;
+    }
+}
+
+// Add to cart
+function addToOceanCart() {
+    const quantity = parseInt(document.getElementById('oceanQuantity').value);
+    const productName = '<%= product.ten_san_pham %>';
+    const productImage = productImages[0] || '/img/no-image.png';
+    
+    // For demo purposes, add to local storage cart
+    let cart = JSON.parse(localStorage.getItem('oceanCart') || '[]');
+    
+    const existingItem = cart.find(item => 
+        item.productId === <%= product.id %> && item.variantId === selectedVariantId
+    );
+    
+    if (existingItem) {
+        existingItem.quantity += quantity;
+    } else {
+        cart.push({
+            productId: <%= product.id %>,
+            variantId: selectedVariantId,
+            name: productName,
+            price: currentPrice,
+            image: productImage,
+            quantity: quantity
+        });
+    }
+    
+    localStorage.setItem('oceanCart', JSON.stringify(cart));
+    showOceanNotification('Đã thêm sản phẩm vào giỏ hàng!', 'success');
+}
+
+// Add to wishlist
+function addToWishlist(productId) {
+    // For demo purposes
+    showOceanNotification('Đã thêm vào danh sách yêu thích!', 'success');
+}
+
+// Scroll to reviews
+function scrollToReviews() {
+    document.getElementById('ocean-reviews').scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+// Show review modal
+function showReviewModal() {
+    const modal = document.getElementById('oceanReviewModal');
+    if (modal) {
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// Close review modal
+function closeReviewModal() {
+    const modal = document.getElementById('oceanReviewModal');
+    if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Set rating
+function setRating(rating) {
+    const stars = document.querySelectorAll('.ocean-rating-star');
+    const ratingValue = document.getElementById('ratingValue');
+    const ratingText = document.getElementById('ratingText');
+    
+    const ratingTexts = {
+        1: 'Rất tệ',
+        2: 'Tệ',
+        3: 'Bình thường',
+        4: 'Tốt',
+        5: 'Rất tốt'
+    };
+    
+    stars.forEach((star, index) => {
+        if (index < rating) {
+            star.classList.add('active');
+        } else {
+            star.classList.remove('active');
+        }
+    });
+    
+    if (ratingValue) {
+        ratingValue.value = rating;
+    }
+    
+    if (ratingText) {
+        ratingText.textContent = ratingTexts[rating] || 'Chọn số sao';
+    }
+}
+
+// Submit review
+async function submitReview() {
+    const form = document.getElementById('reviewForm');
+    const formData = new FormData(form);
+    const submitBtn = document.querySelector('.ocean-submit-review-btn');
+    
+    // Validate rating
+    const rating = parseInt(formData.get('rating'));
+    if (rating === 0) {
+        showOceanNotification('Vui lòng chọn số sao đánh giá!', 'error');
+        return;
+    }
+    
+    // Validate content
+    const content = formData.get('content');
+    if (!content || content.trim() === '') {
+        showOceanNotification('Vui lòng nhập nội dung đánh giá!', 'error');
+        return;
+    }
+    
+    // Show loading state
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+    submitBtn.disabled = true;
+    
+    try {
+        // Prepare data for API
+        const reviewData = {
+            san_pham_id: formData.get('productId'),
+            diem_danh_gia: rating,
+            noi_dung_danh_gia: content.trim()
+        };
+        
+        const response = await fetch('/khach_hang/danh_gia/them', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(reviewData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showOceanNotification('Cảm ơn bạn đã đánh giá sản phẩm!', 'success');
+            closeReviewModal();
+            form.reset();
+            setRating(0);
+            
+            // Reload page to show new review
+            setTimeout(() => {
+                window.location.reload();
+            }, 1500);
+        } else {
+            showOceanNotification(result.message || 'Có lỗi xảy ra, vui lòng thử lại!', 'error');
+        }
+    } catch (error) {
+        console.error('Error submitting review:', error);
+        showOceanNotification('Có lỗi xảy ra, vui lòng thử lại!', 'error');
+    } finally {
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Gửi đánh giá';
+        submitBtn.disabled = false;
+    }
+}
+
+// Like review
+function likeReview(reviewId) {
+    showOceanNotification('Đã thích đánh giá!', 'success');
+}
+
+// Reply review
+function replyReview(reviewId) {
+    showOceanNotification('Tính năng trả lời đang phát triển!', 'info');
+}
+
+// Show notification
+function showOceanNotification(message, type = 'info') {
+    const colors = {
+        'success': '#00b894',
+        'error': '#ff6b6b',
+        'info': '#00d4ff'
+    };
+    
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 15px;
+        border: 2px solid ${colors[type]};
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        z-index: 2000;
+        font-weight: 600;
+        backdrop-filter: blur(20px);
+        animation: slideInRight 0.3s ease;
+    `;
+    
+    notification.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}" style="color: ${colors[type]};"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Add CSS animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideInRight {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes slideOutRight {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+</script>

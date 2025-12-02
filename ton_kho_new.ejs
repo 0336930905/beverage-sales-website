@@ -1,0 +1,981 @@
+<%
+// Helper function để format tiền tệ
+function formatCurrency(amount) { 
+    const numAmount = parseFloat(amount) || 0;
+    return numAmount.toLocaleString('vi-VN', { 
+        style: 'currency', 
+        currency: 'VND',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0 
+    }); 
+}
+
+// Helper function để format ngày
+function formatDate(date) {
+    return new Date(date).toLocaleDateString('vi-VN');
+}
+
+// Helper function để lấy class trạng thái tồn kho
+function getStockStatusClass(currentStock, minStock) {
+    if (currentStock <= 0) return 'danger';
+    if (currentStock <= minStock) return 'warning';
+    return 'success';
+}
+
+// Helper function để lấy text trạng thái
+function getStockStatusText(currentStock, minStock) {
+    if (currentStock <= 0) return 'Hết hàng';
+    if (currentStock <= minStock) return 'Sắp hết';
+    return 'Còn hàng';
+}
+
+// Helper function để lấy icon trạng thái
+function getStockStatusIcon(currentStock, minStock) {
+    if (currentStock <= 0) return 'fa-times-circle';
+    if (currentStock <= minStock) return 'fa-exclamation-triangle';
+    return 'fa-check-circle';
+}
+%>
+
+<!-- Modern Inventory Header -->
+<div class="d-flex justify-content-between align-items-center mb-5 p-4 bg-white rounded-4 shadow-lg" data-aos="fade-down" style="border: 1px solid rgba(0,0,0,0.05);">
+    <div>
+        <h1 class="dashboard-title h2 mb-0 fw-bold">
+            <i class="fas fa-warehouse me-3" style="color: #667eea;"></i>
+            Quản lý tồn kho
+        </h1>
+        <p class="text-muted mb-0 mt-2 fs-6">Theo dõi và quản lý tình trạng tồn kho các sản phẩm trong hệ thống</p>
+    </div>
+</div>
+
+<!-- Hiển thị thông báo lỗi nếu có -->
+<% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        <strong>Lỗi!</strong> <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>
+
+<!-- Stats Dashboard -->
+<div class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative shadow-lg">
+            <div class="card-body p-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-boxes me-2 text-white-50"></i>
+                            <p class="stats-label text-white text-uppercase fw-semibold mb-0 small">
+                                Tổng sản phẩm
+                            </p>
+                        </div>
+                        <h3 class="stats-value mb-2 fw-bold text-white" style="font-size: 2.5rem;">
+                            <%= stats.tongSanPham || 0 %>
+                        </h3>
+                        <div class="stats-trend">
+                            <span class="badge bg-white bg-opacity-20 text-white px-2 py-1">
+                                <i class="fas fa-chart-line me-1"></i>Sản phẩm
+                            </span>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-white bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fas fa-boxes fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative shadow-lg">
+            <div class="card-body p-4" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-exclamation-triangle me-2 text-white-50"></i>
+                            <p class="stats-label text-white text-uppercase fw-semibold mb-0 small">
+                                Sắp hết hàng
+                            </p>
+                        </div>
+                        <h3 class="stats-value mb-2 fw-bold text-white" style="font-size: 2.5rem;">
+                            <%= stats.sanPhamSapHet || 0 %>
+                        </h3>
+                        <div class="stats-trend">
+                            <span class="badge bg-white bg-opacity-20 text-white px-2 py-1">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Cảnh báo
+                            </span>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-white bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fas fa-exclamation-triangle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative shadow-lg">
+            <div class="card-body p-4" style="background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-times-circle me-2 text-white-50"></i>
+                            <p class="stats-label text-white text-uppercase fw-semibold mb-0 small">
+                                Hết hàng
+                            </p>
+                        </div>
+                        <h3 class="stats-value mb-2 fw-bold text-white" style="font-size: 2.5rem;">
+                            <%= stats.sanPhamHetHang || 0 %>
+                        </h3>
+                        <div class="stats-trend">
+                            <span class="badge bg-white bg-opacity-20 text-white px-2 py-1">
+                                <i class="fas fa-ban me-1"></i>Nguy hiểm
+                            </span>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-white bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fas fa-times-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative shadow-lg">
+            <div class="card-body p-4" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-dollar-sign me-2 text-white-50"></i>
+                            <p class="stats-label text-white text-uppercase fw-semibold mb-0 small">
+                                Giá trị tồn kho
+                            </p>
+                        </div>
+                        <h3 class="stats-value mb-2 fw-bold text-white" style="font-size: 1.5rem;">
+                            <%= formatCurrency(stats.tongGiaTriTonKho || 0) %>
+                        </h3>
+                        <div class="stats-trend">
+                            <span class="badge bg-white bg-opacity-20 text-white px-2 py-1">
+                                <i class="fas fa-coins me-1"></i>VNĐ
+                            </span>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-white bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fas fa-coins fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modern Inventory Table Section -->
+<div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+    <div class="col-12">
+        <div class="card modern-card border-0 h-100 shadow-lg">
+            <div class="card-header border-0 p-4" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h5 class="card-title fw-bold mb-1">
+                            <i class="fas fa-list-alt me-2" style="color: #667eea;"></i>
+                            <span style="color: #212529 !important;">Danh sách tồn kho</span>
+                        </h5>
+                        <p class="text-muted mb-0">Quản lý và theo dõi tình trạng tồn kho các sản phẩm</p>
+                    </div>
+                    
+                    <!-- Search and Filter Controls -->
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="search-wrapper position-relative">
+                            <input type="text" class="form-control border-2 ps-5 shadow-sm" 
+                                   id="searchInput" placeholder="Tìm kiếm sản phẩm, SKU..."
+                                   style="border-radius: 15px; border-color: #e9ecef;">
+                            <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-outline-primary btn-modern shadow-sm" 
+                                    data-bs-toggle="dropdown" title="Bộ lọc nhanh"
+                                    style="border-radius: 12px;">
+                                <i class="fas fa-filter me-1"></i>
+                                <span class="d-none d-md-inline">Lọc</span>
+                            </button>
+                            <ul class="dropdown-menu shadow border-0" style="border-radius: 12px;">
+                                <li><a class="dropdown-item py-2" href="#" data-filter="all">
+                                    <i class="fas fa-list me-2 text-primary"></i>Tất cả
+                                </a></li>
+                                <li><a class="dropdown-item py-2" href="#" data-filter="low-stock">
+                                    <i class="fas fa-exclamation-triangle me-2 text-warning"></i>Sắp hết
+                                </a></li>
+                                <li><a class="dropdown-item py-2" href="#" data-filter="out-of-stock">
+                                    <i class="fas fa-times-circle me-2 text-danger"></i>Hết hàng
+                                </a></li>
+                                <li><a class="dropdown-item py-2" href="#" data-filter="in-stock">
+                                    <i class="fas fa-check-circle me-2 text-success"></i>Còn hàng
+                                </a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-success btn-modern shadow-sm" 
+                                    onclick="location.href='/admin/kho/nhap_kho'"
+                                    style="border-radius: 12px;">
+                                <i class="fas fa-plus me-1"></i>
+                                <span class="d-none d-md-inline">Nhập kho</span>
+                            </button>
+                            <button type="button" class="btn btn-warning btn-modern shadow-sm ms-1" 
+                                    onclick="location.href='/admin/kho/xuat_kho'"
+                                    style="border-radius: 12px;">
+                                <i class="fas fa-minus me-1"></i>
+                                <span class="d-none d-md-inline">Xuất kho</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4">
+                <!-- Results Info -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div id="resultCount" class="text-muted small">
+                        Hiển thị <span id="currentCount"><%= inventory.length %></span> sản phẩm
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-success btn-sm me-2" id="exportReport">
+                            <i class="fas fa-download me-1"></i>Xuất báo cáo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Đang tải dữ liệu...</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-modern table-hover mb-0" id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center">
+                                    <i class="fas fa-hashtag me-1"></i>ID
+                                </th>
+                                <th>
+                                    <i class="fas fa-box me-1"></i>Sản phẩm
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-barcode me-1"></i>SKU
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-weight me-1"></i>Đơn vị
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-cube me-1"></i>Vật liệu
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-tag me-1"></i>Giá bán
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-warehouse me-1"></i>Tồn kho
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-shopping-cart me-1"></i>Đã bán
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>Tối thiểu
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-chart-line me-1"></i>Trạng thái
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-cogs me-1"></i>Thao tác
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Content will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state text-center py-5" style="display: none;">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted mb-2">Không tìm thấy sản phẩm</h5>
+                    <p class="text-muted">Vui lòng thử lại với từ khóa khác hoặc điều chỉnh bộ lọc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Cập nhật số lượng tồn kho -->
+<div class="modal fade" id="updateStockModal" tabindex="-1" aria-labelledby="updateStockModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateStockModalLabel">Cập nhật số lượng tồn kho</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="updateStockForm">
+                    <input type="hidden" name="bien_the_san_pham_id" id="variantId">
+                    <div class="mb-3">
+                        <label class="form-label">Thông tin sản phẩm</label>
+                        <div class="alert alert-info">
+                            <div><strong>Sản phẩm:</strong> <span id="productName"></span></div>
+                            <div><strong>SKU:</strong> <span id="productSku"></span></div>
+                            <div><strong>Tồn kho hiện tại:</strong> <span id="currentStock"></span></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="stockQuantity" class="form-label">Số lượng tồn kho mới</label>
+                        <input type="number" class="form-control" name="so_luong_ton_kho" id="stockQuantity" min="0" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-primary" id="saveStockBtn">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Cập nhật số lượng tối thiểu -->
+<div class="modal fade" id="updateMinStockModal" tabindex="-1" aria-labelledby="updateMinStockModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateMinStockModalLabel">Cập nhật số lượng tối thiểu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="updateMinStockForm">
+                    <input type="hidden" name="bien_the_san_pham_id" id="variantIdMin">
+                    <div class="mb-3">
+                        <label class="form-label">Thông tin sản phẩm</label>
+                        <div class="alert alert-warning">
+                            <div><strong>Sản phẩm:</strong> <span id="productNameMin"></span></div>
+                            <div><strong>SKU:</strong> <span id="productSkuMin"></span></div>
+                            <div><strong>Tồn kho hiện tại:</strong> <span id="currentStockMin"></span></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="minStockQuantity" class="form-label">Số lượng tối thiểu mới</label>
+                        <input type="number" class="form-control" name="so_luong_toi_thieu" id="minStockQuantity" min="0" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-warning" id="saveMinStockBtn">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+    console.log('=== INVENTORY SEARCH & FILTER SYSTEM ===');
+    
+    // Variables
+    let currentFilter = 'all';
+    let currentSearchTerm = '';
+    let searchTimeout;
+    
+    // Initialize with existing data
+    const initialData = <%-JSON.stringify(inventory)%>;
+    updateInventoryTable(initialData);
+    
+    // Load inventory data with search and filter
+    function loadInventoryData() {
+        const searchTerm = $('#searchInput').val().trim();
+        const filter = currentFilter;
+        
+        console.log('Loading inventory with search:', searchTerm, 'filter:', filter);
+        
+        showLoadingState();
+        
+        $.ajax({
+            url: '/admin/kho/api/inventory-data',
+            method: 'GET',
+            data: {
+                search: searchTerm,
+                filter: filter,
+                page: 1,
+                limit: 100
+            },
+            success: function(response) {
+                console.log('✅ Inventory data loaded:', response);
+                hideLoadingState();
+                
+                if (response.success) {
+                    updateInventoryTable(response.data);
+                    updateResultCount(response.pagination ? response.pagination.totalItems : response.data.length);
+                } else {
+                    showErrorState('Lỗi khi tải dữ liệu');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('❌ Error loading inventory:', error);
+                hideLoadingState();
+                showErrorState('Không thể tải dữ liệu. Vui lòng thử lại.');
+            }
+        });
+    }
+    
+    // Update inventory table with new data
+    function updateInventoryTable(data) {
+        const tbody = $('#inventoryTableBody');
+        tbody.empty();
+        
+        if (data.length === 0) {
+            showEmptyState();
+            return;
+        }
+        
+        hideEmptyState();
+        
+        data.forEach(function(item) {
+            const stockStatus = getStockStatusClass(item.so_luong_ton_kho, item.so_luong_toi_thieu);
+            const stockText = getStockStatusText(item.so_luong_ton_kho, item.so_luong_toi_thieu);
+            const stockIcon = getStockStatusIcon(item.so_luong_ton_kho, item.so_luong_toi_thieu);
+            
+            const row = `
+                <tr class="table-row-hover ${stockStatus === 'danger' ? 'table-danger-subtle' : stockStatus === 'warning' ? 'table-warning-subtle' : ''}">
+                    <td class="text-center">
+                        <div class="fw-medium">
+                            <span>#${item.bien_the_san_pham_id}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="product-avatar bg-primary-subtle text-primary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold mb-1">${item.ten_san_pham}</div>
+                                <small class="text-muted">
+                                    <i class="fas fa-layer-group me-1"></i>
+                                    Biến thể #${item.bien_the_san_pham_id}
+                                </small>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <div class="modern-badge bg-info-subtle text-info">
+                            <i class="fas fa-barcode me-1"></i>
+                            ${item.ma_sku}
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <span class="fw-medium">
+                            <i class="fas fa-weight-hanging me-1 text-muted"></i>
+                            ${item.ten_don_vi}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        ${getMaterialBadge(item.ten_vat_lieu)}
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <i class="fas fa-coins me-2 text-success"></i>
+                            <span class="fw-bold text-success">${formatCurrency(item.gia_ban)}</span>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <div class="icon-sm bg-${stockStatus}-subtle text-${stockStatus} rounded-circle me-2 p-2">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold text-${stockStatus} fs-6">${item.so_luong_ton_kho}</span>
+                                <small class="text-muted d-block">đơn vị</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <div class="icon-sm bg-info-subtle text-info rounded-circle me-2 p-2">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold text-info fs-6">${item.so_luong_da_ban || 0}</span>
+                                <small class="text-muted d-block">đã bán</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <div class="icon-sm bg-warning-subtle text-warning rounded-circle me-2 p-2">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold text-warning fs-6">${item.so_luong_toi_thieu}</span>
+                                <small class="text-muted d-block">tối thiểu</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex flex-column align-items-center gap-1">
+                            <span class="badge bg-${stockStatus} ${stockStatus === 'warning' ? '' : 'text-white'} px-3 py-2">
+                                <i class="fas ${stockIcon} me-1"></i>
+                                ${stockText}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-sm btn-outline-primary update-stock" 
+                                    data-variant-id="${item.bien_the_san_pham_id}"
+                                    data-product-name="${item.ten_san_pham}"
+                                    data-product-sku="${item.ma_sku}"
+                                    data-current-stock="${item.so_luong_ton_kho}"
+                                    title="Cập nhật tồn kho">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-warning update-min-stock" 
+                                    data-variant-id="${item.bien_the_san_pham_id}"
+                                    data-product-name="${item.ten_san_pham}"
+                                    data-product-sku="${item.ma_sku}"
+                                    data-current-stock="${item.so_luong_ton_kho}"
+                                    data-min-stock="${item.so_luong_toi_thieu}"
+                                    title="Cập nhật tối thiểu">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+        
+        // Highlight search terms
+        if (currentSearchTerm) {
+            highlightSearchTerms(currentSearchTerm);
+        }
+    }
+    
+    // Helper functions
+    function getStockStatusClass(currentStock, minStock) {
+        if (currentStock <= 0) return 'danger';
+        if (currentStock <= minStock) return 'warning';
+        return 'success';
+    }
+    
+    function getStockStatusText(currentStock, minStock) {
+        if (currentStock <= 0) return 'Hết hàng';
+        if (currentStock <= minStock) return 'Sắp hết';
+        return 'Còn hàng';
+    }
+    
+    function getStockStatusIcon(currentStock, minStock) {
+        if (currentStock <= 0) return 'fa-times-circle';
+        if (currentStock <= minStock) return 'fa-exclamation-triangle';
+        return 'fa-check-circle';
+    }
+    
+    function getMaterialBadge(material) {
+        if (!material) return '<span class="badge bg-light px-3 py-2"><i class="fas fa-question me-1"></i>N/A</span>';
+        
+        const materialMap = {
+            'thiếc': { icon: 'fa-industry', color: 'bg-secondary' },
+            'nhựa': { icon: 'fa-cube', color: 'bg-info' },
+            'thủy tinh': { icon: 'fa-wine-bottle', color: 'bg-primary' }
+        };
+        
+        const info = materialMap[material] || { icon: 'fa-question', color: 'bg-secondary' };
+        return `<span class="badge ${info.color} text-white px-3 py-2"><i class="fas ${info.icon} me-1"></i>${material}</span>`;
+    }
+    
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat('vi-VN', {
+            style: 'currency',
+            currency: 'VND',
+            minimumFractionDigits: 0
+        }).format(amount || 0);
+    }
+    
+    function highlightSearchTerms(searchTerm) {
+        if (!searchTerm) return;
+        
+        const regex = new RegExp(`(${searchTerm})`, 'gi');
+        $('#inventoryTableBody td').each(function() {
+            const $td = $(this);
+            let html = $td.html();
+            if (html.toLowerCase().includes(searchTerm.toLowerCase())) {
+                html = html.replace(regex, '<mark class="search-highlight">$1</mark>');
+                $td.html(html);
+            }
+        });
+    }
+    
+    function updateResultCount(totalItems) {
+        $('#currentCount').text(totalItems);
+        const message = totalItems === 0 ? 'Không có sản phẩm nào' : 
+                       totalItems === 1 ? 'Hiển thị 1 sản phẩm' : 
+                       `Hiển thị ${totalItems} sản phẩm`;
+        $('#resultCount').html(message);
+    }
+    
+    function showLoadingState() {
+        $('#loadingState').show();
+        $('#inventoryTableBody').hide();
+        $('#emptyState').hide();
+    }
+    
+    function hideLoadingState() {
+        $('#loadingState').hide();
+        $('#inventoryTableBody').show();
+    }
+    
+    function showEmptyState() {
+        $('#emptyState').show();
+        $('#inventoryTableBody').hide();
+    }
+    
+    function hideEmptyState() {
+        $('#emptyState').hide();
+    }
+    
+    function showErrorState(message) {
+        $('#inventoryTableBody').html(`
+            <tr>
+                <td colspan="11" class="text-center py-5">
+                    <div class="text-danger">
+                        <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+                        <h5>Lỗi khi tải dữ liệu</h5>
+                        <p>${message}</p>
+                        <button class="btn btn-primary" onclick="location.reload()">
+                            <i class="fas fa-sync-alt me-2"></i>Thử lại
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `);
+    }
+    
+    // Event handlers
+    $('#searchInput').on('input', function() {
+        clearTimeout(searchTimeout);
+        currentSearchTerm = $(this).val().trim();
+        
+        searchTimeout = setTimeout(function() {
+            loadInventoryData();
+        }, 300);
+    });
+    
+    // Filter functionality
+    $(document).on('click', '[data-filter]', function(e) {
+        e.preventDefault();
+        
+        const $this = $(this);
+        const filter = $this.data('filter');
+        
+        // Update active state
+        $('[data-filter]').removeClass('active');
+        $this.addClass('active');
+        
+        // Update filter
+        currentFilter = filter;
+        
+        // Load data
+        loadInventoryData();
+    });
+    
+    // Modal functionality for updating stock
+    $(document).on('click', '.update-stock', function() {
+        const $btn = $(this);
+        const variantId = $btn.data('variant-id');
+        const productName = $btn.data('product-name');
+        const productSku = $btn.data('product-sku');
+        const currentStock = $btn.data('current-stock');
+        
+        $('#updateStockModal').find('.modal-title').text(`Cập nhật tồn kho - ${productName}`);
+        $('#variantId').val(variantId);
+        $('#productName').text(productName);
+        $('#productSku').text(productSku);
+        $('#currentStock').text(currentStock);
+        $('#stockQuantity').val(currentStock);
+        $('#updateStockModal').modal('show');
+    });
+    
+    // Save stock changes
+    $('#saveStockBtn').click(function() {
+        const form = $('#updateStockForm');
+        const formData = form.serialize();
+        
+        $.ajax({
+            url: '/admin/kho/cap_nhat_ton_kho',
+            method: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                    $('#updateStockModal').modal('hide');
+                    loadInventoryData();
+                    
+                    // Show success message
+                    $('body').prepend(`
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            ${response.message}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    `);
+                } else {
+                    alert('Lỗi: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi cập nhật');
+            }
+        });
+    });
+    
+    // Modal functionality for updating min stock
+    $(document).on('click', '.update-min-stock', function() {
+        const $btn = $(this);
+        const variantId = $btn.data('variant-id');
+        const productName = $btn.data('product-name');
+        const minStock = $btn.data('min-stock');
+        
+        $('#updateMinStockModal').find('.modal-title').text(`Cập nhật tối thiểu - ${productName}`);
+        $('#variantIdMin').val(variantId);
+        $('#productNameMin').text(productName);
+        $('#productSkuMin').text($btn.data('product-sku'));
+        $('#currentStockMin').text($btn.data('current-stock'));
+        $('#minStockQuantity').val(minStock);
+        $('#updateMinStockModal').modal('show');
+    });
+    
+    // Save min stock changes
+    $('#saveMinStockBtn').click(function() {
+        const form = $('#updateMinStockForm');
+        const formData = form.serialize();
+        
+        $.ajax({
+            url: '/admin/kho/cap_nhat_so_luong_toi_thieu',
+            method: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                    $('#updateMinStockModal').modal('hide');
+                    loadInventoryData();
+                    
+                    // Show success message
+                    $('body').prepend(`
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            ${response.message}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    `);
+                } else {
+                    alert('Lỗi: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi cập nhật');
+            }
+        });
+    });
+    
+    // Export report
+    $('#exportReport').click(function() {
+        window.location.href = '/admin/kho/xuat_bao_cao';
+    });
+});
+</script>
+
+<style>
+/* Modern Professional Styles */
+:root {
+    --primary-blue: #667eea;
+    --primary-purple: #764ba2;
+    --danger-red: #ff6b6b;
+    --warning-orange: #f093fb;
+    --success-green: #4facfe;
+    --info-cyan: #00f2fe;
+    --light-gray: #f8f9fa;
+    --medium-gray: #e9ecef;
+    --dark-gray: #495057;
+    --shadow-light: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow-medium: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --shadow-heavy: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 16px;
+}
+
+.dashboard-title {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.btn-modern {
+    border-radius: var(--border-radius-md) !important;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-light);
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.stats-card {
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    position: relative;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.card-pattern {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/></svg>');
+    opacity: 0.4;
+    transform: rotate(15deg);
+}
+
+.modern-card {
+    background: #fff;
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.table-modern {
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+}
+
+.table-modern th {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+    color: white !important;
+    border: none;
+    font-weight: 700;
+    padding: 1.25rem 1rem;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+}
+
+.table-modern td {
+    padding: 1.25rem 1rem;
+    vertical-align: middle;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--dark-gray);
+}
+
+.table-row-hover {
+    transition: var(--transition-smooth);
+}
+
+.table-row-hover:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.04));
+    transform: scale(1.01);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.modern-badge {
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.icon-sm {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    border-radius: var(--border-radius-sm);
+}
+
+.search-highlight {
+    background-color: rgba(255, 235, 59, 0.3);
+    padding: 0.1rem 0.25rem;
+    border-radius: 4px;
+}
+
+.empty-state {
+    padding: 3rem;
+    text-align: center;
+    border-radius: var(--border-radius-lg);
+    background: linear-gradient(135deg, var(--light-gray) 0%, var(--medium-gray) 100%);
+}
+
+.table-danger-subtle {
+    background: rgba(255, 107, 107, 0.08) !important;
+}
+
+.table-warning-subtle {
+    background: rgba(240, 147, 251, 0.08) !important;
+}
+
+.dropdown-menu {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.98);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-medium);
+}
+
+.dropdown-item {
+    transition: var(--transition-smooth);
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 2px;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.12), rgba(118, 75, 162, 0.06));
+    transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+    .btn-modern {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-3px);
+    }
+}
+</style>

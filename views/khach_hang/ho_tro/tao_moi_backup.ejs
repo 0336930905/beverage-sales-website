@@ -1,0 +1,254 @@
+<div class="container-fluid">
+    <!-- Page header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">
+                <i class="fas fa-headset text-info me-2"></i>
+                Gửi yêu cầu hỗ trợ
+            </h1>
+            <p class="mb-0 text-muted">Chúng tôi sẵn sàng hỗ trợ bạn 24/7</p>
+        </div>
+        <a href="/khach_hang/ho_tro/danh_sach" class="btn btn-secondary">
+            <i class="fas fa-list me-1"></i>Danh sách yêu cầu
+        </a>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <% if (typeof session !== 'undefined' && session.flashMessage) { %>
+        <div class="alert alert-<%= session.flashMessage.type === 'error' ? 'danger' : session.flashMessage.type %> alert-dismissible fade show" role="alert">
+            <i class="fas fa-<%= session.flashMessage.type === 'error' ? 'exclamation-triangle' : 'check-circle' %> me-2"></i>
+            <%= session.flashMessage.message %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <% delete session.flashMessage; %>
+    <% } %>
+
+    <div class="row">
+        <!-- Form gửi yêu cầu -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>
+                        Thông tin yêu cầu hỗ trợ
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form action="/khach_hang/ho_tro/tao_moi" method="POST" id="supportForm">
+                        <div class="mb-3">
+                            <label for="loai_ho_tro" class="form-label">
+                                <i class="fas fa-tags me-1"></i>
+                                Loại yêu cầu *
+                            </label>
+                            <select class="form-select" id="loai_ho_tro" name="loai_ho_tro" required>
+                                <option value="">-- Chọn loại yêu cầu --</option>
+                                <% Object.entries(supportTypes).forEach(([value, text]) => { %>
+                                    <option value="<%= value %>" 
+                                            <%= (typeof formData !== 'undefined' && formData.loai_ho_tro == value) ? 'selected' : '' %>>
+                                        <%= text %>
+                                    </option>
+                                <% }) %>
+                            </select>
+                            <div class="form-text">
+                                <small>
+                                    <strong>Khiếu nại:</strong> Phản ánh vấn đề về sản phẩm, dịch vụ<br>
+                                    <strong>Góp ý:</strong> Đóng góp ý kiến cải thiện<br>
+                                    <strong>Hỏi đáp:</strong> Câu hỏi về sản phẩm, đơn hàng
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tieu_de" class="form-label">
+                                <i class="fas fa-heading me-1"></i>
+                                Tiêu đề *
+                            </label>
+                            <input type="text" class="form-control" id="tieu_de" name="tieu_de" 
+                                   maxlength="200" required
+                                   value="<%= (typeof formData !== 'undefined' && formData.tieu_de) || '' %>"
+                                   placeholder="Nhập tiêu đề ngắn gọn, súc tích">
+                            <div class="form-text">
+                                <span id="titleCount">0</span>/200 ký tự
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="noi_dung" class="form-label">
+                                <i class="fas fa-comment-alt me-1"></i>
+                                Nội dung chi tiết *
+                            </label>
+                            <textarea class="form-control" id="noi_dung" name="noi_dung" rows="8" 
+                                      maxlength="2000" required
+                                      placeholder="Mô tả chi tiết vấn đề của bạn. Càng chi tiết, chúng tôi càng hỗ trợ hiệu quả."><%= (typeof formData !== 'undefined' && formData.noi_dung) || '' %></textarea>
+                            <div class="form-text">
+                                <span id="contentCount">0</span>/2000 ký tự
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Lưu ý:</strong> 
+                            <ul class="mb-0 mt-2">
+                                <li>Chúng tôi sẽ phản hồi trong vòng 24 giờ</li>
+                                <li>Đối với khiếu nại khẩn cấp, vui lòng gọi hotline: <strong>1900-xxxx</strong></li>
+                                <li>Cung cấp đầy đủ thông tin để được hỗ trợ nhanh nhất</li>
+                            </ul>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-info">
+                                <i class="fas fa-paper-plane me-2"></i>Gửi yêu cầu
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary">
+                                <i class="fas fa-redo me-2"></i>Làm lại
+                            </button>
+                            <a href="/khach_hang/ho_tro/danh_sach" class="btn btn-outline-info">
+                                <i class="fas fa-list me-2"></i>Xem danh sách
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar thông tin hỗ trợ -->
+        <div class="col-lg-4">
+            <!-- Thông tin liên hệ -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-phone-alt me-2"></i>
+                        Thông tin liên hệ
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6><i class="fas fa-phone text-success me-2"></i>Hotline</h6>
+                        <p class="mb-0"><strong>1900-xxxx</strong></p>
+                        <small class="text-muted">24/7 - Miễn phí</small>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <h6><i class="fas fa-envelope text-info me-2"></i>Email</h6>
+                        <p class="mb-0">support@beverage.com</p>
+                        <small class="text-muted">Phản hồi trong 24h</small>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <h6><i class="fab fa-facebook text-primary me-2"></i>Facebook</h6>
+                        <p class="mb-0">fb.com/beverage.support</p>
+                        <small class="text-muted">Chat trực tuyến</small>
+                    </div>
+                    <hr>
+                    <div class="mb-0">
+                        <h6><i class="fas fa-clock text-warning me-2"></i>Giờ làm việc</h6>
+                        <p class="mb-0">T2-T6: 8:00 - 18:00</p>
+                        <p class="mb-0">T7-CN: 9:00 - 17:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ nhanh -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-question-circle me-2"></i>
+                        Câu hỏi thường gặp
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Làm sao để theo dõi đơn hàng?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Bạn có thể theo dõi đơn hàng tại mục "Đơn hàng" trong tài khoản của mình.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Chính sách đổi trả như thế nào?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Sản phẩm có thể đổi trả trong 7 ngày với điều kiện còn nguyên seal.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Thời gian giao hàng bao lâu?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Nội thành: 2-4 giờ. Ngoại thành: 1-2 ngày. Tỉnh xa: 2-3 ngày.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Character counters
+document.getElementById('tieu_de').addEventListener('input', function() {
+    document.getElementById('titleCount').textContent = this.value.length;
+});
+
+document.getElementById('noi_dung').addEventListener('input', function() {
+    document.getElementById('contentCount').textContent = this.value.length;
+});
+
+// Initialize counters on page load
+window.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('titleCount').textContent = document.getElementById('tieu_de').value.length;
+    document.getElementById('contentCount').textContent = document.getElementById('noi_dung').value.length;
+});
+
+// Form validation
+document.getElementById('supportForm').addEventListener('submit', function(e) {
+    const loaiHoTro = document.getElementById('loai_ho_tro').value;
+    const tieuDe = document.getElementById('tieu_de').value.trim();
+    const noiDung = document.getElementById('noi_dung').value.trim();
+    
+    if (!loaiHoTro) {
+        e.preventDefault();
+        alert('Vui lòng chọn loại yêu cầu hỗ trợ');
+        return;
+    }
+    
+    if (!tieuDe || tieuDe.length < 5) {
+        e.preventDefault();
+        alert('Tiêu đề phải có ít nhất 5 ký tự');
+        return;
+    }
+    
+    if (!noiDung || noiDung.length < 20) {
+        e.preventDefault();
+        alert('Nội dung phải có ít nhất 20 ký tự');
+        return;
+    }
+});
+</script>

@@ -1,0 +1,5007 @@
+<!-- External CSS -->
+<link rel="stylesheet" href="/css/homepage.css">
+
+<!-- Advanced Product Control Panel Styles -->
+<style>
+/* Compact Product Control Panel */
+.product-control-panel {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.product-control-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #007bff, #28a745, #ffc107);
+}
+
+/* Compact Control Row */
+.compact-control-row {
+    padding: 1rem 1.5rem;
+}
+
+/* Search Wrapper */
+.search-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.search-input-compact {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 0.5rem 2.5rem 0.5rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.search-input-compact:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.15rem rgba(0,123,255,0.15);
+    background: white;
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+}
+
+.search-clear-btn:hover {
+    background: #f8f9fa;
+    color: #dc3545;
+}
+
+/* Compact Voice Search Button */
+.btn-voice-compact {
+    background: linear-gradient(135deg, #ffc107, #ffb300);
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem;
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-width: 44px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-voice-compact:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255,193,7,0.3);
+    background: linear-gradient(135deg, #ffb300, #ff8f00);
+    color: white;
+}
+
+.btn-voice-compact.listening {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    animation: pulse-compact 1.5s infinite;
+}
+
+.btn-voice-compact.processing {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+@keyframes pulse-compact {
+    0% { box-shadow: 0 0 0 0 rgba(220,53,69,0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(220,53,69,0); }
+    100% { box-shadow: 0 0 0 0 rgba(220,53,69,0); }
+}
+
+.voice-indicator-compact {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.btn-voice-compact.listening #voiceIcon {
+    display: none;
+}
+
+.voice-wave-compact {
+    width: 2px;
+    height: 12px;
+    background: white;
+    border-radius: 1px;
+    animation: wave-compact 1.2s infinite;
+}
+
+.voice-wave-compact:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.voice-wave-compact:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes wave-compact {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1); }
+}
+
+/* Quick Filters Compact */
+.quick-filters-compact {
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 0.75rem;
+}
+
+.filter-tags-compact {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-tag-compact {
+    background: white;
+    border: 1px solid #e9ecef;
+    color: #495057;
+    padding: 0.35rem 0.75rem;
+    border-radius: 18px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-tag-compact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition: left 0.5s ease;
+}
+
+.filter-tag-compact:hover::before {
+    left: 100%;
+}
+
+.filter-tag-compact:hover {
+    border-color: #007bff;
+    color: #007bff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,123,255,0.2);
+}
+
+.filter-tag-compact.active {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-color: #007bff;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+}
+
+/* Custom Price Range Compact */
+.custom-price-range-compact {
+    animation: slideDown-compact 0.3s ease;
+}
+
+@keyframes slideDown-compact {
+    from { opacity: 0; max-height: 0; }
+    to { opacity: 1; max-height: 60px; }
+}
+
+/* Voice Result Compact */
+.voice-result-compact {
+    margin-top: 0.75rem;
+    animation: slideIn-compact 0.3s ease;
+}
+
+@keyframes slideIn-compact {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* Form Controls Compact */
+.form-select-sm {
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.form-select-sm:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.15rem rgba(0,123,255,0.15);
+}
+
+/* Product Counter Badge */
+#productCounter {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-weight: 600;
+    animation: countUpdate-compact 0.5s ease;
+}
+
+@keyframes countUpdate-compact {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); background-color: #28a745; }
+    100% { transform: scale(1); }
+}
+
+/* Compact Action Buttons */
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.btn-outline-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,123,255,0.2);
+}
+
+.btn-outline-primary.active {
+    background: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+/* Advanced Filters Panel Compact */
+.advanced-filters-panel {
+    background: rgba(248,249,250,0.8);
+    border-top: 1px solid rgba(0,0,0,0.1);
+    animation: expandPanel-compact 0.4s ease;
+    padding: 1rem 1.5rem;
+}
+
+@keyframes expandPanel-compact {
+    from { opacity: 0; max-height: 0; }
+    to { opacity: 1; max-height: 400px; }
+}
+
+.panel-divider {
+    text-align: center;
+    position: relative;
+    margin: 0.75rem 0;
+}
+
+.panel-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #dee2e6, transparent);
+}
+
+.divider-text {
+    background: rgba(248,249,250,0.9);
+    padding: 0 1rem;
+    color: #6c757d;
+    font-weight: 600;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+}
+
+.filter-group {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.category-filters, .brand-filters, .capacity-filters {
+    max-height: 120px;
+    overflow-y: auto;
+    padding: 0.25rem 0;
+}
+
+.category-filters::-webkit-scrollbar,
+.brand-filters::-webkit-scrollbar,
+.capacity-filters::-webkit-scrollbar {
+    width: 4px;
+}
+
+.category-filters::-webkit-scrollbar-track,
+.brand-filters::-webkit-scrollbar-track,
+.capacity-filters::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.category-filters::-webkit-scrollbar-thumb,
+.brand-filters::-webkit-scrollbar-thumb,
+.capacity-filters::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.form-check {
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+}
+
+.form-check-input {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #dee2e6;
+    border-radius: 3px;
+}
+
+.form-check-input:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.form-check-label {
+    font-size: 0.85rem;
+    color: #495057;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.form-check-label:hover {
+    color: #007bff;
+}
+
+/* Active Filters Display Compact */
+.active-filters-display {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding: 0.75rem 1.5rem;
+    animation: slideDown-compact 0.3s ease;
+}
+
+.filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.filters-title {
+    font-weight: 600;
+    color: #856404;
+    font-size: 0.85rem;
+}
+
+.btn-clear-all {
+    background: rgba(220,53,69,0.1);
+    color: #dc3545;
+    border: 1px solid rgba(220,53,69,0.2);
+    border-radius: 15px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-clear-all:hover {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.active-filters-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.active-filter-tag {
+    background: white;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    animation: bounceIn-compact 0.3s ease;
+}
+
+@keyframes bounceIn-compact {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.active-filter-tag .remove-filter {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.active-filter-tag .remove-filter:hover {
+    background: #c82333;
+    transform: rotate(90deg);
+}
+
+/* Responsive Design Compact */
+@media (max-width: 992px) {
+    .compact-control-row {
+        padding: 0.75rem 1rem;
+    }
+    
+    .filter-tags-compact {
+        gap: 0.25rem;
+        justify-content: center;
+    }
+    
+    .filter-tag-compact {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-wrapper {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .btn-voice-compact {
+        width: 100%;
+    }
+    
+    .compact-control-row .row > div {
+        margin-bottom: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-control-panel {
+        border-radius: 8px;
+        margin: 0 -10px;
+    }
+    
+    .compact-control-row {
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .filter-tags-compact {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+    
+    .filter-tags-compact::-webkit-scrollbar {
+        height: 3px;
+    }
+    
+    .filter-tags-compact::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    
+    .filter-tags-compact::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+    }
+}
+
+/* Loading States Compact */
+.control-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.control-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.8);
+    border-radius: inherit;
+    z-index: 10;
+}
+
+.control-loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin-compact 1s linear infinite;
+    z-index: 11;
+}
+
+@keyframes spin-compact {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Smooth Transitions */
+.product-item {
+    transition: all 0.3s ease;
+}
+
+.product-item.filtered-out {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.product-item.filtered-in {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Success/Error States */
+.search-input-compact.success {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.15rem rgba(40,167,69,0.15);
+}
+
+.search-input-compact.error {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.15rem rgba(220,53,69,0.15);
+}
+
+/* Toast Notifications Compact */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.custom-toast {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border: none;
+    overflow: hidden;
+    animation: toastSlideIn-compact 0.3s ease;
+}
+
+@keyframes toastSlideIn-compact {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.custom-toast .toast-header {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 0.5rem 0.75rem;
+}
+
+.custom-toast.success .toast-header {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+}
+
+.custom-toast.error .toast-header {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+}
+
+.custom-toast.warning .toast-header {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+}
+
+.custom-toast .toast-body {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+}
+</style>
+
+<!-- Trang chủ hệ thống bán nước uống -->
+<div class="homepage">
+    <!-- Hero Section -->
+    <section class="hero-section-modern" id="heroSection">
+        <!-- Animated Background -->
+        <div class="hero-bg-animation">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+        </div>
+        
+        <!-- Particle Background -->
+        <div class="particles-bg" id="particles-js"></div>
+        
+        <div class="container position-relative">
+            <div class="row align-items-center min-vh-100 py-5">
+                <!-- Main Content -->
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="hero-content">
+                        <!-- Badge -->
+                        <div class="hero-badge mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <i class="fas fa-star me-2"></i>
+                            <span>Uy tín #1 Việt Nam</span>
+                        </div>
+                        
+                        <!-- Main Heading -->
+                        <h1 class="hero-title mb-4" data-aos="fade-up" data-aos-delay="400">
+                            <span class="title-highlight">Hệ thống</span>
+                            <span class="title-main">Nước uống</span>
+                            <span class="title-accent">Chuyên nghiệp</span>
+                        </h1>
+                        
+                        <!-- Description -->
+                        <p class="hero-description mb-5" data-aos="fade-up" data-aos-delay="600">
+                            Cung cấp đa dạng sản phẩm nước uống chất lượng cao với hệ thống phân phối 
+                            từ <strong>chai lẻ</strong> đến <strong>thùng lớn</strong>. 
+                            Cam kết chất lượng - Giao hàng nhanh - Giá cả cạnh tranh.
+                        </p>
+                        
+                        <!-- CTA Buttons -->
+                        <div class="hero-cta mb-5" data-aos="fade-up" data-aos-delay="800">
+                            <a href="#products" class="btn btn-hero-primary btn-lg me-3 mb-3">
+                                <i class="fas fa-shopping-cart me-2"></i>
+                                <span>Khám phá sản phẩm</span>
+                                <div class="btn-shine"></div>
+                            </a>
+                            <a href="/lien-he" class="btn btn-hero-outline btn-lg mb-3">
+                                <i class="fas fa-phone me-2"></i>
+                                <span>Liên hệ tư vấn</span>
+                            </a>
+                        </div>
+                        
+                        <!-- Features -->
+                        <div class="hero-features" data-aos="fade-up" data-aos-delay="1000">
+                            <div class="row g-3">
+                                <div class="col-md-4 col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-shipping-fast feature-icon"></i>
+                                        <span class="feature-text">Giao hàng nhanh</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-shield-alt feature-icon"></i>
+                                        <span class="feature-text">Chất lượng đảm bảo</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-headset feature-icon"></i>
+                                        <span class="feature-text">Hỗ trợ 24/7</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Material Filter -->
+                        <div class="material-filter-section mt-5" data-aos="fade-up" data-aos-delay="1200">
+                            <h6 class="filter-title mb-3">
+                                <i class="fas fa-filter me-2"></i>Lọc theo vật liệu:
+                            </h6>
+                            <div class="material-filters">
+                                <% if (materials && materials.length > 0) { %>
+                                    <% materials.slice(0, 6).forEach((material, index) => { %>
+                                    <button class="btn material-filter-btn" 
+                                            data-material-id="<%= material.id %>"
+                                            data-aos="zoom-in" 
+                                            data-aos-delay="<%= 1300 + (index * 100) %>">
+                                        <i class="fas fa-cube me-1"></i>
+                                        <%= material.ten_vat_lieu %>
+                                    </button>
+                                    <% }); %>
+                                    <% if (materials.length > 6) { %>
+                                    <button class="btn material-filter-btn btn-more" data-bs-toggle="modal" data-bs-target="#materialModal">
+                                        <i class="fas fa-ellipsis-h me-1"></i>
+                                        Xem thêm
+                                    </button>
+                                    <% } %>
+                                <% } else { %>
+                                    <span class="no-materials">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Chưa có vật liệu nào
+                                    </span>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual -->
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="500">
+                    <div class="hero-visual">
+                        <!-- 3D Product Showcase -->
+                        <div class="product-showcase">
+                            <div class="showcase-container">
+                                <!-- Main Product Image -->
+                                <div class="main-product" data-aos="zoom-in" data-aos-delay="700">
+                                    <img src="https://mayviendong.vn/wp-content/uploads/2018/01/Nuoc-uong-dong-chai.jpg" 
+                                         alt="Nước uống chính" 
+                                         class="main-product-img">
+                                    <div class="product-glow"></div>
+                                </div>
+                                
+                                <!-- Floating Products -->
+                                <div class="floating-products">
+                                    <div class="floating-product product-1" data-aos="fade-up" data-aos-delay="900">
+                                        <img src="https://giacongnuocgiaikhat.com/wp-content/uploads/2018/11/11.1-fl-oz-VINUT-Red-Grape-Apple-Juice_F.jpg" alt="Sản phẩm 1" class="floating-img">
+                                    </div>
+                                    <div class="floating-product product-2" data-aos="fade-up" data-aos-delay="1100">
+                                        <img src="https://giacongnuocgiaikhat.com/wp-content/uploads/2018/11/nuoc_trai_cay_dong_lon_-_Nuoc_Nho_330ml_.jpg" alt="Sản phẩm 2" class="floating-img">
+                                    </div>
+                                    <div class="floating-product product-3" data-aos="fade-up" data-aos-delay="1300">
+                                        <img src="https://giacongnuocgiaikhat.com/wp-content/uploads/2018/11/330ml_Canned_Mangosteens_juice_drink-300x300.jpg" alt="Sản phẩm 3" class="floating-img">
+                                    </div>
+                                </div>
+                                
+                                <!-- Stats Cards -->
+                                <div class="stats-cards">
+                                    <% if (locals.stats) { %>
+                                    <div class="stat-card card-1" data-aos="slide-up" data-aos-delay="1000">
+                                        <i class="fas fa-box stat-icon"></i>
+                                        <div class="stat-info">
+                                            <span class="stat-number"><%= stats.totalProducts || 0 %>+</span>
+                                            <span class="stat-label">Sản phẩm</span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-card card-2" data-aos="slide-up" data-aos-delay="1200">
+                                        <i class="fas fa-users stat-icon"></i>
+                                        <div class="stat-info">
+                                            <span class="stat-number">10K+</span>
+                                            <span class="stat-label">Khách hàng</span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-card card-3" data-aos="slide-up" data-aos-delay="1400">
+                                        <i class="fas fa-fire stat-icon"></i>
+                                        <div class="stat-info">
+                                            <span class="stat-number"><%= stats.totalPromotions || 0 %></span>
+                                            <span class="stat-label">Khuyến mãi</span>
+                                        </div>
+                                    </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative Elements -->
+                        <div class="decorative-elements">
+                            <div class="deco-circle circle-1"></div>
+                            <div class="deco-circle circle-2"></div>
+                            <div class="deco-triangle triangle-1"></div>
+                            <div class="deco-triangle triangle-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="1600">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span class="scroll-text">Cuộn xuống để khám phá</span>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <% if (locals.stats) { %>
+    <section class="stats-section py-4 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-2 col-sm-6 mb-3">
+                    <div class="stat-item">
+                        <i class="fas fa-box text-primary mb-2 fs-1"></i>
+                        <h4 class="fw-bold"><%= stats.totalProducts || 0 %></h4>
+                        <p class="text-muted">Sản phẩm</p>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-3">
+                    <div class="stat-item">
+                        <i class="fas fa-list text-success mb-2 fs-1"></i>
+                        <h4 class="fw-bold"><%= stats.totalCategories || 0 %></h4>
+                        <p class="text-muted">Danh mục</p>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-3">
+                    <div class="stat-item">
+                        <i class="fas fa-fire text-warning mb-2 fs-1"></i>
+                        <h4 class="fw-bold"><%= stats.totalPromotionalProducts || 0 %></h4>
+                        <p class="text-muted">Khuyến mãi</p>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-3">
+                    <div class="stat-item">
+                        <i class="fas fa-tags text-danger mb-2 fs-1"></i>
+                        <h4 class="fw-bold"><%= stats.totalPromotions || 0 %></h4>
+                        <p class="text-muted">Chương trình KM</p>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-3">
+                    <div class="stat-item">
+                        <i class="fas fa-cubes text-info mb-2 fs-1"></i>
+                        <h4 class="fw-bold"><%= stats.totalMaterials || 0 %></h4>
+                        <p class="text-muted">Vật liệu</p>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-3">
+                    <div class="stat-item">
+                        <i class="fas fa-star text-secondary mb-2 fs-1"></i>
+                        <h4 class="fw-bold">4.8</h4>
+                        <p class="text-muted">Đánh giá TB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
+    <!-- Promotional Products Section -->
+    <% if (locals.promotionalProducts && promotionalProducts.length > 0) { %>
+    <section class="promotional-products-section py-5 bg-gradient-warning">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="fw-bold display-5">🔥 Sản phẩm khuyến mãi 🔥</h2>
+                    <p class="lead text-muted">Cơ hội tuyệt vời để tiết kiệm chi phí - Số lượng có hạn!</p>
+                    <div class="d-inline-block bg-danger text-white px-3 py-1 rounded-pill">
+                        <i class="fas fa-clock me-1"></i>
+                        Chương trình có thời hạn
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <% promotionalProducts.forEach(function(product, index) { %>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="product-card card h-100 shadow-lg border-0 promotion-card" 
+                         data-product-id="<%= product.id %>"
+                         data-index="<%= index %>">
+                        
+                        <!-- Image Container -->
+                        <div class="card-img-top position-relative overflow-hidden" style="height: 250px;">
+                            <% if (product.images && product.images.length > 1) { %>
+                                <!-- Image Carousel -->
+                                <div id="promoCarousel<%= product.id %>" class="carousel slide h-100" data-bs-ride="false">
+                                    <div class="carousel-inner h-100">
+                                        <% product.images.forEach(function(image, imgIndex) { %>
+                                        <div class="carousel-item <%= imgIndex === 0 ? 'active' : '' %> h-100">
+                                            <img src="<%= image.duong_dan_hinh %>" 
+                                                 alt="<%= image.ten_hinh || product.ten_san_pham %>" 
+                                                 class="w-100 h-100 product-image" 
+                                                 style="object-fit: cover; transition: transform 0.3s ease;"
+                                                 onerror="this.src='/images/products/default.jpg'">
+                                        </div>
+                                        <% }); %>
+                                    </div>
+                                    
+                                    <!-- Carousel Controls -->
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel<%= product.id %>" data-bs-slide="prev">
+                                        <div class="carousel-control-icon bg-dark bg-opacity-50 rounded-circle p-2">
+                                            <i class="fas fa-chevron-left text-white"></i>
+                                        </div>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel<%= product.id %>" data-bs-slide="next">
+                                        <div class="carousel-control-icon bg-dark bg-opacity-50 rounded-circle p-2">
+                                            <i class="fas fa-chevron-right text-white"></i>
+                                        </div>
+                                    </button>
+                                    
+                                    <!-- Image Indicators -->
+                                    <div class="carousel-indicators">
+                                        <% product.images.forEach(function(image, imgIndex) { %>
+                                        <button type="button" data-bs-target="#promoCarousel<%= product.id %>" 
+                                                data-bs-slide-to="<%= imgIndex %>" 
+                                                class="<%= imgIndex === 0 ? 'active' : '' %>"
+                                                style="width: 8px; height: 8px; border-radius: 50%;"></button>
+                                        <% }); %>
+                                    </div>
+                                </div>
+                            <% } else { %>
+                                <!-- Single Image -->
+                                <img src="<%= product.hinh_anh_chinh %>" 
+                                     alt="<%= product.ten_san_pham %>" 
+                                     class="w-100 h-100 product-image" 
+                                     style="object-fit: cover; transition: transform 0.3s ease;"
+                                     onerror="this.src='/images/products/default.jpg'">
+                            <% } %>
+                            
+                            <!-- Promotion Badges -->
+                            <div class="position-absolute top-0 start-0 m-2 badge-container">
+                                <span class="badge bg-danger promotion-flash mb-1 d-block">
+                                    <i class="fas fa-bolt me-1"></i>SALE <%= product.gia_tri_giam %>%
+                                </span>
+                                <% if (product.ten_khuyen_mai) { %>
+                                <span class="badge bg-warning text-dark promotion-name d-block">
+                                    <i class="fas fa-fire me-1"></i><%= product.ten_khuyen_mai %>
+                                </span>
+                                <% } %>
+                            </div>
+                            
+                            <!-- Image Count Badge -->
+                            <% if (product.images && product.images.length > 1) { %>
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge bg-dark bg-opacity-75">
+                                    <i class="fas fa-images me-1"></i><%= product.images.length %>
+                                </span>
+                            </div>
+                            <% } %>
+                            
+                            <!-- Hover Overlay -->
+                            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center hover-overlay">
+                                <button class="btn btn-light btn-lg rounded-circle shadow" onclick="viewProductDetail('<%= product.id %>')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <!-- Category Badge -->
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark">
+                                    <i class="fas fa-tag me-1"></i>
+                                    <%= product.ten_danh_muc || 'Nước uống' %>
+                                </span>
+                            </div>
+                            
+                            <!-- Product Name -->
+                            <h5 class="card-title fw-bold text-dark mb-2" style="line-height: 1.3;">
+                                <%= product.ten_san_pham %>
+                            </h5>
+                            
+                          
+                            
+                            <!-- Price Display -->
+                            <div class="price-section mb-3 p-3 bg-light rounded">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-decoration-line-through text-muted fs-6">
+                                        <%= parseFloat(product.gia_ban).toLocaleString('vi-VN') %>₫
+                                    </span>
+                                    <span class="text-danger fw-bold fs-5">
+                                        <%= parseFloat(product.gia_sau_giam).toLocaleString('vi-VN') %>₫
+                                    </span>
+                                </div>
+                                <div class="savings-highlight text-center">
+                                    <span class="badge bg-success fs-6">
+                                        <i class="fas fa-piggy-bank me-1"></i>
+                                        Tiết kiệm <%= parseFloat(product.gia_ban - product.gia_sau_giam).toLocaleString('vi-VN') %>₫
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Variants Summary -->
+                            <% if (product.variants && product.variants.length > 0) { %>
+                            <div class="variants-summary mb-3">
+                                <small class="text-muted d-block mb-1">
+                                    <i class="fas fa-boxes me-1"></i>
+                                    <%= product.variants.length %> loại đóng gói có sẵn
+                                </small>
+                                <div class="d-flex gap-1 flex-wrap">
+                                    <% 
+                                    const promotionalVariants = product.variants.filter(v => v.has_promotion);
+                                    const displayVariants = promotionalVariants.length > 0 ? promotionalVariants.slice(0, 3) : product.variants.slice(0, 3);
+                                    %>
+                                    <% displayVariants.forEach(function(variant) { %>
+                                    <span class="badge <%= variant.has_promotion ? 'bg-danger' : 'bg-secondary' %> small">
+                                        <%= variant.ten_don_vi %>
+                                        <% if (variant.has_promotion) { %>
+                                            <i class="fas fa-fire ms-1"></i>
+                                        <% } %>
+                                    </span>
+                                    <% }); %>
+                                    <% if (product.variants.length > 3) { %>
+                                    <span class="badge bg-info small">
+                                        +<%= product.variants.length - 3 %> khác
+                                    </span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <% } %>
+                            
+                            <!-- Stock Status -->
+                            <% 
+                            const totalStock = product.variants ? product.variants.reduce((sum, v) => sum + (v.so_luong_ton_kho || 0), 0) : 0;
+                            %>
+                            <div class="stock-status mb-3">
+                                <% if (totalStock > 0) { %>
+                                <div class="d-flex align-items-center text-success">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <span class="fw-medium">Còn hàng (<%= totalStock %> sản phẩm)</span>
+                                </div>
+                                <% } else { %>
+                                <div class="d-flex align-items-center text-danger">
+                                    <i class="fas fa-times-circle me-2"></i>
+                                    <span class="fw-medium">Tạm hết hàng</span>
+                                </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <!-- Card Footer -->
+                        <div class="card-footer bg-transparent border-0 pt-0">
+                            <div class="d-grid gap-2">
+                                <a href="/dang_nhap" class="btn2 btn-danger btn-lg purchase-btn" >
+                                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập để mua
+                                </a>
+                                <button class="btn btn-outline-primary" onclick="viewProductDetail('<%= product.id %>')">
+                                    <i class="fas fa-info-circle me-1"></i>Xem chi tiết
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+            
+            <!-- View All Promotions Button -->
+            <div class="row">
+                <div class="col-12 text-center">
+                    <a href="#allProducts" class="btn btn-warning btn-lg mt-3">
+                        <i class="fas fa-fire me-2"></i>Xem tất cả khuyến mãi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
+    <!-- All Products Section -->
+    <% if (locals.allProducts && allProducts.length > 0) { %>
+    <section id="products" class="all-products-section-modern py-5">
+        <!-- Section Background -->
+        <div class="section-bg-overlay"></div>
+        
+        <div class="container position-relative">
+            <!-- Section Header -->
+            <div class="row">
+                <div class="col-12 text-center mb-5" data-aos="fade-up">
+                    <div class="section-badge mb-3">
+                        <i class="fas fa-shopping-basket me-2"></i>
+                        <span>Bộ Sưu Tập Sản Phẩm</span>
+                    </div>
+                    <h2 class="section-title display-4 fw-bold mb-3">
+                        
+                        <span class="title-highlight">Tất Cả Sản Phẩm</span>
+                    </h2>
+                    <p class="section-description lead">
+                        Khám phá toàn bộ bộ sưu tập nước uống đa dạng với hơn 
+                        <span class="text-primary fw-bold"><%= allProducts.length %></span> sản phẩm chất lượng cao
+                    </p>
+                    <div class="section-divider mx-auto"></div>
+                </div>
+            </div>
+            
+            <!-- Ultra Compact Professional Control Panel -->
+            <div class="compact-control-panel mb-4">
+                <div class="control-panel-container">
+                    <!-- Main Control Row -->
+                    <div class="main-control-row">
+                        <div class="control-section">
+                            <!-- Counter & Status -->
+                            <div class="status-section">
+                                <div class="product-counter-modern">
+                                    <span class="counter-value" id="productCounter">0</span>
+                                    <span class="counter-label">sản phẩm</span>
+                                </div>
+                                <div class="quick-actions">
+                                    <button class="action-btn reset-btn" id="resetFiltersBtn" title="Đặt lại">
+                                        <i class="fas fa-refresh"></i>
+                                    </button>
+                                    <button class="action-btn advanced-btn" id="toggleAdvancedBtn" title="Bộ lọc">
+                                        <i class="fas fa-sliders-h"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Search Section -->
+                            <div class="search-section">
+                                <div class="modern-search-wrapper">
+                                    <div class="search-icon">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <input type="text" class="modern-search-input" id="productSearchInput" 
+                                           placeholder="Tìm kiếm sản phẩm...">
+                                    <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="voice-search-btn" id="voiceSearchBtn" title="Tìm kiếm bằng giọng nói">
+                                        <i class="fas fa-microphone voice-icon" id="voiceIcon"></i>
+                                        <div class="voice-indicator" id="voiceIndicator" style="display: none;">
+                                            <div class="wave"></div>
+                                            <div class="wave"></div>
+                                            <div class="wave"></div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Controls Section -->
+                            <div class="controls-section">
+                                
+                                
+                            </div>
+                        </div>
+
+                        <!-- Quick Filter Tags -->
+                        <div class="quick-filters-row">
+                            <div class="filter-tags-container">
+                                <button class="filter-tag active" data-filter="all">
+                                    <i class="fas fa-th-large"></i>
+                                    <span>Tất cả</span>
+                                </button>
+                               
+                                <button class="filter-tag" data-filter="new">
+                                    <i class="fas fa-star"></i>
+                                    <span>Mới</span>
+                                </button>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Price Range -->
+                    <div class="custom-price-panel" id="customPriceRange" style="display: none;">
+                        <div class="price-inputs">
+                            <div class="price-input-group">
+                                <label>Từ</label>
+                                <input type="number" class="price-input" id="minPrice" placeholder="0">
+                                <span class="currency">₫</span>
+                            </div>
+                            <div class="range-separator">-</div>
+                            <div class="price-input-group">
+                                <label>Đến</label>
+                                <input type="number" class="price-input" id="maxPrice" placeholder="∞">
+                                <span class="currency">₫</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Voice Result -->
+                    <div class="voice-result-panel" id="voiceResultPanel" style="display: none;">
+                        <div class="voice-result-content">
+                            <i class="fas fa-microphone result-icon"></i>
+                            <span class="result-text" id="voiceResultText"></span>
+                            <span class="result-confidence" id="voiceResultConfidence"></span>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Panel -->
+                    <div class="advanced-panel" id="advancedFiltersPanel" style="display: none;">
+                        <div class="advanced-header">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Bộ lọc nâng cao</span>
+                        </div>
+                        <div class="advanced-content">
+                            <div class="filter-group">
+                                <label>Danh mục</label>
+                                <div class="filter-options" id="categoryFilters"></div>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label>Tính năng</label>
+                                <div class="feature-toggles">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="promotionOnly">
+                                        <span class="slider"></span>
+                                        <span class="label-text">Khuyến mãi</span>
+                                    </label>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="newProductsOnly">
+                                        <span class="slider"></span>
+                                        <span class="label-text">Mới</span>
+                                    </label>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="inStockOnly">
+                                        <span class="slider"></span>
+                                        <span class="label-text">Còn hàng</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="row" id="productsGrid">
+                <% allProducts.forEach(function(product, index) { %>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" 
+                     data-product-id="<%= product.id %>"
+                     data-name="<%= product.ten_san_pham.toLowerCase() %>"
+                     data-price="<%= product.min_price %>"
+                     data-has-promotion="<%= product.has_promotion %>"
+                     data-discount="<%= product.max_discount_percent || 0 %>">
+                    
+                    <div class="product-card card h-100 shadow-sm border-0 <%= product.has_promotion ? 'promotion-card' : '' %>">
+                        
+                        <!-- Image Container -->
+                        <div class="card-img-top position-relative overflow-hidden" style="height: 220px;">
+                            <% if (product.images && product.images.length > 1) { %>
+                                <!-- Multiple Images Carousel -->
+                                <div id="productCarousel<%= product.id %>" class="carousel slide h-100" data-bs-ride="false">
+                                    <div class="carousel-inner h-100">
+                                        <% product.images.forEach(function(image, imgIndex) { %>
+                                        <div class="carousel-item <%= imgIndex === 0 ? 'active' : '' %> h-100">
+                                            <img src="<%= image.duong_dan_hinh %>" 
+                                                 alt="<%= image.ten_hinh || product.ten_san_pham %>" 
+                                                 class="w-100 h-100 product-image" 
+                                                 style="object-fit: cover;"
+                                                 onerror="this.src='/images/products/default.jpg'"
+                                                 loading="lazy">
+                                        </div>
+                                        <% }); %>
+                                    </div>
+                                    
+                                    <!-- Navigation Controls -->
+                                    <% if (product.images.length > 1) { %>
+                                    <button class="carousel-control-prev carousel-nav" type="button" data-bs-target="#productCarousel<%= product.id %>" data-bs-slide="prev">
+                                        <div class="carousel-control-icon bg-dark bg-opacity-50 rounded-circle p-2">
+                                            <i class="fas fa-chevron-left text-white"></i>
+                                        </div>
+                                    </button>
+                                    <button class="carousel-control-next carousel-nav" type="button" data-bs-target="#productCarousel<%= product.id %>" data-bs-slide="next">
+                                        <div class="carousel-control-icon bg-dark bg-opacity-50 rounded-circle p-2">
+                                            <i class="fas fa-chevron-right text-white"></i>
+                                        </div>
+                                    </button>
+                                    
+                                    <!-- Image Indicators -->
+                                    <div class="carousel-indicators">
+                                        <% product.images.forEach(function(image, imgIndex) { %>
+                                        <button type="button" data-bs-target="#productCarousel<%= product.id %>" 
+                                                data-bs-slide-to="<%= imgIndex %>" 
+                                                class="<%= imgIndex === 0 ? 'active' : '' %>"
+                                                style="width: 8px; height: 8px; border-radius: 50%;"></button>
+                                        <% }); %>
+                                    </div>
+                                    <% } %>
+                                </div>
+                            <% } else { %>
+                                <!-- Single Image -->
+                                <img src="<%= product.hinh_anh_chinh %>" 
+                                     alt="<%= product.ten_san_pham %>" 
+                                     class="w-100 h-100 product-image" 
+                                     style="object-fit: cover;"
+                                     onerror="this.src='/images/products/default.jpg'"
+                                     loading="lazy">
+                            <% } %>
+                            
+                            <!-- Badges Container -->
+                            <div class="position-absolute top-0 start-0 m-2 badges-container">
+                                <!-- Promotion Badge -->
+                                <% if (product.has_promotion && product.max_discount_percent > 0) { %>
+                                <span class="badge bg-danger promotion-flash mb-1 d-block">
+                                    <i class="fas fa-bolt me-1"></i>-<%= product.max_discount_percent %>%
+                                </span>
+                                <% } %>
+                                
+                                <!-- New Badge -->
+                                <% if (product.is_new) { %>
+                                <span class="badge bg-success new-badge d-block">
+                                    <i class="fas fa-star me-1"></i>MỚI
+                                </span>
+                                <% } %>
+                            </div>
+                            
+                            <!-- Image Count & Action Buttons -->
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <% if (product.images && product.images.length > 1) { %>
+                                <span class="badge bg-dark bg-opacity-75 mb-2 d-block">
+                                    <i class="fas fa-images me-1"></i><%= product.images.length %>
+                                </span>
+                                <% } %>
+                            </div>
+                            
+                            <!-- Quick Action Overlay -->
+                            <div class="position-absolute bottom-0 start-0 end-0 p-3 quick-actions">
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <button class="btn btn-light btn-sm rounded-circle shadow" 
+                                            onclick="viewProductDetail('<%= product.id %>')"
+                                            title="Xem chi tiết">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <% if (product.images && product.images.length > 1) { %>
+                                    <button class="btn btn-light btn-sm rounded-circle shadow" 
+                                            onclick="showImageGallery('<%= product.id %>')"
+                                            title="Xem tất cả hình">
+                                        <i class="fas fa-images"></i>
+                                    </button>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body d-flex flex-column">
+                            <!-- Category -->
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark category-badge">
+                                    <i class="fas fa-tag me-1"></i>
+                                    <%= product.ten_danh_muc || 'Nước uống' %>
+                                </span>
+                            </div>
+                            
+                            <!-- Product Name -->
+                            <h6 class="card-title fw-bold text-dark mb-2" style="line-height: 1.4; min-height: 3rem;">
+                                <%= product.ten_san_pham %>
+                            </h6>
+                            
+                        
+                            
+                           
+                            
+                            <!-- Variants Summary -->
+                            <% if (product.variants && product.variants.length > 0) { %>
+                            <div class="variants-summary mb-3">
+                                <small class="text-muted d-block mb-1">
+                                    <i class="fas fa-boxes me-1"></i>
+                                    <%= product.variants.length %> loại đóng gói có sẵn
+                                </small>
+                                <div class="d-flex gap-1 flex-wrap">
+                                    <% 
+                                    const promotionalVariants = product.variants.filter(v => v.has_promotion);
+                                    const displayVariants = promotionalVariants.length > 0 ? promotionalVariants.slice(0, 3) : product.variants.slice(0, 3);
+                                    %>
+                                    <% displayVariants.forEach(function(variant) { %>
+                                    <span class="badge <%= variant.has_promotion ? 'bg-danger' : 'bg-secondary' %> small">
+                                        <%= variant.ten_don_vi %>
+                                        <% if (variant.has_promotion) { %>
+                                            <i class="fas fa-fire ms-1"></i>
+                                        <% } %>
+                                    </span>
+                                    <% }); %>
+                                    <% if (product.variants.length > 3) { %>
+                                    <span class="badge bg-info small">
+                                        +<%= product.variants.length - 3 %> khác
+                                    </span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <% } %>
+                            
+                            <!-- Stock Status -->
+                            <% 
+                            const totalStock = product.variants ? product.variants.reduce((sum, v) => sum + (v.so_luong_ton_kho || 0), 0) : 0;
+                            %>
+                            <div class="stock-status mb-3">
+                                <% if (totalStock > 0) { %>
+                                <div class="d-flex align-items-center text-success">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <span class="fw-medium">Còn hàng (<%= totalStock %> sản phẩm)</span>
+                                </div>
+                                <% } else { %>
+                                <div class="d-flex align-items-center text-danger">
+                                    <i class="fas fa-times-circle me-2"></i>
+                                    <span class="fw-medium">Tạm hết hàng</span>
+                                </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <!-- Card Footer -->
+                        <div class="card-footer bg-transparent border-0 pt-0">
+                            <div class="d-grid gap-2">
+                                <a href="/dang_nhap" class="btn2 btn-danger btn-lg purchase-btn">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập để mua
+                                </a>
+                                <button class="btn btn-outline-primary" onclick="viewProductDetail('<%= product.id %>')">
+                                    <i class="fas fa-info-circle me-1"></i>Xem chi tiết
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="row">
+                <div class="col-12 text-center">
+                    <button id="loadMoreBtn" class="btn btn-outline-primary btn-lg mt-4" onclick="loadMoreProducts()">
+                        <i class="fas fa-plus-circle me-2"></i>Xem thêm sản phẩm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <% } else { %>
+    <!-- No Products Section -->
+    <section class="no-products-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <i class="fas fa-box-open text-muted mb-3" style="font-size: 4rem;"></i>
+                    <h3 class="text-muted">Chưa có sản phẩm nào</h3>
+                    <p class="text-muted">Hệ thống đang được cập nhật, vui lòng quay lại sau.</p>
+                    <a href="/lien-he" class="btn btn-primary">
+                        <i class="fas fa-phone me-2"></i>Liên hệ hỗ trợ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="fw-bold mb-2">Sẵn sàng đặt hàng với giá tốt nhất?</h3>
+                    <p class="mb-0">Hãy liên hệ với chúng tôi để được tư vấn chuyên nghiệp và báo giá ưu đãi nhất</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-phone-alt me-2 text-warning"></i>
+                            <span>Hotline: <strong>0123-456-789</strong></span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-clock me-2 text-warning"></i>
+                            <span>24/7 hỗ trợ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-end">
+                    <div class="d-flex gap-3 justify-content-end flex-wrap">
+                        <a href="/lien-he" class="btn btn-warning btn-lg">
+                            <i class="fas fa-phone me-2"></i>Liên hệ ngay
+                        </a>
+                        <a href="#products" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-arrow-up me-2"></i>Về đầu trang
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Enhanced CSS -->
+<style>
+/* Ultra Compact Professional Control Panel */
+.btn2{
+    border-radius: 25px;
+    padding: 4px 10px;
+    font-weight: 200;
+    text-decoration: none;
+    color: ghostwhite; 
+    text-align: center;
+}
+.compact-control-panel {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    margin-bottom: 24px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.compact-control-panel:hover {
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        0 4px 16px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.control-panel-container {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Main Control Row */
+.main-control-row {
+    margin-bottom: 16px;
+}
+
+.control-section {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* Status Section */
+.status-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-counter-modern {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.counter-value {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.counter-label {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.product-counter-modern.updating {
+    animation: counterPulse 0.6s ease;
+}
+
+@keyframes counterPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.quick-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 123, 255, 0.3);
+}
+
+.action-btn.active {
+    background: #007bff;
+    color: white;
+}
+
+/* Search Section */
+.search-section {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.modern-search-wrapper {
+    width: 500px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 25px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.modern-search-wrapper:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 4px 20px rgba(0, 123, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.search-icon {
+    padding: 0 16px;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+}
+
+.modern-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 8px;
+    font-size: 15px;
+    background: transparent;
+}
+
+.modern-search-input::placeholder {
+    color: #adb5bd;
+    font-weight: 400;
+}
+
+.clear-search-btn,
+.voice-search-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #6c757d;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.clear-search-btn:hover {
+    background: #f8f9fa;
+    color: #dc3545;
+}
+
+.voice-search-btn:hover {
+    background: #f8f9fa;
+    color: #007bff;
+}
+
+.voice-search-btn.listening {
+    background: #007bff;
+    color: white;
+    animation: voicePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes voicePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.voice-indicator {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+}
+
+.voice-indicator .wave {
+    width: 3px;
+    height: 20px;
+    background: currentColor;
+    border-radius: 2px;
+    animation: voiceWave 1.2s ease-in-out infinite;
+}
+
+.voice-indicator .wave:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.voice-indicator .wave:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes voiceWave {
+    0%, 100% { height: 8px; }
+    50% { height: 20px; }
+}
+
+/* Controls Section */
+.controls-section {
+    display: flex;
+    gap: 12px;
+}
+
+.control-group {
+    min-width: 140px;
+}
+
+.modern-select {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 8px 16px;
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.modern-select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+}
+
+.modern-select:hover {
+    border-color: #007bff;
+}
+
+/* Quick Filter Tags */
+.quick-filters-row {
+    border-top: 1px solid #e9ecef;
+    padding-top: 16px;
+}
+
+.filter-tags-container {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 20px;
+    background: white;
+    color: #6c757d;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+}
+
+.filter-tag:hover {
+    border-color: #007bff;
+    color: #007bff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+.filter-tag.active {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-color: #007bff;
+    color: white;
+    box-shadow: 0 4px 16px rgba(0, 123, 255, 0.3);
+}
+
+.filter-tag i {
+    font-size: 12px;
+}
+
+/* Custom Price Panel */
+.custom-price-panel {
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 16px;
+    border: 1px solid #e9ecef;
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+}
+
+.price-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.price-input {
+    width: 120px;
+    padding: 8px 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.price-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.currency {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.range-separator {
+    font-size: 18px;
+    font-weight: 600;
+    color: #6c757d;
+    margin: 0 8px;
+}
+
+/* Voice Result Panel */
+.voice-result-panel {
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    border-left: 4px solid #007bff;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.voice-result-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.result-icon {
+    color: #007bff;
+    font-size: 16px;
+}
+
+.result-text {
+    flex: 1;
+    font-weight: 500;
+    color: #495057;
+}
+
+.result-confidence {
+    font-size: 12px;
+    color: #6c757d;
+    padding: 2px 8px;
+    background: rgba(0, 123, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* Advanced Panel */
+.advanced-panel {
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    border-radius: 16px;
+    margin-top: 16px;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    animation: slideDown 0.4s ease;
+}
+
+.advanced-header {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.advanced-content {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #495057;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.feature-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+}
+
+.toggle-switch input {
+    position: absolute;
+    opacity: 0;
+}
+
+.slider {
+    width: 44px;
+    height: 24px;
+    background: #ccc;
+    border-radius: 24px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked + .slider {
+    background: #007bff;
+}
+
+.toggle-switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+.label-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .control-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        text-align: center;
+    }
+    
+    .search-section {
+        order: 1;
+    }
+    
+    .status-section {
+        justify-content: center;
+        order: 2;
+    }
+    
+    .controls-section {
+        justify-content: center;
+        order: 3;
+    }
+    
+    .filter-tags-container {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+    
+    .filter-tag {
+        flex-shrink: 0;
+    }
+    
+    .price-inputs {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .advanced-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .compact-control-panel {
+        padding: 16px;
+        border-radius: 16px;
+    }
+    
+    .modern-search-wrapper {
+        border-radius: 20px;
+    }
+    
+    .controls-section {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .control-group {
+        min-width: auto;
+    }
+}
+
+/* Animation Classes */
+.filtered-in {
+    animation: filterIn 0.4s ease forwards;
+}
+
+.filtered-out {
+    animation: filterOut 0.3s ease forwards;
+}
+
+@keyframes filterIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes filterOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+}
+
+/* General Enhancements */
+.homepage {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Modern Hero Section */
+.hero-section-modern {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* Animated Background */
+.hero-bg-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+    opacity: 0.9;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Shapes */
+.floating-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+    top: 20%;
+    left: 10%;
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border-radius: 50%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    top: 60%;
+    right: 15%;
+    width: 120px;
+    height: 120px;
+    background: #fff;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    bottom: 30%;
+    left: 20%;
+    width: 100px;
+    height: 100px;
+    background: #fff;
+    border-radius: 20px;
+    animation-delay: 4s;
+}
+
+.shape-4 {
+    top: 30%;
+    right: 30%;
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    animation-delay: 1s;
+}
+
+.shape-5 {
+    bottom: 20%;
+    right: 10%;
+    width: 90px;
+    height: 90px;
+    background: #fff;
+    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-30px) rotate(120deg); }
+    66% { transform: translateY(-10px) rotate(240deg); }
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+/* Hero Badge */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 12px 24px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Hero Title */
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.title-highlight {
+    display: block;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+.title-main {
+    display: block;
+    color: #fff;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.title-accent {
+    display: block;
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* Hero Description */
+.hero-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+}
+
+/* CTA Buttons */
+.hero-cta {
+    margin-bottom: 3rem;
+}
+
+.btn-hero-primary {
+    background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+    border: none;
+    border-radius: 50px;
+    padding: 15px 35px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+}
+
+.btn-hero-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+    color: #fff;
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+.btn-hero-primary:hover .btn-shine {
+    left: 100%;
+}
+
+.btn-hero-outline {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    padding: 13px 35px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.btn-hero-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+/* Hero Features */
+.hero-features {
+    margin-top: 2rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.feature-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    color: #FFD700;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.feature-text {
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Material Filter */
+.material-filter-section {
+    margin-top: 3rem;
+}
+
+.filter-title {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.material-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.material-filter-btn {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    padding: 8px 16px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.material-filter-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.no-materials {
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+/* Hero Visual */
+.hero-visual {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Product Showcase */
+.product-showcase {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.showcase-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+}
+
+.main-product {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    animation: floatProduct 4s ease-in-out infinite;
+}
+
+.main-product-img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+}
+
+.product-glow {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    border-radius: 40px;
+    opacity: 0.3;
+    filter: blur(20px);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatProduct {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    50% { transform: translate(-50%, -55%) rotate(3deg); }
+}
+
+@keyframes glow {
+    0% { opacity: 0.2; transform: scale(0.9); }
+    100% { opacity: 0.4; transform: scale(1.1); }
+}
+
+/* Floating Products */
+.floating-products {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.floating-product {
+    position: absolute;
+    animation: orbit 8s linear infinite;
+}
+
+.floating-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.product-1 {
+    top: 10%;
+    right: 20%;
+    animation-delay: 0s;
+}
+
+.product-2 {
+    bottom: 15%;
+    left: 10%;
+    animation-delay: 2.67s;
+}
+
+.product-3 {
+    bottom: 40%;
+    right: 10%;
+    animation-delay: 5.33s;
+}
+
+@keyframes orbit {
+    0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+}
+
+/* Stats Cards */
+.stats-cards {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.stat-card {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 160px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.card-1 {
+    top: 20%;
+    left: -20%;
+    animation-delay: 0s;
+}
+
+.card-2 {
+    bottom: 30%;
+    right: -20%;
+    animation-delay: 1.5s;
+}
+
+.card-3 {
+    top: 60%;
+    left: -15%;
+    animation-delay: 3s;
+}
+
+.stat-icon {
+    font-size: 2rem;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    line-height: 1;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* Decorative Elements */
+.decorative-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.deco-circle {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+}
+
+.circle-1 {
+    width: 200px;
+    height: 200px;
+    top: 20%;
+    right: 10%;
+}
+
+.circle-2 {
+    width: 150px;
+    height: 150px;
+    bottom: 20%;
+    left: 20%;
+    animation-direction: reverse;
+}
+
+.deco-triangle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.triangle-1 {
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid #fff;
+    top: 30%;
+    left: 10%;
+}
+
+.triangle-2 {
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 35px solid #fff;
+    bottom: 25%;
+    right: 15%;
+    animation-delay: 3s;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    animation: bounce 2s infinite;
+}
+
+.scroll-mouse {
+    width: 24px;
+    height: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    position: relative;
+    margin: 0 auto 10px;
+}
+
+.scroll-wheel {
+    width: 4px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 2px;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: mouseWheel 2s infinite;
+}
+
+.scroll-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+@keyframes mouseWheel {
+    0% { top: 8px; opacity: 1; }
+    100% { top: 20px; opacity: 0; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section-modern {
+        min-height: 80vh;
+        padding: 2rem 0;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+        text-align: center;
+    }
+    
+    .hero-description {
+        text-align: center;
+        max-width: 100%;
+    }
+    
+    .hero-cta {
+        text-align: center;
+    }
+    
+    .btn-hero-primary,
+    .btn-hero-outline {
+        display: block;
+        margin: 0 auto 1rem;
+        max-width: 280px;
+    }
+    
+    .hero-visual {
+        margin-top: 3rem;
+        height: 400px;
+    }
+    
+    .showcase-container {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .main-product-img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .floating-product {
+        display: none;
+    }
+    
+    .stat-card {
+        position: relative !important;
+        margin-bottom: 1rem;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+    }
+    
+    .stats-cards {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 2rem;
+    }
+    
+    .material-filters {
+        justify-content: center;
+    }
+    
+    .scroll-indicator {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-features .col-6 {
+        margin-bottom: 1rem;
+    }
+    
+    .feature-item {
+        padding: 12px;
+        text-align: center;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .feature-text {
+        font-size: 0.8rem;
+    }
+}
+
+/* Material Modal Styles */
+.material-filter-btn-modal {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #495057;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.material-filter-btn-modal:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.material-filter-btn-modal:active {
+    transform: translateY(0);
+}
+
+/* Filter Active State */
+.material-filter-btn.active {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-color: #FFD700 !important;
+    color: #FFD700 !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+/* Custom Toast Styles */
+.custom-toast {
+    min-width: 300px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Loading States */
+.filter-loading {
+    position: relative;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Animation Classes */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filter-match {
+    animation: filterHighlight 0.5s ease;
+}
+
+@keyframes filterHighlight {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2); }
+    100% { transform: scale(1); }
+}
+
+/* Enhanced Button Hover Effects */
+.btn-hero-primary,
+.btn-hero-outline {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-hero-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-hero-primary:hover::before {
+    left: 100%;
+}
+
+/* Particle Animation */
+@keyframes particleFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, -30px) rotate(120deg); }
+    66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+/* Improved Mobile Experience */
+@media (max-width: 768px) {
+    .custom-toast {
+        min-width: 280px;
+        right: 10px !important;
+        left: 10px !important;
+        right: auto !important;
+    }
+    
+    .material-filter-btn-modal {
+        text-align: center;
+        padding: 15px 12px;
+    }
+    
+    .hero-badge {
+        font-size: 0.8rem;
+        padding: 10px 20px;
+    }
+}
+
+/* Additional Visual Enhancements */
+.hero-section-modern::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, rgba(248, 249, 250, 0.8));
+    pointer-events: none;
+}
+
+/* Stats Section */
+.stats-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.stat-item {
+    transition: transform 0.3s ease;
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Promotional Products Section */
+.promotional-products-section {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+    position: relative;
+}
+
+.promotion-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.promotion-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffc107;
+    box-shadow: 0 15px 35px rgba(255, 193, 7, 0.2);
+}
+
+/* Promotion Effects */
+.promotion-flash {
+    background: linear-gradient(45deg, #dc3545, #fd7e14) !important;
+    animation: flash 2s infinite;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    border: none;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.promotion-name {
+    background: linear-gradient(45deg, #ffc107, #fd7e14) !important;
+    color: #000 !important;
+    font-weight: 600;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 5px rgba(255, 193, 7, 0.5); }
+    to { box-shadow: 0 0 15px rgba(255, 193, 7, 0.8); }
+}
+
+/* Price Container Styling */
+.price-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.price-container.promotion-price {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+    border-color: #ffc107;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+}
+
+.price-original {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.price-discounted {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(220, 53, 69, 0.2);
+}
+
+.savings-info {
+    padding: 0.25rem 0.5rem;
+    background: rgba(40, 167, 69, 0.1);
+    border-radius: 4px;
+    border-left: 3px solid #28a745;
+    margin-top: 0.25rem;
+}
+
+/* Unit Selection Styling */
+.units-container {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 0.5rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.unit-option {
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.unit-option:hover {
+    border-color: #0d6efd;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.15);
+    transform: translateY(-1px);
+}
+
+.unit-option:has(.unit-radio:checked) {
+    border-color: #0d6efd;
+    background: rgba(13, 110, 253, 0.05);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+}
+
+.unit-label {
+    cursor: pointer;
+    margin: 0;
+    width: 100%;
+    padding: 0.25rem;
+}
+
+.unit-name {
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.material-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+}
+
+.price-info {
+    font-size: 0.85rem;
+    min-width: 80px;
+}
+
+.purchase-btn {
+    background: linear-gradient(45deg, #dc3545, #fd7e14) !important;
+    border: none !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.purchase-btn:hover {
+    background: linear-gradient(45deg, #c82333, #e0a800) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+/* Product Card Enhancements */
+.product-card {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .units-container {
+        max-height: 150px;
+    }
+    
+    .unit-label {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.25rem;
+    }
+    
+    .price-info {
+        align-self: stretch;
+        text-align: left;
+        margin-top: 0.25rem;
+    }
+}
+</style>
+
+<!-- JavaScript cho chức năng -->
+<script>
+// Hero Section Interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scroll for CTA button
+    const ctaButton = document.querySelector('a[href="#products"]');
+    if (ctaButton) {
+        ctaButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetSection = document.getElementById('products');
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    }
+    
+    // Parallax effect for hero elements
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * -0.5;
+        
+        // Move background shapes
+        const shapes = document.querySelectorAll('.shape');
+        shapes.forEach((shape, index) => {
+            const speed = (index + 1) * 0.2;
+            shape.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+        });
+        
+        // Move floating products
+        const floatingProducts = document.querySelectorAll('.floating-product');
+        floatingProducts.forEach((product, index) => {
+            const speed = (index + 1) * 0.1;
+            product.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+    });
+    
+    // Add interactive hover effects to stat cards
+    const statCards = document.querySelectorAll('.stat-card');
+    statCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.05)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Material filter button interactions
+    const materialButtons = document.querySelectorAll('.material-filter-btn');
+    materialButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const materialId = this.dataset.materialId;
+            filterByMaterial(materialId);
+            
+            // Visual feedback
+            materialButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    
+    // Hero title typing effect
+    const titleElements = document.querySelectorAll('.hero-title span');
+    titleElements.forEach((element, index) => {
+        element.style.animationDelay = `${index * 0.3}s`;
+        element.classList.add('fade-in-up');
+    });
+});
+
+// Enhanced Material Filter Functions
+function filterByMaterial(materialId) {
+    console.log('🔍 Filtering by material:', materialId);
+    
+    // Show loading state
+    showFilterLoading();
+    
+    // Simulate API call or filter logic
+    setTimeout(() => {
+        const products = document.querySelectorAll('.product-card');
+        let visibleCount = 0;
+        
+        products.forEach(product => {
+            // This would be replaced with actual material checking logic
+            const shouldShow = Math.random() > 0.3; // Random for demo
+            
+            if (shouldShow) {
+                product.style.display = 'block';
+                product.classList.add('filter-match');
+                visibleCount++;
+            } else {
+                product.style.display = 'none';
+                product.classList.remove('filter-match');
+            }
+        });
+        
+        hideFilterLoading();
+        showFilterResults(visibleCount, materialId);
+        
+        // Scroll to products section
+        document.getElementById('products')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }, 800);
+}
+
+function clearMaterialFilter() {
+    console.log('🗑️ Clearing material filter');
+    
+    const products = document.querySelectorAll('.product-card');
+    products.forEach(product => {
+        product.style.display = 'block';
+        product.classList.remove('filter-match');
+    });
+    
+    const materialButtons = document.querySelectorAll('.material-filter-btn');
+    materialButtons.forEach(btn => btn.classList.remove('active'));
+    
+    showToast('Đã xóa bộ lọc vật liệu', 'info');
+}
+
+function showFilterLoading() {
+    const productsSection = document.getElementById('products');
+    if (productsSection) {
+        const loadingHTML = `
+            <div class="filter-loading text-center py-5">
+                <div class="spinner-border text-primary mb-3" role="status"></div>
+                <p class="text-muted">Đang lọc sản phẩm...</p>
+            </div>
+        `;
+        productsSection.insertAdjacentHTML('afterbegin', loadingHTML);
+    }
+}
+
+function hideFilterLoading() {
+    const loading = document.querySelector('.filter-loading');
+    if (loading) {
+        loading.remove();
+    }
+}
+
+function showFilterResults(count, materialId) {
+    const materialName = document.querySelector(`[data-material-id="${materialId}"]`)?.textContent || 'vật liệu đã chọn';
+    showToast(`Tìm thấy ${count} sản phẩm với ${materialName}`, count > 0 ? 'success' : 'warning');
+}
+
+// Enhanced Toast Function
+function showToast(message, type = 'info', duration = 3000) {
+    // Remove existing toasts
+    const existingToasts = document.querySelectorAll('.custom-toast');
+    existingToasts.forEach(toast => toast.remove());
+    
+    const toastId = 'toast-' + Date.now();
+    const iconMap = {
+        success: 'fas fa-check-circle',
+        warning: 'fas fa-exclamation-triangle', 
+        error: 'fas fa-times-circle',
+        info: 'fas fa-info-circle'
+    };
+    
+    const colorMap = {
+        success: 'success',
+        warning: 'warning',
+        error: 'danger',
+        info: 'primary'
+    };
+    
+    const toastHTML = `
+        <div class="toast custom-toast align-items-center text-white bg-${colorMap[type]} border-0 position-fixed" 
+             style="top: 100px; right: 20px; z-index: 1060;" 
+             role="alert" aria-live="assertive" aria-atomic="true" id="${toastId}">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center">
+                    <i class="${iconMap[type]} me-2"></i>
+                    ${message}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', toastHTML);
+    
+    const toastElement = document.getElementById(toastId);
+    const toast = new bootstrap.Toast(toastElement, { delay: duration });
+    toast.show();
+    
+    toastElement.addEventListener('hidden.bs.toast', function() {
+        toastElement.remove();
+    });
+}
+
+function showLoginPrompt() {
+    if (confirm('Bạn cần đăng nhập để mua sản phẩm. Chuyển đến trang đăng nhập?')) {
+        window.location.href = '/dang_nhap';
+    }
+}
+
+function updateProductPrice(radioButton) {
+    const originalPrice = parseInt(radioButton.dataset.originalPrice);
+    const discountPrice = parseInt(radioButton.dataset.discountPrice);
+    const hasPromotion = radioButton.dataset.hasPromotion === 'true';
+    const discountPercent = parseInt(radioButton.dataset.discountPercent || 0);
+    const promotionName = radioButton.dataset.promotionName || '';
+    const unitName = radioButton.dataset.unitName || '';
+    const material = radioButton.dataset.material || '';
+    
+    const productCard = radioButton.closest('.product-card');
+    const priceSection = productCard.querySelector('.price-section');
+    
+    if (priceSection && originalPrice) {
+        const savings = originalPrice - discountPrice;
+        let priceHTML = '';
+        
+        if (hasPromotion && discountPrice < originalPrice) {
+            priceHTML = `
+                <div class="price-container promotion-price">
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                        <span class="text-decoration-line-through text-muted price-original">
+                            ${originalPrice.toLocaleString('vi-VN')}₫
+                        </span>
+                        <span class="text-danger fw-bold price-discounted fs-6">
+                            ${discountPrice.toLocaleString('vi-VN')}₫
+                        </span>
+                    </div>
+                    <div class="savings-info">
+                        <small class="text-success fw-medium d-block">
+                            <i class="fas fa-piggy-bank me-1"></i>
+                            Tiết kiệm ${savings.toLocaleString('vi-VN')}₫
+                        </small>
+                    </div>
+                </div>
+            `;
+        } else {
+            priceHTML = `
+                <div class="price-container regular-price">
+                    <span class="text-primary fw-bold fs-6">
+                        ${originalPrice.toLocaleString('vi-VN')}₫
+                    </span>
+                </div>
+            `;
+        }
+        
+        priceSection.innerHTML = priceHTML;
+        
+        // Show toast notification
+        const finalPrice = hasPromotion ? discountPrice : originalPrice;
+        const toastMessage = hasPromotion ? 
+            `🎉 Đã chọn ${unitName} (${material}) - Giá khuyến mãi: ${finalPrice.toLocaleString('vi-VN')}₫` :
+            `✅ Đã chọn ${unitName} (${material}) - Giá: ${finalPrice.toLocaleString('vi-VN')}₫`;
+        
+        showToast(toastMessage, 'success');
+    }
+}
+
+function viewProductDetail(productId) {
+    console.log('👁️ View product detail:', productId);
+    currentProductId = productId;
+    
+    // Hiển thị modal
+    const modal = new bootstrap.Modal(document.getElementById('productDetailModal'));
+    modal.show();
+    
+    // Reset modal state
+    showModalLoading();
+    
+    // Fetch product detail
+    fetch(`/api/san-pham/${productId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                console.log('✅ Product detail loaded:', data.data);
+                displayProductDetail(data.data);
+            } else {
+                console.error('❌ API Error:', data.message);
+                showModalError(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('❌ Network Error:', error);
+            showModalError('Không thể kết nối đến server. Vui lòng thử lại.');
+        });
+}
+
+function showModalLoading() {
+    document.getElementById('modalLoadingState').style.display = 'block';
+    document.getElementById('modalProductContent').style.display = 'none';
+    document.getElementById('modalErrorState').style.display = 'none';
+}
+
+function showModalError(message) {
+    document.getElementById('modalLoadingState').style.display = 'none';
+    document.getElementById('modalProductContent').style.display = 'none';
+    document.getElementById('modalErrorState').style.display = 'block';
+    document.getElementById('modalErrorMessage').textContent = message;
+}
+
+function showModalContent() {
+    document.getElementById('modalLoadingState').style.display = 'none';
+    document.getElementById('modalProductContent').style.display = 'block';
+    document.getElementById('modalErrorState').style.display = 'none';
+}
+
+function displayProductDetail(product) {
+    console.log('🎨 Displaying product detail:', product);
+    
+    // Update modal title and basic info
+    document.getElementById('productDetailModalLabel').innerHTML = 
+        `<i class="fas fa-info-circle me-2"></i>Chi tiết: ${product.ten_san_pham}`;
+    document.getElementById('modalProductName').textContent = product.ten_san_pham || 'Không có tên';
+    document.getElementById('modalProductBrand').textContent = product.thuong_hieu || 'Không có thông tin';
+    document.getElementById('modalProductCapacity').textContent = product.dung_tich || 'Không có thông tin';
+    
+    // Update statistics
+    document.getElementById('modalTotalVariants').textContent = product.totalVariants || 0;
+    document.getElementById('modalPromotionalVariants').textContent = product.promotionalVariants || 0;
+    document.getElementById('modalTotalImages').textContent = product.images.length || 0;
+    
+    // Update price range
+    updateModalPriceRange(product.priceRange);
+    
+    // Update images
+    updateModalImages(product.images);
+    
+    // Update variants table
+    updateModalVariants(product.variants);
+    
+    // Show content
+    showModalContent();
+}
+
+function updateModalPriceRange(priceRange) {
+    const priceRangeContainer = document.getElementById('modalPriceRange');
+    
+    // Validate price range data
+    if (!priceRange || typeof priceRange.min === 'undefined' || typeof priceRange.max === 'undefined') {
+        priceRangeContainer.innerHTML = `
+            <div class="text-center text-muted">
+                <i class="fas fa-exclamation-triangle"></i>
+                Thông tin giá không có sẵn
+            </div>
+        `;
+        return;
+    }
+    
+    // Ensure prices are numbers
+    const minPrice = parseFloat(priceRange.min) || 0;
+    const maxPrice = parseFloat(priceRange.max) || 0;
+    const originalMin = parseFloat(priceRange.originalMin) || minPrice;
+    
+    if (minPrice <= 0) {
+        priceRangeContainer.innerHTML = `
+            <div class="text-center text-muted">
+                <i class="fas fa-exclamation-triangle"></i>
+                Giá sản phẩm chưa được cập nhật
+            </div>
+        `;
+        return;
+    }
+    
+    const hasPromotion = originalMin > minPrice;
+    
+    let priceHTML = '';
+    
+    if (hasPromotion) {
+        const savings = originalMin - minPrice;
+        priceHTML = `
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="price-item text-center">
+                        <small class="d-block opacity-75">Giá gốc</small>
+                        <span class="text-decoration-line-through fs-6">
+                            ${originalMin.toLocaleString('vi-VN')}₫
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="price-item text-center">
+                        <small class="d-block opacity-75">Giá khuyến mãi</small>
+                        <span class="fs-5 fw-bold text-danger">
+                            ${minPrice.toLocaleString('vi-VN')}₫
+                        </span>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="text-center">
+                        <span class="badge bg-success fs-6">
+                            <i class="fas fa-piggy-bank me-1"></i>
+                            Tiết kiệm tối đa ${savings.toLocaleString('vi-VN')}₫
+                        </span>
+                    </div>
+                </div>
+            </div>
+        `;
+    } else {
+        priceHTML = `
+            <div class="text-center">
+                <div class="fs-4 fw-bold text-primary">
+                    ${minPrice === maxPrice ? 
+                        minPrice.toLocaleString('vi-VN') + '₫' :
+                        `${minPrice.toLocaleString('vi-VN')}₫ - ${maxPrice.toLocaleString('vi-VN')}₫`
+                    }
+                </div>
+                <small class="opacity-75">Giá bán lẻ</small>
+            </div>
+        `;
+    }
+    
+    priceRangeContainer.innerHTML = priceHTML;
+}
+
+function updateModalImages(images) {
+    const carouselInner = document.getElementById('mainImageCarousel');
+    const thumbnailsContainer = document.getElementById('imageThumbnails');
+    
+    if (!images || images.length === 0) {
+        // No images - show default
+        carouselInner.innerHTML = `
+            <div class="carousel-item active">
+                <img src="/images/products/default.jpg" alt="Không có hình ảnh" 
+                     class="d-block w-100" style="height: 400px; object-fit: cover;">
+            </div>
+        `;
+        thumbnailsContainer.innerHTML = `
+            <div class="col-12 text-center text-muted">
+                <i class="fas fa-image fs-4 mb-2 d-block"></i>
+                Không có hình ảnh
+            </div>
+        `;
+        return;
+    }
+    
+    // Update main carousel
+    let carouselHTML = '';
+    images.forEach((image, index) => {
+        carouselHTML += `
+            <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                <img src="${image.duong_dan_hinh}" alt="${image.ten_hinh || 'Hình ảnh sản phẩm'}" 
+                     class="d-block w-100" style="height: 400px; object-fit: cover;"
+                     onerror="this.src='/images/products/default.jpg'">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h6>${image.ten_hinh || `Hình ${index + 1}`}</h6>
+                    ${image.la_hinh_chinh === 1 ? '<span class="badge bg-primary">Hình chính</span>' : ''}
+                </div>
+            </div>
+        `;
+    });
+    carouselInner.innerHTML = carouselHTML;
+    
+    // Update thumbnails
+    let thumbnailsHTML = '';
+    images.forEach((image, index) => {
+        const colClass = images.length <= 4 ? 'col-3' : images.length <= 6 ? 'col-2' : 'col-1';
+        thumbnailsHTML += `
+            <div class="${colClass} mb-2">
+                <div class="thumbnail-wrapper position-relative">
+                    <img src="${image.duong_dan_hinh}" alt="${image.ten_hinh || `Hình ${index + 1}`}" 
+                         class="img-thumbnail w-100 cursor-pointer thumbnail-image ${index === 0 ? 'active' : ''}" 
+                         style="height: 60px; object-fit: cover;"
+                         onclick="goToSlide(${index})"
+                         onerror="this.src='/images/products/default.jpg'">
+                    ${image.la_hinh_chinh === 1 ? '<div class="position-absolute top-0 end-0"><span class="badge bg-primary badge-sm">Chính</span></div>' : ''}
+                </div>
+            </div>
+        `;
+    });
+    thumbnailsContainer.innerHTML = thumbnailsHTML;
+}
+
+function updateModalVariants(variants) {
+    const tableBody = document.getElementById('modalVariantsTable');
+    
+    if (!variants || variants.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-muted py-4">
+                    <i class="fas fa-box-open fs-4 mb-2 d-block"></i>
+                    Không có biến thể nào
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    let tableHTML = '';
+    variants.forEach(variant => {
+        const hasPromotion = variant.has_promotion;
+        const stockClass = (variant.so_luong_ton_kho || 0) > 0 ? 'text-success' : 'text-danger';
+        const stockText = (variant.so_luong_ton_kho || 0) > 0 ? (variant.so_luong_ton_kho || 0) : 'Hết';
+        
+        tableHTML += `
+            <tr class="variant-row ${hasPromotion ? 'table-warning' : ''}" 
+                data-variant-type="${hasPromotion ? 'promotion' : 'regular'}">
+                <td>
+                    <code class="text-primary">${variant.ma_sku || 'N/A'}</code>
+                </td>
+                <td>
+                    <span class="badge bg-primary">${variant.ten_don_vi || 'N/A'}</span>
+                </td>
+                <td>
+                    <span class="badge bg-secondary">${variant.ten_vat_lieu || 'N/A'}</span>
+                </td>
+                <td class="text-center">
+                    <small>${variant.kich_thuoc || 'N/A'}</small>
+                </td>
+                <td class="text-center">
+                    <small>${variant.trong_luong || 'N/A'}</small>
+                </td>
+                <td class="text-end">
+                    <span class="${hasPromotion ? 'text-decoration-line-through text-muted' : 'fw-bold text-primary'}">
+                        ${parseFloat(variant.gia_ban).toLocaleString('vi-VN')}₫
+                    </span>
+                </td>
+                <td class="text-end">
+                    <span class="fw-bold ${hasPromotion ? 'text-danger' : 'text-primary'}">
+                        ${parseFloat(variant.gia_sau_giam).toLocaleString('vi-VN')}₫
+                    </span>
+                    ${hasPromotion ? `<div><small class="text-success">-
+                        ${parseFloat(variant.gia_tiet_kiem).toLocaleString('vi-VN')}₫
+                        </small></div>` : ''}
+                </td>
+                <td class="text-center">
+                    <span class="${stockClass} fw-medium">${stockText}</span>
+                </td>
+                <td class="text-center">
+                    ${hasPromotion ? 
+                        `<span class="badge bg-danger" title="${variant.promotion.ten_khuyen_mai}">
+                            -${variant.promotion.gia_tri_giam}%
+                        </span>` : 
+                        '<span class="text-muted">-</span>'
+                    }
+                </td>
+            </tr>
+        `;
+    });
+    
+    tableBody.innerHTML = tableHTML;
+}
+
+function filterVariants(type) {
+    const rows = document.querySelectorAll('.variant-row');
+    const buttons = document.querySelectorAll('.filter-buttons .btn');
+    
+    // Update button states
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Filter rows
+    rows.forEach(row => {
+        const variantType = row.dataset.variantType;
+        if (type === 'all' || variantType === type) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+function goToSlide(slideIndex) {
+    const carousel = bootstrap.Carousel.getOrCreateInstance(document.getElementById('productImageCarousel'));
+    carousel.to(slideIndex);
+    
+    // Update thumbnail active state
+    document.querySelectorAll('.thumbnail-image').forEach((img, index) => {
+        img.classList.toggle('active', index === slideIndex);
+    });
+}
+
+function retryLoadProductDetail() {
+    if (currentProductId) {
+        viewProductDetail(currentProductId);
+    }
+}
+
+// Enhanced CSS for modal
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners for material filter buttons
+    document.querySelectorAll('.material-filter-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const materialId = this.dataset.materialId;
+            filterByMaterial(parseInt(materialId));
+        });
+    });
+    
+    // Inject additional CSS for modal
+    const modalCSS = `
+        <style>
+        .thumbnail-image {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail-image:hover,
+        .thumbnail-image.active {
+            border-color: #0d6efd;
+            transform: scale(1.05);
+        }
+        
+        .cursor-pointer {
+            cursor: pointer;
+        }
+        
+        .variant-row {
+            transition: background-color 0.3s ease;
+        }
+        
+        .variant-row:hover {
+            background-color: rgba(13, 110, 253, 0.1) !important;
+        }
+        
+        .info-item {
+            transition: all 0.3s ease;
+        }
+        
+        .info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-item {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: #f8f9fa;
+        }
+        
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            right: 15%;
+            bottom: 1.25rem;
+            left: 15%;
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .badge-sm {
+            font-size: 0.6em;
+        }
+        
+        .filter-buttons .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        }
+        </style>
+    `;
+    
+    document.head.insertAdjacentHTML('beforeend', modalCSS);
+});
+</script>
+
+<!-- Material Filter Modal -->
+<div class="modal fade" id="materialModal" tabindex="-1" aria-labelledby="materialModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="materialModalLabel">
+                    <i class="fas fa-filter me-2"></i>Chọn vật liệu
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-2">
+                    <% if (materials && materials.length > 0) { %>
+                        <% materials.forEach(material => { %>
+                        <div class="col-md-6 col-12">
+                            <button class="btn material-filter-btn-modal w-100" 
+                                    data-material-id="<%= material.id %>"
+                                    onclick="filterByMaterial('<%= material.id %>'); bootstrap.Modal.getInstance(document.getElementById('materialModal')).hide();">
+                                <i class="fas fa-cube me-2"></i>
+                                <%= material.ten_vat_lieu %>
+                            </button>
+                        </div>
+                        <% }); %>
+                    <% } %>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-primary" onclick="clearMaterialFilter(); bootstrap.Modal.getInstance(document.getElementById('materialModal')).hide();">
+                    <i class="fas fa-times me-2"></i>Xóa bộ lọc
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="productDetailModalLabel">
+                    <i class="fas fa-info-circle me-2"></i>Chi tiết sản phẩm
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <!-- Loading State -->
+                <div id="modalLoadingState" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Đang tải...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Đang tải thông tin sản phẩm...</p>
+                </div>
+                
+                <!-- Product Detail Content -->
+                <div id="modalProductContent" style="display: none;">
+                    <div class="container-fluid p-4">
+                        <div class="row">
+                            <!-- Images Section -->
+                            <div class="col-lg-6 mb-4">
+                                <div class="images-section">
+                                    <!-- Main Image -->
+                                    <div class="main-image-container mb-3">
+                                        <div id="productImageCarousel" class="carousel slide" data-bs-ride="false">
+                                            <div class="carousel-inner" id="mainImageCarousel">
+                                                <!-- Images will be loaded here -->
+                                            </div>
+                                            <button class="carousel-control-prev" type="button" data-bs-target="#productImageCarousel" data-bs-slide="prev">
+                                                <span class="carousel-control-prev-icon"></span>
+                                            </button>
+                                            <button class="carousel-control-next" type="button" data-bs-target="#productImageCarousel" data-bs-slide="next">
+                                                <span class="carousel-control-next-icon"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Thumbnail Images -->
+                                    <div class="thumbnails-container">
+                                        <div class="row" id="imageThumbnails">
+                                            <!-- Thumbnails will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product Info Section -->
+                            <div class="col-lg-6">
+                                <div class="product-info">
+                                    <!-- Basic Info -->
+                                    <div class="basic-info mb-4">
+                                        <h3 id="modalProductName" class="fw-bold text-dark mb-3"></h3>
+                                        
+                                        <div class="info-grid row g-3">
+                                            <div class="col-md-6">
+                                                <div class="info-item p-3 bg-light rounded">
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-building text-primary me-2"></i>
+                                                        <div>
+                                                            <small class="text-muted d-block">Thương hiệu</small>
+                                                            <span id="modalProductBrand" class="fw-medium"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <div class="info-item p-3 bg-light rounded">
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-wine-bottle text-info me-2"></i>
+                                                        <div>
+                                                            <small class="text-muted d-block">Dung tích</small>
+                                                            <span id="modalProductCapacity" class="fw-medium"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Price Range -->
+                                    <div class="price-range-section mb-4 p-4 bg-gradient-primary text-white rounded">
+                                        <h5 class="mb-3">
+                                            <i class="fas fa-tag me-2"></i>Khoảng giá
+                                        </h5>
+                                        <div id="modalPriceRange">
+                                            <!-- Price range will be loaded here -->
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Statistics -->
+                                    <div class="statistics-section mb-4">
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <div class="stat-item p-3 border rounded">
+                                                    <i class="fas fa-boxes text-primary fs-4 mb-2 d-block"></i>
+                                                    <h6 id="modalTotalVariants" class="fw-bold mb-1">0</h6>
+                                                    <small class="text-muted">Biến thể</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="stat-item p-3 border rounded">
+                                                    <i class="fas fa-fire text-danger fs-4 mb-2 d-block"></i>
+                                                    <h6 id="modalPromotionalVariants" class="fw-bold mb-1">0</h6>
+                                                    <small class="text-muted">Khuyến mãi</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="stat-item p-3 border rounded">
+                                                    <i class="fas fa-images text-info fs-4 mb-2 d-block"></i>
+                                                    <h6 id="modalTotalImages" class="fw-bold mb-1">0</h6>
+                                                    <small class="text-muted">Hình ảnh</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Variants Section -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="variants-section">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-list-alt me-2 text-primary"></i>
+                                            Các biến thể sản phẩm
+                                        </h5>
+                                        <div class="filter-buttons">
+                                            <button class="btn btn-sm btn-outline-primary active" onclick="filterVariants('all')">
+                                                Tất cả
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="filterVariants('promotion')">
+                                                Khuyến mãi
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="filterVariants('regular')">
+                                                Giá gốc
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th width="100">Mã SKU</th>
+                                                    <th>Đơn vị bán</th>
+                                                    <th>Vật liệu</th>
+                                                    <th width="100">Kích thước</th>
+                                                    <th width="100">Trọng lượng</th>
+                                                    <th width="120">Giá gốc</th>
+                                                    <th width="120">Giá bán</th>
+                                                    <th width="100">Tồn kho</th>
+                                                    <th width="80">KM</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="modalVariantsTable">
+                                                <!-- Variants will be loaded here -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Error State -->
+                <div id="modalErrorState" style="display: none;" class="text-center py-5">
+                    <i class="fas fa-exclamation-triangle text-danger fs-1 mb-3"></i>
+                    <h5 class="text-danger">Có lỗi xảy ra</h5>
+                    <p class="text-muted mb-3" id="modalErrorMessage">Không thể tải thông tin sản phẩm</p>
+                    <button class="btn btn-primary" onclick="retryLoadProductDetail()">
+                        <i class="fas fa-redo me-2"></i>Thử lại
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Đóng
+                </button>
+                <a href="/dang_nhap" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập để mua
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ultra Professional Product Control JavaScript -->
+<script>
+class UltraCompactController {
+    constructor() {
+        this.products = [];
+        this.filteredProducts = [];
+        this.filters = {
+            search: '',
+            quickFilter: 'all',
+            sort: 'default',
+            priceRange: 'all',
+            customPriceMin: null,
+            customPriceMax: null,
+            categories: [],
+            brands: [],
+            capacities: [],
+            promotionOnly: false,
+            newProductsOnly: false,
+            inStockOnly: false
+        };
+        this.voiceSearch = null;
+        this.searchTimeout = null;
+        this.debounceTimeout = null;
+        
+        this.init();
+    }
+
+    init() {
+        this.collectProductData();
+        this.setupEventListeners();
+        this.initializeVoiceSearch();
+        this.populateAdvancedFilters();
+        this.updateProductCounter();
+        this.applyFilters();
+        
+        console.log('🚀 Ultra Compact Controller initialized with', this.products.length, 'products');
+    }
+
+    collectProductData() {
+        const productElements = document.querySelectorAll('.product-item');
+        this.products = Array.from(productElements).map(element => {
+            const priceText = element.dataset.price || '0';
+            const discountText = element.dataset.discount || '0';
+            
+            return {
+                element: element,
+                id: element.dataset.productId,
+                name: element.dataset.name || '',
+                price: parseFloat(priceText.replace(/[^\d]/g, '')) || 0,
+                hasPromotion: element.dataset.hasPromotion === 'true',
+                discount: parseFloat(discountText) || 0,
+                category: this.extractTextContent(element, '.category-badge') || 'Nước uống',
+                brand: this.extractTextContent(element, '.product-meta span') || '',
+                capacity: this.extractTextContent(element, '.product-meta span:last-child') || '',
+                title: this.extractTextContent(element, '.card-title') || '',
+                isNew: element.querySelector('.new-badge') !== null,
+                inStock: true
+            };
+        });
+        
+        this.filteredProducts = [...this.products];
+    }
+
+    extractTextContent(element, selector) {
+        const found = element.querySelector(selector);
+        return found ? found.textContent.trim() : '';
+    }
+
+    setupEventListeners() {
+        // Search input with enhanced debounce
+        const searchInput = document.getElementById('productSearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(this.searchTimeout);
+                this.searchTimeout = setTimeout(() => {
+                    this.handleSearchInput(e.target.value);
+                }, 250);
+            });
+        }
+
+        // Clear search button
+        const clearBtn = document.getElementById('clearSearchBtn');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                this.handleSearchInput('');
+            });
+        }
+
+        // Quick filter tags
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', (e) => {
+                const filterValue = e.currentTarget.dataset.filter;
+                this.handleQuickFilter(filterValue);
+            });
+        });
+
+        // Sort dropdown
+        const sortSelect = document.getElementById('sortSelect');
+        if (sortSelect) {
+            sortSelect.addEventListener('change', (e) => {
+                this.filters.sort = e.target.value;
+                this.applyFilters();
+            });
+        }
+
+        // Price range dropdown
+        const priceRangeSelect = document.getElementById('priceRangeSelect');
+        if (priceRangeSelect) {
+            priceRangeSelect.addEventListener('change', (e) => {
+                this.handlePriceRangeChange(e.target.value);
+            });
+        }
+
+        // Custom price inputs
+        const minPriceInput = document.getElementById('minPrice');
+        const maxPriceInput = document.getElementById('maxPrice');
+        
+        if (minPriceInput) {
+            minPriceInput.addEventListener('input', (e) => {
+                this.filters.customPriceMin = parseFloat(e.target.value) || null;
+                this.debounceApplyFilters();
+            });
+        }
+
+        if (maxPriceInput) {
+            maxPriceInput.addEventListener('input', (e) => {
+                this.filters.customPriceMax = parseFloat(e.target.value) || null;
+                this.debounceApplyFilters();
+            });
+        }
+
+        // Reset filters button
+        const resetBtn = document.getElementById('resetFiltersBtn');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                this.resetAllFilters();
+            });
+        }
+
+        // Toggle advanced panel button
+        const toggleBtn = document.getElementById('toggleAdvancedBtn');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                this.toggleAdvancedPanel();
+            });
+        }
+
+        // Advanced filter checkboxes
+        const promotionCheckbox = document.getElementById('promotionOnly');
+        const newProductsCheckbox = document.getElementById('newProductsOnly');
+        const inStockCheckbox = document.getElementById('inStockOnly');
+
+        if (promotionCheckbox) {
+            promotionCheckbox.addEventListener('change', (e) => {
+                this.filters.promotionOnly = e.target.checked;
+                this.applyFilters();
+            });
+        }
+
+        if (newProductsCheckbox) {
+            newProductsCheckbox.addEventListener('change', (e) => {
+                this.filters.newProductsOnly = e.target.checked;
+                this.applyFilters();
+            });
+        }
+
+        if (inStockCheckbox) {
+            inStockCheckbox.addEventListener('change', (e) => {
+                this.filters.inStockOnly = e.target.checked;
+                this.applyFilters();
+            });
+        }
+    }
+
+    handleSearchInput(value) {
+        this.filters.search = value.toLowerCase().trim();
+        const clearBtn = document.getElementById('clearSearchBtn');
+        
+        // Show/hide clear button
+        if (clearBtn) {
+            clearBtn.style.display = value ? 'block' : 'none';
+        }
+        
+        // Visual feedback
+        const searchInput = document.getElementById('productSearchInput');
+        if (value.length > 0 && searchInput) {
+            searchInput.classList.add('searching');
+            setTimeout(() => {
+                searchInput.classList.remove('searching');
+            }, 300);
+        }
+        
+        this.applyFilters();
+    }
+
+    handleQuickFilter(filterType) {
+        // Update active state
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.classList.remove('active');
+        });
+        const activeTag = document.querySelector(`[data-filter="${filterType}"]`);
+        if (activeTag) {
+            activeTag.classList.add('active');
+        }
+        
+        this.filters.quickFilter = filterType;
+        
+        // Reset specific filters when changing quick filter
+        if (filterType !== 'all') {
+            this.filters.promotionOnly = filterType === 'promotion';
+            this.filters.newProductsOnly = filterType === 'new';
+            
+            // Update checkboxes
+            const promotionCheckbox = document.getElementById('promotionOnly');
+            const newProductsCheckbox = document.getElementById('newProductsOnly');
+            
+            if (promotionCheckbox) promotionCheckbox.checked = this.filters.promotionOnly;
+            if (newProductsCheckbox) newProductsCheckbox.checked = this.filters.newProductsOnly;
+        } else {
+            this.filters.promotionOnly = false;
+            this.filters.newProductsOnly = false;
+            
+            const promotionCheckbox = document.getElementById('promotionOnly');
+            const newProductsCheckbox = document.getElementById('newProductsOnly');
+            
+            if (promotionCheckbox) promotionCheckbox.checked = false;
+            if (newProductsCheckbox) newProductsCheckbox.checked = false;
+        }
+        
+        this.applyFilters();
+    }
+
+    handlePriceRangeChange(range) {
+        this.filters.priceRange = range;
+        const customPriceRange = document.getElementById('customPriceRange');
+        
+        if (range === 'custom') {
+            if (customPriceRange) customPriceRange.style.display = 'block';
+        } else {
+            if (customPriceRange) customPriceRange.style.display = 'none';
+            this.filters.customPriceMin = null;
+            this.filters.customPriceMax = null;
+            
+            const minInput = document.getElementById('minPrice');
+            const maxInput = document.getElementById('maxPrice');
+            if (minInput) minInput.value = '';
+            if (maxInput) maxInput.value = '';
+        }
+        
+        this.applyFilters();
+    }
+
+    toggleAdvancedPanel() {
+        const panel = document.getElementById('advancedFiltersPanel');
+        const btn = document.getElementById('toggleAdvancedBtn');
+        
+        if (!panel || !btn) return;
+        
+        const isVisible = panel.style.display !== 'none';
+        
+        if (isVisible) {
+            panel.style.display = 'none';
+            btn.classList.remove('active');
+        } else {
+            panel.style.display = 'block';
+            btn.classList.add('active');
+        }
+    }
+
+    populateAdvancedFilters() {
+        // Get unique values for filters
+        const categories = [...new Set(this.products.map(p => p.category).filter(Boolean))];
+        const brands = [...new Set(this.products.map(p => p.brand).filter(Boolean))];
+        const capacities = [...new Set(this.products.map(p => p.capacity).filter(Boolean))];
+        
+        // Populate filter groups
+        this.populateFilterGroup('categoryFilters', categories, 'categories');
+        this.populateFilterGroup('brandFilters', brands, 'brands');
+        this.populateFilterGroup('capacityFilters', capacities, 'capacities');
+    }
+
+    populateFilterGroup(containerId, items, filterKey) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        
+        container.innerHTML = '';
+        
+        items.sort().forEach(item => {
+            const checkbox = document.createElement('div');
+            checkbox.className = 'form-check';
+            checkbox.innerHTML = `
+                <input class="form-check-input" type="checkbox" id="${filterKey}_${item.replace(/\s+/g, '_')}" 
+                       data-filter-type="${filterKey}" data-filter-value="${item}">
+                <label class="form-check-label" for="${filterKey}_${item.replace(/\s+/g, '_')}">
+                    ${item}
+                </label>
+            `;
+            container.appendChild(checkbox);
+            
+            // Add event listener
+            checkbox.querySelector('input').addEventListener('change', (e) => {
+                this.handleAdvancedFilterChange(e.target.dataset.filterType, e.target.dataset.filterValue, e.target.checked);
+            });
+        });
+    }
+
+    handleAdvancedFilterChange(filterType, value, checked) {
+        if (checked) {
+            if (!this.filters[filterType].includes(value)) {
+                this.filters[filterType].push(value);
+            }
+        } else {
+            this.filters[filterType] = this.filters[filterType].filter(item => item !== value);
+        }
+        
+        this.applyFilters();
+    }
+
+    applyFilters() {
+        // Apply all filters
+        this.filteredProducts = this.products.filter(product => {
+            return this.passesAllFilters(product);
+        });
+        
+        // Apply sorting
+        this.applySorting();
+        
+        // Update UI
+        this.updateProductDisplay();
+        this.updateProductCounter();
+    }
+
+    passesAllFilters(product) {
+        // Search filter
+        if (this.filters.search && !this.matchesSearch(product, this.filters.search)) {
+            return false;
+        }
+        
+        // Quick filter
+        if (!this.passesQuickFilter(product)) {
+            return false;
+        }
+        
+        // Price range filter
+        if (!this.passesPriceFilter(product)) {
+            return false;
+        }
+        
+        // Advanced filters
+        if (this.filters.categories.length > 0 && !this.filters.categories.includes(product.category)) {
+            return false;
+        }
+        
+        if (this.filters.brands.length > 0 && !this.filters.brands.includes(product.brand)) {
+            return false;
+        }
+        
+        if (this.filters.capacities.length > 0 && !this.filters.capacities.includes(product.capacity)) {
+            return false;
+        }
+        
+        // Special feature filters
+        if (this.filters.promotionOnly && !product.hasPromotion) {
+            return false;
+        }
+        
+        if (this.filters.newProductsOnly && !product.isNew) {
+            return false;
+        }
+        
+        if (this.filters.inStockOnly && !product.inStock) {
+            return false;
+        }
+        
+        return true;
+    }
+
+    matchesSearch(product, searchTerm) {
+        const searchFields = [
+            product.name,
+            product.title,
+            product.brand,
+            product.category
+        ].join(' ').toLowerCase();
+        
+        const searchWords = searchTerm.split(' ').filter(word => word.length > 1);
+        
+        return searchWords.every(word => searchFields.includes(word));
+    }
+
+    passesQuickFilter(product) {
+        switch(this.filters.quickFilter) {
+            case 'promotion':
+                return product.hasPromotion;
+            case 'new':
+                return product.isNew;
+            case 'popular':
+                return product.discount > 10;
+            case 'budget':
+                return product.price < 100000;
+            case 'all':
+            default:
+                return true;
+        }
+    }
+
+    passesPriceFilter(product) {
+        if (this.filters.priceRange === 'all') {
+            return true;
+        }
+        
+        if (this.filters.priceRange === 'custom') {
+            const min = this.filters.customPriceMin;
+            const max = this.filters.customPriceMax;
+            
+            if (min !== null && product.price < min) return false;
+            if (max !== null && product.price > max) return false;
+            
+            return true;
+        }
+        
+        // Parse range like "50000-100000"
+        const [min, max] = this.filters.priceRange.split('-').map(Number);
+        return product.price >= min && product.price <= max;
+    }
+
+    applySorting() {
+        switch(this.filters.sort) {
+            case 'name-asc':
+                this.filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+            case 'name-desc':
+                this.filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+                break;
+            case 'price-asc':
+                this.filteredProducts.sort((a, b) => a.price - b.price);
+                break;
+            case 'price-desc':
+                this.filteredProducts.sort((a, b) => b.price - a.price);
+                break;
+            case 'discount-desc':
+                this.filteredProducts.sort((a, b) => b.discount - a.discount);
+                break;
+            case 'newest':
+                this.filteredProducts.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+                break;
+            case 'default':
+            default:
+                // Keep original order
+                break;
+        }
+    }
+
+    updateProductDisplay() {
+        // Hide all products first
+        this.products.forEach(product => {
+            product.element.style.display = 'none';
+            product.element.classList.remove('filtered-in');
+            product.element.classList.add('filtered-out');
+        });
+        
+        // Show filtered products with smooth animation
+        this.filteredProducts.forEach((product, index) => {
+            setTimeout(() => {
+                product.element.style.display = '';
+                product.element.classList.remove('filtered-out');
+                product.element.classList.add('filtered-in');
+            }, index * 15);
+        });
+    }
+
+    updateProductCounter() {
+        const counterValue = document.querySelector('.counter-value');
+        const count = this.filteredProducts.length;
+        
+        if (counterValue) {
+            counterValue.textContent = count;
+            
+            // Add updating animation
+            const counter = document.querySelector('.product-counter-modern');
+            if (counter) {
+                counter.classList.add('updating');
+                setTimeout(() => {
+                    counter.classList.remove('updating');
+                }, 600);
+            }
+        }
+    }
+
+    resetAllFilters() {
+        // Reset all filter values
+        this.filters = {
+            search: '',
+            quickFilter: 'all',
+            sort: 'default',
+            priceRange: 'all',
+            customPriceMin: null,
+            customPriceMax: null,
+            categories: [],
+            brands: [],
+            capacities: [],
+            promotionOnly: false,
+            newProductsOnly: false,
+            inStockOnly: false
+        };
+        
+        // Reset UI elements
+        const searchInput = document.getElementById('productSearchInput');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const sortSelect = document.getElementById('sortSelect');
+        const priceRangeSelect = document.getElementById('priceRangeSelect');
+        const customPriceRange = document.getElementById('customPriceRange');
+        const minPrice = document.getElementById('minPrice');
+        const maxPrice = document.getElementById('maxPrice');
+        
+        if (searchInput) searchInput.value = '';
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (sortSelect) sortSelect.value = 'default';
+        if (priceRangeSelect) priceRangeSelect.value = 'all';
+        if (customPriceRange) customPriceRange.style.display = 'none';
+        if (minPrice) minPrice.value = '';
+        if (maxPrice) maxPrice.value = '';
+        
+        // Reset quick filter tags
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.classList.remove('active');
+        });
+        const allFilter = document.querySelector('[data-filter="all"]');
+        if (allFilter) allFilter.classList.add('active');
+        
+        // Reset advanced filter checkboxes
+        document.querySelectorAll('#advancedFiltersPanel input[type="checkbox"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        
+        this.applyFilters();
+    }
+
+    debounceApplyFilters() {
+        clearTimeout(this.debounceTimeout);
+        this.debounceTimeout = setTimeout(() => {
+            this.applyFilters();
+        }, 200);
+    }
+
+    initializeVoiceSearch() {
+        this.voiceSearch = new UltraVoiceSearch(this);
+    }
+}
+
+// Ultra Voice Search Controller
+class UltraVoiceSearch {
+    constructor(productController) {
+        this.productController = productController;
+        this.recognition = null;
+        this.isListening = false;
+        this.isSupported = false;
+        
+        this.init();
+    }
+
+    init() {
+        // Check browser support
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            this.recognition = new SpeechRecognition();
+            this.isSupported = true;
+            
+            this.setupRecognition();
+            this.setupEventListeners();
+        } else {
+            this.showUnsupportedState();
+        }
+    }
+
+    setupRecognition() {
+        this.recognition.continuous = false;
+        this.recognition.interimResults = false;
+        this.recognition.lang = 'vi-VN';
+        this.recognition.maxAlternatives = 1;
+
+        this.recognition.onstart = () => {
+            this.updateUIState('listening');
+        };
+
+        this.recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            const confidence = event.results[0][0].confidence;
+            this.handleResult(transcript, confidence);
+        };
+
+        this.recognition.onend = () => {
+            this.updateUIState('idle');
+        };
+
+        this.recognition.onerror = (event) => {
+            this.handleError(event.error);
+            this.updateUIState('idle');
+        };
+    }
+
+    setupEventListeners() {
+        const voiceBtn = document.getElementById('voiceSearchBtn');
+        if (voiceBtn) {
+            voiceBtn.addEventListener('click', () => {
+                if (this.isListening) {
+                    this.stopListening();
+                } else {
+                    this.startListening();
+                }
+            });
+        }
+    }
+
+    startListening() {
+        if (!this.isSupported || !this.recognition) {
+            this.showToast('Trình duyệt không hỗ trợ tìm kiếm bằng giọng nói', 'error');
+            return;
+        }
+
+        try {
+            this.recognition.start();
+        } catch (error) {
+            this.showToast('Không thể bắt đầu nhận dạng giọng nói', 'error');
+        }
+    }
+
+    stopListening() {
+        if (this.recognition && this.isListening) {
+            this.recognition.stop();
+        }
+    }
+
+    updateUIState(state) {
+        const btn = document.getElementById('voiceSearchBtn');
+        const icon = document.getElementById('voiceIcon');
+        const indicator = document.getElementById('voiceIndicator');
+
+        if (!btn) return;
+
+        switch (state) {
+            case 'listening':
+                this.isListening = true;
+                btn.classList.add('listening');
+                if (icon) icon.style.display = 'none';
+                if (indicator) indicator.style.display = 'flex';
+                break;
+
+            case 'processing':
+                btn.classList.remove('listening');
+                btn.classList.add('processing');
+                if (icon) {
+                    icon.style.display = 'block';
+                    icon.className = 'fas fa-spinner fa-spin voice-icon';
+                }
+                if (indicator) indicator.style.display = 'none';
+                break;
+
+            case 'idle':
+            default:
+                this.isListening = false;
+                btn.classList.remove('listening', 'processing');
+                if (icon) {
+                    icon.style.display = 'block';
+                    icon.className = 'fas fa-microphone voice-icon';
+                }
+                if (indicator) indicator.style.display = 'none';
+                break;
+        }
+    }
+
+    handleResult(transcript, confidence) {
+        this.updateUIState('processing');
+        
+        const cleanTranscript = transcript.trim().toLowerCase();
+        
+        // Show result
+        this.showVoiceResult(cleanTranscript, confidence);
+        
+        // Apply search after delay
+        setTimeout(() => {
+            const searchInput = document.getElementById('productSearchInput');
+            if (searchInput) {
+                searchInput.value = cleanTranscript;
+                this.productController.handleSearchInput(cleanTranscript);
+            }
+            this.updateUIState('idle');
+            
+            const confidenceText = confidence > 0.8 ? 'rất tốt' : confidence > 0.6 ? 'tốt' : 'trung bình';
+            this.showToast(
+                `Tìm kiếm "${cleanTranscript}" (độ chính xác: ${confidenceText})`,
+                confidence > 0.6 ? 'success' : 'warning'
+            );
+        }, 1000);
+    }
+
+    showVoiceResult(transcript, confidence) {
+        const resultPanel = document.getElementById('voiceResultPanel');
+        const resultText = document.getElementById('voiceResultText');
+        const resultConfidence = document.getElementById('voiceResultConfidence');
+        
+        if (resultPanel && resultText && resultConfidence) {
+            resultText.textContent = `"${transcript}"`;
+            resultConfidence.textContent = `${Math.round(confidence * 100)}%`;
+            
+            resultPanel.style.display = 'block';
+            
+            setTimeout(() => {
+                resultPanel.style.display = 'none';
+            }, 3000);
+        }
+    }
+
+    handleError(error) {
+        let message = 'Có lỗi xảy ra khi nhận dạng giọng nói';
+        
+        switch (error) {
+            case 'no-speech':
+                message = 'Không phát hiện được giọng nói. Vui lòng thử lại.';
+                break;
+            case 'audio-capture':
+                message = 'Không thể truy cập microphone.';
+                break;
+            case 'not-allowed':
+                message = 'Quyền truy cập microphone bị từ chối.';
+                break;
+            case 'network':
+                message = 'Lỗi kết nối mạng.';
+                break;
+        }
+        
+        this.showToast(message, 'error');
+    }
+
+    showUnsupportedState() {
+        const btn = document.getElementById('voiceSearchBtn');
+        const icon = document.getElementById('voiceIcon');
+        
+        if (btn && icon) {
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+            icon.className = 'fas fa-microphone-slash voice-icon';
+            btn.title = 'Trình duyệt không hỗ trợ tìm kiếm bằng giọng nói';
+        }
+    }
+
+    showToast(message, type = 'info') {
+        // Enhanced toast notification
+        const toast = document.createElement('div');
+        toast.className = `toast-notification ${type}`;
+        toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            z-index: 9999;
+            min-width: 300px;
+            transform: translateX(400px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        `;
+        
+        const iconClass = {
+            'success': 'fa-check-circle',
+            'error': 'fa-exclamation-triangle',
+            'warning': 'fa-exclamation-triangle',
+            'info': 'fa-info-circle'
+        }[type] || 'fa-info-circle';
+        
+        const iconColor = {
+            'success': '#28a745',
+            'error': '#dc3545',
+            'warning': '#ffc107',
+            'info': '#007bff'
+        }[type] || '#007bff';
+        
+        toast.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fas ${iconClass}" style="color: ${iconColor}; font-size: 18px;"></i>
+                <span style="flex: 1; font-weight: 500;">${message}</span>
+                <button onclick="this.parentElement.parentElement.remove()" 
+                        style="border: none; background: none; font-size: 18px; cursor: pointer; color: #6c757d;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // Animate in
+        setTimeout(() => {
+            toast.style.transform = 'translateX(0)';
+        }, 10);
+        
+        // Auto remove after 4 seconds
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }
+        }, 4000);
+    }
+}
+
+// Initialize when DOM is ready
+let productController;
+document.addEventListener('DOMContentLoaded', function() {
+    productController = new UltraCompactController();
+    
+    // Make available globally for debugging
+    window.productController = productController;
+    
+    console.log('✨ Ultra Professional Product Control System initialized');
+});
+</script>
+
+<!-- Modal Liên hệ -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="contactModalLabel">
+                    <i class="fas fa-phone me-2"></i>
+                    Liên hệ với Beverage Store
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <!-- Thông tin liên hệ -->
+                    <div class="col-md-6">
+                        <div class="contact-info">
+                            <div class="store-info mb-4">
+                                <h6 class="fw-bold text-primary mb-3">
+                                    <i class="fas fa-store me-2"></i>
+                                    Beverage Store - Chuyên Nước Giải Khát
+                                </h6>
+                                <p class="text-muted mb-3">
+                                    Hệ thống phân phối nước uống uy tín với đa dạng sản phẩm chất lượng cao
+                                </p>
+                            </div>
+
+                            <div class="contact-details">
+                                <div class="contact-item mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="contact-icon bg-primary text-white rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Hotline 24/7</h6>
+                                            <p class="mb-0 text-primary fw-bold fs-5">0123-456-789</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="contact-icon bg-success text-white rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Email</h6>
+                                            <p class="mb-0 text-success">info@beveragestore.vn</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="contact-icon bg-warning text-white rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Địa chỉ</h6>
+                                            <p class="mb-0 text-muted">123 Đường Nguyễn Văn Linh, Quận 7, TP.HCM</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="contact-icon bg-info text-white rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Giờ làm việc</h6>
+                                            <p class="mb-0 text-muted">24/7 - Hỗ trợ mọi lúc</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form liên hệ nhanh -->
+                   
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <div class="row w-100">
+                    <div class="col-12 text-center">
+                        <p class="mb-2 fw-bold text-primary">Các cách liên hệ nhanh khác:</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="tel:0123456789" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-phone me-1"></i>Gọi ngay
+                            </a>
+                            <a href="sms:0123456789" class="btn btn-outline-success btn-sm">
+                                <i class="fas fa-sms me-1"></i>SMS
+                            </a>
+                            <a href="https://zalo.me/0123456789" target="_blank" class="btn btn-outline-info btn-sm">
+                                <i class="fab fa-facebook-messenger me-1"></i>Zalo
+                            </a>
+                            <a href="mailto:info@beveragestore.vn" class="btn btn-outline-warning btn-sm">
+                                <i class="fas fa-envelope me-1"></i>Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// JavaScript cho modal liên hệ
+document.addEventListener('DOMContentLoaded', function() {
+    // Gán sự kiện cho tất cả các nút "Liên hệ"
+    const contactLinks = document.querySelectorAll('a[href="/lien-he"]');
+    contactLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const contactModal = new bootstrap.Modal(document.getElementById('contactModal'));
+            contactModal.show();
+        });
+    });
+
+    // Xử lý form liên hệ nhanh
+    const quickContactForm = document.getElementById('quickContactForm');
+    if (quickContactForm) {
+        quickContactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // Hiển thị thông báo thành công
+            alert(`Cảm ơn ${name}! Chúng tôi đã nhận được tin nhắn của bạn và sẽ liên hệ lại trong thời gian sớm nhất.`);
+            
+            // Reset form
+            quickContactForm.reset();
+            
+            // Đóng modal
+            const contactModal = bootstrap.Modal.getInstance(document.getElementById('contactModal'));
+            contactModal.hide();
+        });
+    }
+});
+</script>

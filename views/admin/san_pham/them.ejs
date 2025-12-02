@@ -1,0 +1,989 @@
+<div class="container-fluid">
+    <!-- Modern Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">
+                    <i class="fas fa-plus me-3"></i>
+                    Quản lý sản phẩm
+                </h1>
+                <p class="mb-0 opacity-75">
+                    Thêm sản phẩm mới và quản lý biến thể
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="/admin/san_pham/danh_sach" class="btn-modern-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Navigation Tabs -->
+    <div class="table-container">
+        <div class="modern-tabs-header">
+            <ul class="nav nav-tabs nav-tabs-modern" id="productTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="product-tab" data-bs-toggle="tab" data-bs-target="#product-pane" 
+                            type="button" role="tab" aria-controls="product-pane" aria-selected="true">
+                        <i class="fas fa-box me-2"></i>Thêm sản phẩm mới
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="variant-tab" data-bs-toggle="tab" data-bs-target="#variant-pane" 
+                            type="button" role="tab" aria-controls="variant-pane" aria-selected="false">
+                        <i class="fas fa-cubes me-2"></i>Thêm biến thể sản phẩm
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="form-container">
+            <div class="tab-content" id="productTabsContent">
+                
+                <!-- Tab 1: Thêm sản phẩm mới -->
+                <div class="tab-pane fade show active" id="product-pane" role="tabpanel" aria-labelledby="product-tab">
+                    <form id="productForm">
+                        <div class="row">
+                            <!-- Thông tin cơ bản -->
+                            <div class="col-lg-8">
+                                <div class="table-container">
+                                    <h5 class="chart-title">
+                                        <i class="fas fa-info-circle me-2"></i>Thông tin cơ bản sản phẩm
+                                    </h5>
+                                    <div class="form-container">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Tên sản phẩm <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" name="ten_san_pham" 
+                                                       placeholder="Nhập tên sản phẩm..." required>
+                                                <div class="invalid-feedback"></div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Thương hiệu <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" name="thuong_hieu" 
+                                                       placeholder="Nhập thương hiệu..." required>
+                                                <div class="invalid-feedback"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Danh mục <span class="text-danger">*</span></label>
+                                                <select class="form-select" name="danh_muc_id" required>
+                                                    <option value="">-- Chọn danh mục --</option>
+                                                    <% categories.forEach(category => { %>
+                                                        <option value="<%= category.id %>">
+                                                            <%= category.ten_danh_muc %>
+                                                        </option>
+                                                    <% }); %>
+                                                </select>
+                                                <div class="invalid-feedback"></div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Dung tích (ml)</label>
+                                                <input type="number" class="form-control" name="dung_tich" 
+                                                       placeholder="Ví dụ: 500, 1000, 330..." min="0">
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Mô tả sản phẩm</label>
+                                            <textarea class="form-control" name="mo_ta" rows="4" 
+                                                      placeholder="Nhập mô tả chi tiết về sản phẩm..."></textarea>
+                                            <small class="form-text text-muted">Mô tả chi tiết sẽ giúp khách hàng hiểu rõ hơn về sản phẩm</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sidebar Actions -->
+                            <div class="col-lg-4">
+                                <div class="table-container">
+                                    <h5 class="chart-title">
+                                        <i class="fas fa-cog me-2"></i>Hành động
+                                    </h5>
+                                    <div class="form-container">
+                                        <div class="d-grid gap-3">
+                                            <button type="submit" class="btn-modern btn-lg" id="submitProductBtn">
+                                                <i class="fas fa-plus me-2"></i>Tạo sản phẩm mới
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary btn-lg" onclick="resetProductForm()">
+                                                <i class="fas fa-undo me-2"></i>Làm mới form
+                                            </button>
+                                        </div>                        
+                        <hr class="my-3">
+                        
+                        <div class="alert alert-info border-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Lưu ý:</strong> Sau khi tạo sản phẩm thành công, bạn có thể chuyển sang tab 
+                            "Thêm biến thể" để thêm các phiên bản khác nhau của sản phẩm.
+                        </div>
+                    </div>
+                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Tab 2: Thêm biến thể sản phẩm -->
+                <div class="tab-pane fade" id="variant-pane" role="tabpanel" aria-labelledby="variant-tab">
+                    <form id="variantForm">
+                        <div class="row">
+                            <!-- Form thêm biến thể -->
+                            <div class="col-lg-8">
+                                <!-- Chọn sản phẩm -->
+                                <div class="table-container">
+                                    <h5 class="chart-title">
+                                        <i class="fas fa-search me-2"></i>Chọn sản phẩm
+                                    </h5>
+                                    <div class="form-container">
+                                        <div class="row">
+                                            <div class="col-md-8 mb-3">
+                                                <label class="form-label">Sản phẩm <span class="text-danger">*</span></label>
+                                                <select class="form-select" name="san_pham_id" id="productSelect" required>
+                                                    <option value="">-- Chọn sản phẩm để thêm biến thể --</option>
+                                                    <% allProducts.forEach(product => { %>
+                                                        <option value="<%= product.id %>" 
+                                                                data-brand="<%= product.thuong_hieu %>"
+                                                                data-category="<%= product.ten_danh_muc %>">
+                                                            <%= product.ten_san_pham %> - <%= product.thuong_hieu %>
+                                                        </option>
+                                                    <% }); %>
+                                                </select>
+                                                <div class="invalid-feedback"></div>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Số biến thể hiện có</label>
+                                                <input type="text" class="form-control" id="variantCount" readonly 
+                                                       placeholder="Chọn sản phẩm để xem">
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Thông tin sản phẩm đã chọn -->
+                                        <div id="selectedProductInfo" style="display: none;">
+                                            <div class="alert alert-light border">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <strong>Sản phẩm đã chọn:</strong>
+                                                        <p class="mb-1" id="selectedProductName"></p>
+                                                        <small class="text-muted" id="selectedProductBrand"></small>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <strong>Danh mục:</strong>
+                                                        <p class="mb-1" id="selectedProductCategory"></p>
+                                                        <small class="text-muted">Biến thể hiện có: <span id="selectedProductVariants">0</span></small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Thông tin biến thể -->
+                                <div class="table-container">
+                                    <h5 class="chart-title">
+                                        <i class="fas fa-cube me-2"></i>Thông tin biến thể
+                                    </h5>
+                                    <div class="form-container">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Đơn vị bán <span class="text-danger">*</span></label>
+                                                <select class="form-select" name="don_vi_ban_id" required>
+                                                    <option value="">-- Chọn đơn vị bán --</option>
+                                                    <% donViBans.forEach(unit => { %>
+                                                        <option value="<%= unit.id %>" data-conversion="<%= unit.so_luong_quy_doi %>">
+                                                            <%= unit.ten_don_vi %>
+                                                            <% if (unit.so_luong_quy_doi > 1) { %>
+                                                                (Quy đổi: <%= unit.so_luong_quy_doi %>)
+                                                            <% } %>
+                                                        </option>
+                                                    <% }); %>
+                                                </select>
+                                                <div class="invalid-feedback"></div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Vật liệu đóng gói <span class="text-danger">*</span></label>
+                                                <select class="form-select" name="vat_lieu_id" required>
+                                                    <option value="">-- Chọn vật liệu --</option>
+                                                    <% vatLieus.forEach(material => { %>
+                                                        <option value="<%= material.id %>">
+                                                            <%= material.ten_vat_lieu %>
+                                                        </option>
+                                                    <% }); %>
+                                                </select>
+                                                <div class="invalid-feedback"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Giá bán <span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <input type="number" class="form-control" name="gia_ban" 
+                                                           step="0.01" min="0" placeholder="0" required>
+                                                    <span class="input-group-text">VNĐ</span>
+                                                </div>
+                                                <div class="invalid-feedback"></div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Giá nhập</label>
+                                                <div class="input-group">
+                                                    <input type="number" class="form-control" name="gia_nhap" 
+                                                           step="0.01" min="0" placeholder="0">
+                                                    <span class="input-group-text">VNĐ</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Mã SKU</label>
+                                                <input type="text" class="form-control" name="ma_sku" 
+                                                       placeholder="Mã định danh duy nhất" id="skuInput">
+                                                <div class="invalid-feedback"></div>
+                                                <small class="form-text text-muted">Để trống để tự động tạo</small>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Trọng lượng (gram)</label>
+                                                <input type="number" class="form-control" name="trong_luong" 
+                                                       min="0" placeholder="0">
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Kích thước</label>
+                                                <input type="text" class="form-control" name="kich_thuoc" 
+                                                       placeholder="VD: 10x5x20cm">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Thông tin kho hàng -->
+                                <div class="table-container">
+                                    <h5 class="chart-title">
+                                        <i class="fas fa-warehouse me-2"></i>Thông tin kho hàng
+                                    </h5>
+                                    <div class="form-container">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Số lượng tồn kho ban đầu</label>
+                                                <input type="number" class="form-control" name="so_luong_ton_kho" 
+                                                       min="0" value="0">
+                                                <small class="form-text text-muted">Số lượng sản phẩm hiện có trong kho</small>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Số lượng tối thiểu</label>
+                                                <input type="number" class="form-control" name="so_luong_toi_thieu" 
+                                                       min="0" value="10">
+                                                <small class="form-text text-muted">Cảnh báo khi tồn kho thấp hơn mức này</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sidebar -->
+                            <div class="col-lg-4">
+                                <!-- Actions -->
+                                <div class="table-container">
+                                    <h5 class="chart-title">
+                                        <i class="fas fa-cog me-2"></i>Hành động
+                                    </h5>
+                                    <div class="form-container">
+                                        <div class="d-grid gap-3">
+                                            <button type="submit" class="btn-modern btn-lg" id="submitVariantBtn">
+                                                <i class="fas fa-plus me-2"></i>Thêm biến thể
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary btn-lg" onclick="resetVariantForm()">
+                                                <i class="fas fa-undo me-2"></i>Làm mới form
+                                            </button>
+                                        </div>
+                                        
+                                        <hr class="my-3">
+                                        
+                                        <div class="alert alert-info border-0">
+                                            <i class="fas fa-lightbulb me-2"></i>
+                                            <strong>Mẹo:</strong> Bạn có thể thêm nhiều biến thể cho cùng một sản phẩm 
+                                            (ví dụ: chai nhỏ, chai lớn, thùng...).
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SKU Check Result -->
+                                <div id="skuCheckResult" class="table-container" style="display: none;">
+                                    <h5 class="chart-title text-warning">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>Kiểm tra mã SKU
+                                    </h5>
+                                    <div class="form-container" id="skuCheckContent">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+
+                                <!-- Existing Variants -->
+                                <div id="existingVariants" class="table-container" style="display: none;">
+                                    <h5 class="chart-title">
+                                        <i class="fas fa-list me-2"></i>Biến thể hiện có
+                                    </h5>
+                                    <div class="form-container" id="variantsList">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modern CSS Styles -->
+<style>
+    .dashboard-header {
+        background: var(--primary-gradient);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .chart-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .chart-title.text-warning {
+        color: #f39c12 !important;
+    }
+    
+    .form-container {
+        background: transparent;
+        padding: 0;
+    }
+    
+    .modern-tabs-header {
+        background: white;
+        border-radius: 12px 12px 0 0;
+        margin: -25px -25px 0 -25px;
+        padding: 0 25px;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .nav-tabs-modern {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    .nav-tabs-modern .nav-link {
+        border: none;
+        border-bottom: 3px solid transparent;
+        color: #6c757d;
+        font-weight: 600;
+        padding: 1.2rem 1.5rem;
+        transition: all 0.3s ease;
+        background: transparent;
+    }
+
+    .nav-tabs-modern .nav-link.active {
+        color: #28a745;
+        background-color: transparent;
+        border-bottom-color: var(--primary-gradient);
+        background: linear-gradient(135deg, rgba(40,167,69,0.1) 0%, rgba(32,201,151,0.1) 100%);
+    }
+
+    .nav-tabs-modern .nav-link:hover {
+        border-bottom-color: #28a745;
+        color: #28a745;
+        background: rgba(40,167,69,0.05);
+    }
+    
+    .btn-modern {
+        background: var(--primary-gradient);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(40,167,69,0.3);
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-modern:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(40,167,69,0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .btn-modern-secondary {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(108,117,125,0.3);
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-modern-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(108,117,125,0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .form-control {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25);
+    }
+    
+    .form-select {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-select:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25);
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1.1rem;
+        border-radius: 25px;
+    }
+
+    .alert {
+        border-left: 4px solid;
+        border-radius: 8px;
+    }
+
+    .alert.border-0 {
+        border-left: 4px solid;
+        border-radius: 8px;
+    }
+
+    .alert-info {
+        border-left-color: #17a2b8;
+        background-color: rgba(23,162,184,0.1);
+    }
+
+    .alert-success {
+        border-left-color: #28a745;
+        background-color: rgba(40,167,69,0.1);
+    }
+
+    .alert-warning {
+        border-left-color: #ffc107;
+        background-color: rgba(255,193,7,0.1);
+    }
+
+    .alert-danger {
+        border-left-color: #dc3545;
+        background-color: rgba(220,53,69,0.1);
+    }
+
+    .variant-item {
+        border: 1px solid #e3e6f0;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        background: #f8f9fc;
+        transition: all 0.3s ease;
+    }
+
+    .variant-item:hover {
+        background: #eaecf4;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .badge-custom {
+        font-size: 0.75rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 12px;
+    }
+
+    #skuInput {
+        position: relative;
+    }
+
+    .sku-checking {
+        background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTggMUMxMi40MTggMSAxNSA0LjU4MiAxNSA5UzEyLjQxOCAxNyA4IDE3IDEgMTMuNDE4IDEgOVM0LjU4MiAxIDggMVoiIGZpbGw9IiM2Qzc1N0QiLz4KPC9zdmc+') no-repeat right 8px center;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .input-group {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .input-group .form-control {
+        border-radius: 0;
+        border-right: none;
+    }
+    
+    .input-group .input-group-text {
+        background: var(--primary-gradient);
+        color: white;
+        border: 2px solid #28a745;
+        border-left: none;
+        font-weight: 600;
+    }
+    
+    .text-center {
+        padding: 50px 20px;
+    }
+    
+    .text-center i {
+        color: #6c757d;
+        margin-bottom: 20px;
+    }
+    
+    .text-center h5 {
+        color: #495057;
+        margin-bottom: 15px;
+    }
+    
+    .text-center p {
+        color: #6c757d;
+        margin-bottom: 25px;
+    }
+    
+    .gap-2 {
+        gap: 0.5rem !important;
+    }
+    
+    .gap-3 {
+        gap: 1rem !important;
+    }
+</style>
+
+<!-- JavaScript -->
+<script>
+// Global variables
+let selectedProductId = null;
+let existingVariants = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Product management page loaded');
+    
+    // Initialize form handlers
+    initializeProductForm();
+    initializeVariantForm();
+    initializeProductSelect();
+    initializeSkuCheck();
+});
+
+// Initialize product form
+function initializeProductForm() {
+    const productForm = document.getElementById('productForm');
+    
+    productForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitProductBtn');
+        const originalText = submitBtn.innerHTML;
+        
+        // Show loading
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang tạo sản phẩm...';
+        
+        try {
+            const formData = new FormData(productForm);
+            const data = Object.fromEntries(formData);
+            
+            console.log('📝 Submitting product data:', data);
+            
+            const response = await fetch('/admin/san_pham/them-san-pham', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            console.log('📥 Server response:', result);
+            
+            if (result.success) {
+                showAlert('success', `✅ ${result.message}`);
+                
+                // Reset form
+                productForm.reset();
+                
+                // Add new product to variant select
+                const productSelect = document.getElementById('productSelect');
+                const newOption = document.createElement('option');
+                newOption.value = result.productId;
+                newOption.textContent = `${result.productName} - ${data.thuong_hieu}`;
+                newOption.setAttribute('data-brand', data.thuong_hieu);
+                newOption.setAttribute('data-category', '');
+                productSelect.appendChild(newOption);
+                
+                // Auto switch to variant tab and select the new product
+                setTimeout(() => {
+                    const variantTab = document.getElementById('variant-tab');
+                    variantTab.click();
+                    
+                    productSelect.value = result.productId;
+                    productSelect.dispatchEvent(new Event('change'));
+                }, 1500);
+            } else {
+                showAlert('danger', `❌ ${result.message}`);
+            }
+        } catch (error) {
+            console.error('❌ Product creation error:', error);
+            showAlert('danger', '❌ Đã xảy ra lỗi khi tạo sản phẩm. Vui lòng thử lại.');
+        } finally {
+            // Restore button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        }
+    });
+}
+
+// Initialize variant form
+function initializeVariantForm() {
+    const variantForm = document.getElementById('variantForm');
+    
+    variantForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitVariantBtn');
+        const originalText = submitBtn.innerHTML;
+        
+        // Show loading
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang thêm biến thể...';
+        
+        try {
+            const formData = new FormData(variantForm);
+            const data = Object.fromEntries(formData);
+            
+            console.log('📝 Submitting variant data:', data);
+            
+            const response = await fetch('/admin/san_pham/them-bien-the', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            console.log('📥 Server response:', result);
+            
+            if (result.success) {
+                showAlert('success', `✅ ${result.message}`);
+                
+                // Reset form but keep product selection
+                const productId = data.san_pham_id;
+                variantForm.reset();
+                document.getElementById('productSelect').value = productId;
+                
+                // Refresh variant list
+                loadProductVariants(productId);
+                
+                // Clear SKU check
+                hideSkuCheck();
+            } else {
+                showAlert('danger', `❌ ${result.message}`);
+            }
+        } catch (error) {
+            console.error('❌ Variant creation error:', error);
+            showAlert('danger', '❌ Đã xảy ra lỗi khi thêm biến thể. Vui lòng thử lại.');
+        } finally {
+            // Restore button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        }
+    });
+}
+
+// Initialize product select
+function initializeProductSelect() {
+    const productSelect = document.getElementById('productSelect');
+    
+    productSelect.addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        console.log('🔄 Product selected:', this.value, selectedOption.textContent);
+        
+        if (this.value) {
+            selectedProductId = this.value;
+            
+            // Show product info
+            document.getElementById('selectedProductName').textContent = selectedOption.textContent;
+            document.getElementById('selectedProductBrand').textContent = selectedOption.getAttribute('data-brand') || '';
+            document.getElementById('selectedProductCategory').textContent = selectedOption.getAttribute('data-category') || '';
+            document.getElementById('selectedProductInfo').style.display = 'block';
+            
+            // Load variants for this product
+            console.log('📋 Loading variants for product ID:', this.value);
+            loadProductVariants(this.value);
+        } else {
+            console.log('❌ No product selected, hiding info');
+            selectedProductId = null;
+            document.getElementById('selectedProductInfo').style.display = 'none';
+            document.getElementById('existingVariants').style.display = 'none';
+            document.getElementById('variantCount').value = '';
+        }
+    });
+}
+
+// Initialize SKU check
+function initializeSkuCheck() {
+    const skuInput = document.getElementById('skuInput');
+    let checkTimeout = null;
+    
+    skuInput.addEventListener('input', function() {
+        const sku = this.value.trim();
+        
+        // Clear previous timeout
+        if (checkTimeout) {
+            clearTimeout(checkTimeout);
+        }
+        
+        if (sku.length >= 3) {
+            // Show checking state
+            this.classList.add('sku-checking');
+            
+            checkTimeout = setTimeout(() => {
+                checkSkuAvailability(sku);
+            }, 500);
+        } else {
+            hideSkuCheck();
+            this.classList.remove('sku-checking');
+        }
+    });
+}
+
+// Load product variants
+async function loadProductVariants(productId) {
+    try {
+        console.log('📋 Loading variants for product:', productId);
+        
+        const response = await fetch(`/admin/san_pham/bien-the/${productId}`);
+        const result = await response.json();
+        
+        if (result.success) {
+            existingVariants = result.variants;
+            displayExistingVariants(result.variants);
+            
+            // Update variant count
+            document.getElementById('variantCount').value = result.variants.length;
+            document.getElementById('selectedProductVariants').textContent = result.variants.length;
+        } else {
+            console.error('❌ Failed to load variants:', result.message);
+            existingVariants = [];
+            document.getElementById('existingVariants').style.display = 'none';
+        }
+    } catch (error) {
+        console.error('❌ Error loading variants:', error);
+        existingVariants = [];
+        document.getElementById('existingVariants').style.display = 'none';
+    }
+}
+
+// Display existing variants
+function displayExistingVariants(variants) {
+    const container = document.getElementById('variantsList');
+    const card = document.getElementById('existingVariants');
+    
+    console.log('🔄 Displaying variants:', variants);
+    
+    if (variants.length === 0) {
+        card.style.display = 'none';
+        console.log('❌ No variants found for this product');
+        return;
+    }
+    
+    let html = '';
+    variants.forEach((variant, index) => {
+        console.log(`📦 Variant ${index + 1}:`, variant);
+        html += `
+            <div class="variant-item">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <span class="badge badge-custom bg-primary">${variant.ten_don_vi || 'N/A'}</span>
+                        ${variant.ten_vat_lieu ? `<span class="badge badge-custom bg-secondary ms-1">${variant.ten_vat_lieu}</span>` : ''}
+                    </div>
+                    <div class="text-end">
+                        <div class="fw-bold text-success">${parseInt(variant.gia_ban || 0).toLocaleString('vi-VN')}₫</div>
+                        ${variant.ma_sku ? `<small class="text-muted">SKU: ${variant.ma_sku}</small>` : ''}
+                    </div>
+                </div>
+                <div class="row text-muted small">
+                    <div class="col-6">
+                        <i class="fas fa-warehouse me-1"></i>
+                        Tồn kho: <span class="${(variant.so_luong_ton_kho || 0) > 0 ? 'text-success' : 'text-danger'}">${variant.so_luong_ton_kho || 0}</span>
+                    </div>
+                    <div class="col-6 text-end">
+                        ${variant.trong_luong ? `<i class="fas fa-weight me-1"></i>${variant.trong_luong}g` : ''}
+                        ${variant.kich_thuoc ? `<i class="fas fa-ruler-combined me-1 ms-2"></i>${variant.kich_thuoc}` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+    card.style.display = 'block';
+    console.log(`✅ Displayed ${variants.length} variants successfully`);
+}
+
+// Check SKU availability
+async function checkSkuAvailability(sku) {
+    try {
+        const response = await fetch(`/admin/san_pham/kiem-tra-sku?ma_sku=${encodeURIComponent(sku)}`);
+        const result = await response.json();
+        
+        const skuInput = document.getElementById('skuInput');
+        skuInput.classList.remove('sku-checking');
+        
+        if (result.exists) {
+            showSkuCheck('danger', `⚠️ Mã SKU "${sku}" đã được sử dụng`, result.variant);
+            skuInput.classList.add('is-invalid');
+        } else {
+            showSkuCheck('success', `✅ Mã SKU "${sku}" có thể sử dụng`, null);
+            skuInput.classList.remove('is-invalid');
+            skuInput.classList.add('is-valid');
+        }
+    } catch (error) {
+        console.error('❌ SKU check error:', error);
+        const skuInput = document.getElementById('skuInput');
+        skuInput.classList.remove('sku-checking');
+        hideSkuCheck();
+    }
+}
+
+// Show SKU check result
+function showSkuCheck(type, message, existingVariant = null) {
+    const container = document.getElementById('skuCheckResult');
+    const content = document.getElementById('skuCheckContent');
+    
+    let html = `<div class="alert alert-${type === 'success' ? 'success' : 'warning'} mb-0">
+        <div>${message}</div>`;
+    
+    if (existingVariant) {
+        html += `
+            <hr class="my-2">
+            <small>
+                <strong>Đã sử dụng cho:</strong><br>
+                ${existingVariant.ten_san_pham} - ${existingVariant.ten_don_vi || 'N/A'}<br>
+                <span class="text-muted">Giá: ${parseInt(existingVariant.gia_ban || 0).toLocaleString('vi-VN')}₫</span>
+            </small>
+        `;
+    }
+    
+    html += '</div>';
+    content.innerHTML = html;
+    container.style.display = 'block';
+}
+
+// Hide SKU check
+function hideSkuCheck() {
+    document.getElementById('skuCheckResult').style.display = 'none';
+    const skuInput = document.getElementById('skuInput');
+    skuInput.classList.remove('is-valid', 'is-invalid');
+}
+
+// Show alert
+function showAlert(type, message) {
+    const container = document.getElementById('alertContainer');
+    const alertId = 'alert-' + Date.now();
+    
+    const alertHtml = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert" id="${alertId}">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', alertHtml);
+    
+    // Auto-dismiss alert after 5 seconds
+    setTimeout(() => {
+        const alertElement = document.getElementById(alertId);
+        if (alertElement) {
+            alertElement.classList.remove('show');
+            setTimeout(() => {
+                alertElement.remove();
+            }, 150);
+        }
+    }, 5000);
+}
+
+// Reset product form
+function resetProductForm() {
+    const productForm = document.getElementById('productForm');
+    productForm.reset();
+    
+    // Clear any validation states
+    productForm.querySelectorAll('.is-invalid, .is-valid').forEach(element => {
+        element.classList.remove('is-invalid', 'is-valid');
+    });
+    
+    console.log('🔄 Product form reset');
+}
+
+// Reset variant form
+function resetVariantForm() {
+    const variantForm = document.getElementById('variantForm');
+    const currentProductId = document.getElementById('productSelect').value;
+    
+    variantForm.reset();
+    
+    // Keep the selected product but clear other fields
+    if (currentProductId) {
+        document.getElementById('productSelect').value = currentProductId;
+    }
+    
+    // Clear any validation states
+    variantForm.querySelectorAll('.is-invalid, .is-valid').forEach(element => {
+        element.classList.remove('is-invalid', 'is-valid');
+    });
+    
+    // Hide SKU check result
+    hideSkuCheck();
+    
+    console.log('🔄 Variant form reset');
+}
+</script>

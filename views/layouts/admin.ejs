@@ -1,0 +1,3292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Beverage Store Admin</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/product-variants.css">
+    <link rel="stylesheet" href="/css/product-status.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --warning-gradient: linear-gradient(135deg, #fdbb2d 0%, #22c1c3 100%);
+            --danger-gradient: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --category-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --card-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+            --card-hover-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+            --border-radius-lg: 1rem;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-section {
+            padding: 0.5rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #6c757d;
+            background-color: rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin: 0.25rem 0;
+        }
+        
+        .list-group-item-action:hover {
+            background-color: rgba(255,255,255,0.1) !important;
+            border-left: 3px solid #007bff;
+            transform: translateX(2px);
+        }
+        
+        .list-group-item-action.active {
+            background-color: #007bff !important;
+            border-left: 3px solid #0056b3;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .main-menu-item {
+            padding: 0.875rem 1.25rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+            border-left: 3px solid transparent;
+        }
+
+        .main-menu-item i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .main-menu-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            border-left-color: #4facfe;
+            transform: translateX(5px);
+            box-shadow: inset 0 0 20px rgba(102, 126, 234, 0.1);
+        }
+
+        .main-menu-item:hover i {
+            color: #4facfe !important;
+            transform: scale(1.1);
+        }
+
+        .main-menu-item.active,
+        .list-group-item-action.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            border-left-color: #fff !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .main-menu-item.active i {
+            color: #fff !important;
+        }
+
+        /* Enhanced Menu Animations */
+        .main-menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .main-menu-item:hover::before {
+            left: 100%;
+        }
+
+        /* Menu Icon Colors */
+        .main-menu-item .fa-home { color: #28a745; }
+        .main-menu-item .fa-tachometer-alt { color: #4facfe; }
+        .main-menu-item .fa-folder { color: #fdbb2d; }
+        .main-menu-item .fa-box { color: #11998e; }
+        .main-menu-item .fa-images { color: #fa709a; }
+        .main-menu-item .fa-warehouse { color: #667eea; }
+        .main-menu-item .fa-percentage { color: #ff416c; }
+        .main-menu-item .fa-users { color: #38ef7d; }
+        .main-menu-item .fa-chart-line { color: #764ba2; }
+        .main-menu-item .fa-sign-out-alt { color: #ff4b2b; }
+
+        .compact-sidebar {
+            background: linear-gradient(180deg, #1a1d29 0%, #16213e 50%, #0f3460 100%);
+            border-right: 3px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compact-sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5), transparent);
+            margin: 0.5rem 1rem;
+            position: relative;
+        }
+
+        .menu-divider::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: dividerGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes dividerGlow {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        /* Submenu styles */
+        .submenu {
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.8) 0%, rgba(15, 52, 96, 0.8) 100%);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 2px solid rgba(102, 126, 234, 0.3);
+            margin-left: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .submenu.show {
+            max-height: 500px;
+        }
+
+        .submenu .list-group-item {
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            position: relative;
+            background: transparent;
+        }
+
+        .submenu .list-group-item::before {
+            content: '';
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%);
+            transition: all 0.3s ease;
+        }
+
+        .submenu .list-group-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-left-color: #4facfe;
+            transform: translateX(8px);
+            padding-left: 2.8rem;
+        }
+
+        .submenu .list-group-item:hover::before {
+            background: #4facfe;
+            transform: translateY(-50%) scale(1.5);
+        }
+
+        .submenu .list-group-item i {
+            color: rgba(255, 255, 255, 0.6);
+            width: 16px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .submenu .list-group-item:hover i {
+            color: #4facfe;
+            transform: scale(1.1);
+        }
+
+        .menu-toggle {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu-toggle:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .menu-toggle .fa-chevron-down {
+            transition: transform 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .menu-toggle.collapsed .fa-chevron-down {
+            transform: rotate(-90deg);
+        }
+
+        .menu-toggle:not(.collapsed) .fa-chevron-down {
+            color: #4facfe;
+        }
+
+        .main-menu-parent {
+            position: relative;
+        }
+
+        .main-menu-parent .menu-indicator {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .main-menu-parent.expanded .menu-indicator {
+            transform: translateY(-50%) rotate(180deg);
+            color: #4facfe;
+        }
+
+        /* Notification Badge Enhancement */
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            animation: notificationPulse 2s infinite;
+            box-shadow: 0 2px 10px rgba(255, 65, 108, 0.4);
+        }
+
+        @keyframes notificationPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 2px 10px rgba(255, 65, 108, 0.4);
+            }
+            50% { 
+                transform: scale(1.1);
+                box-shadow: 0 4px 20px rgba(255, 65, 108, 0.6);
+            }
+        }
+
+        /* Enhanced Menu Animations */
+        .main-menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .main-menu-item:hover::before {
+            left: 100%;
+        }
+
+        /* Logout Button Special Styling */
+        .main-menu-item.text-danger {
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .main-menu-item.text-danger:hover {
+            background: linear-gradient(135deg, rgba(255, 65, 108, 0.15) 0%, rgba(255, 75, 43, 0.15) 100%);
+            border-left-color: #ff416c;
+            box-shadow: inset 0 0 20px rgba(255, 65, 108, 0.1);
+        }
+
+        .main-menu-item.text-danger:hover i {
+            color: #ff416c !important;
+            transform: scale(1.1);
+        }
+
+        /* Sidebar Scroll Enhancement */
+        .list-group-flush {
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+            padding-bottom: 1rem;
+        }
+
+        .list-group-flush::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .list-group-flush::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        .list-group-flush::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .list-group-flush::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6b5b95 100%);
+        }
+
+        /* Sidebar Brand Enhancement */
+        .sidebar-brand {
+            padding: 1.5rem 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .sidebar-brand::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: brandShimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes brandShimmer {
+            0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .sidebar-brand h5 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-brand small {
+            opacity: 0.9;
+            font-size: 0.75rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        /* Page Loading Animation */
+        body {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        body.page-loaded {
+            opacity: 1;
+        }
+
+        /* Card Enhancements */
+        .card {
+            border: none;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        /* Button Enhancements */
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6b5b95 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success-gradient);
+            border: none;
+        }
+
+        .btn-warning {
+            background: var(--warning-gradient);
+            border: none;
+        }
+
+        .btn-danger {
+            background: var(--danger-gradient);
+            border: none;
+        }
+
+        .btn-info {
+            background: var(--info-gradient);
+            border: none;
+        }
+
+        /* Form Enhancements */
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #e3e6f0;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        /* Badge Enhancements */
+        .badge {
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* Alert Enhancements */
+        .alert {
+            border: none;
+            border-radius: var(--border-radius-lg);
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            border-left-color: #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(56, 239, 125, 0.1) 100%);
+        }
+
+        .alert-danger {
+            border-left-color: #ef4444;
+            background: linear-gradient(135deg, rgba(255, 65, 108, 0.1) 0%, rgba(255, 75, 43, 0.1) 100%);
+        }
+
+        .alert-warning {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(253, 187, 45, 0.1) 0%, rgba(34, 193, 195, 0.1) 100%);
+        }
+
+        .alert-info {
+            border-left-color: #3b82f6;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+        }
+
+        /* Table Enhancements */
+        .table-responsive {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .table th {
+            background: linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            border: none;
+            padding: 1rem;
+        }
+
+        .table td {
+            border: none;
+            border-bottom: 1px solid #f1f3f4;
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f3f4;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6b5b95 100%);
+        }
+
+        /* Responsive Enhancements */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.2rem;
+            }
+            
+            .live-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .action-text {
+                display: none;
+            }
+            
+            .sidebar-brand h5 {
+                font-size: 1rem;
+            }
+            
+            .main-menu-item {
+                padding: 0.75rem 1rem;
+            }
+            
+            .submenu .list-group-item {
+                padding: 0.5rem 1rem 0.5rem 2.5rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Compact Sidebar -->
+        <div class="border-end compact-sidebar" id="sidebar-wrapper" style="min-height: 100vh; width: 305px;">
+            <!-- Sidebar Brand -->
+            <div class="sidebar-brand">
+                <h5><i class="fas fa-glass-cheers me-2"></i>Beverage Store</h5>
+                <small>Admin Panel v2.1</small>
+            </div>
+            
+            <!-- Main Navigation -->
+            <div class="list-group list-group-flush">
+                <!-- Trang chủ -->
+                <a href="/" class="list-group-item main-menu-item list-group-item-action bg-transparent text-light">
+                    <i class="fas fa-home me-3 text-success"></i>
+                    <span class="fw-semibold">Trang chủ</span>
+                </a>
+
+                <!-- Dashboard -->
+                <a href="/admin/dashboard" class="list-group-item main-menu-item list-group-item-action bg-transparent text-light">
+                    <i class="fas fa-tachometer-alt me-3 text-primary"></i>
+                    <span class="fw-semibold">Dashboard</span>
+                </a>
+
+                <div class="menu-divider"></div>
+
+                <!-- Quản lý Danh mục -->
+                <div class="main-menu-parent">
+                    <div class="list-group-item main-menu-item menu-toggle bg-transparent text-light" data-bs-toggle="collapse" data-bs-target="#danhMucMenu">
+                        <i class="fas fa-folder me-3"></i>
+                        <span class="fw-semibold">Quản lý Danh mục</span>
+                        <i class="fas fa-chevron-down menu-indicator"></i>
+                    </div>
+                    <div class="collapse submenu" id="danhMucMenu">
+                        <a href="/admin/danh_muc/danh_sach" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-list me-3"></i>Danh sách danh mục
+                        </a>
+                        <a href="/admin/danh_muc/them" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-plus-circle me-3"></i>Thêm danh mục
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quản lý Sản phẩm -->
+                <div class="main-menu-parent">
+                    <div class="list-group-item main-menu-item menu-toggle bg-transparent text-light" data-bs-toggle="collapse" data-bs-target="#sanPhamMenu">
+                        <i class="fas fa-box me-3"></i>
+                        <span class="fw-semibold">Quản lý Sản phẩm</span>
+                        <i class="fas fa-chevron-down menu-indicator"></i>
+                    </div>
+                    <div class="collapse submenu" id="sanPhamMenu">
+                        <a href="/admin/san_pham/danh_sach" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-boxes me-3"></i>Danh sách sản phẩm
+                        </a>
+                        <a href="/admin/san_pham/them" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-plus-square me-3"></i>Thêm sản phẩm
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quản lý Hình ảnh -->
+                <div class="main-menu-parent">
+                    <div class="list-group-item main-menu-item menu-toggle bg-transparent text-light" data-bs-toggle="collapse" data-bs-target="#hinhAnhMenu">
+                        <i class="fas fa-images me-3"></i>
+                        <span class="fw-semibold">Quản lý Hình ảnh</span>
+                        <i class="fas fa-chevron-down menu-indicator"></i>
+                    </div>
+                    <div class="collapse submenu" id="hinhAnhMenu">
+                        <a href="/admin/hinh_anh/quan_ly" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-photo-video me-3"></i>Quản lý hình ảnh
+                        </a>
+                        <a href="/admin/hinh_anh/them" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-upload me-3"></i>Thêm hình ảnh
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quản lý Xuất nhập kho -->
+                <div class="main-menu-parent">
+                    <div class="list-group-item main-menu-item menu-toggle bg-transparent text-light" data-bs-toggle="collapse" data-bs-target="#khoMenu">
+                        <i class="fas fa-warehouse me-3"></i>
+                        <span class="fw-semibold">Xuất nhập kho</span>
+                        <i class="fas fa-chevron-down menu-indicator"></i>
+                    </div>
+                    <div class="collapse submenu" id="khoMenu">
+                        <a href="/admin/kho/ton_kho" class="list-group-item list-group-item-action bg-transparent text-light position-relative">
+                            <i class="fas fa-cubes me-3"></i>Tồn kho
+                            <span class="notification-badge">!</span>
+                        </a>
+                        <a href="/admin/kho/nhap_kho" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-arrow-circle-down me-3"></i>Nhập kho
+                        </a>
+                        <a href="/admin/kho/xuat_kho" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-arrow-circle-up me-3"></i>Xuất kho
+                        </a>
+                        <a href="/admin/kho/lich_su" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-history me-3"></i>Lịch sử xuất nhập
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quản lý Khuyến mãi -->
+                <div class="main-menu-parent">
+                    <div class="list-group-item main-menu-item menu-toggle bg-transparent text-light" data-bs-toggle="collapse" data-bs-target="#khuyenMaiMenu">
+                        <i class="fas fa-percentage me-3"></i>
+                        <span class="fw-semibold">Quản lý Khuyến mãi</span>
+                        <i class="fas fa-chevron-down menu-indicator"></i>
+                    </div>
+                    <div class="collapse submenu" id="khuyenMaiMenu">
+                        <a href="/admin/khuyen_mai/danh_sach" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-tags me-3"></i>Danh sách khuyến mãi
+                        </a>
+                        <a href="/admin/khuyen_mai/them_moi" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-plus-circle me-3"></i>Thêm khuyến mãi
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quản lý Khách hàng -->
+                <div class="main-menu-parent">
+                    <div class="list-group-item main-menu-item menu-toggle bg-transparent text-light" data-bs-toggle="collapse" data-bs-target="#khachHangMenu">
+                        <i class="fas fa-users me-3"></i>
+                        <span class="fw-semibold">Quản lý Khách hàng</span>
+                        <i class="fas fa-chevron-down menu-indicator"></i>
+                    </div>
+                    <div class="collapse submenu" id="khachHangMenu">
+                        <a href="/admin/khach_hang/danh_sach" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-user-friends me-3"></i>Danh sách khách hàng
+                        </a>
+                       
+                    </div>
+                </div>
+
+                <!-- Báo cáo & Thống kê -->
+                <div class="main-menu-parent">
+                    <div class="list-group-item main-menu-item menu-toggle bg-transparent text-light" data-bs-toggle="collapse" data-bs-target="#baoCaoMenu">
+                        <i class="fas fa-chart-line me-3"></i>
+                        <span class="fw-semibold">Báo cáo & Thống kê</span>
+                        <i class="fas fa-chevron-down menu-indicator"></i>
+                    </div>
+                    <div class="collapse submenu" id="baoCaoMenu">
+                        <a href="/admin/bao_cao" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-tachometer-alt me-3"></i>Tổng quan báo cáo
+                        </a>
+                        <a href="/admin/bao_cao/doanh_thu" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-chart-bar me-3"></i>Báo cáo doanh thu
+                        </a>
+                       
+                        <a href="/admin/bao_cao/khach_hang" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-chart-area me-3"></i>Phân tích khách hàng
+                        </a>
+                        <a href="/admin/bao_cao/ton_kho" class="list-group-item list-group-item-action bg-transparent text-light">
+                            <i class="fas fa-clipboard-list me-3"></i>Báo cáo tồn kho
+                        </a>
+                       
+                    </div>
+                </div>
+
+                <!-- Đăng xuất -->
+                <div class="menu-divider mt-4"></div>
+                <a href="/dang_xuat" class="list-group-item main-menu-item list-group-item-action bg-transparent text-danger">
+                    <i class="fas fa-sign-out-alt me-3"></i>Đăng xuất
+                </a>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper" class="flex-fill">
+            <!-- Top Navigation -->
+            <nav class="navbar navbar-expand-lg admin-navbar shadow-lg">
+                <div class="container-fluid">
+                    <!-- Sidebar Toggle with Animation -->
+                    <button class="btn sidebar-toggle-btn" id="sidebarToggle">
+                        <div class="hamburger-menu">
+                            <span class="line line1"></span>
+                            <span class="line line2"></span>
+                            <span class="line line3"></span>
+                        </div>
+                    </button>
+                    
+                    <!-- Page Title with Breadcrumb Animation -->
+                    <div class="ms-3 page-title-container">
+                        <div class="page-title-wrapper">
+                            <h4 class="page-title mb-0"><%= title || 'Admin Panel' %></h4>
+                            <% if (locals.subtitle) { %>
+                                <div class="page-subtitle"><%= subtitle %></div>
+                            <% } %>
+                            <div class="title-underline"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Navigation -->
+                    <div class="ms-auto d-flex align-items-center navbar-actions">
+                        <!-- Search Box -->
+                        <div class="search-container me-3">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="search-input" placeholder="Tìm kiếm...">
+                                <div class="search-suggestions">
+                                    <div class="suggestion-item">
+                                        <i class="fas fa-box"></i>
+                                        <span>Quản lý sản phẩm</span>
+                                    </div>
+                                    <div class="suggestion-item">
+                                        <i class="fas fa-users"></i>
+                                        <span>Khách hàng</span>
+                                    </div>
+                                    <div class="suggestion-item">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <span>Báo cáo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions me-3">
+                            <div class="action-group">
+                                <button class="action-btn btn-success-modern" data-bs-toggle="tooltip" title="Thêm sản phẩm">
+                                    <i class="fas fa-plus"></i>
+                                    <span class="action-text">Sản phẩm</span>
+                                    <div class="btn-ripple"></div>
+                                </button>
+                                <button class="action-btn btn-warning-modern" data-bs-toggle="tooltip" title="Khuyến mãi">
+                                    <i class="fas fa-percentage"></i>
+                                    <span class="action-text">Khuyến mãi</span>
+                                    <div class="btn-ripple"></div>
+                                </button>
+                                <button class="action-btn btn-info-modern" data-bs-toggle="tooltip" title="Báo cáo">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span class="action-text">Báo cáo</span>
+                                    <div class="btn-ripple"></div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Notifications -->
+                        <div class="notification-container me-3">
+                           
+                            <div class="dropdown-menu notification-dropdown">
+                                <div class="notification-header">
+                                    <h6 class="mb-0">Thông báo</h6>
+                                    <span class="badge bg-primary">3 mới</span>
+                                </div>
+                                <div class="notification-list">
+                                    <div class="notification-item">
+                                        <div class="notification-icon bg-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-title">Cảnh báo tồn kho</div>
+                                            <div class="notification-text">5 sản phẩm sắp hết hàng</div>
+                                            <div class="notification-time">2 phút trước</div>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item">
+                                        <div class="notification-icon bg-info">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-title">Đơn hàng mới</div>
+                                            <div class="notification-text">3 đơn hàng chờ xử lý</div>
+                                            <div class="notification-time">5 phút trước</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="notification-footer">
+                                    <a href="#" class="view-all-btn">Xem tất cả</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Profile -->
+                        <div class="user-profile-container">
+                            <div class="user-profile-btn" data-bs-toggle="dropdown">
+                                <div class="user-avatar">
+                                    <% if (locals.user && user.avatar) { %>
+                                        <img src="<%= user.avatar %>" alt="Avatar">
+                                    <% } else { %>
+                                        <div class="avatar-placeholder">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                    <% } %>
+                                    <div class="status-indicator online"></div>
+                                </div>
+                                <div class="user-info d-none d-lg-block">
+                                    <div class="user-name"><%= locals.user ? user.ho_ten : 'Admin' %></div>
+                                    <div class="user-role">Quản trị viên</div>
+                                </div>
+                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="container-fluid p-4" style="background-color: #f8f9fc; min-height: calc(100vh - 76px);">
+                <!-- Alert Messages -->
+                <% if (locals.error) { %>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <%= error %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <% } %>
+                
+                <% if (locals.success) { %>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <%= success %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <% } %>
+
+                <% if (locals.warning) { %>
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        <%= warning %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <% } %>
+
+                <% if (locals.info) { %>
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <%= info %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <% } %>
+                
+                <!-- Page Content -->
+                <%- body %>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modern Admin Footer -->
+    <footer class="admin-footer-modern">
+        <!-- Wave Animation -->
+        <div class="footer-wave-admin">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="admin-shape-fill"></path>
+            </svg>
+        </div>
+        
+        <div class="footer-content">
+            <div class="container-fluid">
+                <div class="row g-4">
+                    <!-- Admin Brand Info -->
+                    <div class="col-lg-4 mb-4">
+                        <div class="admin-footer-brand">
+                            <div class="brand-logo-admin">
+                                <div class="brand-icon-modern">
+                                    <i class="fas fa-glass-cheers"></i>
+                                    <div class="icon-glow"></div>
+                                </div>
+                                <div class="brand-info">
+                                    <h6 class="brand-name">Beverage Store Admin</h6>
+                                    <p class="admin-description">
+                                        Hệ thống quản lý chuyên nghiệp cho cửa hàng nước uống.
+                                        Tối ưu hóa vận hành và nâng cao hiệu quả kinh doanh.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Admin Quick Stats -->
+                            <div class="admin-quick-stats mt-3">
+                                <div class="stat-row">
+                                    <div class="mini-stat">
+                                        <i class="fas fa-chart-line text-success"></i>
+                                        <span class="stat-label">Hiệu suất</span>
+                                        <span class="stat-value">98.5%</span>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <i class="fas fa-users text-info"></i>
+                                        <span class="stat-label">Người dùng</span>
+                                        <span class="stat-value">1,247</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <div class="admin-footer-section">
+                            <h6 class="admin-footer-title">
+                                <i class="fas fa-bolt me-2"></i>Thao tác nhanh
+                            </h6>
+                            <ul class="admin-footer-links">
+                                <li><a href="/admin/san_pham/them" class="admin-footer-link">
+                                    <i class="fas fa-plus-circle text-success me-2"></i>Thêm sản phẩm
+                                </a></li>
+                                <li><a href="/admin/don_hang/moi" class="admin-footer-link">
+                                    <i class="fas fa-shopping-cart text-warning me-2"></i>Đơn hàng mới
+                                </a></li>
+                                <li><a href="/admin/kho/nhap_kho" class="admin-footer-link">
+                                    <i class="fas fa-arrow-down text-info me-2"></i>Nhập kho
+                                </a></li>
+                                <li><a href="/admin/khuyen_mai/them_moi" class="admin-footer-link">
+                                    <i class="fas fa-percentage text-danger me-2"></i>Tạo khuyến mãi
+                                </a></li>
+                                <li><a href="/admin/bao_cao/nhanh" class="admin-footer-link">
+                                    <i class="fas fa-chart-bar text-primary me-2"></i>Báo cáo nhanh
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- System Info -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <div class="admin-footer-section">
+                            <h6 class="admin-footer-title">
+                                <i class="fas fa-info-circle me-2"></i>Hệ thống
+                            </h6>
+                            <ul class="admin-footer-links">
+                                <li><a href="/admin/system/status" class="admin-footer-link">
+                                    <i class="fas fa-server text-success me-2"></i>Trạng thái hệ thống
+                                </a></li>
+                                <li><a href="/admin/system/backup" class="admin-footer-link">
+                                    <i class="fas fa-database text-primary me-2"></i>Sao lưu dữ liệu
+                                </a></li>
+                                <li><a href="/admin/system/logs" class="admin-footer-link">
+                                    <i class="fas fa-list-alt text-warning me-2"></i>Nhật ký hệ thống
+                                </a></li>
+                                <li><a href="/admin/system/settings" class="admin-footer-link">
+                                    <i class="fas fa-cog text-secondary me-2"></i>Cài đặt
+                                </a></li>
+                                <li><a href="/admin/help" class="admin-footer-link">
+                                    <i class="fas fa-question-circle text-info me-2"></i>Trợ giúp
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Stats & Status -->
+                    <div class="col-lg-4 mb-4">
+                        <div class="admin-footer-section">
+                            <h6 class="admin-footer-title">
+                                <i class="fas fa-tachometer-alt me-2"></i>Thống kê trực tiếp
+                            </h6>
+                            
+                            <!-- Live Dashboard Stats -->
+                            <div class="live-dashboard-stats">
+                                <div class="dashboard-stat-row">
+                                    <div class="live-stat-item">
+                                        <div class="stat-icon stat-success">
+                                            <i class="fas fa-arrow-up"></i>
+                                        </div>
+                                        <div class="stat-content">
+                                            <div class="stat-value" id="revenueToday">+15%</div>
+                                            <div class="stat-label">Doanh thu hôm nay</div>
+                                        </div>
+                                        <div class="stat-animation"></div>
+                                    </div>
+                                    
+                                    <div class="live-stat-item">
+                                        <div class="stat-icon stat-info">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                        <div class="stat-content">
+                                            <div class="stat-value" id="ordersCount">28</div>
+                                            <div class="stat-label">Đơn hàng chờ</div>
+                                        </div>
+                                        <div class="stat-animation"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="dashboard-stat-row">
+                                    <div class="live-stat-item">
+                                        <div class="stat-icon stat-warning">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="stat-content">
+                                            <div class="stat-value" id="currentTime">--:--</div>
+                                            <div class="stat-label">Thời gian hiện tại</div>
+                                        </div>
+                                        <div class="stat-animation"></div>
+                                    </div>
+                                    
+                                    <div class="live-stat-item">
+                                        <div class="stat-icon stat-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <div class="stat-content">
+                                            <div class="stat-value" id="onlineUsers">12</div>
+                                            <div class="stat-label">Người dùng online</div>
+                                        </div>
+                                        <div class="stat-animation"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- System Status -->
+                            <div class="system-status-panel mt-3">
+                                <div class="status-indicators">
+                                    <div class="status-item">
+                                        <div class="status-dot online"></div>
+                                        <span class="status-text">Database: Hoạt động tốt</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-dot online"></div>
+                                        <span class="status-text">API: Kết nối ổn định</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-dot warning"></div>
+                                        <span class="status-text">Storage: 78% (Cảnh báo)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer Bottom -->
+                <div class="admin-footer-bottom">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <p class="admin-copyright-text">
+                                © 2024 <strong>Beverage Store Admin Panel</strong> v2.1.0
+                                <br><small class="text-muted">Phiên bản: Build 2024.07.13 | Uptime: 15 ngày 8 giờ</small>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="admin-footer-bottom-links">
+                                <a href="/admin/docs" class="admin-footer-bottom-link">
+                                    <i class="fas fa-book me-1"></i>Tài liệu
+                                </a>
+                                <a href="/admin/support" class="admin-footer-bottom-link">
+                                    <i class="fas fa-headset me-1"></i>Hỗ trợ
+                                </a>
+                                <a href="/admin/changelog" class="admin-footer-bottom-link">
+                                    <i class="fas fa-code-branch me-1"></i>Changelog
+                                </a>
+                                <a href="/admin/security" class="admin-footer-bottom-link">
+                                    <i class="fas fa-shield-alt me-1"></i>Bảo mật
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Admin Elements -->
+        <div class="admin-floating-elements">
+            <div class="admin-floating-bubble bubble-1"></div>
+            <div class="admin-floating-bubble bubble-2"></div>
+            <div class="admin-floating-bubble bubble-3"></div>
+            <div class="admin-floating-bubble bubble-4"></div>
+        </div>
+        
+        <!-- Footer Background Animation -->
+        <div class="footer-bg-animation">
+            <div class="wave wave1"></div>
+            <div class="wave wave2"></div>
+            <div class="wave wave3"></div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    
+    <!-- Custom Admin JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle sidebar with hamburger animation
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const wrapper = document.getElementById('wrapper');
+            
+            if(sidebarToggle) {
+                sidebarToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    wrapper.classList.toggle('toggled');
+                    this.classList.toggle('active');
+                    
+                    // Save state to localStorage
+                    const isToggled = wrapper.classList.contains('toggled');
+                    localStorage.setItem('sidebarToggled', isToggled);
+                });
+            }
+            
+            // Restore sidebar state
+            const sidebarToggled = localStorage.getItem('sidebarToggled');
+            if(sidebarToggled === 'true') {
+                wrapper.classList.add('toggled');
+                sidebarToggle.classList.add('active');
+            }
+            
+            // Highlight current menu item
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.list-group-item').forEach(item => {
+                const href = item.getAttribute('href');
+                if(href && (currentPath === href || currentPath.startsWith(href + '/'))) {
+                    item.classList.add('active');
+                    
+                    // Auto expand parent menu if it's a submenu item
+                    const parentCollapse = item.closest('.collapse');
+                    if(parentCollapse) {
+                        const bsCollapse = new bootstrap.Collapse(parentCollapse, {show: true});
+                        const menuToggle = document.querySelector(`[data-bs-target="#${parentCollapse.id}"]`);
+                        if(menuToggle) {
+                            menuToggle.classList.remove('collapsed');
+                            menuToggle.setAttribute('aria-expanded', 'true');
+                        }
+                    }
+                }
+            });
+            
+            // Auto dismiss alerts after 5 seconds
+            setTimeout(() => {
+                const alerts = document.querySelectorAll('.alert:not(.alert-permanent)');
+                alerts.forEach(alert => {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    if(bsAlert) {
+                        bsAlert.close();
+                    }
+                });
+            }, 5000);
+            
+            // Tooltip initialization
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Menu toggle animation
+            document.querySelectorAll('.menu-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const indicator = this.querySelector('.menu-indicator');
+                    setTimeout(() => {
+                        if(this.getAttribute('aria-expanded') === 'true') {
+                            this.classList.remove('collapsed');
+                        } else {
+                            this.classList.add('collapsed');
+                        }
+                    }, 50);
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const searchSuggestions = document.querySelector('.search-suggestions');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const query = e.target.value.toLowerCase();
+                    if (query.length > 0) {
+                        // Filter suggestions based on query
+                        const suggestions = document.querySelectorAll('.suggestion-item');
+                        suggestions.forEach(item => {
+                            const text = item.textContent.toLowerCase();
+                            item.style.display = text.includes(query) ? 'flex' : 'none';
+                        });
+                    }
+                });
+
+                // Handle suggestion clicks
+                document.querySelectorAll('.suggestion-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const text = this.querySelector('span').textContent;
+                        searchInput.value = text;
+                        searchSuggestions.style.opacity = '0';
+                        searchSuggestions.style.pointerEvents = 'none';
+                        
+                        // Navigate based on suggestion
+                        if (text.includes('sản phẩm')) {
+                            window.location.href = '/admin/san_pham/danh_sach';
+                        } else if (text.includes('khách hàng')) {
+                            window.location.href = '/admin/khach_hang/danh_sach';
+                        } else if (text.includes('báo cáo')) {
+                            window.location.href = '/admin/bao_cao/doanh_thu';
+                        }
+                    });
+                });
+            }
+
+            // Action button ripple effects
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const ripple = this.querySelector('.btn-ripple');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                    
+                    ripple.style.animation = 'none';
+                    ripple.offsetHeight; // Trigger reflow
+                    ripple.style.animation = 'rippleEffect 0.6s ease-out';
+                });
+            });
+
+            // Live time update
+            function updateTime() {
+                const timeElement = document.getElementById('currentTime');
+                if (timeElement) {
+                    const now = new Date();
+                    const timeString = now.toLocaleTimeString('vi-VN', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    timeElement.textContent = timeString;
+                }
+            }
+            
+            // Update time every minute
+            updateTime();
+            setInterval(updateTime, 60000);
+
+            // Stats animation on hover
+            document.querySelectorAll('.stat-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px) scale(1.02)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Notification interactions
+            const notificationBtn = document.querySelector('.notification-btn');
+            if (notificationBtn) {
+                notificationBtn.addEventListener('click', function() {
+                    // Simulate marking notifications as read
+                    const count = this.querySelector('.notification-count');
+                    if (count) {
+                        setTimeout(() => {
+                            const currentCount = parseInt(count.textContent);
+                            if (currentCount > 0) {
+                                count.textContent = Math.max(0, currentCount - 1);
+                                if (currentCount - 1 === 0) {
+                                    count.style.display = 'none';
+                                }
+                            }
+                        }, 1000);
+                    }
+                });
+            }
+
+            // Smooth scrolling for navigation
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('a[href^="#"]')) {
+                    e.preventDefault();
+                    const target = document.querySelector(e.target.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+
+            // Navbar background on scroll
+            let ticking = false;
+            function updateNavbar() {
+                const navbar = document.querySelector('.admin-navbar');
+                const scrolled = window.pageYOffset;
+                
+                if (navbar) {
+                    if (scrolled > 50) {
+                        navbar.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%)';
+                        navbar.style.backdropFilter = 'blur(20px)';
+                    } else {
+                        navbar.style.background = 'var(--primary-gradient)';
+                        navbar.style.backdropFilter = 'blur(10px)';
+                    }
+                }
+                ticking = false;
+            }
+
+            function requestTick() {
+                if (!ticking) {
+                    requestAnimationFrame(updateNavbar);
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener('scroll', requestTick);
+
+            // Initialize page with animations
+            setTimeout(() => {
+                document.body.classList.add('page-loaded');
+                
+                // Animate stats
+                document.querySelectorAll('.stat-value').forEach((stat, index) => {
+                    setTimeout(() => {
+                        stat.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            stat.style.transform = 'scale(1)';
+                        }, 200);
+                    }, index * 200);
+                });
+            }, 100);
+        });
+        
+        // Function to show toast notifications
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+            
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            // Remove toast element after it's hidden
+            toast.addEventListener('hidden.bs.toast', () => {
+                toast.remove();
+            });
+        }
+        
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.className = 'toast-container position-fixed top-0 end-0 p-3';
+            container.style.zIndex = '1080';
+            document.body.appendChild(container);
+            return container;
+        }
+        
+        // Global function to check promotion status
+        function checkPromotionStatus() {
+            fetch('/admin/khuyen_mai/check-expiring')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.expiring > 0) {
+                        showToast(`Có ${data.expiring} khuyến mãi sắp hết hạn!`, 'warning');
+                    }
+                })
+                .catch(error => console.error('Error checking promotion status:', error));
+        }
+        
+        // Check promotion status every 30 minutes
+        setInterval(checkPromotionStatus, 30 * 60 * 1000);
+
+        // Enhanced admin functions
+        function showNotification(title, message, type = 'info') {
+            showToast(`<strong>${title}</strong><br>${message}`, type);
+        }
+
+        function updateLiveStats() {
+            // Simulate live data updates
+            const stats = document.querySelectorAll('.stat-value');
+            stats.forEach(stat => {
+                const originalText = stat.textContent;
+                stat.style.opacity = '0.5';
+                
+                setTimeout(() => {
+                    // Add some animation to show data refresh
+                    stat.style.opacity = '1';
+                    stat.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        stat.style.transform = 'scale(1)';
+                    }, 200);
+                }, 500);
+            });
+        }
+
+        // Auto refresh stats every 5 minutes
+        setInterval(updateLiveStats, 5 * 60 * 1000);
+    </script>
+    
+    <!-- Additional CSS for responsive sidebar -->
+    <style>
+        /* Modern Admin Navbar Styles */
+        .admin-navbar {
+            background: var(--primary-gradient);
+            backdrop-filter: blur(20px);
+            border: none;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .admin-navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        /* Animated Hamburger Menu */
+        .sidebar-toggle-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .hamburger-menu {
+            width: 24px;
+            height: 18px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .hamburger-menu .line {
+            display: block;
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .hamburger-menu .line1 { top: 0; }
+        .hamburger-menu .line2 { top: 8px; }
+        .hamburger-menu .line3 { top: 16px; }
+
+        .sidebar-toggle-btn.active .line1 {
+            transform: rotate(45deg);
+            top: 8px;
+        }
+
+        .sidebar-toggle-btn.active .line2 {
+            opacity: 0;
+        }
+
+        .sidebar-toggle-btn.active .line3 {
+            transform: rotate(-45deg);
+            top: 8px;
+        }
+
+        /* Page Title Animation */
+        .page-title-container {
+            position: relative;
+        }
+
+        .page-title-wrapper {
+            position: relative;
+        }
+
+        .page-title {
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: titleSlideIn 0.6s ease-out;
+        }
+
+        .page-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
+            margin-top: 2px;
+            animation: subtitleSlideIn 0.8s ease-out;
+        }
+
+        .title-underline {
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            height: 2px;
+            background: var(--warning-gradient);
+            border-radius: 1px;
+            animation: underlineExpand 1s ease-out;
+        }
+
+        @keyframes titleSlideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes subtitleSlideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes underlineExpand {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+
+        /* Search Box */
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 8px 16px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+            width: 200px;
+        }
+
+        .search-box:hover,
+        .search-box:focus-within {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .search-icon {
+            color: rgba(255, 255, 255, 0.8);
+            margin-right: 8px;
+        }
+
+        .search-input {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            width: calc(100% - 30px);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-hover-shadow);
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            z-index: 1000;
+        }
+
+        .search-box:focus-within .search-suggestions {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .suggestion-item {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .suggestion-item i {
+            margin-right: 10px;
+            color: #666;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            position: relative;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 12px;
+            padding: 10px 16px;
+            color: white;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-success-modern:hover {
+            background: var(--success-gradient);
+        }
+
+        .btn-warning-modern:hover {
+            background: var(--warning-gradient);
+        }
+
+        .btn-info-modern:hover {
+            background: var(--info-gradient);
+        }
+
+        .action-text {
+            font-size: 0.85rem;
+        }
+
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: rippleEffect 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Notifications */
+        .notification-container {
+            position: relative;
+        }
+
+        .notification-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .notification-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-gradient);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            animation: notificationBounce 2s infinite;
+        }
+
+        .notification-pulse {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: pulseEffect 2s infinite;
+        }
+
+        @keyframes notificationBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes pulseEffect {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        .notification-dropdown {
+            width: 320px;
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--card-hover-shadow);
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .notification-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: background-color 0.2s ease;
+        }
+
+        .notification-item:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .notification-text {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .notification-time {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .notification-footer {
+            padding: 12px 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .view-all-btn {
+            color: var(--primary-gradient);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* User Profile */
+        .user-profile-container {
+            position: relative;
+        }
+
+        .user-profile-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 25px;
+            padding: 8px 16px 8px 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-profile-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .user-avatar {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .user-avatar img,
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-placeholder {
+            background: var(--category-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .status-indicator.online {
+            background: #10b981;
+            animation: statusPulse 2s infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .user-info {
+            color: white;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .dropdown-arrow {
+            color: white;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .user-profile-btn[aria-expanded="true"] .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            width: 280px;
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--card-hover-shadow);
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .user-dropdown-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar-large {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .user-avatar-large img,
+        .avatar-placeholder-large {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-placeholder-large {
+            background: var(--category-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .user-name-large {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .user-dropdown .dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: background-color 0.2s ease;
+        }
+
+        .user-dropdown .dropdown-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .user-dropdown .dropdown-item i {
+            width: 16px;
+            text-align: center;
+        }
+
+        /* Modern Admin Footer */
+        .admin-footer-modern {
+            background: var(--dark-gradient);
+            color: white;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        /* Wave Animation for Admin Footer */
+        .footer-wave-admin {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+
+        .footer-wave-admin svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+
+        .admin-shape-fill {
+            fill: var(--primary-gradient);
+            opacity: 0.8;
+            animation: waveMove 8s ease-in-out infinite;
+        }
+
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(0) scaleY(1); }
+            50% { transform: translateX(-25px) scaleY(1.1); }
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 2;
+            padding: 80px 0 20px;
+        }
+
+        /* Admin Footer Brand */
+        .admin-footer-brand {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .admin-footer-brand:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .brand-logo-admin {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .admin-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Quick Stats in Footer */
+        .admin-quick-stats {
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .mini-stat {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .mini-stat i {
+            font-size: 1.2rem;
+        }
+
+        .mini-stat .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            display: block;
+        }
+
+        .mini-stat .stat-value {
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        /* Admin Footer Sections */
+        .admin-footer-section {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition-smooth);
+            height: 100%;
+        }
+
+        .admin-footer-section:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .admin-footer-title {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+            position: relative;
+        }
+
+        .admin-footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--primary-gradient);
+            border-radius: 1px;
+        }
+
+        .admin-footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-footer-links li {
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: slideInUp 0.6s ease forwards;
+        }
+
+        .admin-footer-links li:nth-child(1) { animation-delay: 0.1s; }
+        .admin-footer-links li:nth-child(2) { animation-delay: 0.2s; }
+        .admin-footer-links li:nth-child(3) { animation-delay: 0.3s; }
+        .admin-footer-links li:nth-child(4) { animation-delay: 0.4s; }
+        .admin-footer-links li:nth-child(5) { animation-delay: 0.5s; }
+
+        .admin-footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-footer-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .admin-footer-link:hover {
+            color: white;
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .admin-footer-link:hover::before {
+            left: 100%;
+        }
+
+        /* Live Dashboard Stats */
+        .live-dashboard-stats {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dashboard-stat-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-stat-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .live-stat-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .live-stat-item:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .stat-primary {
+            background: var(--primary-gradient);
+        }
+
+        .stat-success {
+            background: var(--success-gradient);
+        }
+
+        .stat-info {
+            background: var(--info-gradient);
+        }
+
+        .stat-warning {
+            background: var(--warning-gradient);
+        }
+
+        /* System Status Panel */
+        .system-status-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-indicators {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .status-dot.online {
+            background: #10b981;
+            animation: statusBlink 2s infinite;
+        }
+
+        .status-dot.warning {
+            background: #f59e0b;
+            animation: statusBlink 2s infinite;
+        }
+
+        .status-dot.error {
+            background: #ef4444;
+            animation: statusBlink 2s infinite;
+        }
+
+        @keyframes statusBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Footer Bottom */
+        .admin-footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-copyright-text {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .admin-footer-bottom-links {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .admin-footer-bottom-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition-smooth);
+        }
+
+        .admin-footer-bottom-link:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Floating Admin Elements */
+        .admin-floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .admin-floating-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            animation: floatBubble 15s infinite linear;
+        }
+
+        .admin-floating-bubble.bubble-1 {
+            width: 60px;
+            height: 60px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .admin-floating-bubble.bubble-2 {
+            width: 40px;
+            height: 40px;
+            left: 70%;
+            animation-delay: 5s;
+        }
+
+        .admin-floating-bubble.bubble-3 {
+            width: 80px;
+            height: 80px;
+            left: 40%;
+            animation-delay: 10s;
+        }
+
+        .admin-floating-bubble.bubble-4 {
+            width: 30px;
+            height: 30px;
+            left: 90%;
+            animation-delay: 12s;
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Footer Background Animation Enhancement */
+        .footer-bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            animation: waveAnimation 8s infinite linear;
+        }
+
+        .wave1 { animation-delay: 0s; }
+        .wave2 { animation-delay: 2s; }
+        .wave3 { animation-delay: 4s; }
+
+        @keyframes waveAnimation {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Responsive Design for Admin Footer */
+        @media (max-width: 768px) {
+            .footer-content {
+                padding: 60px 0 20px;
+            }
+            
+            .stat-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .dashboard-stat-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .admin-footer-bottom-links {
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .status-indicators {
+                align-items: center;
+            }
+        }
+
+        .footer-bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            animation: waveAnimation 8s infinite linear;
+        }
+
+        .wave1 { animation-delay: 0s; }
+        .wave2 { animation-delay: 2s; }
+        .wave3 { animation-delay: 4s; }
+
+        @keyframes waveAnimation {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-icon-modern {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--card-shadow);
+        }
+
+        .icon-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            filter: blur(20px);
+            opacity: 0.3;
+            animation: iconGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes iconGlow {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .footer-right {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .live-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .stat-success {
+            background: var(--success-gradient);
+        }
+
+        .stat-info {
+            background: var(--info-gradient);
+        }
+
+        .stat-warning {
+            background: var(--warning-gradient);
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .stat-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 12px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: statShimmer 3s infinite;
+        }
+
+        @keyframes statShimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer-links-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.online {
+            background: #10b981;
+            animation: statusBlink 2s infinite;
+        }
+
+        @keyframes statusBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .version-info {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .search-box {
+                width: 150px;
+            }
+
+            .action-text {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .live-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+
+            .system-status {
+                justify-content: center;
+                margin-top: 15px;
+            }
+        }
+
+        #wrapper.toggled #sidebar-wrapper {
+            margin-left: -260px;
+        }
+        
+        @media (max-width: 768px) {
+            #sidebar-wrapper {
+                margin-left: -260px;
+            }
+            
+            #wrapper.toggled #sidebar-wrapper {
+                margin-left: 0;
+            }
+            
+            #page-content-wrapper {
+                min-width: 100vw;
+            }
+        }
+        
+        .main-menu-item {
+            border: none;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        
+        .main-menu-item:hover {
+            background-color: rgba(255,255,255,0.1) !important;
+            transform: translateX(3px);
+        }
+        
+        .avatar img {
+            object-fit: cover;
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-group .btn {
+            border-radius: 0.375rem;
+            margin: 0 1px;
+        }
+        
+        /* DataTables styling */
+        .dataTables_wrapper .dataTables_filter {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        
+        .dataTables_wrapper .dataTables_length {
+            margin-bottom: 10px;
+        }
+        
+        .table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .table th {
+            background-color: #f8f9fc;
+            border-bottom: 2px solid #e3e6f0;
+            font-weight: 600;
+            color: #5a5c69;
+        }
+        
+        .table td {
+            border-bottom: 1px solid #e3e6f0;
+            vertical-align: middle;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f8f9fc;
+        }
+        .footer-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.04)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.brand-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-title {
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    border-radius: 1px;
+}
+
+.footer-links {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    line-height: 2;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #007bff;
+    transition: width 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+.footer-link:hover::before {
+    width: 100%;
+}
+
+/* Social Links */
+.social-links {
+    margin-top: 1rem;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.social-link.facebook {
+    color: #4267B2;
+    border: 2px solid rgba(66, 103, 178, 0.3);
+}
+
+.social-link.facebook::before {
+    background: #4267B2;
+}
+
+.social-link.instagram {
+    color: #E4405F;
+    border: 2px solid rgba(228, 64, 95, 0.3);
+}
+
+.social-link.instagram::before {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-link.youtube {
+    color: #FF0000;
+    border: 2px solid rgba(255, 0, 0, 0.3);
+}
+
+.social-link.youtube::before {
+    background: #FF0000;
+}
+
+.social-link.tiktok {
+    color: #ff0050;
+    border: 2px solid rgba(255, 0, 80, 0.3);
+}
+
+.social-link.tiktok::before {
+    background: #ff0050;
+}
+
+.social-link.zalo {
+    color: #0068ff;
+    border: 2px solid rgba(0, 104, 255, 0.3);
+}
+
+.social-link.zalo::before {
+    background: #0068ff;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.social-link:hover::before {
+    transform: scale(1);
+}
+
+/* Contact Info */
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.contact-item i {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* Newsletter */
+.newsletter-form .form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+.newsletter-form .form-control:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #007bff;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.newsletter-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.newsletter-form .btn-primary {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+}
+
+/* App Download */
+.app-badge {
+    height: 45px;
+    transition: transform 0.3s ease;
+    filter: brightness(0.9);
+}
+
+.app-link:hover .app-badge {
+    transform: scale(1.05);
+    filter: brightness(1);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.payment-methods i {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.payment-methods i:hover {
+    transform: scale(1.2);
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 123, 255, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form .btn {
+        margin-top: 10px;
+    }
+    
+    .social-links .d-flex {
+        justify-content: center;
+    }
+    
+    .app-download {
+        justify-content: center;
+    }
+    
+    .payment-methods {
+        text-align: center !important;
+        margin-top: 15px;
+    }
+    
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Animation for footer links */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer-links li {
+    animation: slideInUp 0.6s ease forwards;
+}
+
+.footer-links li:nth-child(1) { animation-delay: 0.1s; }
+.footer-links li:nth-child(2) { animation-delay: 0.2s; }
+.footer-links li:nth-child(3) { animation-delay: 0.3s; }
+.footer-links li:nth-child(4) { animation-delay: 0.4s; }
+.footer-links li:nth-child(5) { animation-delay: 0.5s; }
+.footer-links li:nth-child(6) { animation-delay: 0.6s; }
+
+/* Hover effect for main sections */
+.footer-section .col-lg-4:hover .brand-title,
+.footer-section .col-lg-2:hover .footer-title {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+}
+        #wrapper.toggled #sidebar-wrapper {
+            margin-left: -260px;
+        }
+        
+        @media (max-width: 768px) {
+            #sidebar-wrapper {
+                margin-left: -260px;
+            }
+            
+            #wrapper.toggled #sidebar-wrapper {
+                margin-left: 0;
+            }
+            
+            #page-content-wrapper {
+                min-width: 100vw;
+            }
+        }
+        
+        .main-menu-item {
+            border: none;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        
+        .main-menu-item:hover {
+            background-color: rgba(255,255,255,0.1) !important;
+            transform: translateX(3px);
+        }
+        
+        .avatar img {
+            object-fit: cover;
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-group .btn {
+            border-radius: 0.375rem;
+            margin: 0 1px;
+        }
+        
+        /* DataTables styling */
+        .dataTables_wrapper .dataTables_filter {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        
+        .dataTables_wrapper .dataTables_length {
+            margin-bottom: 10px;
+        }
+        
+        .table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .table th {
+            background-color: #f8f9fc;
+            border-bottom: 2px solid #e3e6f0;
+            font-weight: 600;
+            color: #5a5c69;
+        }
+        
+        .table td {
+            border-bottom: 1px solid #e3e6f0;
+            vertical-align: middle;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f8f9fc;
+        }
+    </style>
+</body>
+</html>

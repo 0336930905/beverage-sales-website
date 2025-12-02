@@ -1,0 +1,1812 @@
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Quản lý Tài khoản</h1>
+            <p class="mb-0 text-muted">Quản lý tất cả tài khoản người dùng trong hệ thống</p>
+        </div>
+        <div>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createAccountModal">
+                <i class="fas fa-plus"></i> Tạo tài khoản mới
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics Cards với phân loại mới -->
+    <div class="row mb-4">
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Tổng tài khoản</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800"><%= stats.total %></div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Hoạt động -->
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Đang hoạt động</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800"><%= stats.active %></div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                Bị khóa</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800"><%= stats.inactive %></div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-times fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Admin</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800"><%= stats.admin || 0 %></div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-shield fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Nhân viên</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800"><%= stats.staff || 0 %></div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-tie fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-secondary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">
+                                Khách hàng</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800"><%= stats.customer || 0 %></div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+
+    <!-- Search and Filter Section -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <h6 class="m-0 font-weight-bold text-white">
+                <i class="fas fa-search me-2"></i>Tìm kiếm & Lọc tài khoản
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <!-- Search Box -->
+                <div class="col-md-4 mb-3">
+                    <label for="searchName" class="form-label">Tìm kiếm theo tên:</label>
+                    <input type="text" class="form-control" id="searchName" placeholder="Nhập tên tài khoản...">
+                </div>
+                
+                <!-- Filter by Role -->
+                <div class="col-md-4 mb-3">
+                    <label for="filterRole" class="form-label">Lọc theo chức vụ:</label>
+                    <select class="form-select" id="filterRole">
+                        <option value="">Tất cả chức vụ</option>
+                        <option value="1">Admin</option>
+                        <option value="2">Nhân viên</option>
+                        <option value="3">Khách hàng</option>
+                    </select>
+                </div>
+                
+                <!-- Filter by Status -->
+                <div class="col-md-4 mb-3">
+                    <label for="filterStatus" class="form-label">Lọc theo trạng thái:</label>
+                    <select class="form-select" id="filterStatus">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="1">Hoạt động</option>
+                        <option value="0">Bị khóa</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <button type="button" class="btn btn-outline-secondary" onclick="resetFilters()">
+                        <i class="fas fa-undo me-2"></i>Xóa bộ lọc
+                    </button>
+                </div>
+                <div>
+                    <span id="resultCount" class="text-muted">Hiển thị <strong id="currentCount">0</strong> / <strong id="totalCount">0</strong> kết quả</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold" style="color: ghostwhite;">Danh sách Tài khoản</h6>
+            
+        </div>
+        
+      
+        <div class="card-body">
+            <% if (customers && customers.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="customersTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Thông tin tài khoản</th>
+                                <th>Email</th>
+                                <th>Số điện thoại</th>
+                                <th>Loại tài khoản</th>
+                                <th>Tổng đơn hàng</th>
+                                <th>Tổng chi tiêu</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày tạo</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% customers.forEach(customer => { 
+                                // Cập nhật phân loại tài khoản
+                                let userTypeText = 'Khách hàng';
+                                let userTypeClass = 'secondary';
+                                let userTypeIcon = 'fa-user';
+                                
+                                if (customer.loai_nguoi_dung === 1) {
+                                    userTypeText = 'Admin';  // Super Admin -> Admin
+                                    userTypeClass = 'danger';
+                                    userTypeIcon = 'fa-user-shield';
+                                } else if (customer.loai_nguoi_dung === 2) {
+                                    userTypeText = 'Nhân viên';  // Admin -> Nhân viên
+                                    userTypeClass = 'warning';
+                                    userTypeIcon = 'fa-user-tie';
+                                } else if (customer.loai_nguoi_dung === 3) {
+                                    userTypeText = 'Khách hàng';
+                                    userTypeClass = 'secondary';
+                                    userTypeIcon = 'fa-user';
+                                }
+                                
+                                // Xác định trạng thái - dữ liệu đã được xử lý BIT field từ controller
+                                const statusActive = customer.trang_thai === 1;
+                                let statusText = statusActive ? 'Hoạt động' : 'Bị khóa';
+                                let statusClass = statusActive ? 'success' : 'danger';
+                                
+                                // Xác định VIP cho khách hàng - cập nhật logic
+                                let isVip = customer.loai_nguoi_dung === 3 && customer.la_khach_hang_vip === 1;
+                            %>
+                            <tr data-status="<%= statusActive ? 1 : 0 %>" 
+                                data-user-type="<%= customer.loai_nguoi_dung %>" 
+                                data-vip="<%= isVip ? 1 : 0 %>">
+                                <td><%= customer.id %></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar me-2">
+                                            <div class="bg-<%= userTypeClass %> rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px; font-size: 12px;">
+                                                <i class="fas <%= userTypeIcon %>"></i>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold"><%= customer.ho_ten %></div>
+                                            <small class="text-muted">ID: <%= customer.id %></small>
+                                            <% if (isVip && customer.loai_nguoi_dung === 3) { %>
+                                                <br><small class="badge bg-warning">VIP</small>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="mailto:<%= customer.email %>" class="text-decoration-none">
+                                        <%= customer.email %>
+                                    </a>
+                                </td>
+                                <td>
+                                    <% if (customer.so_dien_thoai) { %>
+                                        <a href="tel:<%= customer.so_dien_thoai %>" class="text-decoration-none">
+                                            <%= customer.so_dien_thoai %>
+                                        </a>
+                                    <% } else { %>
+                                        <span class="text-muted">Chưa có</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <span class="badge bg-<%= userTypeClass %>">
+                                        <i class="fas <%= userTypeIcon %> me-1"></i>
+                                        <%= userTypeText %>
+                                    </span>
+                                    <br><small class="text-muted">Type: <%= customer.loai_nguoi_dung %></small>
+                                </td>
+                                <td>
+                                    <% if (customer.loai_nguoi_dung === 3) { %>
+                                        <span class="badge bg-info">0 đơn</span>
+                                    <% } else { %>
+                                        <span class="text-muted">N/A</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <% if (customer.loai_nguoi_dung === 3) { %>
+                                        <span class="fw-bold text-success">
+                                            0đ
+                                        </span>
+                                    <% } else { %>
+                                        <span class="text-muted">N/A</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <span class="badge bg-<%= statusClass %>">
+                                        <i class="fas fa-<%= statusActive ? 'check-circle' : 'times-circle' %> me-1"></i>
+                                        <%= statusText %>
+                                    </span>
+                                    <!-- Enhanced debug info -->
+                                    <br>
+                                    <small class="text-muted">Raw: <%= JSON.stringify(customer.trang_thai) %></small>
+                                </td>
+                                <!-- Hiển thị giá trị trang_thai để debug -->
+                                <!-- Ngày tạo -->
+                                <td>
+                                    <% 
+                                    let displayDate = 'N/A';
+                                    let displayTime = '';
+                                    
+                                    if (customer.ngay_tao) {
+                                        try {
+                                            const date = new Date(customer.ngay_tao);
+                                            if (!isNaN(date.getTime())) {
+                                                displayDate = date.toLocaleDateString('vi-VN');
+                                                displayTime = date.toLocaleTimeString('vi-VN');
+                                            }
+                                        } catch (e) {
+                                            displayDate = 'N/A';
+                                        }
+                                    } else if (customer.created_at) {
+                                        try {
+                                            const date = new Date(customer.created_at);
+                                            if (!isNaN(date.getTime())) {
+                                                displayDate = date.toLocaleDateString('vi-VN');
+                                                displayTime = date.toLocaleTimeString('vi-VN');
+                                            }
+                                        } catch (e) {
+                                            displayDate = 'N/A';
+                                        }
+                                    }
+                                    %>
+                                    <%= displayDate %>
+                                    <% if (displayTime) { %>
+                                        <br><small class="text-muted"><%= displayTime %></small>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="/admin/khach_hang/chi_tiet/<%= customer.id %>" 
+                                           class="btn btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        
+                                        <div class="dropdown">
+                                            <button class="btn btn-secondary dropdown-toggle" type="button" 
+                                                    data-bs-toggle="dropdown">
+                                                <i class="fas fa-cog"></i>
+                                            </button>
+                                            <!-- Cập nhật phần dropdown actions - XÓA hoàn toàn "Thêm ghi chú" -->
+                                            <ul class="dropdown-menu">
+                                                <!-- Chỉ cho phép thay đổi trạng thái nếu không phải Admin -->
+                                                <% if (customer.loai_nguoi_dung !== 1) { %>
+                                                <% const statusActive = customer.trang_thai === 1; %>
+                                                <li>
+                                                    <button class="dropdown-item status-btn" 
+                                                            data-id="<%= customer.id %>" 
+                                                            data-name="<%= customer.ho_ten %>" 
+                                                            data-status="<%= statusActive ? 1 : 0 %>">
+                                                        <i class="fas fa-<%= statusActive ? 'trash' : 'unlock' %> me-2"></i>
+                                                        <%= statusActive ? 'Xóa tài khoản' : 'Mở khóa tài khoản' %>
+                                                    </button>
+                                                </li>
+                                                <% } %>
+                                                
+                                                <!-- Chỉ hiển thị VIP cho khách hàng -->
+                                                <% if (customer.loai_nguoi_dung === 3) { %>
+                                                <li>
+                                                    <form action="/admin/khach_hang/cap_nhat_vip/<%= customer.id %>" 
+                                                          method="POST" class="d-inline">
+                                                        <input type="hidden" name="la_khach_hang_vip" 
+                                                               value="<%= isVip ? 0 : 1 %>">
+                                                        <button type="submit" class="dropdown-item">
+                                                            <i class="fas fa-crown me-2"></i>
+                                                            <%= isVip ? 'Hủy VIP' : 'Nâng cấp VIP' %>
+                                                        </button>
+                                                    </form>
+                                                </li>
+                                                <% } %>
+                                                
+                                                <li><hr class="dropdown-divider"></li>
+                                                
+                                                <!-- Cập nhật tài khoản -->
+                                                <li>
+                                                    <button class="dropdown-item text-primary update-btn" 
+                                                            data-id="<%= customer.id %>" 
+                                                            data-name="<%= customer.ho_ten %>" 
+                                                            data-email="<%= customer.email %>" 
+                                                            data-phone="<%= customer.so_dien_thoai || '' %>" 
+                                                            data-usertype="<%= customer.loai_nguoi_dung %>">
+                                                        <i class="fas fa-edit me-2"></i>Cập nhật tài khoản
+                                                    </button>
+                                                </li>
+                                                
+                                                <!-- Đổi mật khẩu -->
+                                                <li>
+                                                    <button class="dropdown-item text-warning password-btn" 
+                                                            data-id="<%= customer.id %>" 
+                                                            data-name="<%= customer.ho_ten %>">
+                                                        <i class="fas fa-key me-2"></i>Đổi mật khẩu
+                                                    </button>
+                                                </li>
+                                                
+                                            
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5">
+                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">Chưa có tài khoản nào</h5>
+                    <p class="text-muted">Danh sách tài khoản sẽ hiển thị ở đây khi có dữ liệu.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal Cập nhật trạng thái với lý do -->
+<!-- Modal Cập nhật tài khoản -->
+<div class="modal fade" id="updateAccountModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cập nhật thông tin tài khoản</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="updateAccountForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="update_ho_ten" class="form-label">Họ tên *</label>
+                                <input type="text" class="form-control" id="update_ho_ten" name="ho_ten" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="update_email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="update_email" name="email" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="update_so_dien_thoai" class="form-label">Số điện thoại</label>
+                                <input type="tel" class="form-control" id="update_so_dien_thoai" name="so_dien_thoai">
+                            </div>
+                        </div>
+                        <!-- ẨN trường địa chỉ tạm thời -->
+                        <div class="col-md-6" style="display: none;">
+                            <div class="mb-3">
+                                <label for="update_dia_chi" class="form-label">Địa chỉ</label>
+                                <input type="text" class="form-control" id="update_dia_chi" name="dia_chi">
+                                <div class="form-text text-muted">
+                                    <i class="fas fa-info-circle"></i> Trường này tạm thời không khả dụng
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Thêm trường khác để thay thế -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Thông tin bổ sung</label>
+                                <div class="alert alert-info mb-0">
+                                    <small>
+                                        <i class="fas fa-user me-1"></i>
+                                        Cập nhật thông tin cơ bản của tài khoản
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phần chọn loại người dùng -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="update_loai_nguoi_dung" class="form-label">Loại người dùng</label>
+                                <select class="form-select" id="update_loai_nguoi_dung" name="loai_nguoi_dung">
+                                    <option value="1">Admin</option>
+                                    <option value="2">Nhân viên</option>
+                                    <option value="3">Khách hàng</option>
+                                </select>
+                                <div class="form-text">
+                                    <i class="fas fa-exclamation-triangle text-warning me-1"></i>
+                                    Cẩn thận khi thay đổi loại người dùng!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Phân quyền</label>
+                                <div class="alert alert-warning mb-0">
+                                    <small>
+                                        <strong>Admin:</strong> Toàn quyền hệ thống<br>
+                                        <strong>Nhân viên:</strong> Quản lý sản phẩm, đơn hàng<br>
+                                        <strong>Khách hàng:</strong> Mua sắm, xem đơn hàng
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Đổi mật khẩu -->
+<div class="modal fade" id="passwordModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Đổi mật khẩu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="passwordForm">
+                <div class="modal-body">
+                    <p>Tài khoản: <strong id="passwordUserName"></strong></p>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="passwordMode" 
+                                   id="manualPassword" value="manual" checked>
+                            <label class="form-check-label" for="manualPassword">
+                                Đặt mật khẩu thủ công
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="passwordMode" 
+                                   id="randomPassword" value="random">
+                            <label class="form-check-label" for="randomPassword">
+                                Tạo mật khẩu ngẫu nhiên
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="manualPasswordSection">
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Mật khẩu mới *</label>
+                            <input type="password" class="form-control" id="newPassword" 
+                                   name="newPassword" placeholder="Nhập mật khẩu mới...">
+                            <!-- BỎ ràng buộc minlength="6" và cập nhật form-text -->
+                            <div class="form-text">Mật khẩu có thể có độ dài bất kỳ</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Xác nhận mật khẩu *</label>
+                            <input type="password" class="form-control" id="confirmPassword" 
+                                   name="confirmPassword" placeholder="Nhập lại mật khẩu mới...">
+                        </div>
+                    </div>
+                    
+                    <div id="randomPasswordSection" style="display: none;">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Hệ thống sẽ tạo mật khẩu ngẫu nhiên 10 ký tự và hiển thị cho bạn.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning">Đổi mật khẩu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal hiển thị mật khẩu mới -->
+<div class="modal fade" id="newPasswordModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Mật khẩu mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success">
+                    <h6>Đổi mật khẩu thành công!</h6>
+                    <p class="mb-2">Mật khẩu mới cho tài khoản <strong id="newPasswordUserName"></strong>:</p>
+                    <div class="input-group">
+                        <input type="text" class="form-control font-monospace" id="generatedPassword" readonly>
+                        <button class="btn btn-outline-secondary" type="button" onclick="copyPassword()">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <small class="text-muted">Vui lòng lưu lại mật khẩu này và thông báo cho người dùng.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Đã lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Đơn giản hóa JavaScript - chỉ giữ lại chức năng cần thiết
+
+// Hàm hiển thị modal khóa tài khoản
+function showStatusModal(id, name, status) {
+    console.log('showStatusModal called:', { id, name, status });
+    
+    // Kiểm tra tham số
+    if (!id || !name || status === undefined) {
+        alert('Lỗi: Thiếu thông tin tài khoản');
+        return;
+    }
+    
+    // Điền thông tin vào modal
+    document.getElementById('statusUserId').value = id;
+    document.getElementById('statusUserName').textContent = name;
+    
+    // Xác định hành động
+    const isActive = status == 1;
+    const actionText = isActive ? 'Xóa' : 'Mở khóa';
+    
+    // Cập nhật giao diện modal
+    document.getElementById('statusAction').textContent = actionText;
+    document.getElementById('statusAction2').textContent = actionText.toLowerCase();
+    document.getElementById('statusNewValue').value = isActive ? 0 : 1;
+    document.getElementById('statusCurrentText').textContent = isActive ? 'Đang hoạt động' : 'Đã bị khóa';
+    
+    // Cập nhật label và placeholder
+    const reasonLabel = document.querySelector('#reasonField label');
+    const reasonTextarea = document.getElementById('statusReason');
+    const confirmBtn = document.getElementById('statusConfirmBtn');
+    
+    if (isActive) {
+        reasonLabel.textContent = 'Lý do xóa tài khoản';
+        reasonTextarea.placeholder = 'Nhập lý do xóa tài khoản...';
+        confirmBtn.className = 'btn btn-danger';
+        confirmBtn.innerHTML = '<i class="fas fa-trash"></i> Xóa tài khoản';
+    } else {
+        reasonLabel.textContent = 'Lý do mở khóa tài khoản';
+        reasonTextarea.placeholder = 'Nhập lý do mở khóa tài khoản...';
+        confirmBtn.className = 'btn btn-success';
+        confirmBtn.innerHTML = '<i class="fas fa-unlock"></i> Mở khóa tài khoản';
+    }
+    
+    // Làm trống textarea
+    reasonTextarea.value = '';
+    
+    // Hiển thị modal
+    const modal = new bootstrap.Modal(document.getElementById('statusModal'));
+    modal.show();
+}
+
+// Hàm submit form khóa tài khoản
+function submitStatusChange() {
+    console.log('submitStatusChange called');
+    
+    const userId = document.getElementById('statusUserId').value;
+    const reason = document.getElementById('statusReason').value.trim();
+    const status = document.getElementById('statusNewValue').value;
+    
+    // Kiểm tra lý do
+    if (!reason) {
+        const actionText = status === '0' ? 'xóa' : 'mở khóa';
+        alert(`Vui lòng nhập lý do ${actionText} tài khoản`);
+        return;
+    }
+    
+    // Tạo form data
+    const formData = new FormData();
+    formData.append('trang_thai', status);
+    formData.append('ly_do_khoa', reason);
+    
+    // Đóng modal
+    const modal = bootstrap.Modal.getInstance(document.getElementById('statusModal'));
+    if (modal) modal.hide();
+    
+    // Gửi request
+    fetch(`/admin/khach_hang/cap_nhat_trang_thai/${userId}`, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            const successMessage = status === '0' ? 'Xóa tài khoản thành công!' : 'Mở khóa tài khoản thành công!';
+            alert(successMessage);
+            location.reload();
+        } else {
+            throw new Error('Lỗi server');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        const errorMessage = status === '0' ? 'Lỗi khi xóa tài khoản' : 'Lỗi khi mở khóa tài khoản';
+        alert(errorMessage);
+    });
+}
+
+// Khởi tạo khi trang tải
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Page loaded');
+    
+    // Event delegation cho các nút trong dropdown
+    document.addEventListener('click', function(e) {
+        // Kiểm tra nếu click vào button có class 'status-btn'
+        if (e.target.closest('.status-btn')) {
+            e.preventDefault();
+            
+            const button = e.target.closest('.status-btn');
+            const id = button.getAttribute('data-id');
+            const name = button.getAttribute('data-name');
+            const status = button.getAttribute('data-status');
+            
+            console.log('Status button clicked:', { id, name, status });
+            
+            if (id && name && status !== null) {
+                showStatusModal(id, name, status);
+            } else {
+                alert('Lỗi: Thiếu thông tin tài khoản');
+            }
+        }
+    });
+});
+
+</script>
+    
+    // Setup event listeners
+    setupEventListeners();
+    
+    // Initialize DataTable
+    initializeDataTable();
+});
+
+// Load initial data from rendered page
+function loadInitialData() {
+    <% if (customers && customers.length > 0) { %>
+        allCustomers = [
+            <% customers.forEach((customer, index) => { %>
+                {
+                    id: <%= customer.id %>,
+                    ho_ten: "<%= customer.ho_ten.replace(/"/g, '\\"') %>",
+                    email: "<%= customer.email %>",
+                    so_dien_thoai: "<%= customer.so_dien_thoai || '' %>",
+                    loai_nguoi_dung: <%= customer.loai_nguoi_dung %>,
+                    trang_thai: <%= customer.trang_thai %>,
+                    ngay_tao: "<%= customer.ngay_tao || '' %>",
+                    tong_chi_tieu: 0,
+                    tong_don_hang: 0,
+                    la_khach_hang_vip: <%= customer.la_khach_hang_vip || 0 %>
+                }<%= index < customers.length - 1 ? ',' : '' %>
+</script>
+</body>
+</html>
+                    },
+                    "order": [[0, "desc"]],
+                    "pageLength": 25,
+                    "responsive": true,
+                    "columnDefs": [
+                        { "orderable": false, "targets": -1 }
+                    ],
+                    "dom": 'rt<"bottom"ip>',
+                    "searching": false
+                });
+            }
+        }, 100);
+    <% } %>
+}
+
+// Reset filters
+function resetFilters() {
+    document.getElementById('searchName').value = '';
+    document.getElementById('filterRole').value = '';
+    document.getElementById('filterStatus').value = '';
+    
+    filteredCustomers = [...allCustomers];
+    updateResultCount();
+    updateTable();
+}
+
+// Utility functions
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('vi-VN', {
+        style: 'currency',
+        currency: 'VND'
+    }).format(amount);
+}
+
+function formatDate(dateString) {
+    if (!dateString) return 'N/A';
+    try {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('vi-VN');
+    } catch (e) {
+        return 'N/A';
+    }
+}
+
+// Modal functions (placeholders - will be implemented based on existing modals)
+function showStatusModal(id, name, status) {
+    console.log('showStatusModal called with:', { id, name, status });
+    
+    // Validate parameters
+    if (!id || !name || status === undefined) {
+        console.error('Invalid parameters for showStatusModal:', { id, name, status });
+        showToast('Lỗi: Thiếu thông tin tài khoản', 'danger');
+        return;
+    }
+    
+    // Check if modal elements exist
+    const statusModal = document.getElementById('statusModal');
+    const statusUserId = document.getElementById('statusUserId');
+    const statusUserName = document.getElementById('statusUserName');
+    
+    if (!statusModal || !statusUserId || !statusUserName) {
+        console.error('Modal elements not found:', { statusModal, statusUserId, statusUserName });
+        showToast('Lỗi: Không tìm thấy modal', 'danger');
+        return;
+    }
+    
+    // Set user info in modal
+    statusUserId.value = id;
+    statusUserName.textContent = name;
+    
+    // Set current status
+    const isActive = status === 1 || status === '1';
+    const actionText = isActive ? 'Xóa' : 'Mở khóa';
+    
+    const statusActionEl = document.getElementById('statusAction');
+    const statusAction2El = document.getElementById('statusAction2');
+    const statusNewValueEl = document.getElementById('statusNewValue');
+    const statusCurrentTextEl = document.getElementById('statusCurrentText');
+    
+    if (statusActionEl) statusActionEl.textContent = actionText;
+    if (statusAction2El) statusAction2El.textContent = actionText.toLowerCase();
+    if (statusNewValueEl) statusNewValueEl.value = isActive ? 0 : 1;
+    if (statusCurrentTextEl) statusCurrentTextEl.textContent = isActive ? 'Đang hoạt động' : 'Đã bị khóa';
+    
+    // Show/hide reason field và cập nhật label
+    const reasonField = document.getElementById('reasonField');
+    const reasonLabel = document.querySelector('#reasonField label');
+    const reasonTextarea = document.getElementById('statusReason');
+    const confirmBtn = document.getElementById('statusConfirmBtn');
+    const titleIcon = document.querySelector('#statusModalLabel i');
+    
+    if (isActive) {
+        // Đang hoạt động -> Xóa tài khoản
+        if (reasonField) reasonField.style.display = 'block';
+        if (reasonLabel) reasonLabel.textContent = 'Lý do xóa tài khoản';
+        if (reasonTextarea) {
+            reasonTextarea.placeholder = 'Nhập lý do xóa tài khoản...';
+            reasonTextarea.required = true;
+            reasonTextarea.value = '';
+        }
+        
+        // Cập nhật nút và icon
+        if (confirmBtn) {
+            confirmBtn.className = 'btn btn-danger';
+            confirmBtn.innerHTML = '<i class="fas fa-trash"></i> Xóa tài khoản';
+        }
+        if (titleIcon) titleIcon.className = 'fas fa-trash';
+    } else {
+        // Đã bị khóa -> Mở khóa tài khoản
+        if (reasonField) reasonField.style.display = 'block';
+        if (reasonLabel) reasonLabel.textContent = 'Lý do mở khóa tài khoản';
+        if (reasonTextarea) {
+            reasonTextarea.placeholder = 'Nhập lý do mở khóa tài khoản...';
+            reasonTextarea.required = true;
+            reasonTextarea.value = '';
+        }
+        
+        // Cập nhật nút và icon
+        if (confirmBtn) {
+            confirmBtn.className = 'btn btn-success';
+            confirmBtn.innerHTML = '<i class="fas fa-unlock"></i> Mở khóa tài khoản';
+        }
+        if (titleIcon) titleIcon.className = 'fas fa-unlock';
+    }
+    
+    // Show modal
+    console.log('About to show modal');
+    try {
+        const modal = new bootstrap.Modal(statusModal);
+        modal.show();
+        console.log('Modal shown successfully');
+    } catch (error) {
+        console.error('Error showing modal:', error);
+        showToast('Lỗi khi hiển thị modal', 'danger');
+    }
+}
+
+function showUpdateModal(id, name, email, phone, address, userType) {
+    console.log('showUpdateModal called with:', { id, name, email, phone, address, userType });
+    
+    // Validate parameters
+    if (!id || !name || !email) {
+        console.error('Invalid parameters for showUpdateModal');
+        showToast('Lỗi: Thiếu thông tin tài khoản', 'danger');
+        return;
+    }
+    
+    // Check if modal elements exist
+    const updateModal = document.getElementById('updateAccountModal');
+    const updateUserId = document.getElementById('updateUserId');
+    const updateUserName = document.getElementById('updateUserName');
+    const updateUserEmail = document.getElementById('updateUserEmail');
+    const updateUserPhone = document.getElementById('updateUserPhone');
+    const updateUserAddress = document.getElementById('updateUserAddress');
+    const updateUserType = document.getElementById('updateUserType');
+    
+    if (!updateModal || !updateUserId || !updateUserName || !updateUserEmail) {
+        console.error('Update modal elements not found');
+        showToast('Lỗi: Không tìm thấy modal cập nhật', 'danger');
+        return;
+    }
+    
+    // Populate modal fields
+    updateUserId.value = id;
+    updateUserName.value = name;
+    updateUserEmail.value = email;
+    if (updateUserPhone) updateUserPhone.value = phone || '';
+    if (updateUserAddress) updateUserAddress.value = address || '';
+    if (updateUserType) updateUserType.value = userType || 3;
+    
+    // Show modal
+    try {
+        const modal = new bootstrap.Modal(updateModal);
+        modal.show();
+        console.log('Update modal shown successfully');
+    } catch (error) {
+        console.error('Error showing update modal:', error);
+        showToast('Lỗi khi hiển thị modal cập nhật', 'danger');
+    }
+}
+
+function showPasswordModal(id, name) {
+    console.log('showPasswordModal called with:', { id, name });
+    
+    // Validate parameters
+    if (!id || !name) {
+        console.error('Invalid parameters for showPasswordModal');
+        showToast('Lỗi: Thiếu thông tin tài khoản', 'danger');
+        return;
+    }
+    
+    // Check if modal elements exist
+    const passwordModal = document.getElementById('passwordModal');
+    const passwordUserId = document.getElementById('passwordUserId');
+    const passwordUserName = document.getElementById('passwordUserName');
+    const passwordForm = document.getElementById('passwordForm');
+    
+    if (!passwordModal || !passwordUserId || !passwordUserName) {
+        console.error('Password modal elements not found');
+        showToast('Lỗi: Không tìm thấy modal đổi mật khẩu', 'danger');
+        return;
+    }
+    
+    // Set user info in modal
+    passwordUserId.value = id;
+    passwordUserName.textContent = name;
+    
+    // Reset form
+    if (passwordForm) {
+        passwordForm.reset();
+    }
+    
+    const newPasswordSection = document.getElementById('newPasswordSection');
+    if (newPasswordSection) {
+        newPasswordSection.style.display = 'block';
+    }
+    
+    // Show modal
+    try {
+        const modal = new bootstrap.Modal(passwordModal);
+        modal.show();
+        console.log('Password modal shown successfully');
+    } catch (error) {
+        console.error('Error showing password modal:', error);
+        showToast('Lỗi khi hiển thị modal đổi mật khẩu', 'danger');
+    }
+}
+
+// Toast notification function
+function showToast(message, type = 'info') {
+    console.log('showToast called:', { message, type });
+    
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-bg-${type} border-0 position-fixed`;
+    toast.style.top = '20px';
+    toast.style.right = '20px';
+    toast.style.zIndex = '9999';
+    toast.setAttribute('role', 'alert');
+    
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">
+                ${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    try {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Toast) {
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+        } else {
+            console.warn('Bootstrap Toast not available, showing alert instead');
+            alert(message);
+        }
+        
+        // Remove toast after 5 seconds
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 5000);
+        
+        toast.addEventListener('hidden.bs.toast', () => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        });
+    } catch (error) {
+        console.error('Error showing toast:', error);
+        alert(message);
+    }
+}
+
+// Event listeners cho các nút action
+$(document).ready(function() {
+    console.log('jQuery loaded and ready');
+    
+    // Event listeners cho các nút action
+    $(document).on('click', '.status-btn', function(e) {
+        e.preventDefault();
+        console.log('Status button clicked');
+        
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        const status = $(this).data('status');
+        
+        console.log('Button data:', { id, name, status });
+        
+        if (!id || !name || status === undefined) {
+            console.error('Missing button data:', { id, name, status });
+            showToast('Lỗi: Thiếu thông tin tài khoản', 'danger');
+            return;
+        }
+        
+        showStatusModal(id, name, status);
+    });
+    
+    $(document).on('click', '.update-btn', function(e) {
+        e.preventDefault();
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        const email = $(this).data('email');
+        const phone = $(this).data('phone');
+        const userType = $(this).data('usertype');
+        showUpdateModal(id, name, email, phone, '', userType);
+    });
+    
+    $(document).on('click', '.password-btn', function(e) {
+        e.preventDefault();
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        showPasswordModal(id, name);
+    });
+    
+    // === XỬ LÝ MODAL TẠO TÀI KHOẢN MỚI ===
+    
+    // Xử lý nhập số điện thoại chỉ cho phép số
+    $('#createSoDienThoai').on('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });
+    
+    // Toggle hiển thị mật khẩu
+    $('#toggleCreatePassword').click(function() {
+        const passwordField = $('#createMatKhau');
+        const icon = $(this).find('i');
+        
+        if (passwordField.attr('type') === 'password') {
+            passwordField.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        } else {
+            passwordField.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        }
+    });
+    
+    // Validate xác nhận mật khẩu
+    $('#createXacNhanMatKhau').on('keyup', function() {
+        const password = $('#createMatKhau').val();
+        const confirmPassword = $(this).val();
+        
+        if (password && confirmPassword && password !== confirmPassword) {
+            $(this).addClass('is-invalid');
+            if (!$(this).next('.invalid-feedback').length) {
+                $(this).after('<div class="invalid-feedback">Mật khẩu xác nhận không khớp</div>');
+            }
+        } else {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+        }
+    });
+    
+    // SUBMIT BUTTON - NEW WORKING VERSION
+    $('#submitCreateAccount').click(function(e) {
+        e.preventDefault();
+        console.log('Submit button clicked!');
+        
+        // Show notification
+        showCreateAccountAlert('Đang xử lý tạo tài khoản...', 'info');
+        
+        // Call the submit function
+        submitCreateAccount();
+    });
+    
+    // TEST BUTTON - NEW WORKING VERSION
+    $('#testCreateAccount').click(function(e) {
+        e.preventDefault();
+        console.log('Test button clicked!');
+        
+        // Show notification
+        showCreateAccountAlert('Đang thực hiện test kết nối...', 'info');
+        
+        // Disable button
+        $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Testing...');
+        
+        const formData = new FormData();
+        formData.append('ho_ten', 'Test Name');
+        formData.append('email', 'test@example.com');
+        formData.append('so_dien_thoai', '0123456789');
+        formData.append('loai_nguoi_dung', '3');
+        
+        fetch('/admin/khach_hang/test-create', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Test response:', data);
+            showCreateAccountAlert('✅ Test thành công: ' + JSON.stringify(data), 'success');
+        })
+        .catch(error => {
+            console.error('Test error:', error);
+            showCreateAccountAlert('❌ Test thất bại: ' + error.message, 'error');
+        })
+        .finally(() => {
+            // Re-enable button
+            $(this).prop('disabled', false).html('<i class="fas fa-vial"></i> Test');
+        });
+    });
+    
+    // Reset form khi đóng modal
+    $('#createAccountModal').on('hidden.bs.modal', function () {
+        resetCreateAccountForm();
+    });
+    
+    // Copy mật khẩu được tạo
+    $('#copyGeneratedPassword').click(function() {
+        const password = $('#displayGeneratedPassword')[0];
+        password.select();
+        document.execCommand('copy');
+        
+        $(this).html('<i class="fas fa-check"></i> Copied!');
+        setTimeout(() => {
+            $(this).html('<i class="fas fa-copy"></i> Copy');
+        }, 2000);
+    });
+    
+    $(document).on('click', '.password-btn', function() {
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        showPasswordModal(id, name);
+    });
+    
+    // Initialize button states and check if they are working
+    setTimeout(function() {
+        const testBtn = $('#testCreateAccount');
+        const submitBtn = $('#submitCreateAccount');
+        
+        if (testBtn.length) {
+            console.log('✅ Test button found and initialized');
+            testBtn.removeClass('disabled').prop('disabled', false);
+            testBtn.off('click').on('click', function(e) {
+                e.preventDefault();
+                console.log('Test button clicked!');
+                
+                // Show notification
+                showCreateAccountAlert('Đang thực hiện test kết nối...', 'info');
+                
+                // Disable button
+                $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Testing...');
+                
+                const formData = new FormData();
+                formData.append('ho_ten', 'Test Name');
+                formData.append('email', 'test@example.com');
+                formData.append('so_dien_thoai', '0123456789');
+                formData.append('loai_nguoi_dung', '3');
+                
+                fetch('/admin/khach_hang/test-create', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Test response:', data);
+                    showCreateAccountAlert('✅ Test thành công: ' + JSON.stringify(data), 'success');
+                })
+                .catch(error => {
+                    console.error('Test error:', error);
+                    showCreateAccountAlert('❌ Test thất bại: ' + error.message, 'error');
+                })
+                .finally(() => {
+                    // Re-enable button
+                    $(this).prop('disabled', false).html('<i class="fas fa-vial"></i> Test');
+                });
+            });
+        } else {
+            console.log('❌ Test button not found');
+        }
+        
+        if (submitBtn.length) {
+            console.log('✅ Submit button found and initialized');
+            submitBtn.removeClass('disabled').prop('disabled', false);
+            submitBtn.off('click').on('click', function(e) {
+                e.preventDefault();
+                console.log('Submit button clicked!');
+                
+                // Show notification
+                showCreateAccountAlert('Đang xử lý tạo tài khoản...', 'info');
+                
+                // Call the submit function
+                submitCreateAccount();
+            });
+        } else {
+            console.log('❌ Submit button not found');
+        }
+        
+        // Show initialization complete message
+        showCreateAccountAlert('🔧 Buttons initialized successfully!', 'success');
+    }, 500);
+});
+
+// === FUNCTIONS FOR CREATE ACCOUNT MODAL ===
+
+function showCreateAccountAlert(message, type) {
+    const alertDiv = $('#createAccountAlert');
+    let alertClass = 'alert-info';
+    let icon = 'fa-info-circle';
+    
+    if (type === 'success') {
+        alertClass = 'alert-success';
+        icon = 'fa-check-circle';
+    } else if (type === 'error') {
+        alertClass = 'alert-danger';
+        icon = 'fa-exclamation-circle';
+    }
+    
+    alertDiv.html(`
+        <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+            <i class="fas ${icon}"></i> ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    `).show();
+}
+
+function resetCreateAccountForm() {
+    $('#createAccountForm')[0].reset();
+    $('#createAccountAlert').hide();
+    $('#createXacNhanMatKhau').removeClass('is-invalid');
+    $('#createXacNhanMatKhau').next('.invalid-feedback').remove();
+}
+
+function submitCreateAccount() {
+    console.log('submitCreateAccount function called');
+    
+    // Show processing notification
+    showCreateAccountAlert('🔄 Đang xử lý tạo tài khoản...', 'info');
+    
+    // Hide previous alerts after a moment
+    setTimeout(() => {
+        $('#createAccountAlert').hide();
+    }, 1000);
+    
+    // Get form data
+    const ho_ten = $('#createHoTen').val().trim();
+    const email = $('#createEmail').val().trim();
+    const so_dien_thoai = $('#createSoDienThoai').val().trim();
+    const loai_nguoi_dung = $('#createLoaiNguoiDung').val();
+    const mat_khau = $('#createMatKhau').val();
+    const xac_nhan_mat_khau = $('#createXacNhanMatKhau').val();
+    
+    console.log('Form data:', { ho_ten, email, so_dien_thoai, loai_nguoi_dung, mat_khau });
+    
+    // Validate form
+    if (!ho_ten) {
+        showCreateAccountAlert('⚠️ Vui lòng nhập họ tên!', 'error');
+        return;
+    }
+    
+    if (!email) {
+        showCreateAccountAlert('⚠️ Vui lòng nhập email!', 'error');
+        return;
+    }
+    
+    if (!so_dien_thoai) {
+        showCreateAccountAlert('⚠️ Vui lòng nhập số điện thoại!', 'error');
+        return;
+    }
+    
+    if (so_dien_thoai.length !== 10) {
+        showCreateAccountAlert('⚠️ Số điện thoại phải có đúng 10 số!', 'error');
+        return;
+    }
+    
+    if (!loai_nguoi_dung) {
+        showCreateAccountAlert('⚠️ Vui lòng chọn loại tài khoản!', 'error');
+        return;
+    }
+    
+    if (mat_khau && mat_khau !== xac_nhan_mat_khau) {
+        showCreateAccountAlert('⚠️ Mật khẩu xác nhận không khớp!', 'error');
+        return;
+    }
+    
+    // Show validation success
+    showCreateAccountAlert('✅ Đã kiểm tra dữ liệu, đang gửi...', 'success');
+    
+    // Disable submit button
+    const submitBtn = $('#submitCreateAccount');
+    submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Đang tạo...');
+    
+    // Create FormData
+    const formData = new FormData();
+    formData.append('ho_ten', ho_ten);
+    formData.append('email', email);
+    formData.append('so_dien_thoai', so_dien_thoai);
+    formData.append('loai_nguoi_dung', loai_nguoi_dung);
+    formData.append('mat_khau', mat_khau);
+    formData.append('xac_nhan_mat_khau', xac_nhan_mat_khau);
+    
+    // Submit form
+    console.log('Starting fetch request to /admin/khach_hang/tao-tai-khoan');
+    fetch('/admin/khach_hang/tao-tai-khoan', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        console.log('Response received:', response);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Response data:', data);
+        if (data.success) {
+            showCreateAccountAlert('🎉 ' + data.message, 'success');
+            
+            // Check if password was generated
+            if (data.data && data.data.generatedPassword) {
+                // Show password modal
+                $('#displayGeneratedPassword').val(data.data.generatedPassword);
+                const createModal = bootstrap.Modal.getInstance(document.getElementById('createAccountModal'));
+                createModal.hide();
+                const passwordModal = new bootstrap.Modal(document.getElementById('passwordResultModal'));
+                passwordModal.show();
+            } else {
+                // Just close modal after delay
+                setTimeout(() => {
+                    const createModal = bootstrap.Modal.getInstance(document.getElementById('createAccountModal'));
+                    createModal.hide();
+                    location.reload(); // Refresh page to show new account
+                }, 2000);
+            }
+        } else {
+            showCreateAccountAlert('❌ ' + data.message, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        showCreateAccountAlert('❌ Đã xảy ra lỗi khi tạo tài khoản: ' + error.message, 'error');
+    })
+    .finally(() => {
+        // Re-enable submit button
+        submitBtn.prop('disabled', false).html('<i class="fas fa-plus"></i> Tạo tài khoản');
+    });
+}
+
+// Close password result modal and refresh page
+$('#passwordResultModal').on('hidden.bs.modal', function () {
+    location.reload();
+});
+
+// Submit status change form
+function submitStatusChange() {
+    console.log('submitStatusChange called');
+    
+    const form = document.getElementById('statusForm');
+    const formData = new FormData(form);
+    const userId = document.getElementById('statusUserId').value;
+    const reason = document.getElementById('statusReason').value.trim();
+    const status = document.getElementById('statusNewValue').value;
+    
+    console.log('Form data:', { userId, reason, status });
+    
+    // Validate lý do
+    if (!reason) {
+        const actionText = status === '0' ? 'xóa' : 'mở khóa';
+        showToast(`Vui lòng nhập lý do ${actionText} tài khoản`, 'warning');
+        return;
+    }
+    
+    // Validate userId
+    if (!userId) {
+        showToast('Lỗi: Không có thông tin tài khoản', 'danger');
+        return;
+    }
+    
+    // Đóng modal trước khi gửi request
+    const modal = bootstrap.Modal.getInstance(document.getElementById('statusModal'));
+    if (modal) {
+        modal.hide();
+    }
+    
+    console.log('Sending request to:', `/admin/khach_hang/cap_nhat_trang_thai/${userId}`);
+    
+    fetch(`/admin/khach_hang/cap_nhat_trang_thai/${userId}`, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        console.log('Response status:', response.status);
+        if (response.ok) {
+            const successMessage = status === '0' ? 'Xóa tài khoản thành công!' : 'Mở khóa tài khoản thành công!';
+            showToast(successMessage, 'success');
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        } else {
+            return response.text().then(text => {
+                console.error('Error response:', text);
+                throw new Error(text);
+            });
+        }
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        const errorMessage = status === '0' ? 'Đã xảy ra lỗi khi xóa tài khoản' : 'Đã xảy ra lỗi khi mở khóa tài khoản';
+        showToast(errorMessage, 'danger');
+    });
+}
+
+// Submit update account form
+function submitUpdateAccount() {
+    const form = document.getElementById('updateAccountForm');
+    const formData = new FormData(form);
+    const userId = document.getElementById('updateUserId').value;
+    
+    fetch(`/admin/khach_hang/update_account/${userId}`, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast(data.message, 'success');
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        } else {
+            showToast(data.message, 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Đã xảy ra lỗi khi cập nhật tài khoản', 'danger');
+    });
+}
+
+// Submit password change form
+function submitPasswordChange() {
+    const form = document.getElementById('passwordForm');
+    const formData = new FormData(form);
+    const userId = document.getElementById('passwordUserId').value;
+    
+    fetch(`/admin/khach_hang/change_password/${userId}`, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast(data.message, 'success');
+            if (data.newPassword) {
+                document.getElementById('generatedPasswordDisplay').textContent = data.newPassword;
+                document.getElementById('generatedPasswordSection').style.display = 'block';
+            }
+            setTimeout(() => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('passwordModal'));
+                modal.hide();
+            }, 2000);
+        } else {
+            showToast(data.message, 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Đã xảy ra lỗi khi đổi mật khẩu', 'danger');
+    });
+}
+
+// Toggle password reset options
+function togglePasswordReset() {
+    const resetRandom = document.getElementById('resetToRandom').checked;
+    const newPasswordSection = document.getElementById('newPasswordSection');
+    
+    if (resetRandom) {
+        newPasswordSection.style.display = 'none';
+    } else {
+        newPasswordSection.style.display = 'block';
+    }
+}
+
+</script>
+
+<!-- Modal khóa/mở tài khoản -->
+<div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="statusModalLabel">
+                    <i class="fas fa-trash"></i> <span id="statusAction">Xóa</span> tài khoản
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    Bạn có chắc muốn <strong id="statusAction2">xóa</strong> tài khoản: <strong id="statusUserName"></strong>?
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">Trạng thái hiện tại: <span id="statusCurrentText"></span></small>
+                </div>
+                
+                <form id="statusForm">
+                    <input type="hidden" id="statusUserId" name="id">
+                    <input type="hidden" id="statusNewValue" name="trang_thai">
+                    
+                    <div id="reasonField" class="mb-3">
+                        <label for="statusReason" class="form-label">Lý do xóa tài khoản</label>
+                        <textarea class="form-control" id="statusReason" name="ly_do_khoa" rows="3" placeholder="Nhập lý do xóa tài khoản..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" id="statusConfirmBtn" onclick="submitStatusChange()">
+                    <i class="fas fa-trash"></i> Xóa tài khoản
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal cập nhật tài khoản -->
+<div class="modal fade" id="updateAccountModal" tabindex="-1" aria-labelledby="updateAccountModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateAccountModalLabel">
+                    <i class="fas fa-edit"></i> Cập nhật tài khoản
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="updateAccountForm">
+                    <input type="hidden" id="updateUserId" name="id">
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="updateUserName" class="form-label">Họ và tên</label>
+                                <input type="text" class="form-control" id="updateUserName" name="ho_ten" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="updateUserEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="updateUserEmail" name="email" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="updateUserPhone" class="form-label">Số điện thoại</label>
+                                <input type="text" class="form-control" id="updateUserPhone" name="so_dien_thoai">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="updateUserType" class="form-label">Loại tài khoản</label>
+                                <select class="form-select" id="updateUserType" name="loai_nguoi_dung" required>
+                                    <option value="1">Admin</option>
+                                    <option value="2">Nhân viên</option>
+                                    <option value="3">Khách hàng</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="updateUserAddress" class="form-label">Địa chỉ</label>
+                        <textarea class="form-control" id="updateUserAddress" name="dia_chi" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="submitUpdateAccount()">
+                    <i class="fas fa-save"></i> Cập nhật
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal đổi mật khẩu -->
+<div class="modal fade" id="passwordModal" tabindex="-1" aria-labelledby="passwordModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="passwordModalLabel">
+                    <i class="fas fa-key"></i> Đổi mật khẩu
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> 
+                    Đổi mật khẩu cho tài khoản: <strong id="passwordUserName"></strong>
+                </div>
+                
+                <form id="passwordForm">
+                    <input type="hidden" id="passwordUserId" name="id">
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="resetToRandom" name="resetToRandom" value="true" onchange="togglePasswordReset()">
+                            <label class="form-check-label" for="resetToRandom">
+                                Reset về mật khẩu ngẫu nhiên
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="newPasswordSection">
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Mật khẩu mới</label>
+                            <input type="password" class="form-control" id="newPassword" name="newPassword" placeholder="Nhập mật khẩu mới">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Xác nhận mật khẩu</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Xác nhận mật khẩu mới">
+                        </div>
+                    </div>
+                    
+                    <div id="generatedPasswordSection" style="display: none;">
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> 
+                            Mật khẩu mới: <strong id="generatedPasswordDisplay"></strong>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-warning" onclick="submitPasswordChange()">
+                    <i class="fas fa-key"></i> Đổi mật khẩu
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tạo tài khoản mới -->
+<div class="modal fade" id="createAccountModal" tabindex="-1" aria-labelledby="createAccountModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createAccountModalLabel">
+                    <i class="fas fa-user-plus"></i> Tạo tài khoản mới
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Alert messages -->
+                <div id="createAccountAlert" style="display: none;"></div>
+                
+                <form id="createAccountForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="createHoTen" class="form-label">Họ và tên <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="createHoTen" name="ho_ten" placeholder="Nhập họ và tên" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="createEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="createEmail" name="email" placeholder="Nhập email" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="createSoDienThoai" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="createSoDienThoai" name="so_dien_thoai" placeholder="Nhập số điện thoại (10 số)" maxlength="10" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="createLoaiNguoiDung" class="form-label">Loại tài khoản <span class="text-danger">*</span></label>
+                                <select class="form-control" id="createLoaiNguoiDung" name="loai_nguoi_dung" required>
+                                    <option value="">Chọn loại tài khoản</option>
+                                    <option value="1">Admin</option>
+                                    <option value="2">Nhân viên</option>
+                                    <option value="3">Khách hàng</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="createMatKhau" class="form-label">Mật khẩu</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="createMatKhau" name="mat_khau" placeholder="Để trống để tạo mật khẩu ngẫu nhiên">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleCreatePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text">Để trống để hệ thống tạo mật khẩu ngẫu nhiên</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="createXacNhanMatKhau" class="form-label">Xác nhận mật khẩu</label>
+                                <input type="password" class="form-control" id="createXacNhanMatKhau" name="xac_nhan_mat_khau" placeholder="Nhập lại mật khẩu">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" id="testCreateAccount">
+                    <i class="fas fa-vial"></i> Test
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" id="submitCreateAccount">
+                    <i class="fas fa-plus"></i> Tạo tài khoản
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal hiển thị mật khẩu được tạo -->
+<div class="modal fade" id="passwordResultModal" tabindex="-1" aria-labelledby="passwordResultModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="passwordResultModalLabel">
+                    <i class="fas fa-key"></i> Mật khẩu được tạo
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> Tài khoản đã được tạo thành công!
+                </div>
+                <p><strong>Mật khẩu được tạo ngẫu nhiên:</strong></p>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="displayGeneratedPassword" readonly>
+                    <button class="btn btn-outline-secondary" type="button" id="copyGeneratedPassword">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <small class="text-muted">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    Hãy lưu mật khẩu này và gửi cho người dùng. Mật khẩu sẽ không hiển thị lại.
+                </small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+

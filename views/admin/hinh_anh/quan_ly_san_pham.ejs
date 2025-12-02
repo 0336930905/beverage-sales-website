@@ -1,0 +1,975 @@
+<div class="container-fluid">
+    <!-- Page header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Quản lý hình ảnh sản phẩm</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="/admin/hinh_anh/quan_ly">Hình ảnh</a></li>
+                    <li class="breadcrumb-item active"><%= product.ten_san_pham %></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/admin/hinh_anh/them?san_pham_id=<%= product.id %>" class="btn btn-success">
+                <i class="fas fa-plus me-2"></i>Thêm hình ảnh
+            </a>
+            <a href="/admin/hinh_anh/quan_ly" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+        </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-info-circle me-2"></i>Thông tin sản phẩm
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h4><%= product.ten_san_pham %></h4>
+                    <p class="text-muted mb-2">
+                        <strong>Mã sản phẩm:</strong> #<%= product.id %>
+                    </p>
+                    <% if (product.ten_danh_muc) { %>
+                        <p class="text-muted mb-2">
+                            <strong>Danh mục:</strong> <%= product.ten_danh_muc %>
+                        </p>
+                    <% } %>
+                    <% if (product.thuong_hieu) { %>
+                        <p class="text-muted mb-2">
+                            <strong>Thương hiệu:</strong> <%= product.thuong_hieu %>
+                        </p>
+                    <% } %>
+                    <% if (product.mo_ta) { %>
+                        <p class="text-muted mb-0">
+                            <strong>Mô tả:</strong> <%= product.mo_ta %>
+                        </p>
+                    <% } %>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="badge bg-primary fs-6 mb-2">
+                        <%= images.length %> hình ảnh
+                    </div>
+                    <br>
+                    <% if (images.some(img => img.la_hinh_chinh)) { %>
+                        <div class="badge bg-success fs-6">
+                            <i class="fas fa-star me-1"></i>Có hình chính
+                        </div>
+                    <% } else { %>
+                        <div class="badge bg-warning fs-6">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Chưa có hình chính
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Images Management -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="fas fa-images me-2"></i>Danh sách hình ảnh
+            </h5>
+            <button class="btn btn-outline-secondary btn-sm" onclick="toggleSortMode()">
+                <i class="fas fa-sort me-1"></i>Sắp xếp
+            </button>
+        </div>
+        <div class="card-body">
+            <% if (images && images.length > 0) { %>
+                <div class="row" id="imagesContainer">
+                    <% images.forEach((image, index) => { %>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4" data-image-id="<%= image.id %>">
+                            <div class="card h-100 image-card">
+                                <div class="position-relative">
+                                    <img src="<%= image.duong_dan_hinh %>" 
+                                         class="card-img-top" 
+                                         alt="<%= image.ten_hinh || 'Hình ảnh sản phẩm' %>"
+                                         style="height: 200px; object-fit: cover;">
+                                    
+                                    <!-- Main image indicator -->
+                                    <% 
+                                        // Handle Buffer type from MySQL tinyint
+                                        const isMainImage = (image.la_hinh_chinh && 
+                                                           (image.la_hinh_chinh === 1 || 
+                                                            image.la_hinh_chinh[0] === 1 || 
+                                                            Number(image.la_hinh_chinh) === 1));
+                                    %>
+                                    <% if (isMainImage) { %>
+                                        <span class="position-absolute top-0 start-0 badge bg-success m-2">
+                                            <i class="fas fa-crown me-1"></i>Ảnh chính
+                                        </span>
+                                    <% } %>
+                                    
+                                    <!-- Actions overlay -->
+                                    <div class="position-absolute top-0 end-0 p-2">
+                                        <div class="btn-group-vertical">
+                                            <!-- Button đặt ảnh chính - luôn hiển thị -->
+                                            <% if (isMainImage) { %>
+                                                <button class="btn btn-sm btn-success" 
+                                                        disabled
+                                                        title="Đây là ảnh chính">
+                                                    <i class="fas fa-crown"></i>
+                                                </button>
+                                            <% } else { %>
+                                                <button class="btn btn-sm btn-outline-warning" 
+                                                        onclick="setMainImage(<%= image.id %>)"
+                                                        title="Đặt làm ảnh chính"
+                                                        id="mainBtn_<%= image.id %>">
+                                                    <i class="fas fa-star"></i>
+                                                </button>
+                                            <% } %>
+                                            
+                                            <button class="btn btn-sm btn-info" 
+                                                    onclick="editImage(<%= image.id %>)"
+                                                    title="Chỉnh sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            
+                                            <button class="btn btn-sm btn-secondary" 
+                                                    onclick="replaceImage(<%= image.id %>)"
+                                                    title="Đổi hình ảnh">
+                                                <i class="fas fa-exchange-alt"></i>
+                                            </button>
+                                            
+                                            <button class="btn btn-sm btn-danger" 
+                                                    onclick="deleteImage(<%= image.id %>)"
+                                                    title="Xóa">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Sort handle (hidden by default) -->
+                                    <div class="position-absolute bottom-0 end-0 p-2 sort-handle" style="display: none;">
+                                        <i class="fas fa-grip-vertical text-white bg-dark px-2 py-1 rounded"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="card-body">
+                                    <h6 class="card-title mb-1">
+                                        <%= image.ten_hinh || 'Không có tên' %>
+                                    </h6>
+                                    <p class="card-text text-muted mb-2" style="font-size: 0.85rem;">
+                                        <i class="fas fa-sort-numeric-down me-1"></i>
+                                        Thứ tự: <%= image.thu_tu_hien_thi || index + 1 %>
+                                    </p>
+                                    <p class="card-text text-muted mb-0" style="font-size: 0.8rem;">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        <%= image.ngay_tao ? new Date(image.ngay_tao).toLocaleDateString('vi-VN') : 'Không rõ' %>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5">
+                    <i class="fas fa-image fa-4x text-muted mb-3"></i>
+                    <h5 class="text-muted mb-3">Chưa có hình ảnh</h5>
+                    <p class="text-muted mb-4">Sản phẩm này chưa có hình ảnh nào. Hãy thêm hình ảnh để hiển thị sản phẩm cho khách hàng.</p>
+                    <a href="/admin/hinh_anh/them?san_pham_id=<%= product.id %>" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Thêm hình ảnh đầu tiên
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Image Modal -->
+<div class="modal fade" id="editImageModal" tabindex="-1" aria-labelledby="editImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editImageModalLabel">Chỉnh sửa hình ảnh</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editImageForm">
+                    <input type="hidden" id="editImageId" name="imageId">
+                    <div class="mb-3">
+                        <label for="editImageName" class="form-label">Tên hình ảnh</label>
+                        <input type="text" class="form-control" id="editImageName" name="ten_hinh" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editImageOrder" class="form-label">Thứ tự hiển thị</label>
+                        <input type="number" class="form-control" id="editImageOrder" name="thu_tu_hien_thi" min="1" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveImageEdit()">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmModalLabel">Xác nhận xóa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa hình ảnh này không?</p>
+                <p class="text-danger"><small><i class="fas fa-exclamation-triangle me-1"></i>Hành động này không thể hoàn tác!</small></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Xóa</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Replace Image Modal -->
+<div class="modal fade" id="replaceImageModal" tabindex="-1" aria-labelledby="replaceImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="replaceImageModalLabel">Đổi hình ảnh</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <!-- Current Image -->
+                    <div class="col-md-5">
+                        <h6 class="mb-3">Hình ảnh hiện tại:</h6>
+                        <div class="text-center mb-3">
+                            <img id="currentImage" src="" alt="Hình hiện tại" class="img-fluid rounded border" style="max-height: 200px;">
+                        </div>
+                        <div class="text-center">
+                            <p class="text-muted mb-0" id="currentImageName">Tên hình ảnh</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Arrow -->
+                    <div class="col-md-2 d-flex align-items-center justify-content-center">
+                        <i class="fas fa-arrow-right fa-2x text-muted"></i>
+                    </div>
+                    
+                    <!-- New Image Upload -->
+                    <div class="col-md-5">
+                        <h6 class="mb-3">Hình ảnh mới:</h6>
+                        <form id="replaceImageForm" enctype="multipart/form-data">
+                            <input type="hidden" id="replaceImageId" name="imageId">
+                            
+                            <!-- File Upload Area -->
+                            <div class="upload-area-replace mb-3" onclick="document.getElementById('replaceFileInput').click()">
+                                <div class="text-center">
+                                    <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-2"></i>
+                                    <p class="mb-0">Nhấn để chọn hình ảnh mới</p>
+                                    <small class="text-muted">Hoặc kéo thả file vào đây</small>
+                                </div>
+                            </div>
+                            
+                            <input type="file" id="replaceFileInput" name="hinh_anh" accept="image/*" style="display: none;">
+                            
+                            <!-- Preview New Image -->
+                            <div id="newImagePreview" class="text-center mb-3" style="display: none;">
+                                <img id="newImageImg" src="" alt="Hình mới" class="img-fluid rounded border" style="max-height: 200px;">
+                                <p class="text-muted mb-0 mt-2" id="newImageName">Tên file</p>
+                            </div>
+                            
+                            <!-- Image Info -->
+                            <div class="mb-3">
+                                <label for="replaceImageTitle" class="form-label">Tên hình ảnh:</label>
+                                <input type="text" class="form-control" id="replaceImageTitle" name="ten_hinh" placeholder="Nhập tên hình ảnh">
+                            </div>
+                            
+                            <!-- Keep Order -->
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="keepOrder" name="keep_order" checked>
+                                <label class="form-check-label" for="keepOrder">
+                                    Giữ nguyên thứ tự hiển thị
+                                </label>
+                            </div>
+                            
+                            <!-- Keep as Main -->
+                            <div class="form-check mb-3" id="keepMainCheckbox" style="display: none;">
+                                <input class="form-check-input" type="checkbox" id="keepAsMain" name="keep_as_main" checked>
+                                <label class="form-check-label" for="keepAsMain">
+                                    Giữ làm hình ảnh chính
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Upload Progress -->
+                <div class="mt-3" id="replaceUploadProgress" style="display: none;">
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" 
+                             style="width: 0%"
+                             id="replaceProgressBar">
+                        </div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">Đang tải lên...</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" id="confirmReplaceBtn" disabled onclick="confirmReplaceImage()">
+                    <i class="fas fa-exchange-alt me-2"></i>Đổi hình ảnh
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.image-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.sort-mode .image-card {
+    cursor: grab;
+}
+
+.sort-mode .image-card:active {
+    cursor: grabbing;
+}
+
+.sort-handle {
+    cursor: grab;
+}
+
+.sort-handle:active {
+    cursor: grabbing;
+}
+
+.sortable-ghost {
+    opacity: 0.4;
+}
+
+.sortable-chosen {
+    transform: scale(1.05);
+}
+
+.sortable-drag {
+    transform: rotate(5deg);
+}
+
+.btn-group-vertical .btn {
+    border-radius: 0.25rem;
+    margin-bottom: 2px;
+}
+
+.btn-group-vertical .btn:last-child {
+    margin-bottom: 0;
+}
+
+/* CSS cho button ảnh chính */
+.btn-outline-warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    border-color: #ffc107;
+    color: #ffc107;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-warning:hover {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+    transform: scale(1.1);
+    box-shadow: 0 3px 6px rgba(255, 193, 7, 0.4);
+}
+
+.btn-success[disabled] {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+    opacity: 1;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.btn-success[disabled]:hover {
+    transform: none;
+    cursor: not-allowed;
+}
+
+/* Hiệu ứng animation cho crown icon */
+.fa-crown {
+    color: #ffd700;
+    text-shadow: 0 0 3px rgba(255, 215, 0, 0.5);
+    animation: crownGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes crownGlow {
+    from { text-shadow: 0 0 3px rgba(255, 215, 0, 0.5); }
+    to { text-shadow: 0 0 8px rgba(255, 215, 0, 0.8); }
+}
+
+/* Hiệu ứng cho star icon */
+.fa-star {
+    transition: transform 0.2s ease;
+}
+
+.btn-outline-warning:hover .fa-star {
+    transform: rotate(360deg) scale(1.2);
+}
+
+/* SỬA: Thêm styles cho replace modal */
+.upload-area-replace {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-area-replace:hover,
+.upload-area-replace.dragover {
+    border-color: #007bff;
+    background-color: #f8f9ff;
+}
+
+.upload-area-replace.has-file {
+    border-color: #28a745;
+    background-color: #f8fff8;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.3s ease;
+}
+
+.modal-lg .row {
+    margin: 0;
+}
+
+.modal-lg .col-md-5,
+.modal-lg .col-md-2 {
+    padding: 0.5rem;
+}
+
+.comparison-arrow {
+    font-size: 1.5rem;
+    color: #6c757d;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+@media (max-width: 768px) {
+    .col-lg-3.col-md-4.col-sm-6 {
+        margin-bottom: 1rem;
+    }
+    
+    .position-absolute.top-0.end-0 {
+        position: relative !important;
+        top: auto !important;
+        end: auto !important;
+        margin-top: 0.5rem;
+    }
+    
+    .modal-lg .col-md-5,
+    .modal-lg .col-md-2 {
+        padding: 0.25rem;
+    }
+    
+    .upload-area-replace {
+        min-height: 120px;
+        padding: 1rem;
+    }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script>
+let sortable = null;
+let isSortMode = false;
+let currentReplaceImageId = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+    
+    // SỬA: Thêm event listeners cho replace modal
+    setupReplaceModal();
+});
+
+// SỬA: Thêm function setup replace modal
+function setupReplaceModal() {
+    const replaceFileInput = document.getElementById('replaceFileInput');
+    const uploadArea = document.querySelector('.upload-area-replace');
+    const newImagePreview = document.getElementById('newImagePreview');
+    const newImageImg = document.getElementById('newImageImg');
+    const newImageName = document.getElementById('newImageName');
+    const confirmBtn = document.getElementById('confirmReplaceBtn');
+    const replaceImageTitle = document.getElementById('replaceImageTitle');
+    
+    // File input change
+    replaceFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleNewImageFile(file);
+        }
+    });
+    
+    // Drag and drop
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            const file = files[0];
+            if (file.type.startsWith('image/')) {
+                replaceFileInput.files = files;
+                handleNewImageFile(file);
+            }
+        }
+    });
+    
+    // Auto-fill image name
+    replaceImageTitle.addEventListener('input', function() {
+        updateConfirmButton();
+    });
+}
+
+// SỬA: Thêm function handle new image file
+function handleNewImageFile(file) {
+    const uploadArea = document.querySelector('.upload-area-replace');
+    const newImagePreview = document.getElementById('newImagePreview');
+    const newImageImg = document.getElementById('newImageImg');
+    const newImageName = document.getElementById('newImageName');
+    const replaceImageTitle = document.getElementById('replaceImageTitle');
+    
+    // Show preview
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        newImageImg.src = e.target.result;
+        newImageName.textContent = file.name;
+        newImagePreview.style.display = 'block';
+        uploadArea.classList.add('has-file');
+        
+        // Auto-fill title if empty
+        if (!replaceImageTitle.value) {
+            const fileName = file.name.replace(/\.[^/.]+$/, ""); // Remove extension
+            replaceImageTitle.value = fileName;
+        }
+        
+        updateConfirmButton();
+    };
+    reader.readAsDataURL(file);
+}
+
+// SỬA: Thêm function update confirm button
+function updateConfirmButton() {
+    const confirmBtn = document.getElementById('confirmReplaceBtn');
+    const hasFile = document.getElementById('replaceFileInput').files.length > 0;
+    const hasTitle = document.getElementById('replaceImageTitle').value.trim() !== '';
+    
+    confirmBtn.disabled = !hasFile || !hasTitle;
+}
+
+// SỬA: Thêm function replace image
+function replaceImage(imageId) {
+    currentReplaceImageId = imageId;
+    
+    // Get current image data
+    const imageCard = document.querySelector(`[data-image-id="${imageId}"]`);
+    const currentImg = imageCard.querySelector('img');
+    const currentName = imageCard.querySelector('.card-title').textContent.trim();
+    const isMainImage = imageCard.querySelector('.badge.bg-success') !== null;
+    
+    // Populate modal with current image info
+    document.getElementById('currentImage').src = currentImg.src;
+    document.getElementById('currentImageName').textContent = currentName;
+    document.getElementById('replaceImageId').value = imageId;
+    document.getElementById('replaceImageTitle').value = currentName;
+    
+    // Show/hide keep as main checkbox
+    const keepMainCheckbox = document.getElementById('keepMainCheckbox');
+    if (isMainImage) {
+        keepMainCheckbox.style.display = 'block';
+    } else {
+        keepMainCheckbox.style.display = 'none';
+    }
+    
+    // Reset form
+    document.getElementById('replaceImageForm').reset();
+    document.getElementById('replaceFileInput').value = '';
+    document.getElementById('newImagePreview').style.display = 'none';
+    document.querySelector('.upload-area-replace').classList.remove('has-file');
+    document.getElementById('confirmReplaceBtn').disabled = true;
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('replaceImageModal'));
+    modal.show();
+}
+
+// SỬA: Thêm function confirm replace image
+function confirmReplaceImage() {
+    const imageId = document.getElementById('replaceImageId').value;
+    const fileInput = document.getElementById('replaceFileInput');
+    const file = fileInput.files[0];
+    
+    if (!file) {
+        showToast('Vui lòng chọn hình ảnh mới', 'error');
+        return;
+    }
+    
+    // Prepare form data
+    const formData = new FormData();
+    formData.append('images', file); // Đổi từ 'hinh_anh' thành 'images'
+    formData.append('ten_hinh', document.getElementById('replaceImageTitle').value);
+    formData.append('keep_order', document.getElementById('keepOrder').checked);
+    formData.append('keep_as_main', document.getElementById('keepAsMain').checked);
+    
+    // Show progress
+    const progressContainer = document.getElementById('replaceUploadProgress');
+    const progressBar = document.getElementById('replaceProgressBar');
+    const confirmBtn = document.getElementById('confirmReplaceBtn');
+    
+    progressContainer.style.display = 'block';
+    confirmBtn.disabled = true;
+    confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang tải lên...';
+    
+    // Upload with progress
+    fetch(`/admin/hinh_anh/thay_the/${imageId}`, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Thay thế hình ảnh thành công!', 'success');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('replaceImageModal'));
+            modal.hide();
+            setTimeout(() => {
+                window.location.reload();
+            }, 1500);
+        } else {
+            showToast('Lỗi: ' + data.message, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Lỗi khi thay thế hình ảnh', 'error');
+    })
+    .finally(() => {
+        // Reset UI
+        progressContainer.style.display = 'none';
+        confirmBtn.disabled = false;
+        confirmBtn.innerHTML = '<i class="fas fa-exchange-alt me-2"></i>Đổi hình ảnh';
+    });
+}
+
+// Toggle sort mode
+function toggleSortMode() {
+    isSortMode = !isSortMode;
+    const container = document.getElementById('imagesContainer');
+    const sortHandles = document.querySelectorAll('.sort-handle');
+    
+    if (isSortMode) {
+        // Enable sort mode
+        container.classList.add('sort-mode');
+        sortHandles.forEach(handle => handle.style.display = 'block');
+        
+        // Initialize sortable
+        sortable = Sortable.create(container, {
+            animation: 150,
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            dragClass: 'sortable-drag',
+            onEnd: function(evt) {
+                updateImageOrder();
+            }
+        });
+        
+        // Update button text
+        event.target.innerHTML = '<i class="fas fa-save me-1"></i>Lưu sắp xếp';
+        event.target.classList.remove('btn-outline-secondary');
+        event.target.classList.add('btn-success');
+    } else {
+        // Disable sort mode
+        container.classList.remove('sort-mode');
+        sortHandles.forEach(handle => handle.style.display = 'none');
+        
+        if (sortable) {
+            sortable.destroy();
+            sortable = null;
+        }
+        
+        // Update button text
+        event.target.innerHTML = '<i class="fas fa-sort me-1"></i>Sắp xếp';
+        event.target.classList.remove('btn-success');
+        event.target.classList.add('btn-outline-secondary');
+    }
+}
+
+// Update image order after sorting
+function updateImageOrder() {
+    const container = document.getElementById('imagesContainer');
+    const imageCards = container.querySelectorAll('[data-image-id]');
+    const imageOrders = [];
+    
+    imageCards.forEach((card, index) => {
+        const imageId = card.getAttribute('data-image-id');
+        imageOrders.push({
+            id: parseInt(imageId),
+            order: index + 1
+        });
+    });
+    
+    // Send update to server
+    fetch('/admin/hinh_anh/sap_xep_thu_tu', {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ imageOrders })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Cập nhật thứ tự thành công!', 'success');
+        } else {
+            showToast('Lỗi khi cập nhật thứ tự: ' + data.message, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Lỗi khi cập nhật thứ tự', 'error');
+    });
+}
+
+// Set main image with confirmation
+function setMainImage(imageId) {
+    // Xác nhận trước khi đặt
+    if (!confirm('Bạn có chắc chắn muốn đặt hình ảnh này làm hình chính?\n\nHình chính hiện tại sẽ được thay đổi.')) {
+        return;
+    }
+    
+    // Disable button ngay lập tức để tránh click nhiều lần
+    const button = document.getElementById(`mainBtn_${imageId}`);
+    if (button) {
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    }
+    
+    fetch(`/admin/hinh_anh/dat_hinh_chinh/${imageId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Visual feedback ngay lập tức
+            showToast('Đã đặt hình ảnh chính thành công!', 'success');
+            
+            // Update UI immediately để UX mượt hơn
+            updateMainImageUI(imageId);
+            
+            // Reload sau để đồng bộ dữ liệu
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        } else {
+            showToast('Lỗi: ' + (data.message || 'Không thể đặt hình chính'), 'error');
+            // Re-enable button nếu có lỗi
+            if (button) {
+                button.disabled = false;
+                button.innerHTML = '<i class="fas fa-star"></i>';
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error setting main image:', error);
+        showToast('Lỗi kết nối khi đặt hình ảnh chính', 'error');
+        // Re-enable button nếu có lỗi
+        if (button) {
+            button.disabled = false;
+            button.innerHTML = '<i class="fas fa-star"></i>';
+        }
+    });
+}
+
+// Hàm helper để update UI ngay lập tức
+function updateMainImageUI(newMainImageId) {
+    // Xóa tất cả main image indicators cũ
+    document.querySelectorAll('.badge.bg-success').forEach(badge => {
+        if (badge.textContent.includes('Ảnh chính')) {
+            badge.remove();
+        }
+    });
+    
+    // Xóa tất cả các button main disabled cũ và chuyển thành button thường
+    document.querySelectorAll('.btn-success[disabled]').forEach(btn => {
+        if (btn.querySelector('.fa-crown')) {
+            btn.className = 'btn btn-sm btn-outline-warning';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-star"></i>';
+            btn.title = 'Đặt làm ảnh chính';
+        }
+    });
+    
+    // Thêm main indicator cho ảnh mới
+    const newMainCard = document.querySelector(`[data-image-id="${newMainImageId}"]`);
+    if (newMainCard) {
+        const cardBody = newMainCard.querySelector('.card-body');
+        if (cardBody) {
+            // Thêm badge ảnh chính
+            const badge = document.createElement('span');
+            badge.className = 'position-absolute top-0 start-0 badge bg-success m-2';
+            badge.innerHTML = '<i class="fas fa-crown me-1"></i>Ảnh chính';
+            newMainCard.querySelector('.position-relative').appendChild(badge);
+            
+            // Thay đổi button thành disabled success
+            const button = newMainCard.querySelector('.btn-outline-warning');
+            if (button) {
+                button.className = 'btn btn-sm btn-success';
+                button.disabled = true;
+                button.innerHTML = '<i class="fas fa-crown"></i>';
+                button.title = 'Đây là ảnh chính';
+            }
+        }
+    }
+}
+
+// Edit image
+function editImage(imageId) {
+    // Get current image data
+    const imageCard = document.querySelector(`[data-image-id="${imageId}"]`);
+    const currentName = imageCard.querySelector('.card-title').textContent.trim();
+    const currentOrder = imageCard.querySelector('.card-text').textContent.match(/\d+/)[0];
+    
+    // Populate modal
+    document.getElementById('editImageId').value = imageId;
+    document.getElementById('editImageName').value = currentName;
+    document.getElementById('editImageOrder').value = currentOrder;
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('editImageModal'));
+    modal.show();
+}
+
+// Save image edit
+function saveImageEdit() {
+    const imageId = document.getElementById('editImageId').value;
+    const ten_hinh = document.getElementById('editImageName').value;
+    const thu_tu_hien_thi = document.getElementById('editImageOrder').value;
+    
+    fetch(`/admin/hinh_anh/cap_nhat/${imageId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ten_hinh, thu_tu_hien_thi })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Cập nhật thành công!', 'success');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editImageModal'));
+            modal.hide();
+            setTimeout(() => {
+                window.location.reload();
+            }, 1500);
+        } else {
+            showToast('Lỗi: ' + data.message, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Lỗi khi cập nhật', 'error');
+    });
+}
+
+// Delete image
+function deleteImage(imageId) {
+    document.getElementById('confirmDeleteBtn').onclick = function() {
+        fetch(`/admin/hinh_anh/xoa/${imageId}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast('Xóa thành công!', 'success');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal'));
+                modal.hide();
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } else {
+                showToast('Lỗi: ' + data.message, 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('Lỗi khi xóa', 'error');
+        });
+    };
+    
+    const modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+    modal.show();
+}
+
+// Toast function
+function showToast(message, type = 'info') {
+    const alertClass = type === 'error' ? 'danger' : type;
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${alertClass} alert-dismissible fade show position-fixed`;
+    alertDiv.style.top = '20px';
+    alertDiv.style.right = '20px';
+    alertDiv.style.zIndex = '1060';
+    alertDiv.style.minWidth = '300px';
+    
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(alertDiv);
+    
+    setTimeout(() => {
+        alertDiv.remove();
+    }, 5000);
+}
+</script>

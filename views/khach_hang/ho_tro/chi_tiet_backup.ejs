@@ -1,0 +1,719 @@
+<div class="container-fluid">
+    <!-- Page header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">
+                <i class="fas fa-eye text-info me-2"></i>
+                Chi tiết yêu cầu hỗ trợ #<%= support.id %>
+            </h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/khach_hang/dashboard">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="/khach_hang/ho_tro/danh_sach">Hỗ trợ</a></li>
+                    <li class="breadcrumb-item active">Chi tiết #<%= support.id %></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="btn-group">
+            <a href="/khach_hang/ho_tro/danh_sach" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i>Quay lại danh sách
+            </a>
+            <% if (support.trang_thai < 4) { %>
+            <a href="/khach_hang/ho_tro/tao_moi" class="btn btn-info">
+                <i class="fas fa-plus me-1"></i>Gửi yêu cầu mới
+            </a>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <% if (error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <% if (success) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <%= success %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <div class="row">
+        <!-- Nội dung chính -->
+        <div class="col-lg-8">
+            <!-- Thông tin yêu cầu -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-info-circle me-2"></i>Thông tin yêu cầu
+                        </h6>
+                        <span class="badge bg-<%= support.trang_thai_class %> fs-6 px-3 py-2">
+                            <i class="fas fa-<%= support.trang_thai === 1 ? 'clock' : support.trang_thai === 2 ? 'cog fa-spin' : support.trang_thai === 3 ? 'check' : 'times' %> me-1"></i>
+                            <%= support.trang_thai_text %>
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-3 font-weight-bold">Mã yêu cầu:</div>
+                        <div class="col-sm-9">
+                            <span class="text-primary font-weight-bold">#<%= support.id %></span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-sm-3 font-weight-bold">Loại hỗ trợ:</div>
+                        <div class="col-sm-9">
+                            <% 
+                            let typeClass = 'primary';
+                            if (support.loai_ho_tro === 1) typeClass = 'danger';
+                            else if (support.loai_ho_tro === 2) typeClass = 'warning';
+                            else if (support.loai_ho_tro === 3) typeClass = 'info';
+                            %>
+                            <span class="badge bg-<%= typeClass %> px-3 py-2">
+                                <i class="fas fa-<%= support.loai_ho_tro === 1 ? 'exclamation-triangle' : support.loai_ho_tro === 2 ? 'lightbulb' : 'question-circle' %> me-1"></i>
+                                <%= support.loai_ho_tro_text %>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-3 font-weight-bold">Tiêu đề:</div>
+                        <div class="col-sm-9">
+                            <h5 class="text-dark mb-0"><%= support.tieu_de %></h5>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-3 font-weight-bold">Nội dung:</div>
+                        <div class="col-sm-9">
+                            <div class="border p-3 bg-light rounded">
+                                <p class="mb-0" style="white-space: pre-wrap;"><%= support.noi_dung %></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-3 font-weight-bold">Ngày gửi:</div>
+                        <div class="col-sm-9">
+                            <i class="fas fa-calendar-alt text-muted me-1"></i>
+                            <%= new Date(support.ngay_tao).toLocaleString('vi-VN', {
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            }) %>
+                        </div>
+                    </div>
+
+                    <% if (support.ngay_xu_ly) { %>
+                    <div class="row mb-3">
+                        <div class="col-sm-3 font-weight-bold">Ngày xử lý:</div>
+                        <div class="col-sm-9">
+                            <i class="fas fa-clock text-success me-1"></i>
+                            <%= new Date(support.ngay_xu_ly).toLocaleString('vi-VN', {
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            }) %>
+                            <!-- Hiển thị thời gian phản hồi -->
+                            <% 
+                            const responseTime = Math.floor((new Date(support.ngay_xu_ly) - new Date(support.ngay_tao)) / (1000 * 60 * 60));
+                            %>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-stopwatch me-1"></i>
+                                Thời gian phản hồi: <%= responseTime %> giờ
+                            </small>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Phản hồi từ nhân viên - CẬP NHẬT -->
+            <% if (support.phan_hoi_nhan_vien && support.phan_hoi_nhan_vien.trim() !== '') { %>
+            <div class="card shadow mb-4 border-success">
+                <div class="card-header py-3 bg-success text-white">
+                    <h6 class="m-0 font-weight-bold d-flex align-items-center">
+                        <i class="fas fa-reply me-2"></i>
+                        Phản hồi từ nhân viên hỗ trợ
+                        <span class="badge bg-light text-success ms-2">
+                            <i class="fas fa-check me-1"></i>Đã phản hồi
+                        </span>
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-start mb-3">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                 style="width: 50px; height: 50px;">
+                                <i class="fas fa-user-tie fa-lg"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <h6 class="mb-0 text-success fw-bold">
+                                        <i class="fas fa-shield-alt me-1"></i>
+                                        <%= support.ten_nguoi_xu_ly || 'Nhân viên hỗ trợ' %>
+                                    </h6>
+                                    <small class="text-muted">Bộ phận chăm sóc khách hàng</small>
+                                </div>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>
+                                    <%= support.ngay_xu_ly ? new Date(support.ngay_xu_ly).toLocaleString('vi-VN') : 'Vừa xong' %>
+                                </small>
+                            </div>
+                            
+                            <!-- Nội dung phản hồi với style đẹp -->
+                            <div class="response-content bg-light border-start border-success border-4 p-3 rounded">
+                                <div class="mb-2">
+                                    <i class="fas fa-quote-left text-success me-2"></i>
+                                    <strong class="text-success">Phản hồi:</strong>
+                                </div>
+                                
+                                <!-- HIỂN THỊ NỘI DUNG PHẢN HỒI -->
+                                <div class="response-text">
+                                    <% 
+                                    // Xử lý nội dung phản hồi để hiển thị đẹp
+                                    let responseContent = support.phan_hoi_nhan_vien;
+                                    if (responseContent) {
+                                        // Thay thế xuống dòng
+                                        responseContent = responseContent.replace(/\n/g, '<br>');
+                                        // Thay thế nhiều khoảng trắng
+                                        responseContent = responseContent.replace(/  +/g, ' &nbsp;');
+                                    }
+                                    %>
+                                    <p class="mb-0 text-dark response-content-text" style="line-height: 1.6;">
+                                        <%- responseContent %>
+                                    </p>
+                                </div>
+                                
+                                <div class="mt-2 text-end">
+                                    <i class="fas fa-quote-right text-success"></i>
+                                </div>
+                            </div>
+
+                            <!-- Thông tin bổ sung -->
+                            <div class="mt-3 pt-2 border-top">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">
+                                            <i class="fas fa-thumbs-up text-success me-1"></i>
+                                            Hữu ích?
+                                        </small>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">
+                                            <i class="fas fa-headset text-info me-1"></i>
+                                            Hỗ trợ chuyên nghiệp
+                                        </small>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">
+                                            <i class="fas fa-clock text-warning me-1"></i>
+                                            Phản hồi nhanh
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thống kê phản hồi -->
+                    <% if (support.ngay_tao && support.ngay_xu_ly) { %>
+                    <div class="mt-3 p-2 bg-info bg-opacity-10 rounded">
+                        <small class="text-info">
+                            <i class="fas fa-info-circle me-1"></i>
+                            <strong>Thời gian phản hồi:</strong> 
+                            <% 
+                            const responseTime = Math.floor((new Date(support.ngay_xu_ly) - new Date(support.ngay_tao)) / (1000 * 60 * 60));
+                            %>
+                            <%= responseTime %> giờ
+                            <% if (responseTime <= 2) { %>
+                                <span class="badge bg-success ms-1">Rất nhanh</span>
+                            <% } else if (responseTime <= 24) { %>
+                                <span class="badge bg-primary ms-1">Nhanh</span>
+                            <% } %>
+                        </small>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+            <% } else if (support.trang_thai === 2) { %>
+            <!-- Đang xử lý -->
+            <div class="card shadow mb-4 border-info">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-cog fa-spin fa-3x text-info"></i>
+                    </div>
+                    <h5 class="text-info mb-2">
+                        <i class="fas fa-hourglass-half me-2"></i>
+                        Yêu cầu đang được xử lý
+                    </h5>
+                    <p class="text-muted mb-3">
+                        Nhân viên hỗ trợ đang xem xét và sẽ phản hồi sớm nhất có thể.
+                    </p>
+                    <% if (support.ten_nguoi_xu_ly) { %>
+                    <div class="alert alert-info py-2">
+                        <small>
+                            <i class="fas fa-user-tie me-1"></i>
+                            <strong>Được xử lý bởi:</strong> <%= support.ten_nguoi_xu_ly %>
+                        </small>
+                    </div>
+                    <% } %>
+                    
+                    <!-- Estimated response time -->
+                    <div class="bg-light p-3 rounded mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            <strong>Thời gian phản hồi dự kiến:</strong> 2-24 giờ
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <% } else { %>
+            <!-- Các trạng thái khác -->
+            <div class="alert alert-warning">
+                <i class="fas fa-clock me-2"></i>
+                Yêu cầu của bạn đang chờ xử lý. Chúng tôi sẽ phản hồi sớm nhất có thể.
+            </div>
+            <% } %>
+        </div>
+
+        <!-- Sidebar thông tin -->
+        <div class="col-lg-4">
+            <!-- Timeline trạng thái -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-history me-2"></i>Tiến trình xử lý
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <!-- Gửi yêu cầu -->
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker bg-success">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Gửi yêu cầu</h6>
+                                <small class="text-muted">
+                                    <%= new Date(support.ngay_tao).toLocaleString('vi-VN') %>
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Tiếp nhận -->
+                        <div class="timeline-item <%= support.trang_thai >= 2 ? 'completed' : '' %>">
+                            <div class="timeline-marker bg-<%= support.trang_thai >= 2 ? 'info' : 'secondary' %>">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Tiếp nhận xử lý</h6>
+                                <% if (support.trang_thai >= 2) { %>
+                                <small class="text-muted">
+                                    <%= support.ten_nguoi_xu_ly || 'Nhân viên hỗ trợ' %>
+                                </small>
+                                <% } else { %>
+                                <small class="text-muted">Chờ phân công</small>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <!-- Phản hồi -->
+                        <div class="timeline-item <%= support.phan_hoi_nhan_vien && support.phan_hoi_nhan_vien.trim() !== '' ? 'completed' : '' %>">
+                            <div class="timeline-marker bg-<%= support.phan_hoi_nhan_vien && support.phan_hoi_nhan_vien.trim() !== '' ? 'success' : 'secondary' %>">
+                                <i class="fas fa-reply"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6 class="mb-1">Phản hồi</h6>
+                                <% if (support.phan_hoi_nhan_vien && support.phan_hoi_nhan_vien.trim() !== '') { %>
+                                <small class="text-success">
+                                    <i class="fas fa-check me-1"></i>
+                                    Đã phản hồi - <%= new Date(support.ngay_xu_ly).toLocaleDateString('vi-VN') %>
+                                </small>
+                                <% } else if (support.ngay_xu_ly) { %>
+                                <small class="text-muted">
+                                    <%= new Date(support.ngay_xu_ly).toLocaleString('vi-VN') %>
+                                </small>
+                                <% } else { %>
+                                <small class="text-muted">Chờ phản hồi</small>
+                                <% } %>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        
+
+            <!-- Hướng dẫn -->
+            <div class="card shadow">
+                <div class="card-header py-3 bg-warning text-dark">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-lightbulb me-2"></i>Lưu ý
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2">
+                            <i class="fas fa-clock text-warning me-2"></i>
+                            Thời gian phản hồi: 2-24 giờ
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-bell text-info me-2"></i>
+                            Bạn sẽ nhận thông báo qua email
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-question-circle text-primary me-2"></i>
+                            Có thể gửi thêm yêu cầu nếu cần
+                        </li>
+                        <li class="mb-0">
+                            <i class="fas fa-star text-success me-2"></i>
+                            Đánh giá chất lượng hỗ trợ
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+</div>
+
+<!-- Rating Modal -->
+<div class="modal fade" id="ratingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-star me-2"></i>Đánh giá chất lượng hỗ trợ
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <p class="mb-3">Bạn hài lòng với chất lượng hỗ trợ như thế nào?</p>
+                    <div class="rating-stars mb-3">
+                        <i class="fas fa-star star-rating" data-rating="1"></i>
+                        <i class="fas fa-star star-rating" data-rating="2"></i>
+                        <i class="fas fa-star star-rating" data-rating="3"></i>
+                        <i class="fas fa-star star-rating" data-rating="4"></i>
+                        <i class="fas fa-star star-rating" data-rating="5"></i>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" id="ratingComment" rows="3" 
+                                  placeholder="Nhận xét thêm (không bắt buộc)..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-success" onclick="submitRating()">
+                    <i class="fas fa-check me-1"></i>Gửi đánh giá
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+}
+
+.card-header {
+    background-color: #f8f9fc;
+    border-bottom: 1px solid #e3e6f0;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.breadcrumb {
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: ">";
+    color: #6c757d;
+}
+
+/* Timeline Styles */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e3e6f0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -22px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    border: 3px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.timeline-content h6 {
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.timeline-item.completed .timeline-content h6 {
+    color: #28a745;
+}
+
+/* Response content styling */
+.response-content {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-left: 4px solid #28a745 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.response-content p {
+    font-size: 0.95rem;
+    color: #2c3e50;
+}
+
+/* Rating Stars */
+.rating-stars {
+    font-size: 2rem;
+}
+
+.star-rating {
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin: 0 5px;
+}
+
+.star-rating:hover,
+.star-rating.active {
+    color: #ffc107;
+}
+
+.star-rating.filled {
+    color: #ffc107;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .row.mb-3 .col-sm-3 {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .response-content {
+        padding: 1rem !important;
+    }
+}
+
+.badge {
+    font-size: 0.875rem;
+}
+
+.fs-6 {
+    font-size: 0.875rem !important;
+}
+
+/* Animation for processing status */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.fa-spin {
+    animation: fa-spin 2s infinite linear;
+}
+
+/* Hover effects */
+.card:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+}
+
+.response-content:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s ease;
+}
+</style>
+
+<script>
+let selectedRating = 0;
+let currentSupportId = 0;
+
+// Rate support function
+function rateSupport(supportId) {
+    currentSupportId = supportId;
+    selectedRating = 0;
+    document.getElementById('ratingComment').value = '';
+    
+    // Reset stars
+    document.querySelectorAll('.star-rating').forEach(star => {
+        star.classList.remove('filled', 'active');
+    });
+    
+    const modal = new bootstrap.Modal(document.getElementById('ratingModal'));
+    modal.show();
+}
+
+// Handle star rating
+document.querySelectorAll('.star-rating').forEach(star => {
+    star.addEventListener('mouseover', function() {
+        const rating = parseInt(this.dataset.rating);
+        highlightStars(rating);
+    });
+    
+    star.addEventListener('mouseout', function() {
+        highlightStars(selectedRating);
+    });
+    
+    star.addEventListener('click', function() {
+        selectedRating = parseInt(this.dataset.rating);
+        highlightStars(selectedRating);
+    });
+});
+
+function highlightStars(rating) {
+    document.querySelectorAll('.star-rating').forEach((star, index) => {
+        star.classList.remove('filled', 'active');
+        if (index < rating) {
+            star.classList.add('filled');
+        }
+    });
+}
+
+// Submit rating
+async function submitRating() {
+    if (selectedRating === 0) {
+        alert('Vui lòng chọn số sao đánh giá');
+        return;
+    }
+    
+    const comment = document.getElementById('ratingComment').value.trim();
+    
+    try {
+        const response = await fetch(`/khach_hang/ho_tro/${currentSupportId}/danh_gia`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                rating: selectedRating,
+                comment: comment
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            bootstrap.Modal.getInstance(document.getElementById('ratingModal')).hide();
+            
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Cảm ơn!',
+                    text: 'Đánh giá của bạn đã được ghi nhận',
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            } else {
+                alert('Cảm ơn bạn đã đánh giá!');
+            }
+        } else {
+            alert('Lỗi: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error submitting rating:', error);
+        alert('Đã xảy ra lỗi khi gửi đánh giá');
+    }
+}
+
+// Auto refresh if status is processing
+<% if (support.trang_thai === 2 && (!support.phan_hoi_nhan_vien || support.phan_hoi_nhan_vien.trim() === '')) { %>
+// Refresh every 30 seconds if still processing and no response yet
+setTimeout(() => {
+    location.reload();
+}, 30000);
+<% } %>
+
+// Show notification if there's a new response
+<% if (support.phan_hoi_nhan_vien && support.phan_hoi_nhan_vien.trim() !== '') { %>
+// Highlight the response section
+document.addEventListener('DOMContentLoaded', function() {
+    const responseCard = document.querySelector('.border-success');
+    if (responseCard) {
+        responseCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Add a gentle pulse effect
+        responseCard.style.animation = 'pulse 1s ease-in-out 3';
+        
+        // Show a subtle notification
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: 'Có phản hồi mới!',
+                text: 'Nhân viên hỗ trợ đã phản hồi yêu cầu của bạn',
+                icon: 'info',
+                timer: 3000,
+                showConfirmButton: false,
+                toast: true,
+                position: 'top-end'
+            });
+        }
+    }
+});
+<% } %>
+</script>

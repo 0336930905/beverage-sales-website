@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Beverage Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css" rel="stylesheet">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #ffc107;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .stats-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffc107;
+            margin-bottom: 8px;
+        }
+        
+        .stats-label {
+            color: #6c757d;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 450px;
+        }
+        
+        .chart-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .table-modern {
+            border-radius: 8px;
+            overflow: hidden;
+            border: none;
+        }
+        
+        .table-modern thead {
+            background: linear-gradient(45deg, #ffc107, #ff8c00);
+            color: white;
+        }
+        
+        .table-modern th {
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            padding: 15px;
+        }
+        
+        .table-modern td {
+            border: none;
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .table-modern tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .btn-modern {
+            background: linear-gradient(45deg, #ffc107, #ff8c00);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255,193,7,0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,193,7,0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .customer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ffc107, #ff8c00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .customer-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #ffc107;
+            box-shadow: 0 0 0 0.2rem rgba(255,193,7,0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header Section -->
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2">
+                        <i class="fas fa-users me-3"></i>
+                        Báo cáo khách hàng
+                    </h1>
+                    <p class="mb-0 opacity-75">
+                        Phân tích hành vi mua sắm và khách hàng tiềm năng
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="text-white">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="form-label">Từ ngày</label>
+                    <input type="date" class="form-control" id="fromDate">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Đến ngày</label>
+                    <input type="date" class="form-control" id="toDate">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn-modern w-100" onclick="loadReports()">
+                        <i class="fas fa-search me-2"></i>
+                        Lọc dữ liệu
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Statistics -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="totalCustomers">0</div>
+                    <div class="stats-label">Tổng khách hàng</div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="newCustomers">0</div>
+                    <div class="stats-label">Khách hàng mới</div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="activeCustomers">0</div>
+                    <div class="stats-label">Khách hàng có đơn hàng</div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="stats-card">
+                    <div class="stats-value" id="avgSpending">0</div>
+                    <div class="stats-label">Chi tiêu trung bình</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-crown me-2"></i>
+                        Top 10 khách hàng tiềm năng
+                    </h5>
+                    <div style="position: relative; height: 350px;">
+                        <canvas id="topCustomersChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Xu hướng khách hàng mới
+                    </h5>
+                    <div style="position: relative; height: 350px;">
+                        <canvas id="newCustomerTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Details Table -->
+        <div class="table-container">
+            <h5 class="chart-title">
+                <i class="fas fa-list me-2"></i>
+                Khách hàng tiềm năng
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-modern" id="customerTable">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Khách hàng</th>
+                            <th>Email</th>
+                            <th>Số điện thoại</th>
+                            <th>Số đơn hàng</th>
+                            <th>Tổng chi tiêu</th>
+                            <th>Đơn hàng gần nhất</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                <div class="spinner-border text-warning" role="status">
+                                    <span class="visually-hidden">Đang tải...</span>
+                                </div>
+                                <p class="mt-2 text-muted">Đang tải dữ liệu...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('vi-VN');
+        
+        // Set default date range (last 30 days)
+        const today = new Date();
+        const lastMonth = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+        document.getElementById('toDate').value = today.toISOString().split('T')[0];
+        document.getElementById('fromDate').value = lastMonth.toISOString().split('T')[0];
+        
+        let topCustomersChart, newCustomerTrendChart;
+        
+        // Initialize charts
+        function initCharts() {
+            // Top customers chart
+            const ctx1 = document.getElementById('topCustomersChart').getContext('2d');
+            topCustomersChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Tổng chi tiêu (VNĐ)',
+                        data: [],
+                        backgroundColor: 'rgba(255, 193, 7, 0.7)',
+                        borderColor: 'rgba(255, 193, 7, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString('vi-VN') + ' VNĐ';
+                                },
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    size: 10
+                                },
+                                maxRotation: 45,
+                                minRotation: 0
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // New customer trend chart
+            const ctx2 = document.getElementById('newCustomerTrendChart').getContext('2d');
+            newCustomerTrendChart = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Khách hàng mới',
+                        data: [],
+                        borderColor: 'rgba(255, 193, 7, 1)',
+                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    size: 10
+                                },
+                                maxRotation: 45,
+                                minRotation: 0
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Load customer statistics
+        async function loadCustomerStats() {
+            try {
+                const fromDate = document.getElementById('fromDate').value;
+                const toDate = document.getElementById('toDate').value;
+                
+                let url = '/admin/bao_cao/api/khach_hang';
+                const params = new URLSearchParams();
+                if (fromDate) params.append('fromDate', fromDate);
+                if (toDate) params.append('toDate', toDate);
+                
+                if (params.toString()) {
+                    url += '?' + params.toString();
+                }
+                
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                if (result.success && result.data && result.data.thongKe) {
+                    const stats = result.data.thongKe;
+                    document.getElementById('totalCustomers').textContent = stats.tong_khach_hang || 0;
+                    document.getElementById('newCustomers').textContent = stats.khach_hang_moi_hom_nay || 0;
+                    document.getElementById('activeCustomers').textContent = stats.khach_hang_co_don_hang || 0;
+                    
+                    // Calculate average spending from top customers if available
+                    if (result.data.topKhachHang && result.data.topKhachHang.length > 0) {
+                        const totalSpending = result.data.topKhachHang.reduce((sum, customer) => 
+                            sum + parseFloat(customer.tong_chi_tieu || 0), 0);
+                        const avgSpending = totalSpending / result.data.topKhachHang.length;
+                        document.getElementById('avgSpending').textContent = 
+                            avgSpending.toLocaleString('vi-VN') + ' VNĐ';
+                    }
+                } else {
+                    console.error('Invalid response format:', result);
+                }
+            } catch (error) {
+                console.error('Error loading customer stats:', error);
+                // Set default values on error
+                document.getElementById('totalCustomers').textContent = '0';
+                document.getElementById('newCustomers').textContent = '0';
+                document.getElementById('activeCustomers').textContent = '0';
+                document.getElementById('avgSpending').textContent = '0 VNĐ';
+            }
+        }
+        
+        // Load top customers
+        async function loadTopCustomers() {
+            try {
+                const fromDate = document.getElementById('fromDate').value;
+                const toDate = document.getElementById('toDate').value;
+                
+                let url = '/admin/bao_cao/api/khach_hang_tiem_nang?limit=10';
+                if (fromDate) url += '&fromDate=' + fromDate;
+                if (toDate) url += '&toDate=' + toDate;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data && data.length > 0) {
+                    const labels = data.map(item => item.ho_ten);
+                    const values = data.map(item => parseFloat(item.tong_chi_tieu));
+                    
+                    topCustomersChart.data.labels = labels;
+                    topCustomersChart.data.datasets[0].data = values;
+                    topCustomersChart.update();
+                    
+                    // Calculate average spending
+                    const avgSpending = values.reduce((sum, val) => sum + val, 0) / values.length;
+                    document.getElementById('avgSpending').textContent = avgSpending.toLocaleString('vi-VN') + ' VNĐ';
+                } else {
+                    // Clear chart if no data
+                    topCustomersChart.data.labels = [];
+                    topCustomersChart.data.datasets[0].data = [];
+                    topCustomersChart.update();
+                    document.getElementById('avgSpending').textContent = '0 VNĐ';
+                }
+            } catch (error) {
+                console.error('Error loading top customers:', error);
+            }
+        }
+        
+        // Load customer table
+        async function loadCustomerTable() {
+            try {
+                const fromDate = document.getElementById('fromDate').value;
+                const toDate = document.getElementById('toDate').value;
+                
+                let url = '/admin/bao_cao/api/khach_hang_tiem_nang';
+                const params = new URLSearchParams();
+                if (fromDate) params.append('fromDate', fromDate);
+                if (toDate) params.append('toDate', toDate);
+                
+                if (params.toString()) {
+                    url += '?' + params.toString();
+                }
+                
+                const tableBody = document.getElementById('customerTableBody');
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data && data.length > 0) {
+                    tableBody.innerHTML = '';
+                    data.forEach((item, index) => {
+                        const avatar = item.ho_ten ? item.ho_ten.charAt(0).toUpperCase() : 'K';
+                        const lastOrder = item.don_hang_gan_nhat ? 
+                            new Date(item.don_hang_gan_nhat).toLocaleDateString('vi-VN') : 'N/A';
+                        
+                        const row = `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div class="customer-avatar">${avatar}</div>
+                                        <div>
+                                            <div class="fw-bold">${item.ho_ten}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>${item.email || 'N/A'}</td>
+                                <td>${item.so_dien_thoai || 'N/A'}</td>
+                                <td>
+                                    <span class="badge bg-warning">${item.so_don_hang}</span>
+                                </td>
+                                <td class="fw-bold text-warning">
+                                    ${parseFloat(item.tong_chi_tieu).toLocaleString('vi-VN')} VNĐ
+                                </td>
+                                <td>${lastOrder}</td>
+                            </tr>
+                        `;
+                        tableBody.innerHTML += row;
+                    });
+                } else {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">Chưa có dữ liệu khách hàng</p>
+                            </td>
+                        </tr>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading customer table:', error);
+                document.getElementById('customerTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-danger">
+                            <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                            <p>Lỗi khi tải dữ liệu</p>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        // Load all reports
+        function loadReports() {
+            loadCustomerStats();
+            loadTopCustomers();
+            loadCustomerTable();
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+            loadReports();
+        });
+    </script>
+</body>
+</html>

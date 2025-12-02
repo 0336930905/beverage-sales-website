@@ -1,0 +1,331 @@
+<!-- Modern Dashboard Header -->
+<div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+    <div>
+        <h1 class="dashboard-title h3 mb-0 fw-bold text-gradient">
+            <i class="fas fa-cloud-upload-alt me-3 text-primary"></i>
+            Thêm hình ảnh sản phẩm
+        </h1>
+        <nav aria-label="breadcrumb" class="mt-2">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="/admin/dashboard" class="text-decoration-none">
+                        <i class="fas fa-home me-1"></i>Dashboard
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="/admin/hinh_anh/quan_ly" class="text-decoration-none">Hình ảnh</a>
+                </li>
+                <li class="breadcrumb-item active text-muted">Thêm mới</li>
+            </ol>
+        </nav>
+        <p class="text-muted mb-0 mt-2">Tải lên hình ảnh cho sản phẩm - Hỗ trợ đa định dạng và kéo thả</p>
+    </div>
+    <div class="dashboard-actions">
+        <a href="/admin/hinh_anh/quan_ly" class="btn btn-outline-secondary btn-modern">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại
+        </a>
+    </div>
+</div>
+
+<!-- Enhanced Success/Error Messages -->
+<% if (locals.error) { %>
+    <div class="alert alert-danger alert-modern alert-dismissible fade show" role="alert" data-aos="slide-down">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle me-3 fa-lg"></i>
+            <div class="flex-grow-1"><%= error %></div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+<% } %>
+
+<!-- Main Content with Modern Layout -->
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card dashboard-card border-0" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h5 class="card-title mb-0 fw-semibold">
+                    <i class="fas fa-images me-2 text-primary"></i>
+                    Tải lên hình ảnh
+                </h5>
+                <p class="text-muted1 mb-0 mt-2">Điền thông tin và chọn hình ảnh để tải lên</p>
+            </div>
+            <div class="card-body p-4">
+
+                <form action="/admin/hinh_anh/them" method="POST" enctype="multipart/form-data" id="uploadForm">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label for="san_pham_id" class="form-label fw-semibold">
+                                <i class="fas fa-box me-2 text-primary"></i>
+                                Chọn sản phẩm <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select modern-select" id="san_pham_id" name="san_pham_id" required>
+                                <option value="">-- Chọn sản phẩm --</option>
+                                <% if (locals.products) { %>
+                                    <% products.forEach(product => { %>
+                                        <option value="<%= product.id %>" 
+                                                <%= locals.selectedProductId == product.id ? 'selected' : '' %>>
+                                            <%= product.ten_san_pham %>
+                                        </option>
+                                    <% }); %>
+                                <% } %>
+                            </select>
+                        </div>
+
+                        <!-- Modern Upload Area -->
+                        <div class="col-12">
+                            <label for="images" class="form-label fw-semibold">
+                                <i class="fas fa-cloud-upload-alt me-2 text-primary"></i>
+                                Chọn hình ảnh <span class="text-danger">*</span>
+                            </label>
+                            <div class="upload-area-modern" id="uploadArea">
+                                <div class="upload-content text-center">
+                                    <div class="upload-icon mb-3">
+                                        <i class="fas fa-cloud-upload-alt fa-3x text-primary opacity-50"></i>
+                                    </div>
+                                    <h5 class="upload-title mb-2">Kéo thả hình ảnh vào đây</h5>
+                                    <p class="upload-subtitle text-muted mb-3">hoặc <span class="text-primary fw-semibold">nhấp để chọn file</span></p>
+                                    <div class="upload-formats">
+                                        <span class="badge bg-primary-subtle text-primary me-2">JPG</span>
+                                        <span class="badge bg-primary-subtle text-primary me-2">PNG</span>
+                                        <span class="badge bg-primary-subtle text-primary">GIF</span>
+                                    </div>
+                                    <small class="text-muted d-block mt-2">Tối đa 5MB mỗi file</small>
+                                </div>
+                                <input type="file" class="form-control d-none" id="images" name="images" 
+                                       accept="image/*" multiple required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="ten_hinh" class="form-label fw-semibold">
+                                <i class="fas fa-tag me-2 text-primary"></i>
+                                Mô tả hình ảnh
+                            </label>
+                            <input type="text" class="form-control modern-input" id="ten_hinh" name="ten_hinh" 
+                                   placeholder="Nhập mô tả cho hình ảnh">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-cog me-2 text-primary"></i>
+                                Tùy chọn
+                            </label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="la_hinh_chinh" name="la_hinh_chinh">
+                                <label class="form-check-label fw-medium" for="la_hinh_chinh">
+                                    <i class="fas fa-star text-warning me-1"></i>
+                                    Đặt làm hình ảnh chính
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Enhanced Image Preview -->
+                        <div class="col-12" id="imagePreview" style="display: none;">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-eye me-2 text-primary"></i>
+                                Xem trước hình ảnh
+                            </label>
+                            <div class="preview-container">
+                                <div class="row g-3" id="previewContainer"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="/admin/hinh_anh/quan_ly" class="btn btn-outline-secondary btn-modern">
+                                    <i class="fas fa-arrow-left me-2"></i>Quay lại
+                                </a>
+                                <button type="submit" class="btn btn-primary btn-modern" id="submitBtn">
+                                    <i class="fas fa-cloud-upload-alt me-2"></i>Tải lên hình ảnh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Tips Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-info">
+                        <i class="fas fa-lightbulb me-2"></i>Hướng dẫn
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6><i class="fas fa-info-circle text-info me-2"></i>Định dạng hỗ trợ:</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="fas fa-check text-success me-2"></i>JPEG/JPG</li>
+                            <li><i class="fas fa-check text-success me-2"></i>PNG</li>
+                            <li><i class="fas fa-check text-success me-2"></i>GIF</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6><i class="fas fa-ruler text-warning me-2"></i>Kích thước khuyến nghị:</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li>Tối thiểu: 400x400px</li>
+                            <li>Khuyến nghị: 800x800px</li>
+                            <li>Tối đa: 5MB/file</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h6><i class="fas fa-star text-primary me-2"></i>Lưu ý:</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li>• Hình ảnh chính sẽ hiển thị đầu tiên</li>
+                            <li>• Chỉ nên có 1 hình chính cho mỗi sản phẩm</li>
+                            <li>• Hình ảnh rõ nét sẽ thu hút khách hàng hơn</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="text-muted1 m-0 font-weight-bold ">
+                        <i class="fas fa-bolt me-2"></i>Thao tác nhanh
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/admin/san_pham/them" class="btn btn-outline-primary">
+                            <i class="fas fa-plus me-2"></i>Thêm sản phẩm mới
+                        </a>
+                        <a href="/admin/hinh_anh/danh_sach" class="btn btn-outline-info">
+                            <i class="fas fa-images me-2"></i>Xem tất cả hình ảnh
+                        </a>
+                        <button type="button" class="btn btn-outline-success" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-upload me-2"></i>Chọn hình ảnh khác
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-muted1{
+        color: ghostwhite;
+    }
+.upload-area {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color: #007bff;
+    background-color: #f8f9ff;
+}
+
+.file-preview-item {
+    position: relative;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.file-preview-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.file-preview-info {
+    padding: 8px;
+    font-size: 0.8rem;
+}
+
+.file-remove-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.file-remove-btn:hover {
+    background: #dc3545;
+    transform: scale(1.1);
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
+
+.progress {
+    height: 8px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const imageInput = document.getElementById('images');
+    const previewDiv = document.getElementById('imagePreview');
+    const previewContainer = document.getElementById('previewContainer');
+    const submitBtn = document.getElementById('submitBtn');
+    const form = document.getElementById('uploadForm');
+
+    imageInput.addEventListener('change', function(e) {
+        const files = e.target.files;
+        previewContainer.innerHTML = '';
+        
+        if (files.length > 0) {
+            previewDiv.style.display = 'block';
+            
+            Array.from(files).forEach((file, index) => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const col = document.createElement('div');
+                        col.className = 'col-6 col-md-4 col-lg-3';
+                        col.innerHTML = `
+                            <div class="card">
+                                <img src="${e.target.result}" class="card-img-top" style="height: 120px; object-fit: cover;">
+                                <div class="card-body p-2">
+                                    <small class="text-muted">${file.name}</small>
+                                    <br>
+                                    <small class="text-info">${(file.size / 1024 / 1024).toFixed(2)} MB</small>
+                                </div>
+                            </div>
+                        `;
+                        previewContainer.appendChild(col);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        } else {
+            previewDiv.style.display = 'none';
+        }
+    });
+
+    form.addEventListener('submit', function(e) {
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang tải lên...';
+        submitBtn.disabled = true;
+    });
+});
+</script>

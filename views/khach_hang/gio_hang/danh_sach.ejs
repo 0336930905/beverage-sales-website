@@ -1,0 +1,913 @@
+<!-- Ocean Cart Styles -->
+<style>
+:root {
+    --liquid-blue: #00d4ff;
+    --ocean-blue: #0f3460;
+    --dark-blue: #0f172a;
+    --light-blue: #1e293b;
+    --accent-gold: #feca57;
+    --success-green: #10b981;
+    --danger-red: #ef4444;
+    --warning-orange: #f59e0b;
+    --shadow-3d: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --glow-primary: 0 0 30px rgba(0, 212, 255, 0.4);
+    --glow-success: 0 0 25px rgba(16, 185, 129, 0.4);
+    --bubble-color: rgba(0, 212, 255, 0.6);
+    --can-primary: linear-gradient(135deg, #0f3460 0%, #1e293b 50%, #0f172a 100%);
+    --can-secondary: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    --can-accent: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+}
+
+body {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--light-blue) 50%, var(--ocean-blue) 100%);
+    min-height: 100vh;
+    color: white;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Ocean Container */
+.ocean-container {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Header */
+.ocean-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(0, 212, 255, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-header-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ocean-header-title {
+    color: var(--liquid-blue);
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.ocean-header-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.ocean-header-icon {
+    color: var(--liquid-blue);
+    margin-right: 1rem;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.6));
+}
+
+/* Ocean Cards */
+.ocean-card {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ocean-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--glow-primary);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-card-header {
+    background: rgba(15, 52, 96, 0.8);
+    margin: -2rem -2rem 1.5rem -2rem;
+    padding: 1.5rem 2rem;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ocean-card-title {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-card-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.ocean-card-body {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ocean Buttons */
+.ocean-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-3d);
+    font-size: 0.9rem;
+}
+
+.ocean-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--glow-primary);
+    color: var(--accent-gold);
+}
+
+.ocean-btn-primary {
+    background: var(--can-primary);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-btn-outline {
+    background: transparent;
+    border: 2px solid var(--liquid-blue);
+    color: var(--liquid-blue);
+}
+
+.ocean-btn-outline:hover {
+    background: var(--liquid-blue);
+    color: white;
+}
+
+.ocean-btn-success {
+    background: linear-gradient(135deg, var(--success-green) 0%, #059669 100%);
+    border-color: var(--success-green);
+}
+
+.ocean-btn-success:hover {
+    box-shadow: var(--glow-success);
+}
+
+.ocean-btn-danger {
+    background: linear-gradient(135deg, var(--danger-red) 0%, #dc2626 100%);
+    border-color: var(--danger-red);
+}
+
+.ocean-btn-warning {
+    background: linear-gradient(135deg, var(--warning-orange) 0%, #d97706 100%);
+    border-color: var(--warning-orange);
+}
+
+.ocean-btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+.ocean-btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* Ocean Alerts */
+.ocean-alert {
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--success-green);
+}
+
+.ocean-alert-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--danger-red);
+}
+
+.ocean-alert-info {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: var(--liquid-blue);
+}
+
+.ocean-alert-warning {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: var(--warning-orange);
+}
+
+/* Container Override */
+.container-fluid {
+    background: transparent;
+    padding: 0;
+}
+
+/* Currency Formatting */
+.ocean-currency {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.ocean-currency-large {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.ocean-currency-medium {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.ocean-currency-small {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-container {
+        padding: 1rem;
+    }
+    
+    .ocean-header {
+        padding: 1.5rem;
+    }
+    
+    .ocean-header-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .ocean-header-title {
+        font-size: 1.5rem;
+    }
+}
+</style>
+
+<div class="ocean-container">
+    <!-- Ocean Header -->
+    <div class="ocean-header">
+        <div class="ocean-header-content">
+            <div>
+                <h1 class="ocean-header-title">
+                    <i class="fas fa-shopping-cart ocean-header-icon"></i>
+                    Giỏ hàng của tôi
+                </h1>
+                <p class="ocean-header-subtitle">Quản lý các sản phẩm trong giỏ hàng của bạn</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="/khach_hang/san_pham/danh_sach" class="ocean-btn ocean-btn-outline">
+                    <i class="fas fa-arrow-left"></i>Tiếp tục mua sắm
+                </a>
+                <% if (cartItems && cartItems.length > 0) { %>
+                    <button class="ocean-btn ocean-btn-success" onclick="proceedToCheckout()">
+                        <i class="fas fa-credit-card"></i>Thanh toán
+                    </button>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="ocean-alert ocean-alert-danger">
+            <i class="fas fa-exclamation-triangle"></i>
+            <%= error %>
+        </div>
+    <% } %>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div class="ocean-alert ocean-alert-success">
+            <i class="fas fa-check-circle"></i>
+            <%= success %>
+        </div>
+    <% } %>
+
+    <div class="row">
+        <!-- Cart Items -->
+        <div class="col-lg-8">
+            <div class="ocean-card">
+                <div class="ocean-card-header">
+                    <h5 class="ocean-card-title">
+                        <i class="fas fa-list ocean-card-icon"></i>
+                        Sản phẩm trong giỏ hàng (<%= cartCount %>)
+                    </h5>
+                    <% if (cartItems && cartItems.length > 0) { %>
+                        <button class="ocean-btn ocean-btn-danger ocean-btn-sm" onclick="clearCart()">
+                            <i class="fas fa-trash"></i>Xóa tất cả
+                        </button>
+                    <% } %>
+                </div>
+                <div class="ocean-card-body">
+                    <% if (cartItems && cartItems.length > 0) { %>
+                        <div style="background: rgba(26, 26, 46, 0.6); border-radius: 15px; overflow: hidden; border: 1px solid rgba(0, 212, 255, 0.2); backdrop-filter: blur(10px);">
+                            <table style="width: 100%; border-collapse: collapse; background: transparent; color: rgba(255, 255, 255, 0.9);">
+                                <thead>
+                                    <tr style="background: rgba(15, 52, 96, 0.8); color: white;">
+                                        <th style="padding: 1rem; font-weight: 600; width: 80px;"></th>
+                                        <th style="padding: 1rem; font-weight: 600; text-align: left;">Sản phẩm</th>
+                                        <th style="padding: 1rem; font-weight: 600; text-align: center; width: 120px;">Đơn giá</th>
+                                        <th style="padding: 1rem; font-weight: 600; text-align: center; width: 150px;">Số lượng</th>
+                                        <th style="padding: 1rem; font-weight: 600; text-align: center; width: 120px;">Thành tiền</th>
+                                        <th style="padding: 1rem; font-weight: 600; text-align: center; width: 80px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% cartItems.forEach((item, index) => { %>
+                                        <tr data-variant-id="<%= item.bien_the_san_pham_id %>" style="border-bottom: 1px solid rgba(0, 212, 255, 0.1);" onmouseover="this.style.background='rgba(0, 212, 255, 0.05)'" onmouseout="this.style.background='transparent'">
+                                            <!-- Product Image -->
+                                            <td style="padding: 1rem;">
+                                                <img src="<%= item.hinh_anh %>" 
+                                                     alt="<%= item.ten_san_pham %>" 
+                                                     style="width: 60px; height: 60px; object-fit: cover; border-radius: 10px; border: 2px solid rgba(0, 212, 255, 0.3);">
+                                            </td>
+                                            
+                                            <!-- Product Info -->
+                                            <td style="padding: 1rem;">
+                                                <div>
+                                                    <h6 style="margin-bottom: 0.5rem; color: white; font-weight: 700;"><%= item.ten_san_pham %></h6>
+                                                    <small style="color: rgba(255, 255, 255, 0.6); display: block; margin-bottom: 0.25rem;">
+                                                        <i class="fas fa-box me-1"></i><%= item.ten_don_vi %> 
+                                                        • <i class="fas fa-cube me-1"></i><%= item.ten_vat_lieu %>
+                                                    </small>
+                                                    <small style="color: rgba(255, 255, 255, 0.5);">SKU: <%= item.ma_sku %></small>
+                                                </div>
+                                            </td>
+                                            
+                                            <!-- Price -->
+                                            <td style="padding: 1rem; text-align: center;">
+                                                <% if (item.has_promotion) { %>
+                                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                                                        <span style="background: linear-gradient(135deg, var(--danger-red), #dc2626); color: white; padding: 0.25rem 0.5rem; border-radius: 10px; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                                            -<%= item.promotion.gia_tri_giam %>%
+                                                        </span>
+                                                        <small style="text-decoration: line-through; color: rgba(255, 255, 255, 0.4); margin-bottom: 0.25rem;">
+                                                            <%= new Intl.NumberFormat('vi-VN').format(item.gia_ban) %>đ
+                                                        </small>
+                                                        <span style="color: var(--liquid-blue); font-weight: 700; margin-bottom: 0.25rem;">
+                                                            <%= new Intl.NumberFormat('vi-VN').format(item.gia_sau_giam) %>đ
+                                                        </span>
+                                                        <small style="color: var(--success-green); font-size: 0.75rem;">
+                                                            Tiết kiệm: <%= new Intl.NumberFormat('vi-VN').format(item.gia_ban - item.gia_sau_giam) %>đ
+                                                        </small>
+                                                    </div>
+                                                <% } else { %>
+                                                    <span style="color: var(--liquid-blue); font-weight: 700;">
+                                                        <%= new Intl.NumberFormat('vi-VN').format(item.gia_ban) %>đ
+                                                    </span>
+                                                <% } %>
+                                            </td>
+                                            
+                                            <!-- Quantity -->
+                                            <td style="padding: 1rem; text-align: center;">
+                                                <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                                    <button style="background: rgba(0, 212, 255, 0.2); border: 1px solid var(--liquid-blue); color: var(--liquid-blue); border-radius: 10px; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease;" 
+                                                            onclick="updateQuantity(<%= item.bien_the_san_pham_id %>, <%= item.so_luong - 1 %>)"
+                                                            onmouseover="this.style.background='var(--liquid-blue)'; this.style.color='white'"
+                                                            onmouseout="this.style.background='rgba(0, 212, 255, 0.2)'; this.style.color='var(--liquid-blue)'">
+                                                        <i class="fas fa-minus"></i>
+                                                    </button>
+                                                    <input type="number" 
+                                                           style="background: rgba(26, 26, 46, 0.8); border: 1px solid rgba(0, 212, 255, 0.3); color: white; border-radius: 10px; width: 60px; text-align: center; padding: 0.5rem; font-weight: 600;"
+                                                           value="<%= item.so_luong %>" 
+                                                           min="1" max="999"
+                                                           data-variant-id="<%= item.bien_the_san_pham_id %>"
+                                                           onchange="updateQuantity(<%= item.bien_the_san_pham_id %>, this.value)">
+                                                    <button style="background: rgba(0, 212, 255, 0.2); border: 1px solid var(--liquid-blue); color: var(--liquid-blue); border-radius: 10px; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease;" 
+                                                            onclick="updateQuantity(<%= item.bien_the_san_pham_id %>, <%= item.so_luong + 1 %>)"
+                                                            onmouseover="this.style.background='var(--liquid-blue)'; this.style.color='white'"
+                                                            onmouseout="this.style.background='rgba(0, 212, 255, 0.2)'; this.style.color='var(--liquid-blue)'">
+                                                        <i class="fas fa-plus"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                            
+                                            <!-- Total -->
+                                            <td style="padding: 1rem; text-align: center;">
+                                                <span style="color: var(--success-green); font-weight: 700; font-size: 1.1rem;" 
+                                                      data-variant-id="<%= item.bien_the_san_pham_id %>">
+                                                    <%= new Intl.NumberFormat('vi-VN').format(item.thanh_tien) %>đ
+                                                </span>
+                                            </td>
+                                            
+                                            <!-- Actions -->
+                                            <td style="padding: 1rem; text-align: center;">
+                                                <button style="background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger-red); color: var(--danger-red); border-radius: 10px; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease;" 
+                                                        onclick="removeFromCart(<%= item.bien_the_san_pham_id %>)"
+                                                        onmouseover="this.style.background='var(--danger-red)'; this.style.color='white'"
+                                                        onmouseout="this.style.background='rgba(239, 68, 68, 0.2)'; this.style.color='var(--danger-red)'"
+                                                        title="Xóa sản phẩm">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    <% } else { %>
+                        <!-- Empty Cart -->
+                        <div style="text-align: center; padding: 3rem 1rem;">
+                            <div style="margin-bottom: 2rem;">
+                                <i class="fas fa-shopping-cart" style="font-size: 4rem; color: rgba(255, 255, 255, 0.3);"></i>
+                            </div>
+                            <h5 style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1rem;">Giỏ hàng của bạn đang trống</h5>
+                            <p style="color: rgba(255, 255, 255, 0.5); margin-bottom: 2rem;">Hãy thêm một số sản phẩm để bắt đầu mua sắm!</p>
+                            <a href="/khach_hang/san_pham/danh_sach" class="ocean-btn ocean-btn-primary">
+                                <i class="fas fa-shopping-bag"></i>Khám phá sản phẩm
+                            </a>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cart Summary -->
+        <% if (cartItems && cartItems.length > 0) { %>
+            <div class="col-lg-4">
+                <!-- Địa chỉ giao hàng -->
+                <div class="ocean-card" style="margin-bottom: 1.5rem;">
+                    <div class="ocean-card-header">
+                        <h6 class="ocean-card-title">
+                            <i class="fas fa-map-marker-alt ocean-card-icon"></i>
+                            Địa chỉ giao hàng
+                        </h6>
+                        <a href="/khach_hang/dia_chi" class="ocean-btn ocean-btn-outline ocean-btn-sm" title="Quản lý địa chỉ">
+                            <i class="fas fa-cog"></i>
+                        </a>
+                    </div>
+                    <div class="ocean-card-body">
+                        <% if (addresses && addresses.length > 0) { %>
+                            <!-- Dropdown chọn địa chỉ -->
+                            <div style="margin-bottom: 1rem;">
+                                <label for="addressSelect" style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Chọn địa chỉ giao hàng:</label>
+                                <select id="addressSelect" onchange="changeDeliveryAddress()" style="width: 100%; background: rgba(26, 26, 46, 0.8); border: 1px solid rgba(0, 212, 255, 0.3); color: white; border-radius: 10px; padding: 0.75rem; font-size: 0.9rem;">
+                                    <% addresses.forEach(addr => { %>
+                                        <option value="<%= addr.id %>" 
+                                                <%= selectedAddressId == addr.id ? 'selected' : '' %>
+                                                data-name="<%= addr.ten_nguoi_nhan %>"
+                                                data-phone="<%= addr.so_dien_thoai %>"
+                                                data-detail="<%= addr.dia_chi_chi_tiet %>"
+                                                data-ward="<%= addr.phuong_xa %>"
+                                                data-district="<%= addr.quan_huyen %>"
+                                                data-province="<%= addr.tinh_thanh %>"
+                                                data-default="<%= addr.la_dia_chi_mac_dinh %>">
+                                            <%= addr.ten_nguoi_nhan %> - <%= addr.so_dien_thoai %>
+                                            <% if (addr.la_dia_chi_mac_dinh) { %> (Mặc định)<% } %>
+                                        </option>
+                                    <% }) %>
+                                </select>
+                            </div>
+
+                            <!-- Hiển thị chi tiết địa chỉ đã chọn -->
+                            <div id="selectedAddressDetails">
+                                <% 
+                                    const selectedAddr = addresses.find(addr => addr.id == selectedAddressId) || addresses[0];
+                                %>
+                                <div style="background: rgba(26, 26, 46, 0.6); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 10px; padding: 1rem; backdrop-filter: blur(10px);">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                        <div>
+                                            <strong id="addr-name" style="color: var(--liquid-blue);"><%= selectedAddr.ten_nguoi_nhan %></strong>
+                                            <span id="addr-default-badge" style="background: rgba(16, 185, 129, 0.2); color: var(--success-green); padding: 0.25rem 0.5rem; border-radius: 10px; font-size: 0.75rem; margin-left: 0.5rem; <%= selectedAddr.la_dia_chi_mac_dinh ? '' : 'display: none;' %>">Mặc định</span>
+                                        </div>
+                                    </div>
+                                    <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-bottom: 0.25rem;">
+                                        <i class="fas fa-phone" style="margin-right: 0.5rem; color: var(--liquid-blue);"></i>
+                                        <span id="addr-phone"><%= selectedAddr.so_dien_thoai %></span>
+                                    </div>
+                                    <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">
+                                        <i class="fas fa-home" style="margin-right: 0.5rem; color: var(--liquid-blue);"></i>
+                                        <span id="addr-detail"><%= selectedAddr.dia_chi_chi_tiet %></span>,<br>
+                                        <span style="margin-left: 1.5rem;">
+                                            <span id="addr-ward"><%= selectedAddr.phuong_xa %></span>, 
+                                            <span id="addr-district"><%= selectedAddr.quan_huyen %></span>,<br>
+                                        </span>
+                                        <span style="margin-left: 1.5rem;" id="addr-province"><%= selectedAddr.tinh_thanh %></span>
+                                    </div>
+                                </div>
+                            </div>
+                        <% } else { %>
+                            <div style="text-align: center; padding: 2rem 1rem;">
+                                <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: rgba(255, 255, 255, 0.3); margin-bottom: 1rem; display: block;"></i>
+                                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1rem;">Chưa có địa chỉ giao hàng</p>
+                                <a href="/khach_hang/dia_chi" class="ocean-btn ocean-btn-primary ocean-btn-sm">
+                                    <i class="fas fa-plus"></i>Thêm địa chỉ
+                                </a>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt đơn hàng -->
+                <div class="ocean-card">
+                    <div class="ocean-card-header">
+                        <h5 class="ocean-card-title">
+                            <i class="fas fa-calculator ocean-card-icon"></i>
+                            Tóm tắt đơn hàng
+                        </h5>
+                    </div>
+                    <div class="ocean-card-body">
+                        <!-- Order Summary -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="color: rgba(255, 255, 255, 0.8);">Số lượng sản phẩm:</span>
+                                <span style="color: var(--liquid-blue); font-weight: 700;" id="total-items"><%= cartCount %></span>
+                            </div>
+                            
+                            <!-- Hiển thị tổng tiền gốc và tiền giảm nếu có khuyến mãi -->
+                            <% 
+                                let totalOriginal = 0;
+                                let totalDiscount = 0;
+                                cartItems.forEach(item => {
+                                    totalOriginal += item.gia_ban * item.so_luong;
+                                    if (item.has_promotion) {
+                                        totalDiscount += (item.gia_ban - item.gia_sau_giam) * item.so_luong;
+                                    }
+                                });
+                            %>
+                            
+                            <% if (totalDiscount > 0) { %>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: rgba(255, 255, 255, 0.8);">Tổng tiền gốc:</span>
+                                    <span style="color: var(--liquid-blue); font-weight: 700;"><%= new Intl.NumberFormat('vi-VN').format(totalOriginal) %>đ</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--success-green);">
+                                        <i class="fas fa-gift" style="margin-right: 0.5rem;"></i>Giảm giá khuyến mãi:
+                                    </span>
+                                    <span style="color: var(--success-green); font-weight: 700;">-<%= new Intl.NumberFormat('vi-VN').format(totalDiscount) %>đ</span>
+                                </div>
+                            <% } %>
+                            
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="color: rgba(255, 255, 255, 0.8);">Tạm tính:</span>
+                                <span style="color: var(--liquid-blue); font-weight: 700;" id="subtotal"><%= new Intl.NumberFormat('vi-VN').format(totalAmount) %>đ</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="color: rgba(255, 255, 255, 0.8);">Phí vận chuyển:</span>
+                                <% if (shippingFee > 0) { %>
+                                    <span style="color: var(--warning-orange); font-weight: 700;" id="shipping-fee"><%= new Intl.NumberFormat('vi-VN').format(shippingFee) %>đ</span>
+                                <% } else { %>
+                                    <span style="color: var(--success-green); font-weight: 700;" id="shipping-fee">Miễn phí</span>
+                                <% } %>
+                            </div>
+                            
+                            <!-- Thông báo tiết kiệm -->
+                            <% if (totalDiscount > 0) { %>
+                                <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 0.75rem; margin: 1rem 0; font-size: 0.9rem;">
+                                    <i class="fas fa-piggy-bank" style="margin-right: 0.5rem; color: var(--success-green);"></i>
+                                    <span style="color: var(--success-green);">Bạn đã tiết kiệm <strong><%= new Intl.NumberFormat('vi-VN').format(totalDiscount) %>đ</strong> từ các chương trình khuyến mãi!</span>
+                                </div>
+                            <% } %>
+                            
+                            <!-- Thông báo miễn phí vận chuyển -->
+                            <% if (totalAmount < freeShippingThreshold) { %>
+                                <div style="background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 10px; padding: 0.75rem; margin: 1rem 0; font-size: 0.9rem;">
+                                    <i class="fas fa-info-circle" style="margin-right: 0.5rem; color: var(--liquid-blue);"></i>
+                                    <span style="color: var(--liquid-blue);">Mua thêm <strong><%= new Intl.NumberFormat('vi-VN').format(freeShippingThreshold - totalAmount) %>đ</strong> để được <strong>miễn phí vận chuyển</strong>!</span>
+                                </div>
+                            <% } else { %>
+                                <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 0.75rem; margin: 1rem 0; font-size: 0.9rem;">
+                                    <i class="fas fa-check-circle" style="margin-right: 0.5rem; color: var(--success-green);"></i>
+                                    <span style="color: var(--success-green);">Chúc mừng! Bạn được <strong>miễn phí vận chuyển</strong></span>
+                                </div>
+                            <% } %>
+                            
+                            <div style="border-top: 1px solid rgba(0, 212, 255, 0.2); padding-top: 1rem; margin-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="color: white; font-size: 1.2rem; font-weight: 700;">Tổng cộng:</span>
+                                    <span style="color: var(--success-green); font-size: 1.3rem; font-weight: 800; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);" id="total-amount">
+                                        <%= new Intl.NumberFormat('vi-VN').format(finalTotal) %>đ
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <% if (addresses && addresses.length > 0) { %>
+                                <button class="ocean-btn ocean-btn-success ocean-btn-lg" onclick="proceedToCheckout()" style="width: 100%; justify-content: center;">
+                                    <i class="fas fa-credit-card"></i>
+                                    Tiến hành thanh toán
+                                </button>
+                            <% } else { %>
+                                <button class="ocean-btn ocean-btn-warning ocean-btn-lg" onclick="addAddressFirst()" style="width: 100%; justify-content: center;">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Thêm địa chỉ để thanh toán
+                                </button>
+                            <% } %>
+                            <a href="/khach_hang/san_pham/danh_sach" class="ocean-btn ocean-btn-outline" style="width: 100%; justify-content: center;">
+                                <i class="fas fa-arrow-left"></i>
+                                Tiếp tục mua sắm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shipping Info -->
+                <div class="ocean-card">
+                    <div class="ocean-card-body">
+                        <h6 style="color: var(--liquid-blue); font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-truck" style="color: var(--success-green);"></i>
+                            Thông tin vận chuyển
+                        </h6>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-green);"></i>
+                                Miễn phí vận chuyển cho đơn hàng từ <%= new Intl.NumberFormat('vi-VN').format(freeShippingThreshold) %>đ
+                            </li>
+                            <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">
+                                <i class="fas fa-clock" style="color: var(--liquid-blue);"></i>
+                                Giao hàng trong 2-3 ngày làm việc
+                            </li>
+                            <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">
+                                <i class="fas fa-shield-alt" style="color: var(--warning-orange);"></i>
+                                Đảm bảo chất lượng 100%
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">
+                                <i class="fas fa-undo" style="color: var(--liquid-blue);"></i>
+                                Hỗ trợ đổi trả trong 7 ngày
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<!-- Loading Spinner -->
+<div id="loadingSpinner" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex justify-content-center align-items-center" style="z-index: 9999;">
+    <div class="spinner-border text-light" role="status">
+        <span class="visually-hidden">Đang tải...</span>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+// Thay đổi địa chỉ giao hàng
+async function changeDeliveryAddress() {
+    const select = document.getElementById('addressSelect');
+    const selectedOption = select.options[select.selectedIndex];
+    const addressId = selectedOption.value;
+    
+    if (!addressId) return;
+    
+    // Hiển thị loading
+    document.getElementById('loadingSpinner').classList.remove('d-none');
+    
+    try {
+        const response = await fetch('/khach_hang/gio_hang/api/change-address', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                address_id: parseInt(addressId)
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Cập nhật hiển thị chi tiết địa chỉ
+            updateAddressDisplay(selectedOption);
+            
+            // Hiển thị thông báo thành công
+            showNotification('success', 'Đã thay đổi địa chỉ giao hàng thành công!');
+        } else {
+            showNotification('error', result.message || 'Đã xảy ra lỗi khi thay đổi địa chỉ');
+        }
+    } catch (error) {
+        console.error('Error changing delivery address:', error);
+        showNotification('error', 'Đã xảy ra lỗi khi thay đổi địa chỉ');
+    } finally {
+        // Ẩn loading
+        document.getElementById('loadingSpinner').classList.add('d-none');
+    }
+}
+
+// Cập nhật hiển thị chi tiết địa chỉ
+function updateAddressDisplay(selectedOption) {
+    document.getElementById('addr-name').textContent = selectedOption.dataset.name;
+    document.getElementById('addr-phone').textContent = selectedOption.dataset.phone;
+    document.getElementById('addr-detail').textContent = selectedOption.dataset.detail;
+    document.getElementById('addr-ward').textContent = selectedOption.dataset.ward;
+    document.getElementById('addr-district').textContent = selectedOption.dataset.district;
+    document.getElementById('addr-province').textContent = selectedOption.dataset.province;
+    
+    // Hiển thị/ẩn badge mặc định
+    const defaultBadge = document.getElementById('addr-default-badge');
+    if (selectedOption.dataset.default === '1') {
+        defaultBadge.style.display = 'inline';
+    } else {
+        defaultBadge.style.display = 'none';
+    }
+}
+
+// Hiển thị thông báo
+function showNotification(type, message) {
+    // Xóa thông báo cũ nếu có
+    const existingAlert = document.querySelector('.address-notification');
+    if (existingAlert) {
+        existingAlert.remove();
+    }
+    
+    // Tạo thông báo mới
+    const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+    const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+    
+    const alertHtml = `
+        <div class="alert ${alertClass} alert-dismissible fade show address-notification" role="alert">
+            <i class="fas ${iconClass} me-2"></i>
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    // Chèn thông báo vào đầu container
+    const container = document.querySelector('.container-fluid');
+    container.insertAdjacentHTML('afterbegin', alertHtml);
+    
+    // Tự động ẩn sau 3 giây
+    setTimeout(() => {
+        const notification = document.querySelector('.address-notification');
+        if (notification) {
+            notification.remove();
+        }
+    }, 3000);
+}
+
+// Hàm mới: Chuyển đến trang thêm địa chỉ
+function addAddressFirst() {
+    alert('Vui lòng thêm địa chỉ giao hàng trước khi thanh toán');
+    window.location.href = '/khach_hang/dia_chi';
+}
+
+// Tiến hành thanh toán (cập nhật)
+function proceedToCheckout() {
+    <% if (addresses && addresses.length > 0) { %>
+        window.location.href = '/khach_hang/thanh_toan';
+    <% } else { %>
+        addAddressFirst();
+    <% } %>
+}
+
+// Cập nhật tính phí vận chuyển khi thay đổi số lượng
+async function updateQuantity(variantId, newQuantity) {
+    if (newQuantity < 1) {
+        newQuantity = 1;
+    }
+    
+    try {
+        const response = await fetch('/khach_hang/gio_hang/api/update-quantity', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                bien_the_san_pham_id: variantId,
+                so_luong: parseInt(newQuantity)
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Reload để cập nhật tổng tiền và phí vận chuyển
+            location.reload();
+        } else {
+            alert(result.message || 'Đã xảy ra lỗi khi cập nhật số lượng');
+        }
+    } catch (error) {
+        console.error('Error updating quantity:', error);
+        alert('Đã xảy ra lỗi khi cập nhật số lượng');
+    }
+}
+
+// Xóa sản phẩm khỏi giỏ hàng
+async function removeFromCart(variantId) {
+    if (!confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
+        return;
+    }
+    
+    try {
+        const response = await fetch('/khach_hang/gio_hang/api/remove', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                bien_the_san_pham_id: variantId
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            location.reload();
+        } else {
+            alert(result.message || 'Đã xảy ra lỗi khi xóa sản phẩm');
+        }
+    } catch (error) {
+        console.error('Error removing from cart:', error);
+        alert('Đã xảy ra lỗi khi xóa sản phẩm');
+    }
+}
+
+// Xóa toàn bộ giỏ hàng
+async function clearCart() {
+    if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ giỏ hàng?')) {
+        return;
+    }
+    
+    try {
+        const response = await fetch('/khach_hang/gio_hang/api/clear', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            location.reload();
+        } else {
+            alert(result.message || 'Đã xảy ra lỗi khi xóa giỏ hàng');
+        }
+    } catch (error) {
+        console.error('Error clearing cart:', error);
+        alert('Đã xảy ra lỗi khi xóa giỏ hàng');
+    }
+}
+
+// Áp dụng mã giảm giá
+function applyPromoCode() {
+    const promoCode = document.getElementById('promoCode').value.trim();
+    if (!promoCode) {
+        alert('Vui lòng nhập mã giảm giá');
+        return;
+    }
+    
+    // TODO: Implement promo code logic
+    alert('Chức năng mã giảm giá đang được phát triển');
+}
+</script>

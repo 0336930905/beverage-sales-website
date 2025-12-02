@@ -1,0 +1,1092 @@
+<!-- Sidebar Toggle Button -->
+<button id="sidebarToggle" class="btn btn-link d-md-none rounded-circle mr-3">
+    <i class="fa fa-bars"></i>
+</button>
+
+<style>
+/* =================================================================
+   STAFF THEME CSS - Dashboard Enhanced Styles
+   ================================================================= */
+
+:root {
+    /* Staff Color Scheme - Green/Emerald Theme */
+    --primary-gradient: linear-gradient(135deg, #10ac84 0%, #1dd1a1 100%);
+    --secondary-gradient: linear-gradient(135deg, #2ed573 0%, #7bed9f 100%);
+    --success-gradient: linear-gradient(135deg, #00d2d3 0%, #54a0ff 100%);
+    --warning-gradient: linear-gradient(135deg, #ff9ff3 0%, #f368e0 100%);
+    --danger-gradient: linear-gradient(135deg, #ff3838 0%, #ff4757 100%);
+    --info-gradient: linear-gradient(135deg, #3742fa 0%, #2f3542 100%);
+    --dark-gradient: linear-gradient(135deg, #2f3640 0%, #57606f 100%);
+    --staff-accent: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+    --staff-light: linear-gradient(135deg, #7bed9f 0%, #70a1ff 100%);
+    --card-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    --border-radius-lg: 1rem;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Staff Theme Colors */
+    --staff-primary: #10ac84;
+    --staff-secondary: #1dd1a1;
+    --staff-success: #2ed573;
+    --staff-success-light: #7bed9f;
+    --staff-info: #54a0ff;
+    --staff-warning: #f39c12;
+    --staff-danger: #ff4757;
+    --staff-text-dark: #2c3e50;
+    --staff-text-light: #7f8c8d;
+    --staff-bg-light: #f8fffe;
+    --staff-bg-card: #ffffff;
+    --staff-border: rgba(16, 172, 132, 0.2);
+    --staff-shadow: rgba(16, 172, 132, 0.15);
+    
+    /* Staff Gradients */
+    --staff-gradient-start: #10ac84;
+    --staff-gradient-end: #1dd1a1;
+    --staff-gradient-bg: linear-gradient(135deg, #f8fffe 0%, #f0fdf4 100%);
+    
+    /* Dashboard Specific Colors - Blue Theme */
+    --dashboard-primary: #4e73df;
+    --dashboard-secondary: #6f42c1;
+    --dashboard-success: #1cc88a;
+    --dashboard-warning: #f6c23e;
+    --dashboard-info: #36b9cc;
+    --dashboard-danger: #e74a3b;
+    --dashboard-gradient: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+    --dashboard-light: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+}
+
+/* ========== STAFF CARD COMPONENTS ========== */
+.card-staff-modern {
+    background: var(--staff-bg-card);
+    border: 1px solid var(--staff-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-staff-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--dashboard-gradient);
+}
+
+.card-staff-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card-header-staff {
+    background: var(--dashboard-light);
+    border-bottom: 1px solid rgba(78, 115, 223, 0.2);
+    padding: 1.5rem;
+}
+
+.card-body-staff {
+    padding: 1.5rem;
+}
+
+.card-icon-staff {
+    width: 50px;
+    height: 50px;
+    background: var(--dashboard-gradient);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.3);
+}
+
+.card-title-staff {
+    color: var(--staff-text-dark);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.card-subtitle-staff {
+    color: var(--staff-text-light);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/* ========== STAFF BUTTONS ========== */
+.btn-staff-primary {
+    background: var(--dashboard-gradient);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(78, 115, 223, 0.3);
+}
+
+.btn-staff-primary:hover {
+    background: linear-gradient(135deg, #3d5fd8 0%, #5a32b8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 115, 223, 0.4);
+    color: white;
+}
+
+.btn-staff-outline {
+    background: transparent;
+    border: 2px solid var(--dashboard-primary);
+    color: var(--dashboard-primary);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+}
+
+.btn-staff-outline:hover {
+    background: var(--dashboard-gradient);
+    border-color: var(--dashboard-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(78, 115, 223, 0.3);
+}
+
+/* ========== PAGE HEADER STAFF ========== */
+.page-header-staff {
+    background: var(--dashboard-light);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(78, 115, 223, 0.2);
+}
+
+.page-title-staff {
+    color: var(--staff-text-dark);
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin: 0;
+}
+
+.text-staff-primary {
+    color: var(--dashboard-primary) !important;
+}
+
+.badge-staff-info {
+    background: var(--dashboard-gradient);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: none;
+    box-shadow: 0 2px 8px rgba(78, 115, 223, 0.2);
+}
+</style>
+
+<div class="container-fluid">
+    <!-- Page Header with Staff Styling -->
+    <div class="page-header-staff mb-4 mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="header-info">
+                <h1 class="page-title-staff mb-2">
+                    <i class="fas fa-chart-area me-3 text-staff-primary"></i>
+                    Tổng quan đơn hàng
+                </h1>
+                <div class="page-subtitle">
+                    <span class="badge badge-staff-info">
+                        <i class="fas fa-tachometer-alt me-1"></i>
+                        Dashboard quản lý đơn hàng
+                    </span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-staff-outline" onclick="exportDashboard()">
+                    <i class="fas fa-download me-2"></i>Xuất báo cáo
+                </button>
+                <button class="btn btn-staff-primary" onclick="location.reload()">
+                    <i class="fas fa-sync me-2"></i>Làm mới
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compact Statistics Cards - 4 cards per row -->
+    <div class="order-stats-grid fade-in-up mb-4">
+        <div class="stats-card primary">
+            <div class="stats-card-body">
+                <div class="stats-icon primary">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="stats-title">Đơn hàng mới</div>
+                <div class="stats-value"><%= orderStats.new || 0 %></div>
+                <div class="stats-subtitle">Chờ xử lý</div>
+            </div>
+        </div>
+        
+        <div class="stats-card success">
+            <div class="stats-card-body">
+                <div class="stats-icon success">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="stats-title">Đang xử lý</div>
+                <div class="stats-value"><%= orderStats.processing || 0 %></div>
+                <div class="stats-subtitle">Đã xác nhận</div>
+            </div>
+        </div>
+        
+        <div class="stats-card warning">
+            <div class="stats-card-body">
+                <div class="stats-icon warning">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <div class="stats-title">Đang giao hàng</div>
+                <div class="stats-value"><%= orderStats.shipping || 0 %></div>
+                <div class="stats-subtitle">Trên đường</div>
+            </div>
+        </div>
+        
+        <div class="stats-card info">
+            <div class="stats-card-body">
+                <div class="stats-icon info">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stats-title">Hoàn thành</div>
+                <div class="stats-value"><%= orderStats.completed || 0 %></div>
+                <div class="stats-subtitle">Thành công</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Recent Orders Table -->
+    <div class="card-staff-modern fade-in-up">
+        <div class="card-header-staff">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="card-icon-staff me-3">
+                        <i class="fas fa-list-alt"></i>
+                    </div>
+                    <div>
+                        <h6 class="card-title-staff mb-0">Đơn hàng cần xử lý</h6>
+                        <small class="card-subtitle-staff">Danh sách đơn hàng mới nhất cần được xử lý</small>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="/nhan_vien/don_hang" class="btn btn-staff-primary btn-sm">
+                        <i class="fas fa-list me-1"></i>Xem tất cả
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body-staff p-0">
+            <% if (recentOrders && recentOrders.length > 0) { %>
+            <div class="table-responsive-staff">
+                <table class="table table-staff-modern mb-0">
+                    <thead class="table-head-staff">
+                        <tr>
+                            <th class="table-th-staff">
+                                <div class="th-content">
+                                    <i class="fas fa-hashtag me-2"></i>
+                                    Mã đơn
+                                </div>
+                            </th>
+                            <th class="table-th-staff">
+                                <div class="th-content">
+                                    <i class="fas fa-user me-2"></i>
+                                    Khách hàng
+                                </div>
+                            </th>
+                            <th class="table-th-staff">
+                                <div class="th-content">
+                                    <i class="fas fa-calendar me-2"></i>
+                                    Ngày đặt
+                                </div>
+                            </th>
+                            <th class="table-th-staff">
+                                <div class="th-content">
+                                    <i class="fas fa-money-bill-wave me-2"></i>
+                                    Tổng tiền
+                                </div>
+                            </th>
+                            <th class="table-th-staff">
+                                <div class="th-content">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Trạng thái
+                                </div>
+                            </th>
+                            <th class="table-th-staff text-center">
+                                <div class="th-content">
+                                    <i class="fas fa-cogs me-2"></i>
+                                    Thao tác
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% recentOrders.forEach(function(order) { %>
+                        <tr class="table-row-staff">
+                            <td class="table-td-staff">
+                                <div class="order-code-cell">
+                                    <strong class="order-id"><%= order.ma_don_hang %></strong>
+                                </div>
+                            </td>
+                            <td class="table-td-staff">
+                                <div class="customer-info-cell">
+                                    <div class="customer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="customer-details">
+                                        <strong class="customer-name"><%= order.ho_ten || 'N/A' %></strong>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-td-staff">
+                                <div class="date-cell">
+                                    <span class="date-primary"><%= new Date(order.ngay_dat_hang).toLocaleDateString('vi-VN') %></span>
+                                </div>
+                            </td>
+                            <td class="table-td-staff">
+                                <div class="price-cell">
+                                    <strong class="price-amount">
+                                        <%= new Intl.NumberFormat('vi-VN', {
+                                            style: 'currency',
+                                            currency: 'VND',
+                                            minimumFractionDigits: 0
+                                        }).format(order.tong_thanh_toan || 0) %>
+                                    </strong>
+                                </div>
+                            </td>
+                            <td class="table-td-staff">
+                                <span class="status-badge <%= 
+                                    order.trang_thai_don_hang === 1 ? 'status-warning' :
+                                    order.trang_thai_don_hang === 2 ? 'status-info' :
+                                    order.trang_thai_don_hang === 3 ? 'status-primary' :
+                                    order.trang_thai_don_hang === 4 ? 'status-success' : 'status-danger'
+                                %>">
+                                    <i class="fas <%= 
+                                        order.trang_thai_don_hang === 1 ? 'fa-clock' :
+                                        order.trang_thai_don_hang === 2 ? 'fa-check' :
+                                        order.trang_thai_don_hang === 3 ? 'fa-shipping-fast' :
+                                        order.trang_thai_don_hang === 4 ? 'fa-check-circle' : 'fa-times-circle'
+                                    %>"></i>
+                                    <%= 
+                                        order.trang_thai_don_hang === 1 ? 'Chờ xử lý' :
+                                        order.trang_thai_don_hang === 2 ? 'Đã xác nhận' :
+                                        order.trang_thai_don_hang === 3 ? 'Đang giao' :
+                                        order.trang_thai_don_hang === 4 ? 'Hoàn thành' : 'Đã hủy'
+                                    %>
+                                </span>
+                            </td>
+                            <td class="table-td-staff">
+                                <div class="action-buttons-group">
+                                    <a href="/nhan_vien/don_hang/<%= order.id %>" class="action-btn view">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+            <% } else { %>
+            <div class="empty-state-staff">
+                <div class="empty-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h6 class="empty-title">Không có đơn hàng nào</h6>
+                <p class="empty-description">Chưa có đơn hàng nào cần xử lý</p>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ========== ENHANCED TABLE STYLES ========== */
+.table-responsive-staff {
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid rgba(78, 115, 223, 0.2);
+}
+
+.table-staff-modern {
+    margin: 0;
+    background: var(--staff-bg-card);
+}
+
+.table-head-staff {
+    background: var(--dashboard-gradient);
+    color: white;
+}
+
+.table-th-staff {
+    border: none;
+    padding: 20px 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: relative;
+    vertical-align: middle;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.th-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-row-staff {
+    transition: var(--transition-smooth);
+    border-bottom: 1px solid rgba(78, 115, 223, 0.1);
+    background: var(--staff-bg-card);
+}
+
+.table-row-staff:hover {
+    background: var(--dashboard-light);
+    transform: scale(1.01);
+    box-shadow: 0 4px 15px rgba(78, 115, 223, 0.15);
+}
+
+.table-td-staff {
+    padding: 20px 16px;
+    border: none;
+    vertical-align: middle;
+}
+
+/* ========== CELL-SPECIFIC STYLES ========== */
+.order-code-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.order-id {
+    color: var(--dashboard-primary);
+    font-size: 16px;
+    font-weight: 700;
+    background: var(--dashboard-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.customer-info-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.customer-avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--dashboard-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.3);
+    border: 2px solid white;
+}
+
+.customer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.customer-name {
+    color: var(--staff-text-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.date-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.date-primary {
+    color: var(--staff-text-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.price-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+}
+
+.price-amount {
+    color: var(--dashboard-success);
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1cc88a 0%, #36b9cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========== STATUS BADGES ========== */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid;
+    transition: var(--transition-smooth);
+}
+
+.status-badge.status-warning {
+    background: linear-gradient(135deg, #f6c23e 0%, #fd7e14 100%);
+    color: white;
+    border-color: var(--dashboard-warning);
+    box-shadow: 0 2px 8px rgba(246, 194, 62, 0.3);
+}
+
+.status-badge.status-info {
+    background: linear-gradient(135deg, #36b9cc 0%, #3085d6 100%);
+    color: white;
+    border-color: var(--dashboard-info);
+    box-shadow: 0 2px 8px rgba(54, 185, 204, 0.3);
+}
+
+.status-badge.status-primary {
+    background: var(--dashboard-gradient);
+    color: white;
+    border-color: var(--dashboard-primary);
+    box-shadow: 0 2px 8px rgba(78, 115, 223, 0.3);
+}
+
+.status-badge.status-success {
+    background: linear-gradient(135deg, #1cc88a 0%, #36b9cc 100%);
+    color: white;
+    border-color: var(--dashboard-success);
+    box-shadow: 0 2px 8px rgba(28, 200, 138, 0.3);
+}
+
+.status-badge.status-danger {
+    background: linear-gradient(135deg, #e74a3b 0%, #dc3545 100%);
+    color: white;
+    border-color: var(--dashboard-danger);
+    box-shadow: 0 2px 8px rgba(231, 74, 59, 0.3);
+}
+
+/* ========== ACTION BUTTONS ========== */
+.action-buttons-group {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+}
+
+.action-btn {
+    min-width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn.view {
+    background: var(--dashboard-gradient);
+    color: white;
+}
+
+/* ========== EMPTY STATE ========== */
+.empty-state-staff {
+    text-align: center;
+    padding: 60px 30px;
+    color: var(--staff-text-light);
+    background: var(--dashboard-light);
+    border-radius: var(--border-radius-lg);
+}
+
+.empty-state-staff .empty-icon {
+    font-size: 48px;
+    color: rgba(78, 115, 223, 0.3);
+    margin-bottom: 20px;
+    opacity: 0.6;
+}
+
+.empty-state-staff .empty-title {
+    color: var(--staff-text-dark);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.empty-state-staff .empty-description {
+    color: var(--staff-text-light);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Original styles from existing CSS */
+/* Enhanced Dashboard Statistics - 4 cards per row */
+.order-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stats-card {
+    background: white;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 10px rgba(16, 172, 132, 0.08);
+    cursor: pointer;
+}
+
+.stats-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(16, 172, 132, 0.15);
+}
+
+.stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary-gradient);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.stats-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stats-card.primary::before {
+    background: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+}
+
+.stats-card.success::before {
+    background: linear-gradient(135deg, #1cc88a 0%, #36b9cc 100%);
+}
+
+.stats-card.warning::before {
+    background: linear-gradient(135deg, #f6c23e 0%, #fd7e14 100%);
+}
+
+.stats-card.info::before {
+    background: linear-gradient(135deg, #36b9cc 0%, #3085d6 100%);
+}
+
+.stats-card-body {
+    padding: 1.25rem;
+    text-align: center;
+    position: relative;
+}
+
+.stats-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+    margin: 0 auto 0.75rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-icon.primary {
+    background: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+}
+
+.stats-icon.success {
+    background: linear-gradient(135deg, #1cc88a 0%, #36b9cc 100%);
+}
+
+.stats-icon.warning {
+    background: linear-gradient(135deg, #f6c23e 0%, #fd7e14 100%);
+}
+
+.stats-icon.info {
+    background: linear-gradient(135deg, #36b9cc 0%, #3085d6 100%);
+}
+
+.stats-icon::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: rotate 4s linear infinite paused;
+}
+
+.stats-card:hover .stats-icon::after {
+    animation-play-state: running;
+}
+
+.stats-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+}
+
+.stats-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+    transition: color 0.3s ease;
+}
+
+.stats-card:hover .stats-value {
+    color: #10ac84;
+}
+
+.stats-subtitle {
+    font-size: 0.7rem;
+    color: #10ac84;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Enhanced Data Table */
+.data-table-container {
+    background: linear-gradient(135deg, #ffffff 0%, #fefffe 100%);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(16, 172, 132, 0.08);
+    overflow: hidden;
+    position: relative;
+}
+
+.data-table-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+}
+
+.table-header {
+    background: linear-gradient(135deg, rgba(78, 115, 223, 0.05) 0%, rgba(111, 66, 193, 0.02) 100%);
+    border-bottom: 1px solid rgba(78, 115, 223, 0.1);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.table-header i {
+    color: #4e73df;
+    font-size: 1.1rem;
+}
+
+.table-header h6 {
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.table-body {
+    padding: 1.5rem;
+}
+
+.enhanced-table {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(78, 115, 223, 0.1);
+}
+
+.enhanced-table thead th {
+    background: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 1rem 0.75rem;
+    border: none;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.enhanced-table tbody td {
+    padding: 1rem 0.75rem;
+    border-color: rgba(78, 115, 223, 0.1);
+    vertical-align: middle;
+    text-align: center;
+}
+
+.enhanced-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.enhanced-table tbody tr:hover {
+    background: linear-gradient(135deg, rgba(78, 115, 223, 0.03) 0%, rgba(111, 66, 193, 0.02) 100%);
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(78, 115, 223, 0.1);
+}
+
+/* Enhanced Status Badges */
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.status-badge.warning {
+    background: linear-gradient(135deg, #f6c23e 0%, #fd7e14 100%);
+    color: white;
+}
+
+.status-badge.info {
+    background: linear-gradient(135deg, #36b9cc 0%, #3085d6 100%);
+    color: white;
+}
+
+.status-badge.primary {
+    background: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+    color: white;
+}
+
+.status-badge.success {
+    background: linear-gradient(135deg, #1cc88a 0%, #36b9cc 100%);
+    color: white;
+}
+
+.status-badge.danger {
+    background: linear-gradient(135deg, #e74a3b 0%, #dc3545 100%);
+    color: white;
+}
+
+/* Enhanced Action Buttons */
+.action-btn {
+    min-width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn.view {
+    background: linear-gradient(135deg, #36b9cc 0%, #3085d6 100%);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .order-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    
+    .stats-card-body {
+        padding: 1rem;
+    }
+    
+    .stats-value {
+        font-size: 1.6rem;
+    }
+    
+    .stats-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .order-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .stats-card-body {
+        padding: 1rem;
+    }
+
+    .stats-value {
+        font-size: 1.5rem;
+    }
+    
+    .table-body {
+        padding: 1rem;
+    }
+
+    .enhanced-table {
+        font-size: 0.85rem;
+    }
+
+    .enhanced-table thead th,
+    .enhanced-table tbody td {
+        padding: 0.5rem 0.25rem;
+    }
+}
+
+/* Animation Keyframes */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Original styles for sidebar toggle */
+#sidebarToggle {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1100;
+    background-color: #5a5c69;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#sidebarToggle:hover {
+    background-color: #484e59;
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+
+@media (min-width: 768px) {
+    #sidebarToggle {
+        display: none;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sidebar toggle functionality
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function() {
+            const sidebar = document.querySelector('.sidebar');
+            const body = document.querySelector('body');
+            
+            if (sidebar) {
+                sidebar.classList.toggle('collapsed');
+                body.classList.toggle('sidebar-collapsed');
+            }
+        });
+    }
+    
+    // Add fade-in animation to cards
+    const cards = document.querySelectorAll('.stats-card, .data-table-container');
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.classList.add('fade-in-up');
+        }, index * 100);
+    });
+    
+    // Auto refresh dashboard every 5 minutes
+    setInterval(() => {
+        console.log('Refreshing dashboard data...');
+        // You can implement AJAX refresh here
+    }, 300000);
+    
+    // Initialize tooltips if needed
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    if (tooltipTriggerList.length > 0) {
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+});
+
+// Export dashboard function
+function exportDashboard() {
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({
+            title: 'Đang xuất báo cáo...',
+            text: 'Vui lòng đợi trong giây lát',
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            willOpen: () => {
+                Swal.showLoading();
+            }
+        });
+        
+        // Simulate export process
+        setTimeout(() => {
+            Swal.fire({
+                icon: 'success',
+                title: 'Xuất báo cáo thành công!',
+                text: 'Báo cáo dashboard đã được tạo',
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }, 2000);
+    } else {
+        alert('Chức năng xuất báo cáo đang được phát triển');
+    }
+}
+</script>

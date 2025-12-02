@@ -1,0 +1,703 @@
+<%
+// Di chuyển phần này lên đầu file, ngay sau thẻ mở đầu
+function formatCurrency(amount) { 
+    const numAmount = parseFloat(amount) || 0;
+    return numAmount.toLocaleString('vi-VN', { 
+        style: 'currency', 
+        currency: 'VND',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0 
+    }); 
+}
+
+// Khởi tạo recentOrders ở đây
+let processedRecentOrders = [];
+if (locals.recentOrders && Array.isArray(recentOrders)) {
+    processedRecentOrders = recentOrders.map(order => ({
+        ...order,
+        tong_thanh_toan: parseFloat(order.tong_thanh_toan) || 0,
+        tong_tien: parseFloat(order.tong_tien) || 0
+    }));
+}
+%>
+
+<!-- Ocean Dashboard Styles -->
+<style>
+/* Ocean Dashboard Main Wrapper */
+.ocean-dashboard-wrapper {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Dashboard Header */
+.ocean-dashboard-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--liquid-blue);
+    box-shadow: var(--shadow-3d), var(--glow-primary);
+}
+
+.ocean-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-header-bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ocean-header-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 25% 25%, var(--bubble-color), rgba(0, 212, 255, 0.3));
+    animation: oceanBubbleFloat 8s ease-in-out infinite;
+}
+
+.hb1 { width: 12px; height: 12px; top: 20%; left: 10%; animation-delay: 0s; }
+.hb2 { width: 8px; height: 8px; top: 60%; left: 85%; animation-delay: 2s; }
+.hb3 { width: 10px; height: 10px; top: 80%; left: 30%; animation-delay: 4s; }
+.hb4 { width: 6px; height: 6px; top: 40%; left: 70%; animation-delay: 1s; }
+
+.ocean-dashboard-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-dashboard-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1rem;
+}
+
+.ocean-shopping-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    box-shadow: var(--glow-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ocean-shopping-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+    color: #feca57;
+}
+
+/* Ocean Stats Cards */
+.ocean-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.ocean-stats-card {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ocean-stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--glow-primary);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(254, 202, 87, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-stats-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 1rem;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-stats-icon.primary { background: var(--can-primary); }
+.ocean-stats-icon.warning { background: var(--can-accent); }
+.ocean-stats-icon.success { background: linear-gradient(135deg, #00b894 0%, #00a085 100%); }
+.ocean-stats-icon.danger { background: var(--can-secondary); }
+
+.ocean-stats-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-stats-value {
+    color: var(--liquid-blue);
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Ocean Quick Actions */
+.ocean-quick-actions {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-quick-actions::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-section-header {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-section-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.ocean-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-action-btn {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 18px;
+    color: white;
+    padding: 1.5rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.ocean-action-btn:hover {
+    color: #feca57;
+    border-color: var(--liquid-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+    background: rgba(15, 52, 96, 0.9);
+}
+
+.ocean-action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.ocean-action-btn:hover::before {
+    left: 100%;
+}
+
+.ocean-action-icon {
+    font-size: 2rem;
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
+}
+
+.ocean-action-text {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Ocean Recent Orders */
+.ocean-recent-orders {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-recent-orders::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 40% 30%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(254, 202, 87, 0.04) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-view-all-btn {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 15px;
+    color: var(--liquid-blue);
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.ocean-view-all-btn:hover {
+    color: #feca57;
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+/* Ocean Table */
+.ocean-table-wrapper {
+    position: relative;
+    z-index: 2;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(26, 26, 46, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.ocean-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.ocean-table th {
+    background: rgba(15, 52, 96, 0.8);
+    color: white;
+    padding: 1rem;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.ocean-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ocean-table tr:hover {
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.ocean-order-id {
+    color: var(--liquid-blue);
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+.ocean-order-price {
+    color: #feca57;
+    font-weight: 700;
+}
+
+.ocean-status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid;
+}
+
+.ocean-status-badge.warning {
+    background: rgba(254, 202, 87, 0.2);
+    color: #feca57;
+    border-color: #feca57;
+}
+
+.ocean-status-badge.info {
+    background: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+.ocean-status-badge.primary {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--liquid-blue);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-status-badge.success {
+    background: rgba(0, 184, 148, 0.2);
+    color: #00b894;
+    border-color: #00b894;
+}
+
+.ocean-status-badge.danger {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+.ocean-detail-btn {
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid var(--liquid-blue);
+    border-radius: 10px;
+    color: var(--liquid-blue);
+    padding: 0.4rem 0.8rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.ocean-detail-btn:hover {
+    background: var(--liquid-blue);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Ocean Empty State */
+.ocean-empty-state {
+    text-align: center;
+    padding: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-empty-icon {
+    color: rgba(0, 212, 255, 0.6);
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.3));
+}
+
+.ocean-empty-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.ocean-empty-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.ocean-empty-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-size: 1.1rem;
+    box-shadow: var(--glow-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ocean-empty-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+    color: #feca57;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-dashboard-wrapper {
+        padding: 1rem;
+    }
+    
+    .ocean-dashboard-header {
+        padding: 1.5rem;
+    }
+    
+    .ocean-dashboard-title {
+        font-size: 1.5rem;
+    }
+    
+    .ocean-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .ocean-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    
+    .ocean-action-btn {
+        padding: 1rem;
+    }
+    
+    .ocean-table-wrapper {
+        overflow-x: auto;
+    }
+}
+</style>
+
+<div class="ocean-dashboard-wrapper">
+    <!-- Ocean Dashboard Header -->
+    <div class="ocean-dashboard-header" data-aos="fade-down" data-aos-duration="800">
+        <div class="ocean-header-bg"></div>
+        <div class="ocean-header-bubbles">
+            <div class="ocean-header-bubble hb1"></div>
+            <div class="ocean-header-bubble hb2"></div>
+            <div class="ocean-header-bubble hb3"></div>
+            <div class="ocean-header-bubble hb4"></div>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="ocean-dashboard-title mb-2">🌊 Tổng quan tài khoản</h1>
+                <p class="ocean-dashboard-subtitle mb-0">Chào mừng bạn trở lại, <%= locals.user ? user.ho_ten : 'Khách hàng' %>!</p>
+            </div>
+            <a href="/khach_hang/danh_sach" class="ocean-shopping-btn">
+                <i class="fas fa-shopping-bag me-2"></i>Mua sắm ngay
+            </a>
+        </div>
+    </div>
+
+    <!-- Ocean Statistics Cards -->
+    <div class="ocean-stats-grid" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+        <div class="ocean-stats-card">
+            <div class="ocean-stats-icon primary">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="ocean-stats-label">Tổng đơn hàng</div>
+            <div class="ocean-stats-value"><%= locals.stats ? stats.totalOrders : 0 %></div>
+        </div>
+        
+        <div class="ocean-stats-card" data-aos-delay="300">
+            <div class="ocean-stats-icon warning">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="ocean-stats-label">Đang xử lý</div>
+            <div class="ocean-stats-value"><%= locals.stats ? stats.pendingOrders : 0 %></div>
+        </div>
+        
+        <div class="ocean-stats-card" data-aos-delay="400">
+            <div class="ocean-stats-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="ocean-stats-label">Hoàn thành</div>
+            <div class="ocean-stats-value"><%= locals.stats ? stats.completedOrders : 0 %></div>
+        </div>
+        
+        <div class="ocean-stats-card" data-aos-delay="500">
+            <div class="ocean-stats-icon danger">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="ocean-stats-label">Yêu thích</div>
+            <div class="ocean-stats-value"><%= locals.stats ? stats.favoriteCount : 0 %></div>
+        </div>
+    </div>
+
+    <!-- Ocean Quick Actions -->
+    <div class="ocean-quick-actions" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+        <h5 class="ocean-section-header">
+            <i class="fas fa-bolt ocean-section-icon"></i>
+            Thao tác nhanh
+        </h5>
+        
+        <div class="ocean-actions-grid">
+            <a href="/khach_hang/don_hang" class="ocean-action-btn">
+                <i class="fas fa-history ocean-action-icon"></i>
+                <span class="ocean-action-text">Xem đơn hàng</span>
+            </a>
+            <a href="/khach_hang/yeu_thich" class="ocean-action-btn">
+                <i class="fas fa-heart ocean-action-icon"></i>
+                <span class="ocean-action-text">Sản phẩm yêu thích</span>
+            </a>
+            <a href="/khach_hang/dia_chi" class="ocean-action-btn">
+                <i class="fas fa-map-marker-alt ocean-action-icon"></i>
+                <span class="ocean-action-text">Quản lý địa chỉ</span>
+            </a>
+            <a href="/khach_hang/ho_so" class="ocean-action-btn">
+                <i class="fas fa-user-edit ocean-action-icon"></i>
+                <span class="ocean-action-text">Cập nhật hồ sơ</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Ocean Recent Orders -->
+    <div class="ocean-recent-orders" data-aos="fade-up" data-aos-duration="800" data-aos-delay="800">
+        <div class="ocean-orders-header">
+            <h5 class="ocean-section-header mb-0">
+                <i class="fas fa-shopping-bag ocean-section-icon"></i>
+                Đơn hàng gần đây
+            </h5>
+            <a href="/khach_hang/don_hang" class="ocean-view-all-btn">
+                <i class="fas fa-eye me-1"></i>Xem tất cả
+            </a>
+        </div>
+        
+        <% if (locals.recentOrders && processedRecentOrders.length > 0) { %>
+            <div class="ocean-table-wrapper">
+                <table class="ocean-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn hàng</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% processedRecentOrders.forEach(order => { %>
+                            <tr>
+                                <td>
+                                    <span class="ocean-order-id">#<%= order.ma_don_hang || order.id %></span>
+                                </td>
+                                <td>
+                                    <span class="text-muted">
+                                        <%= new Date(order.ngay_dat_hang || order.ngay_dat).toLocaleDateString('vi-VN') %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="ocean-order-price">
+                                        <%= formatCurrency(order.tong_thanh_toan || order.tong_tien || 0) %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <% 
+                                        const status = order.trang_thai_don_hang || order.trang_thai || 0;
+                                        let badgeClass = 'secondary';
+                                        let statusText = 'Không xác định';
+                                        
+                                        switch(status) {
+                                            case 1:
+                                                badgeClass = 'warning';
+                                                statusText = 'Chờ xác nhận';
+                                                break;
+                                            case 2:
+                                                badgeClass = 'info';
+                                                statusText = 'Đang xử lý';
+                                                break;
+                                            case 3:
+                                                badgeClass = 'primary';
+                                                statusText = 'Đang giao';
+                                                break;
+                                            case 4:
+                                                badgeClass = 'success';
+                                                statusText = 'Hoàn thành';
+                                                break;
+                                            case 5:
+                                                badgeClass = 'danger';
+                                                statusText = 'Đã hủy';
+                                                break;
+                                        }
+                                    %>
+                                    <span class="ocean-status-badge <%= badgeClass %>"><%= statusText %></span>
+                                </td>
+                                <td>
+                                    <a href="/khach_hang/don_hang/<%= order.id %>" class="ocean-detail-btn">
+                                        <i class="fas fa-eye"></i> Chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="ocean-empty-state">
+                <div class="ocean-empty-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h5 class="ocean-empty-title">Chưa có đơn hàng nào</h5>
+                <p class="ocean-empty-text">Hãy bắt đầu mua sắm để xem đơn hàng tại đây</p>
+                <a href="/khach_hang/danh_sach" class="ocean-empty-btn">
+                    <i class="fas fa-shopping-bag me-2"></i>Mua sắm ngay
+                </a>
+            </div>
+        <% } %>
+    </div>
+</div>

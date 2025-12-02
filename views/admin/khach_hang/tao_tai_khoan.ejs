@@ -1,0 +1,391 @@
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Tạo Tài khoản Mới</h1>
+            <p class="mb-0 text-muted">Thêm tài khoản mới vào hệ thống</p>
+        </div>
+        <div>
+            <a href="/admin/khach_hang/danh_sach" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại danh sách
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <% if (success) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> <%= success %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <!-- Create Account Form -->
+    <div class="card shadow">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+               <span style="color: ghostwhite;"> <i class="fas fa-user-plus"></i> Thông tin tài khoản mới</span>
+            </h6>
+        </div>
+        <div class="card-body">
+            <!-- Alert messages for form validation -->
+            <div id="createAccountAlert" style="display: none;"></div>
+            
+            <form id="createAccountForm" method="POST">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="ho_ten" class="form-label">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ho_ten" name="ho_ten" placeholder="Nhập họ và tên" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Nhập email" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="so_dien_thoai" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="so_dien_thoai" name="so_dien_thoai" placeholder="Nhập số điện thoại (10 số)" maxlength="10" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="loai_nguoi_dung" class="form-label">Loại tài khoản <span class="text-danger">*</span></label>
+                            <select class="form-select" id="loai_nguoi_dung" name="loai_nguoi_dung" required>
+                                <option value="">Chọn loại tài khoản</option>
+                                <option value="1">Admin</option>
+                                <option value="2">Nhân viên</option>
+                                <option value="3">Khách hàng</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="mat_khau" class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="mat_khau" name="mat_khau" placeholder="Để trống để tạo mật khẩu ngẫu nhiên">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword" title="Hiển thị mật khẩu" onclick="togglePasswordVisibility('mat_khau', this)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-text">Để trống để hệ thống tạo mật khẩu ngẫu nhiên</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="xac_nhan_mat_khau" class="form-label">Xác nhận mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="xac_nhan_mat_khau" name="xac_nhan_mat_khau" placeholder="Nhập lại mật khẩu">
+                                <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword" title="Hiển thị mật khẩu" onclick="togglePasswordVisibility('xac_nhan_mat_khau', this)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-secondary me-2" onclick="resetForm()">
+                        <i class="fas fa-undo"></i> Làm mới
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Tạo tài khoản
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal hiển thị mật khẩu được tạo -->
+<div class="modal fade" id="passwordResultModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-key"></i> Mật khẩu được tạo
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> Tài khoản đã được tạo thành công!
+                </div>
+                <p><strong>Mật khẩu được tạo ngẫu nhiên:</strong></p>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="displayGeneratedPassword" readonly>
+                    <button class="btn btn-outline-secondary" type="button" id="copyGeneratedPassword">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <small class="text-muted">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    Hãy lưu mật khẩu này và gửi cho người dùng. Mật khẩu sẽ không hiển thị lại.
+                </small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <a href="/admin/khach_hang/danh_sach" class="btn btn-primary">Về danh sách</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+    // Test jQuery loaded
+    console.log('jQuery loaded:', typeof $ !== 'undefined');
+    console.log('DOM ready');
+    
+    // Xử lý nhập số điện thoại chỉ cho phép số
+    $('#so_dien_thoai').on('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });
+    
+    // Toggle hiển thị mật khẩu - Method 1: Direct event
+    $('#togglePassword').on('click', function(e) {
+        e.preventDefault();
+        console.log('Toggle password clicked'); // Debug log
+        
+        const passwordField = $('#mat_khau');
+        const icon = $(this).find('i');
+        const button = $(this);
+        
+        console.log('Current type:', passwordField.attr('type')); // Debug log
+        
+        if (passwordField.attr('type') === 'password') {
+            passwordField.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            button.attr('title', 'Ẩn mật khẩu');
+            console.log('Changed to text'); // Debug log
+        } else {
+            passwordField.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+            button.attr('title', 'Hiển thị mật khẩu');
+            console.log('Changed to password'); // Debug log
+        }
+    });
+    
+    // Toggle hiển thị xác nhận mật khẩu
+    $('#toggleConfirmPassword').on('click', function(e) {
+        e.preventDefault();
+        console.log('Toggle confirm password clicked'); // Debug log
+        
+        const confirmPasswordField = $('#xac_nhan_mat_khau');
+        const icon = $(this).find('i');
+        const button = $(this);
+        
+        console.log('Current confirm type:', confirmPasswordField.attr('type')); // Debug log
+        
+        if (confirmPasswordField.attr('type') === 'password') {
+            confirmPasswordField.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            button.attr('title', 'Ẩn mật khẩu');
+            console.log('Changed confirm to text'); // Debug log
+        } else {
+            confirmPasswordField.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+            button.attr('title', 'Hiển thị mật khẩu');
+            console.log('Changed confirm to password'); // Debug log
+        }
+    });
+    
+    // Alternative method using event delegation
+    $(document).on('click', '#togglePassword', function(e) {
+        e.preventDefault();
+        console.log('Alternative toggle password clicked');
+        togglePasswordVisibility('mat_khau', this);
+    });
+    
+    $(document).on('click', '#toggleConfirmPassword', function(e) {
+        e.preventDefault();
+        console.log('Alternative toggle confirm password clicked');
+        togglePasswordVisibility('xac_nhan_mat_khau', this);
+    });
+    
+    // Validate xác nhận mật khẩu
+    $('#xac_nhan_mat_khau').on('keyup', function() {
+        const password = $('#mat_khau').val();
+        const confirmPassword = $(this).val();
+        
+        if (password && confirmPassword && password !== confirmPassword) {
+            $(this).addClass('is-invalid');
+            if (!$(this).next('.invalid-feedback').length) {
+                $(this).after('<div class="invalid-feedback">Mật khẩu xác nhận không khớp</div>');
+            }
+        } else {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+        }
+    });
+    
+    // Form submission
+    $('#createAccountForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate form
+        const ho_ten = $('#ho_ten').val().trim();
+        const email = $('#email').val().trim();
+        const so_dien_thoai = $('#so_dien_thoai').val().trim();
+        const loai_nguoi_dung = $('#loai_nguoi_dung').val();
+        const mat_khau = $('#mat_khau').val();
+        const xac_nhan_mat_khau = $('#xac_nhan_mat_khau').val();
+        
+        if (!ho_ten) {
+            showAlert('⚠️ Vui lòng nhập họ tên!', 'danger');
+            return;
+        }
+        
+        if (!email) {
+            showAlert('⚠️ Vui lòng nhập email!', 'danger');
+            return;
+        }
+        
+        if (!so_dien_thoai) {
+            showAlert('⚠️ Vui lòng nhập số điện thoại!', 'danger');
+            return;
+        }
+        
+        if (so_dien_thoai.length !== 10) {
+            showAlert('⚠️ Số điện thoại phải có đúng 10 số!', 'danger');
+            return;
+        }
+        
+        if (!loai_nguoi_dung) {
+            showAlert('⚠️ Vui lòng chọn loại tài khoản!', 'danger');
+            return;
+        }
+        
+        if (mat_khau && mat_khau !== xac_nhan_mat_khau) {
+            showAlert('⚠️ Mật khẩu xác nhận không khớp!', 'danger');
+            return;
+        }
+        
+        // Show loading
+        showAlert('🔄 Đang xử lý tạo tài khoản...', 'info');
+        
+        // Disable submit button
+        const submitBtn = $(this).find('button[type="submit"]');
+        submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Đang tạo...');
+        
+        // Submit form
+        const formData = new FormData(this);
+        
+        fetch('/admin/khach_hang/tao-tai-khoan', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showAlert('🎉 ' + data.message, 'success');
+                
+                // Check if password was generated
+                if (data.data && data.data.generatedPassword) {
+                    $('#displayGeneratedPassword').val(data.data.generatedPassword);
+                    const passwordModal = new bootstrap.Modal(document.getElementById('passwordResultModal'));
+                    passwordModal.show();
+                } else {
+                    // Redirect to list page after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = '/admin/khach_hang/danh_sach?success=' + encodeURIComponent(data.message);
+                    }, 2000);
+                }
+            } else {
+                showAlert('❌ ' + data.message, 'danger');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showAlert('❌ Đã xảy ra lỗi khi tạo tài khoản: ' + error.message, 'danger');
+        })
+        .finally(() => {
+            // Re-enable submit button
+            submitBtn.prop('disabled', false).html('<i class="fas fa-plus"></i> Tạo tài khoản');
+        });
+    });
+    
+    // Copy password function
+    $('#copyGeneratedPassword').click(function() {
+        const password = $('#displayGeneratedPassword')[0];
+        password.select();
+        document.execCommand('copy');
+        
+        $(this).html('<i class="fas fa-check"></i> Copied!');
+        setTimeout(() => {
+            $(this).html('<i class="fas fa-copy"></i> Copy');
+        }, 2000);
+    });
+});
+
+// Helper function for toggle password visibility
+function togglePasswordVisibility(fieldId, button) {
+    const passwordField = $('#' + fieldId);
+    const icon = $(button).find('i');
+    const $button = $(button);
+    
+    console.log('Toggle function called for:', fieldId);
+    console.log('Current type:', passwordField.attr('type'));
+    
+    if (passwordField.attr('type') === 'password') {
+        passwordField.attr('type', 'text');
+        icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        $button.attr('title', 'Ẩn mật khẩu');
+        console.log('Changed to text');
+    } else {
+        passwordField.attr('type', 'password');
+        icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        $button.attr('title', 'Hiển thị mật khẩu');
+        console.log('Changed to password');
+    }
+}
+
+// Show alert function
+function showAlert(message, type) {
+    const alertDiv = $('#createAccountAlert');
+    let alertClass = 'alert-info';
+    let icon = 'fa-info-circle';
+    
+    if (type === 'success') {
+        alertClass = 'alert-success';
+        icon = 'fa-check-circle';
+    } else if (type === 'danger') {
+        alertClass = 'alert-danger';
+        icon = 'fa-exclamation-circle';
+    }
+    
+    alertDiv.html(`
+        <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+            <i class="fas ${icon}"></i> ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `).show();
+}
+
+// Reset form function
+function resetForm() {
+    $('#createAccountForm')[0].reset();
+    $('#createAccountAlert').hide();
+    $('#xac_nhan_mat_khau').removeClass('is-invalid');
+    $('#xac_nhan_mat_khau').next('.invalid-feedback').remove();
+}
+</script>

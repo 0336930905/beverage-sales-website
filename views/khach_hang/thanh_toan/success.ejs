@@ -1,0 +1,663 @@
+<!-- Ocean Success Styles -->
+<style>
+:root {
+    --liquid-blue: #00d4ff;
+    --ocean-blue: #0f3460;
+    --dark-blue: #0f172a;
+    --light-blue: #1e293b;
+    --accent-gold: #feca57;
+    --success-green: #10b981;
+    --danger-red: #ef4444;
+    --warning-orange: #f59e0b;
+    --shadow-3d: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --glow-primary: 0 0 30px rgba(0, 212, 255, 0.4);
+    --glow-success: 0 0 25px rgba(16, 185, 129, 0.4);
+    --bubble-color: rgba(0, 212, 255, 0.6);
+    --can-primary: linear-gradient(135deg, #0f3460 0%, #1e293b 50%, #0f172a 100%);
+    --can-secondary: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    --can-accent: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+}
+
+body {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--light-blue) 50%, var(--ocean-blue) 100%);
+    min-height: 100vh;
+    color: white;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Ocean Currency Formatting */
+.currency {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.currency-large {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+.currency-medium {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.currency-small {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+.price-original {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+}
+.price-sale {
+    color: var(--liquid-blue);
+    font-weight: 700;
+}
+.price-final {
+    color: var(--success-green);
+    font-weight: 700;
+}
+.savings-badge {
+    background: linear-gradient(45deg, var(--success-green), var(--liquid-blue));
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Ocean Success Wrapper */
+.ocean-success-wrapper {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Success Header */
+.ocean-success-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--success-green);
+    box-shadow: var(--shadow-3d), var(--glow-success);
+    text-align: center;
+}
+
+.ocean-success-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(0, 212, 255, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-success-icon {
+    font-size: 4rem;
+    color: var(--success-green);
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.6));
+    animation: successPulse 2s ease-in-out infinite;
+}
+
+@keyframes successPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.ocean-success-title {
+    color: var(--success-green);
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-success-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ocean Cards */
+.ocean-card {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ocean-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--glow-primary);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-card-header {
+    background: rgba(15, 52, 96, 0.8);
+    margin: -2rem -2rem 1.5rem -2rem;
+    padding: 1.5rem 2rem;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.ocean-card-title {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-card-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.ocean-card-body {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ocean Order Info */
+.ocean-order-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.ocean-info-item {
+    background: rgba(26, 26, 46, 0.6);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.ocean-info-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ocean-info-value {
+    color: var(--liquid-blue);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.ocean-order-code {
+    color: var(--accent-gold) !important;
+    font-size: 1.3rem !important;
+    text-shadow: 0 0 10px rgba(254, 202, 87, 0.5);
+}
+
+/* Ocean Buttons */
+.ocean-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--glow-primary);
+    color: var(--accent-gold);
+}
+
+.ocean-btn-primary {
+    background: var(--can-primary);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-btn-outline {
+    background: transparent;
+    border: 2px solid var(--liquid-blue);
+    color: var(--liquid-blue);
+}
+
+.ocean-btn-outline:hover {
+    background: var(--liquid-blue);
+    color: white;
+}
+
+/* Ocean Badges */
+.ocean-badge {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--liquid-blue);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    border: 1px solid var(--liquid-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.ocean-badge.success {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success-green);
+    border-color: var(--success-green);
+}
+
+.ocean-badge.warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warning-orange);
+    border-color: var(--warning-orange);
+}
+
+.ocean-badge.danger {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--danger-red);
+    border-color: var(--danger-red);
+}
+
+.ocean-badge.info {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--liquid-blue);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-badge.gold {
+    background: rgba(254, 202, 87, 0.2);
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+}
+
+/* Container Override */
+.container-fluid {
+    background: transparent;
+    padding: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-success-wrapper {
+        padding: 1rem;
+    }
+    
+    .ocean-success-header {
+        padding: 2rem;
+    }
+    
+    .ocean-success-title {
+        font-size: 2rem;
+    }
+    
+    .ocean-order-info {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+</style>
+
+<div class="ocean-success-wrapper">
+    <!-- Ocean Success Header -->
+    <div class="ocean-success-header">
+        <div class="ocean-success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h1 class="ocean-success-title">🎉 Đặt hàng thành công!</h1>
+        <p class="ocean-success-subtitle">
+            Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ xử lý đơn hàng của bạn trong thời gian sớm nhất.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Order Info -->
+            <div class="ocean-card">
+                <div class="ocean-card-header">
+                    <h5 class="ocean-card-title">
+                        <i class="fas fa-receipt ocean-card-icon"></i>
+                        Thông tin đơn hàng
+                    </h5>
+                </div>
+                <div class="ocean-card-body">
+                    <div class="ocean-order-info">
+                        <div class="ocean-info-item">
+                            <div class="ocean-info-label">Mã đơn hàng</div>
+                            <div class="ocean-info-value ocean-order-code"><%= order.ma_don_hang %></div>
+                        </div>
+                        
+                        <div class="ocean-info-item">
+                            <div class="ocean-info-label">Ngày đặt hàng</div>
+                            <div class="ocean-info-value">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                <%= new Date(order.ngay_dat_hang).toLocaleDateString('vi-VN', { 
+                                    weekday: 'long', 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                }) %>
+                            </div>
+                            <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin-top: 0.3rem;">
+                                <i class="fas fa-clock me-1"></i>
+                                <%= new Date(order.ngay_dat_hang).toLocaleTimeString('vi-VN') %>
+                            </div>
+                        </div>
+                        
+                        <div class="ocean-info-item">
+                            <div class="ocean-info-label">Phương thức thanh toán</div>
+                            <div>
+                                <% if (order.phuong_thuc_thanh_toan === 1) { %>
+                                    <div class="ocean-badge info">
+                                        <i class="fas fa-hand-holding-usd"></i>
+                                        Thanh toán khi nhận hàng (COD)
+                                    </div>
+                                <% } else if (order.phuong_thuc_thanh_toan === 2) { %>
+                                    <div class="ocean-badge">
+                                        <i class="fas fa-credit-card"></i>
+                                        VNPay
+                                    </div>
+                                <% } else if (order.phuong_thuc_thanh_toan === 3) { %>
+                                    <div class="ocean-badge danger">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        MoMo
+                                    </div>
+                                <% } else if (order.phuong_thuc_thanh_toan === 4) { %>
+                                    <div class="ocean-badge success">
+                                        <i class="fas fa-university"></i>
+                                        Chuyển khoản ngân hàng
+                                    </div>
+                                <% } else { %>
+                                    <div class="ocean-badge">
+                                        <i class="fas fa-question-circle"></i>
+                                        Khác
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <div class="ocean-info-item">
+                            <div class="ocean-info-label">Trạng thái</div>
+                            <div class="ocean-badge warning">
+                                <i class="fas fa-clock"></i>
+                                Chờ xử lý
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Summary -->
+                    <div class="ocean-summary" style="background: rgba(26, 26, 46, 0.8); border-radius: 15px; padding: 2rem; border: 2px solid rgba(0, 212, 255, 0.3); backdrop-filter: blur(10px);">
+                        <h6 style="color: var(--liquid-blue); font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-calculator"></i>
+                            Tóm tắt thanh toán
+                        </h6>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            <span style="color: rgba(255, 255, 255, 0.8); font-weight: 500;">Tổng tiền hàng:</span>
+                            <span class="currency currency-medium" style="color: var(--liquid-blue); font-weight: 700;">
+                                <%= new Intl.NumberFormat('vi-VN').format(order.tong_tien) %>đ
+                            </span>
+                        </div>
+                        
+                        <% if (order.tien_giam_gia > 0) { %>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                <span style="color: var(--success-green); font-weight: 500;">
+                                    <i class="fas fa-gift me-1"></i>
+                                    Tiền giảm giá:
+                                </span>
+                                <span class="currency currency-medium" style="color: var(--success-green); font-weight: 700;">
+                                    -<%= new Intl.NumberFormat('vi-VN').format(order.tien_giam_gia) %>đ
+                                </span>
+                            </div>
+                        <% } %>
+                        
+                        <% if (order.phi_van_chuyen > 0) { %>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                <span style="color: rgba(255, 255, 255, 0.8); font-weight: 500;">
+                                    <i class="fas fa-shipping-fast me-1"></i>
+                                    Phí vận chuyển:
+                                </span>
+                                <span class="currency currency-medium" style="color: var(--liquid-blue); font-weight: 700;">
+                                    <%= new Intl.NumberFormat('vi-VN').format(order.phi_van_chuyen) %>đ
+                                </span>
+                            </div>
+                        <% } else { %>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                <span style="color: rgba(255, 255, 255, 0.8); font-weight: 500;">
+                                    <i class="fas fa-shipping-fast me-1"></i>
+                                    Phí vận chuyển:
+                                </span>
+                                <span style="color: var(--success-green); font-weight: 700;">
+                                    <i class="fas fa-gift me-1"></i>
+                                    Miễn phí
+                                </span>
+                            </div>
+                        <% } %>
+                        
+                        <div style="background: rgba(0, 212, 255, 0.1); margin: 1rem -2rem -2rem -2rem; padding: 1.5rem 2rem; border-top: 2px solid rgba(0, 212, 255, 0.3);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: white; font-size: 1.1rem; font-weight: 700;">
+                                    <i class="fas fa-money-bill-wave me-2"></i>
+                                    Tổng thanh toán:
+                                </span>
+                                <span class="currency currency-large" style="color: var(--success-green); font-size: 1.3rem; font-weight: 800; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);">
+                                    <%= new Intl.NumberFormat('vi-VN').format(order.tong_thanh_toan) %>đ
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hiển thị thông báo tiết kiệm -->
+                    <% if (order.tien_giam_gia > 0) { %>
+                        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 15px; padding: 1.5rem; margin-top: 1.5rem;">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-piggy-bank fa-2x me-3" style="color: var(--success-green); filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));"></i>
+                                <div>
+                                    <h6 style="color: var(--success-green); font-weight: 700; margin-bottom: 0.5rem;">🎊 Chúc mừng!</h6>
+                                    <p style="color: rgba(255, 255, 255, 0.9); margin: 0;">
+                                        Bạn đã tiết kiệm được 
+                                        <strong class="currency" style="color: var(--success-green);">
+                                            <%= new Intl.NumberFormat('vi-VN').format(order.tien_giam_gia) %>đ
+                                        </strong> 
+                                        từ các chương trình khuyến mãi!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Order Details -->
+            <div class="ocean-card">
+                <div class="ocean-card-header">
+                    <h5 class="ocean-card-title">
+                        <i class="fas fa-list-alt ocean-card-icon"></i>
+                        Chi tiết đơn hàng
+                    </h5>
+                </div>
+                <div class="ocean-card-body">
+                    <div style="background: rgba(26, 26, 46, 0.6); border-radius: 15px; overflow: hidden; border: 1px solid rgba(0, 212, 255, 0.2); backdrop-filter: blur(10px);">
+                        <table style="width: 100%; border-collapse: collapse; background: transparent; color: rgba(255, 255, 255, 0.9);">
+                            <thead>
+                                <tr style="background: rgba(15, 52, 96, 0.8); color: white;">
+                                    <th style="padding: 1rem; font-weight: 600; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Sản phẩm</th>
+                                    <th style="padding: 1rem; font-weight: 600; text-align: center; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Đơn giá</th>
+                                    <th style="padding: 1rem; font-weight: 600; text-align: center; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Số lượng</th>
+                                    <th style="padding: 1rem; font-weight: 600; text-align: right; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% orderDetails.forEach(item => { %>
+                                    <tr style="border-bottom: 1px solid rgba(0, 212, 255, 0.1);" onmouseover="this.style.background='rgba(0, 212, 255, 0.05)'" onmouseout="this.style.background='transparent'">
+                                        <td style="padding: 1rem;">
+                                            <div>
+                                                <h6 style="margin-bottom: 0.5rem; font-weight: 700; color: white;"><%= item.ten_san_pham %></h6>
+                                                <small style="color: rgba(255, 255, 255, 0.6); display: block;">
+                                                    <i class="fas fa-box me-1"></i><%= item.ten_don_vi %> 
+                                                    • <i class="fas fa-cube me-1"></i><%= item.ten_vat_lieu %>
+                                                    <% if (item.ma_sku) { %>
+                                                        • SKU: <%= item.ma_sku %>
+                                                    <% } %>
+                                                </small>
+                                            </div>
+                                        </td>
+                                        <td style="padding: 1rem; text-align: center;">
+                                            <% if (item.gia_giam > 0) { %>
+                                                <div>
+                                                    <div class="price-original currency-small" style="margin-bottom: 0.25rem;">
+                                                        <%= new Intl.NumberFormat('vi-VN').format(item.gia_ban) %>đ
+                                                    </div>
+                                                    <div class="price-sale currency currency-medium">
+                                                        <%= new Intl.NumberFormat('vi-VN').format(item.gia_ban - item.gia_giam) %>đ
+                                                    </div>
+                                                    <div class="savings-badge" style="margin-top: 0.25rem;">
+                                                        <i class="fas fa-tag me-1"></i>
+                                                        -<%= new Intl.NumberFormat('vi-VN').format(item.gia_giam) %>đ
+                                                    </div>
+                                                </div>
+                                            <% } else { %>
+                                                <span class="currency currency-medium" style="font-weight: 700;">
+                                                    <%= new Intl.NumberFormat('vi-VN').format(item.gia_ban) %>đ
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                        <td style="padding: 1rem; text-align: center;">
+                                            <span class="ocean-badge" style="background: rgba(0, 212, 255, 0.2); padding: 0.5rem 1rem; border-radius: 20px;">
+                                                <%= item.so_luong %>
+                                            </span>
+                                        </td>
+                                        <td style="padding: 1rem; text-align: right;">
+                                            <% if (item.gia_giam > 0) { %>
+                                                <div>
+                                                    <div class="price-original currency-small" style="margin-bottom: 0.25rem;">
+                                                        <%= new Intl.NumberFormat('vi-VN').format(item.gia_ban * item.so_luong) %>đ
+                                                    </div>
+                                                    <div class="price-final currency currency-large">
+                                                        <%= new Intl.NumberFormat('vi-VN').format(item.thanh_tien) %>đ
+                                                    </div>
+                                                </div>
+                                            <% } else { %>
+                                                <span class="price-final currency currency-large">
+                                                    <%= new Intl.NumberFormat('vi-VN').format(item.thanh_tien) %>đ
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background: rgba(0, 212, 255, 0.1);">
+                                    <td colspan="3" style="padding: 1rem; text-align: right; font-weight: 700; font-size: 1.1rem; color: white;">
+                                        <i class="fas fa-calculator me-2"></i>
+                                        Tổng cộng:
+                                    </td>
+                                    <td style="padding: 1rem; text-align: right;">
+                                        <span class="currency currency-large" style="color: var(--success-green); font-size: 1.3rem; font-weight: 800; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);">
+                                            <%= new Intl.NumberFormat('vi-VN').format(order.tong_thanh_toan) %>đ
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="ocean-card">
+                <div class="ocean-card-header">
+                    <h5 class="ocean-card-title">
+                        <i class="fas fa-info-circle ocean-card-icon"></i>
+                        Các bước tiếp theo
+                    </h5>
+                </div>
+                <div class="ocean-card-body">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(15, 52, 96, 0.4); border-radius: 15px; border: 1px solid rgba(0, 212, 255, 0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 0 20px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--success-green); filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h6 style="color: white; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">1. Xác nhận đơn hàng</h6>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin: 0;">Chúng tôi sẽ gọi điện xác nhận trong 30 phút</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(15, 52, 96, 0.4); border-radius: 15px; border: 1px solid rgba(0, 212, 255, 0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 0 20px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--warning-orange); filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.5));">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <h6 style="color: white; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">2. Đóng gói & giao hàng</h6>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin: 0;">Đơn hàng sẽ được giao trong 1-3 ngày</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(15, 52, 96, 0.4); border-radius: 15px; border: 1px solid rgba(0, 212, 255, 0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 0 20px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--liquid-blue); filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h6 style="color: white; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">3. Đánh giá sản phẩm</h6>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin: 0;">Chia sẻ trải nghiệm của bạn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div style="text-align: center; margin: 2rem 0;">
+                <a href="/khach_hang/don_hang" class="ocean-btn ocean-btn-primary" style="margin: 0 1rem;">
+                    <i class="fas fa-list"></i>
+                    Xem đơn hàng của tôi
+                </a>
+                <a href="/khach_hang/san_pham/danh_sach" class="ocean-btn ocean-btn-outline" style="margin: 0 1rem;">
+                    <i class="fas fa-shopping-cart"></i>
+                    Tiếp tục mua sắm
+                </a>
+            </div>
+
+            <!-- Contact Info -->
+            <div style="background: rgba(26, 26, 46, 0.6); border-radius: 15px; padding: 1.5rem; text-align: center; border: 1px solid rgba(0, 212, 255, 0.2); backdrop-filter: blur(10px); margin-top: 2rem;">
+                <p style="color: var(--liquid-blue); font-weight: 700; margin-bottom: 0.5rem;">
+                    <i class="fas fa-headset me-2"></i>
+                    <strong>Cần hỗ trợ?</strong> Gọi hotline: 
+                    <a href="tel:1900xxxx" style="color: var(--accent-gold); font-weight: 700; text-decoration: none;">1900.xxxx</a>
+                </p>
+                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin: 0;">
+                    Phục vụ 24/7 • Email: support@yourdomain.com
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

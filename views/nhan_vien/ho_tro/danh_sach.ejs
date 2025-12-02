@@ -1,0 +1,1362 @@
+<!-- Custom CSS for Staff Support Management -->
+<style>
+    /* Staff Theme CSS Variables */
+    :root {
+        --staff-primary: #10ac84;
+        --staff-secondary: #1dd1a1;
+        --staff-success: #2ed573;
+        --staff-info: #0fb9b1;
+        --staff-warning: #ffa801;
+        --staff-danger: #ff6b6b;
+        --staff-light: #f1f2f6;
+        --staff-dark: #2f3542;
+    }
+
+    /* Enhanced Animations */
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* Staff Card Effects */
+    .staff-stat-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .staff-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(16, 172, 132, 0.15) !important;
+    }
+
+    /* Icon Wrapper Effects */
+    .stat-icon-wrapper {
+        transition: all 0.3s ease;
+    }
+
+    .staff-stat-card:hover .stat-icon-wrapper {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Pulse Animation for Priority Items */
+    .pulse-animation {
+        animation: pulse 2s infinite;
+    }
+
+    /* Avatar Circle Hover Effect */
+    .avatar-circle {
+        transition: all 0.3s ease;
+    }
+
+    .avatar-circle:hover {
+        transform: scale(1.1);
+    }
+
+    /* Table Row Hover Effects */
+    .table tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .table tbody tr:hover {
+        background-color: rgba(16, 172, 132, 0.05) !important;
+        transform: scale(1.002);
+    }
+
+    /* Button Hover Effects */
+    .btn {
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Custom Pagination Styles */
+    .pagination .page-link {
+        transition: all 0.3s ease;
+    }
+
+    .pagination .page-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 172, 132, 0.2);
+    }
+
+    /* Empty State Animation */
+    .empty-state-icon {
+        animation: slideInRight 0.8s ease;
+    }
+
+    /* Staff Theme Badge Styles */
+    .badge-staff-info {
+        background: linear-gradient(135deg, var(--staff-info), var(--staff-secondary));
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    /* Staff Theme Button Styles */
+    .btn-staff-primary {
+        background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary));
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 8px;
+    }
+
+    .btn-staff-outline {
+        border: 2px solid var(--staff-primary);
+        color: var(--staff-primary);
+        background: transparent;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 8px;
+    }
+
+    .btn-staff-outline:hover {
+        background: var(--staff-primary);
+        color: white;
+    }
+
+    /* Staff Theme Typography */
+    .page-title-staff {
+        color: var(--staff-dark);
+        font-weight: 700;
+        font-size: 2rem;
+    }
+
+    .text-staff-primary {
+        color: var(--staff-primary) !important;
+    }
+
+    .page-subtitle .description-text {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-left: 10px;
+    }
+
+    /* Enhanced Header */
+    .page-header-staff {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 12px;
+        padding: 24px;
+        border-left: 4px solid var(--staff-primary);
+    }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 768px) {
+        .page-header-staff .d-flex {
+            flex-direction: column;
+            align-items: flex-start !important;
+        }
+        
+        .header-actions {
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .header-actions .btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .staff-stat-card {
+            margin-bottom: 20px;
+        }
+    }
+</style>
+
+<!-- Sidebar Toggle Button -->
+
+
+<div class="content-wrapper" id="contentWrapper">
+    <div class="container-fluid">
+<!-- Enhanced Header Section với Staff Theme -->
+<div class="page-header-staff mb-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="header-info">
+            <h1 class="page-title-staff mb-2">
+                <i class="fas fa-headset me-3 text-staff-primary"></i>
+                Quản lý Hỗ trợ Khách hàng
+            </h1>
+            <div class="page-subtitle">
+                <span class="badge badge-staff-info">
+                    <i class="fas fa-ticket-alt me-1"></i>
+                    Tổng: <strong><%= (typeof totalRequests !== 'undefined') ? totalRequests : (hoTroList ? hoTroList.length : 0) %></strong> yêu cầu
+                </span>
+                <small class="description-text">Xử lý các yêu cầu hỗ trợ từ khách hàng</small>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="/nhan_vien/dashboard" class="btn btn-staff-outline">
+                <i class="fas fa-chart-line me-2"></i>Dashboard
+            </a>
+            <button class="btn btn-staff-primary" onclick="refreshPage()">
+                <i class="fas fa-sync-alt me-2"></i>Làm mới
+            </button>
+        </div>
+    </div>
+</div>
+
+        <!-- Success/Error Messages -->
+        <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <%= success %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <% } %>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <% } %>
+
+        <!-- Warning Message -->
+        <% if (typeof warning !== 'undefined' && warning) { %>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= warning %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <% } %>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 staff-stat-card" style="border-left: 4px solid var(--staff-warning) !important;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                                    <i class="fas fa-bell me-2 text-warning"></i>Yêu cầu mới
+                                </h6>
+                                <h3 class="mb-0 fw-bold text-dark">
+                                    <%= (typeof statistics !== 'undefined' && statistics && statistics.new_requests) ? statistics.new_requests : 0 %>
+                                </h3>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <div class="stat-icon-wrapper bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-bell fa-2x text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>Cần xử lý ngay
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 staff-stat-card" style="border-left: 4px solid var(--staff-info) !important;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                                    <i class="fas fa-cogs me-2 text-info"></i>Đang xử lý
+                                </h6>
+                                <h3 class="mb-0 fw-bold text-dark">
+                                    <%= (typeof statistics !== 'undefined' && statistics && statistics.processing) ? statistics.processing : 0 %>
+                                </h3>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <div class="stat-icon-wrapper bg-info bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-cogs fa-2x text-info"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-sync-alt me-1"></i>Đang tiến hành
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 staff-stat-card" style="border-left: 4px solid var(--staff-success) !important;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                                    <i class="fas fa-check-circle me-2 text-success"></i>Đã xử lý
+                                </h6>
+                                <h3 class="mb-0 fw-bold text-dark">
+                                    <%= (typeof statistics !== 'undefined' && statistics && statistics.resolved) ? statistics.resolved : 0 %>
+                                </h3>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <div class="stat-icon-wrapper bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-check-circle fa-2x text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-thumbs-up me-1"></i>Hoàn thành
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 staff-stat-card" style="border-left: 4px solid var(--staff-primary) !important;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-uppercase text-muted fw-bold mb-2 small">
+                                    <i class="fas fa-clipboard-list me-2" style="color: var(--staff-primary);"></i>Tổng yêu cầu
+                                </h6>
+                                <h3 class="mb-0 fw-bold text-dark">
+                                    <%= (typeof statistics !== 'undefined' && statistics && statistics.total) ? statistics.total : 0 %>
+                                </h3>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <div class="stat-icon-wrapper rounded-circle d-flex align-items-center justify-content-center" 
+                                     style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary));">
+                                    <i class="fas fa-clipboard-list fa-2x text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-chart-line me-1"></i>Tất cả trạng thái
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header border-0 py-4" style="background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary));">
+                <h5 class="mb-0 text-white fw-bold">
+                    <i class="fas fa-filter me-2"></i>Bộ lọc và Tìm kiếm
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="GET" action="/nhan_vien/ho_tro" id="filterForm">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="search" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-search me-2" style="color: var(--staff-primary);"></i>Tìm kiếm
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control border-start-0 ps-0" id="search" name="search" 
+                                       value="<%= (typeof search !== 'undefined' && search) ? search : '' %>" 
+                                       placeholder="Tìm theo tiêu đề, nội dung, tên khách hàng...">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <label for="status" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-flag me-2" style="color: var(--staff-primary);"></i>Trạng thái
+                            </label>
+                            <select class="form-select" id="status" name="status" style="border-color: #dee2e6;">
+                                <option value="">Tất cả trạng thái</option>
+                                <% if (typeof statusTypes !== 'undefined' && statusTypes) { %>
+                                    <% Object.keys(statusTypes).forEach(key => { %>
+                                    <option value="<%= key %>" <%= (typeof status !== 'undefined' && status && status == key) ? 'selected' : '' %>>
+                                        <%= statusTypes[key] %>
+                                    </option>
+                                    <% }); %>
+                                <% } %>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <label for="type" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-tags me-2" style="color: var(--staff-primary);"></i>Loại hỗ trợ
+                            </label>
+                            <select class="form-select" id="type" name="type" style="border-color: #dee2e6;">
+                                <option value="">Tất cả loại</option>
+                                <% if (typeof supportTypes !== 'undefined' && supportTypes) { %>
+                                    <% Object.keys(supportTypes).forEach(key => { %>
+                                    <option value="<%= key %>" <%= (typeof type !== 'undefined' && type && type == key) ? 'selected' : '' %>>
+                                        <%= supportTypes[key] %>
+                                    </option>
+                                    <% }); %>
+                                <% } %>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <label class="form-label">&nbsp;</label>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn text-white fw-semibold" 
+                                        style="background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary)); border: none;">
+                                    <i class="fas fa-search me-2"></i>Tìm kiếm
+                                </button>
+                                <button type="button" class="btn btn-light border fw-semibold" onclick="clearFilters()"
+                                        style="color: var(--staff-primary);">
+                                    <i class="fas fa-times me-2"></i>Xóa bộ lọc
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Filter Summary -->
+                    <% if ((typeof search !== 'undefined' && search) || (typeof status !== 'undefined' && status) || (typeof type !== 'undefined' && type)) { %>
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert border-0 py-3" style="background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.1)); border-left: 4px solid var(--staff-primary) !important;">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-info-circle me-2" style="color: var(--staff-primary);"></i>
+                                    <strong class="me-2" style="color: var(--staff-primary);">Bộ lọc hiện tại:</strong>
+                                    <span class="text-dark">
+                                        <% if (typeof search !== 'undefined' && search) { %>
+                                            Tìm kiếm: "<strong><%= search %></strong>"
+                                        <% } %>
+                                        <% if (typeof status !== 'undefined' && status && typeof statusTypes !== 'undefined' && statusTypes[status]) { %>
+                                            <% if (search) { %> | <% } %>Trạng thái: <strong><%= statusTypes[status] %></strong>
+                                        <% } %>
+                                        <% if (typeof type !== 'undefined' && type && typeof supportTypes !== 'undefined' && supportTypes[type]) { %>
+                                            <% if (search || status) { %> | <% } %>Loại: <strong><%= supportTypes[type] %></strong>
+                                        <% } %>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+                </form>
+            </div>
+        </div>
+
+        <!-- Support Requests List -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header border-0 py-4 d-flex justify-content-between align-items-center" 
+                 style="background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary));">
+                <div>
+                    <h5 class="mb-1 text-white fw-bold">
+                        <i class="fas fa-headset me-2"></i>Danh sách yêu cầu hỗ trợ
+                    </h5>
+                    <small class="text-white opacity-75">
+                        <i class="fas fa-list-ol me-1"></i>
+                        Tổng cộng: <%= (typeof totalRequests !== 'undefined') ? totalRequests : (hoTroList ? hoTroList.length : 0) %> yêu cầu
+                    </small>
+                </div>
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle fw-semibold" type="button" 
+                            data-bs-toggle="dropdown" style="color: var(--staff-primary);">
+                        <i class="fas fa-download me-2"></i>Xuất dữ liệu
+                    </button>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item py-2" href="#" onclick="exportToCSV()">
+                            <i class="fas fa-file-csv me-2 text-success"></i>Xuất CSV
+                        </a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel me-2 text-primary"></i>Xuất Excel
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <% if (typeof hoTroList !== 'undefined' && hoTroList && hoTroList.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="supportTable">
+                        <thead style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+                            <tr>
+                                
+                                <th class="fw-bold py-3 px-4" style="color: var(--staff-primary); border-bottom: 2px solid var(--staff-primary);" width="140">
+                                    <i class="fas fa-user me-1"></i>Khách hàng
+                                </th>
+                                <th class="fw-bold py-3 px-4" style="color: var(--staff-primary); border-bottom: 2px solid var(--staff-primary);">
+                                    <i class="fas fa-comment-alt me-1"></i>Tiêu đề
+                                </th>
+                                <th class="fw-bold py-3 px-4" style="color: var(--staff-primary); border-bottom: 2px solid var(--staff-primary);" width="120">
+                                    <i class="fas fa-tags me-1"></i>Loại
+                                </th>
+                                <th class="fw-bold py-3 px-4" style="color: var(--staff-primary); border-bottom: 2px solid var(--staff-primary);" width="120">
+                                    <i class="fas fa-flag me-1"></i>Trạng thái
+                                </th>
+                                <th class="fw-bold py-3 px-4" style="color: var(--staff-primary); border-bottom: 2px solid var(--staff-primary);" width="140">
+                                    <i class="fas fa-user-tie me-1"></i>Người xử lý
+                                </th>
+                                
+                                <th class="fw-bold py-3 px-4" style="color: var(--staff-primary); border-bottom: 2px solid var(--staff-primary);" width="200">
+                                    <i class="fas fa-reply me-1"></i>Phản hồi nhân viên
+                                </th>
+                                <th class="fw-bold py-3 px-4 text-center" style="color: var(--staff-primary); border-bottom: 2px solid var(--staff-primary);" width="180">
+                                    <i class="fas fa-cogs me-1"></i>Thao tác
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% hoTroList.forEach(function(request, index) { %>
+                            <tr class="border-0 <%= request.loai_ho_tro === 1 ? 'table-warning bg-warning bg-opacity-10' : '' %>" 
+                                style="border-bottom: 1px solid #f1f1f1 !important;">
+                             
+                                <td class="px-4 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle me-2 d-flex align-items-center justify-content-center" 
+                                             style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary)); border-radius: 50%;">
+                                            <i class="fas fa-user text-white small"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold text-dark small">
+                                                <%= request.ten_nguoi_dung || 'N/A' %>
+                                            </div>
+                                            <small class="text-muted">
+                                                <%= request.email_nguoi_dung || 'N/A' %>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-grow-1">
+                                            <div class="fw-semibold text-dark small mb-1">
+                                                <%= request.tieu_de %>
+                                            </div>
+                                            <% if (request.noi_dung) { %>
+                                            <div class="small text-muted">
+                                                <%= request.noi_dung.length > 60 ? request.noi_dung.substring(0, 60) + '...' : request.noi_dung %>
+                                            </div>
+                                            <% } %>
+                                        </div>
+                                        <% if (request.noi_dung && request.noi_dung.length > 60) { %>
+                                        <button class="btn btn-sm btn-outline-secondary border-0 rounded-circle ms-2 d-flex align-items-center justify-content-center" 
+                                                style="width: 24px; height: 24px; min-width: 24px;"
+                                                onclick="showContentModal(this)" 
+                                                data-title="<%= request.tieu_de %>"
+                                                data-content="<%= request.noi_dung %>"
+                                                data-type="Nội dung yêu cầu"
+                                                title="Xem nội dung đầy đủ">
+                                            <i class="fas fa-expand-alt" style="font-size: 10px;"></i>
+                                        </button>
+                                        <% } %>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <% 
+                                    let typeClass = 'primary';
+                                    let typeText = 'Hỏi đáp';
+                                    let typeIcon = 'question-circle';
+                                    if (request.loai_ho_tro === 1) {
+                                        typeClass = 'danger';
+                                        typeText = 'Khiếu nại';
+                                        typeIcon = 'exclamation-triangle';
+                                    } else if (request.loai_ho_tro === 2) {
+                                        typeClass = 'info';
+                                        typeText = 'Góp ý';
+                                        typeIcon = 'lightbulb';
+                                    }
+                                    %>
+                                    <span class="badge bg-<%= typeClass %> bg-opacity-15 text-<%= typeClass %> border border-<%= typeClass %> px-3 py-2">
+                                        <i class="fas fa-<%= typeIcon %> me-1"></i>
+                                        <span style="color: ghostwhite;">
+                                            <%= request.loai_ho_tro_text || typeText %>
+                                        </span>
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <% 
+                                    let statusClass = 'warning';
+                                    let statusText = 'Mới';
+                                    let statusIcon = 'clock';
+                                    if (request.trang_thai === 2) {
+                                        statusClass = 'info';
+                                        statusText = 'Đang xử lý';
+                                        statusIcon = 'sync-alt';
+                                    } else if (request.trang_thai === 3) {
+                                        statusClass = 'success';
+                                        statusText = 'Đã xử lý';
+                                        statusIcon = 'check-circle';
+                                    } else if (request.trang_thai === 4) {
+                                        statusClass = 'secondary';
+                                        statusText = 'Đóng';
+                                        statusIcon = 'times-circle';
+                                    }
+                                    %>
+                                    <span class="badge bg-<%= request.trang_thai_class || statusClass %> bg-opacity-15 text-<%= request.trang_thai_class || statusClass %> 
+                                                border border-<%= request.trang_thai_class || statusClass %> px-3 py-2">
+                                        <i class="fas fa-<%= statusIcon %> me-1"></i>
+                                        <span style="color: ghostwhite;">
+                                            <%= request.trang_thai_text || statusText %>
+                                        </span>
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <% if (request.ten_nguoi_xu_ly) { %>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle me-2 d-flex align-items-center justify-content-center" 
+                                             style="width: 24px; height: 24px; background: linear-gradient(135deg, #28a745, #20c997); border-radius: 50%;">
+                                            <i class="fas fa-user-check text-white" style="font-size: 10px;"></i>
+                                        </div>
+                                        <small class="text-success fw-semibold">
+                                            <%= request.ten_nguoi_xu_ly %>
+                                        </small>
+                                    </div>
+                                    <% } else { %>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle me-2 d-flex align-items-center justify-content-center" 
+                                             style="width: 24px; height: 24px; background: #6c757d; border-radius: 50%;">
+                                            <i class="fas fa-user-times text-white" style="font-size: 10px;"></i>
+                                        </div>
+                                        <small class="text-muted fw-semibold">
+                                            Chưa phân công
+                                        </small>
+                                    </div>
+                                    <% } %>
+                                </td>
+                                
+                                <td class="px-4 py-3">
+                                    <% if (request.phan_hoi_nhan_vien) { %>
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-1">
+                                                <i class="fas fa-reply text-success me-2"></i>
+                                                <small class="text-success fw-semibold">Đã phản hồi</small>
+                                            </div>
+                                            <div class="small text-muted">
+                                                <%= request.phan_hoi_nhan_vien.length > 50 ? request.phan_hoi_nhan_vien.substring(0, 50) + '...' : request.phan_hoi_nhan_vien %>
+                                            </div>
+                                            <% if (request.ngay_xu_ly) { %>
+                                            <small class="text-muted">
+                                                <i class="fas fa-clock me-1"></i>
+                                                <%= new Date(request.ngay_xu_ly).toLocaleString('vi-VN') %>
+                                            </small>
+                                            <% } %>
+                                        </div>
+                                        <% if (request.phan_hoi_nhan_vien.length > 50) { %>
+                                        <button class="btn btn-sm btn-outline-success border-0 rounded-circle ms-2 d-flex align-items-center justify-content-center" 
+                                                style="width: 24px; height: 24px; min-width: 24px;"
+                                                onclick="showContentModal(this)" 
+                                                data-title="Phản hồi của nhân viên"
+                                                data-content="<%= request.phan_hoi_nhan_vien %>"
+                                                data-type="Phản hồi nhân viên"
+                                                title="Xem phản hồi đầy đủ">
+                                            <i class="fas fa-expand-alt" style="font-size: 10px;"></i>
+                                        </button>
+                                        <% } %>
+                                    </div>
+                                    <% } else { %>
+                                    <div class="text-center">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-minus-circle text-muted me-2"></i>
+                                            <small class="text-muted">Chưa phản hồi</small>
+                                        </div>
+                                    </div>
+                                    <% } %>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="d-flex justify-content-center gap-1">
+                                        <a href="/nhan_vien/ho_tro/<%= request.id %>" 
+                                           class="btn btn-sm btn-outline-primary border-0 rounded-circle d-flex align-items-center justify-content-center" 
+                                           style="width: 32px; height: 32px;" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        
+                                        <% if (request.trang_thai !== 3 && request.trang_thai !== 4) { %>
+                                        <button class="btn btn-sm btn-outline-info border-0 rounded-circle d-flex align-items-center justify-content-center" 
+                                                style="width: 32px; height: 32px;"
+                                                onclick="showResponseModal(<%= request.id %>)" title="Phản hồi">
+                                            <i class="fas fa-reply"></i>
+                                        </button>
+                                        
+                                      
+                                        <% } %>
+                                        
+                                        <% if (request.trang_thai !== 3 && request.trang_thai !== 4) { %>
+                                        
+                                        <% } %>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+                <div class="d-flex justify-content-center mt-4 pt-3" style="border-top: 1px solid #f1f1f1;">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination pagination-lg mb-0">
+                            <% 
+                            const currentPageNum = typeof currentPage !== 'undefined' ? currentPage : 1;
+                            const searchParam = encodeURIComponent((typeof search !== 'undefined' && search) ? search : '');
+                            const statusParam = (typeof status !== 'undefined' && status) ? status : '';
+                            const typeParam = (typeof type !== 'undefined' && type) ? type : '';
+                            %>
+                            
+                            <li class="page-item <%= currentPageNum === 1 ? 'disabled' : '' %>">
+                                <a class="page-link border-0 rounded-start" 
+                                   style="color: var(--staff-primary); background: transparent;"
+                                   href="?page=<%= currentPageNum - 1 %>&search=<%= searchParam %>&status=<%= statusParam %>&type=<%= typeParam %>">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                            
+                            <% for (let i = Math.max(1, currentPageNum - 2); i <= Math.min(totalPages, currentPageNum + 2); i++) { %>
+                            <li class="page-item <%= i === currentPageNum ? 'active' : '' %>">
+                                <% if (i === currentPageNum) { %>
+                                <a class="page-link border-0 mx-1 text-white" 
+                                   style="background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary));"
+                                   href="?page=<%= i %>&search=<%= searchParam %>&status=<%= statusParam %>&type=<%= typeParam %>">
+                                    <%= i %>
+                                </a>
+                                <% } else { %>
+                                <a class="page-link border-0 mx-1" 
+                                   style="color: var(--staff-primary); background: transparent;"
+                                   href="?page=<%= i %>&search=<%= searchParam %>&status=<%= statusParam %>&type=<%= typeParam %>">
+                                    <%= i %>
+                                </a>
+                                <% } %>
+                            </li>
+                            <% } %>
+                            
+                            <li class="page-item <%= currentPageNum === totalPages ? 'disabled' : '' %>">
+                                <a class="page-link border-0 rounded-end" 
+                                   style="color: var(--staff-primary); background: transparent;"
+                                   href="?page=<%= currentPageNum + 1 %>&search=<%= searchParam %>&status=<%= statusParam %>&type=<%= typeParam %>">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <% } %>
+
+                <% } else { %>
+                <!-- Empty State -->
+                <div class="text-center py-5" style="min-height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <div class="empty-state-icon mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle" 
+                             style="width: 120px; height: 120px; background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.1));">
+                            <i class="fas fa-headset fa-3x" style="color: var(--staff-primary);"></i>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-dark fw-bold mb-3">
+                        <% if ((typeof search !== 'undefined' && search) || (typeof status !== 'undefined' && status) || (typeof type !== 'undefined' && type)) { %>
+                        Không tìm thấy kết quả
+                        <% } else { %>
+                        Chưa có yêu cầu hỗ trợ
+                        <% } %>
+                    </h4>
+                    
+                    <p class="text-muted mb-4 px-4" style="max-width: 400px;">
+                        <% if ((typeof search !== 'undefined' && search) || (typeof status !== 'undefined' && status) || (typeof type !== 'undefined' && type)) { %>
+                        Không tìm thấy yêu cầu hỗ trợ nào phù hợp với bộ lọc hiện tại. Hãy thử điều chỉnh tiêu chí tìm kiếm.
+                        <% } else { %>
+                        Hiện tại chưa có yêu cầu hỗ trợ nào từ khách hàng. Hệ thống sẽ tự động cập nhật khi có yêu cầu mới.
+                        <% } %>
+                    </p>
+                    
+                    <% if ((typeof search !== 'undefined' && search) || (typeof status !== 'undefined' && status) || (typeof type !== 'undefined' && type)) { %>
+                    <button class="btn text-white fw-semibold px-4 py-2" 
+                            style="background: linear-gradient(135deg, var(--staff-primary), var(--staff-secondary)); border: none;"
+                            onclick="clearFilters()">
+                        <i class="fas fa-undo me-2"></i>Xóa tất cả bộ lọc
+                    </button>
+                    <% } else { %>
+                    <div class="d-flex align-items-center text-muted">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <small>Dữ liệu sẽ được làm mới tự động</small>
+                    </div>
+                    <% } %>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Assign Modal -->
+<div class="modal fade" id="assignModal" tabindex="-1" data-bs-backdrop="false" data-bs-keyboard="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-user-plus me-2"></i>Phân công xử lý
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="assignForm">
+                <div class="modal-body">
+                    <input type="hidden" id="assign_support_id">
+                    <div class="mb-3">
+                        <label for="nguoi_xu_ly_id" class="form-label">Chọn nhân viên xử lý</label>
+                        <select class="form-select" id="nguoi_xu_ly_id" name="nguoi_xu_ly_id" required>
+                            <option value="">-- Chọn nhân viên --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-user-plus me-1"></i>Phân công
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Response Modal -->
+<div class="modal fade" id="responseModal" tabindex="-1" data-bs-backdrop="false" data-bs-keyboard="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-reply me-2"></i>Phản hồi yêu cầu hỗ trợ
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="responseForm">
+                <div class="modal-body">
+                    <input type="hidden" id="response_support_id">
+                    <div class="mb-3">
+                        <label for="phan_hoi" class="form-label">Nội dung phản hồi <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="phan_hoi" name="phan_hoi" rows="5" 
+                                  placeholder="Nhập nội dung phản hồi cho khách hàng..." required></textarea>
+                        <div class="form-text">Phản hồi này sẽ được gửi đến khách hàng và yêu cầu sẽ được đánh dấu là "Đã xử lý"</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-info">
+                        <i class="fas fa-reply me-1"></i>Gửi phản hồi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Content Modal -->
+<div class="modal fade" id="contentModal" tabindex="-1" data-bs-backdrop="false" data-bs-keyboard="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="contentModalTitle">
+                    <i class="fas fa-file-alt me-2"></i>Nội dung chi tiết
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <h6 class="fw-bold text-primary mb-2" id="contentModalSubtitle">Tiêu đề:</h6>
+                    <div class="p-3 rounded" style="background: rgba(78, 115, 223, 0.1); border-left: 4px solid #4e73df;">
+                        <div id="contentModalHeader" class="fw-semibold"></div>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="fw-bold text-success mb-2">Nội dung:</h6>
+                    <div class="p-3 rounded" style="background: rgba(28, 200, 138, 0.1); border-left: 4px solid #1cc88a;">
+                        <div id="contentModalBody" style="white-space: pre-wrap; line-height: 1.6;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.table-warning {
+    background-color: rgba(255, 193, 7, 0.1) !important;
+}
+
+.card {
+    transition: transform 0.3s ease;
+    border: none;
+    border-radius: 10px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid #f6c23e !important;
+}
+
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+
+.border-left-success {
+    border-left: 0.25rem solid #1cc88a !important;
+}
+
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+
+.table thead th {
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+}
+
+.btn-group-sm .btn {
+    margin: 0 1px;
+}
+
+.badge {
+    font-size: 0.75rem;
+}
+
+.fs-6 {
+    font-size: 0.875rem !important;
+}
+
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .btn-group-sm .btn {
+        padding: 0.25rem 0.4rem;
+    }
+    
+    .table td {
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .text-truncate {
+        max-width: 150px !important;
+    }
+}
+
+.alert-dismissible .btn-close {
+    padding: 0.75rem 1rem;
+}
+
+.pagination .page-link {
+    border-radius: 0.375rem;
+    margin: 0 2px;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #4e73df;
+    border-color: #4e73df;
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.card-header {
+    background-color: #f8f9fc;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+
+
+.btn-outline-primary:hover {
+    background-color: #4e73df;
+    border-color: #4e73df;
+}
+
+.btn-outline-success:hover {
+    background-color: #1cc88a;
+    border-color: #1cc88a;
+}
+
+.btn-outline-warning:hover {
+    background-color: #f6c23e;
+    border-color: #f6c23e;
+}
+</style>
+
+<script>
+console.log('Support page loaded');
+console.log('HoTroList:', <%- JSON.stringify(hoTroList || []) %>);
+console.log('Statistics:', <%- JSON.stringify(statistics || {}) %>);
+
+// Clear filters function
+function clearFilters() {
+    document.getElementById('search').value = '';
+    document.getElementById('status').value = '';
+    document.getElementById('type').value = '';
+    document.getElementById('filterForm').submit();
+}
+
+// Show content modal
+function showContentModal(button) {
+    const title = button.getAttribute('data-title');
+    const content = button.getAttribute('data-content');
+    const type = button.getAttribute('data-type');
+    
+    document.getElementById('contentModalTitle').innerHTML = `<i class="fas fa-file-alt me-2"></i>${type}`;
+    document.getElementById('contentModalSubtitle').textContent = type === 'Phản hồi nhân viên' ? 'Phản hồi:' : 'Tiêu đề:';
+    document.getElementById('contentModalHeader').textContent = title;
+    document.getElementById('contentModalBody').textContent = content;
+    
+    const modal = new bootstrap.Modal(document.getElementById('contentModal'), {
+        backdrop: false,
+        keyboard: true
+    });
+    modal.show();
+}
+
+// Xử lý nhanh
+async function xuLyNhanh(supportId) {
+    if (!confirm('Bạn có chắc muốn đánh dấu yêu cầu này đã được xử lý?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/nhan_vien/ho_tro/${supportId}/xu_ly_nhanh`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Thành công!',
+                    text: result.message,
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                alert(result.message);
+                location.reload();
+            }
+        } else {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire('Lỗi!', result.message, 'error');
+            } else {
+                alert('Lỗi: ' + result.message);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        if (typeof Swal !== 'undefined') {
+            Swal.fire('Lỗi!', 'Đã xảy ra lỗi khi xử lý yêu cầu', 'error');
+        } else {
+            alert('Đã xảy ra lỗi khi xử lý yêu cầu');
+        }
+    }
+}
+
+// Show assign modal without backdrop
+async function showAssignModal(supportId) {
+    document.getElementById('assign_support_id').value = supportId;
+    
+    // Load staff list
+    try {
+        const response = await fetch('/nhan_vien/api/staff-list');
+        const result = await response.json();
+        
+        const select = document.getElementById('nguoi_xu_ly_id');
+        select.innerHTML = '<option value="">-- Chọn nhân viên --</option>';
+        
+        if (result.success && result.data && result.data.length > 0) {
+            result.data.forEach(staff => {
+                select.innerHTML += `<option value="${staff.id}">${staff.ho_ten} (${staff.email})</option>`;
+            });
+        } else {
+            select.innerHTML += '<option value="" disabled>Không có nhân viên khả dụng</option>';
+        }
+    } catch (error) {
+        console.error('Error loading staff list:', error);
+        const select = document.getElementById('nguoi_xu_ly_id');
+        select.innerHTML = '<option value="" disabled>Lỗi khi tải danh sách nhân viên</option>';
+    }
+    
+    // Use the global function to show modal without backdrop
+    if (typeof showModalWithoutBackdrop === 'function') {
+        showModalWithoutBackdrop('assignModal');
+    } else {
+        const modal = new bootstrap.Modal(document.getElementById('assignModal'), {
+            backdrop: false,
+            keyboard: true
+        });
+        modal.show();
+    }
+}
+
+// Show response modal without backdrop
+function showResponseModal(supportId) {
+    document.getElementById('response_support_id').value = supportId;
+    document.getElementById('phan_hoi').value = '';
+    
+    // Use the global function to show modal without backdrop
+    if (typeof showModalWithoutBackdrop === 'function') {
+        showModalWithoutBackdrop('responseModal');
+    } else {
+        const modal = new bootstrap.Modal(document.getElementById('responseModal'), {
+            backdrop: false,
+            keyboard: true
+        });
+        modal.show();
+    }
+}
+
+// Handle assign form
+document.getElementById('assignForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const supportId = document.getElementById('assign_support_id').value;
+    const nguoiXuLyId = document.getElementById('nguoi_xu_ly_id').value;
+    
+    if (!nguoiXuLyId) {
+        alert('Vui lòng chọn nhân viên xử lý');
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/nhan_vien/ho_tro/${supportId}/phan_cong`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ nguoi_xu_ly_id: nguoiXuLyId })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Use the global cleanup function
+            if (typeof hideModalCleanup === 'function') {
+                hideModalCleanup('assignModal');
+            } else {
+                bootstrap.Modal.getInstance(document.getElementById('assignModal')).hide();
+            }
+            
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Thành công!',
+                    text: result.message,
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                alert(result.message);
+                location.reload();
+            }
+        } else {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire('Lỗi!', result.message, 'error');
+            } else {
+                alert('Lỗi: ' + result.message);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        if (typeof Swal !== 'undefined') {
+            Swal.fire('Lỗi!', 'Đã xảy ra lỗi khi phân công', 'error');
+        } else {
+            alert('Đã xảy ra lỗi khi phân công');
+        }
+    }
+});
+
+// Handle response form
+document.getElementById('responseForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const supportId = document.getElementById('response_support_id').value;
+    const phanHoi = document.getElementById('phan_hoi').value.trim();
+    
+    if (!phanHoi) {
+        alert('Vui lòng nhập nội dung phản hồi');
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/nhan_vien/ho_tro/${supportId}/phan_hoi`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ phan_hoi: phanHoi })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Use the global cleanup function
+            if (typeof hideModalCleanup === 'function') {
+                hideModalCleanup('responseModal');
+            } else {
+                bootstrap.Modal.getInstance(document.getElementById('responseModal')).hide();
+            }
+            
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Thành công!',
+                    text: result.message,
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                alert(result.message);
+                location.reload();
+            }
+        } else {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire('Lỗi!', result.message, 'error');
+            } else {
+                alert('Lỗi: ' + result.message);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        if (typeof Swal !== 'undefined') {
+            Swal.fire('Lỗi!', 'Đã xảy ra lỗi khi gửi phản hồi', 'error');
+        } else {
+            alert('Đã xảy ra lỗi khi gửi phản hồi');
+        }
+    }
+});
+
+// Refresh page
+function refreshPage() {
+    location.reload();
+}
+
+// Export functions
+function exportToCSV() {
+    const table = document.getElementById('supportTable');
+    if (!table) {
+        alert('Không có dữ liệu để xuất');
+        return;
+    }
+    
+    let csv = [];
+    const rows = table.querySelectorAll('tr');
+    
+    for (let i = 0; i < rows.length; i++) {
+        const row = [];
+        const cols = rows[i].querySelectorAll('td, th');
+        
+        for (let j = 0; j < cols.length - 1; j++) { // Bỏ cột thao tác
+            let cellText = cols[j].innerText.trim().replace(/"/g, '""');
+            row.push('"' + cellText + '"');
+        }
+        csv.push(row.join(','));
+    }
+    
+    const csvContent = csv.join('\n');
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    
+    if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `ho_tro_${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+}
+
+function exportToExcel() {
+    alert('Chức năng xuất Excel đang được phát triển');
+}
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof bootstrap !== 'undefined') {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+
+    // Enhanced modal initialization to prevent backdrop
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+        modal.setAttribute('data-bs-backdrop', 'false');
+        modal.setAttribute('data-bs-keyboard', 'true');
+        
+        // Add event listeners to clean up any backdrop
+        modal.addEventListener('show.bs.modal', function() {
+            setTimeout(() => {
+                const backdrops = document.querySelectorAll('.modal-backdrop');
+                backdrops.forEach(backdrop => backdrop.remove());
+            }, 10);
+        });
+        
+        modal.addEventListener('shown.bs.modal', function() {
+            setTimeout(() => {
+                const backdrops = document.querySelectorAll('.modal-backdrop');
+                backdrops.forEach(backdrop => backdrop.remove());
+                document.body.style.overflow = 'auto';
+            }, 10);
+        });
+        
+        modal.addEventListener('hidden.bs.modal', function() {
+            setTimeout(() => {
+                const backdrops = document.querySelectorAll('.modal-backdrop');
+                backdrops.forEach(backdrop => backdrop.remove());
+                document.body.style.overflow = 'auto';
+                document.body.classList.remove('modal-open');
+            }, 10);
+        });
+    });
+    
+    // Initial cleanup
+    const initialBackdrops = document.querySelectorAll('.modal-backdrop');
+    initialBackdrops.forEach(backdrop => backdrop.remove());
+});
+</script>

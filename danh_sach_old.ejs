@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Địa chỉ giao hàng - Khách hàng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <!-- Page header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h3 mb-0 text-gray-800">
+                    <i class="fas fa-map-marker-alt text-success me-2"></i>
+                    Địa chỉ giao hàng
+                </h1>
+                <p class="mb-0 text-muted">Quản lý các địa chỉ nhận hàng của bạn</p>
+            </div>
+            <button class="btn btn-success" onclick="showAddAddressModal()">
+                <i class="fas fa-plus me-2"></i>Thêm địa chỉ mới
+            </button>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i>
+                <%= success %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <%= error %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>
+                    Danh sách địa chỉ
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Người nhận</th>
+                                <th>Điện thoại</th>
+                                <th>Địa chỉ</th>
+                                <th>Mặc định</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (addresses && addresses.length > 0) { %>
+                                <% addresses.forEach(addr => { %>
+                                    <tr>
+                                        <td><%= addr.ten_nguoi_nhan %></td>
+                                        <td><%= addr.so_dien_thoai %></td>
+                                        <td>
+                                            <%= addr.dia_chi_chi_tiet %>, <%= addr.phuong_xa %>, <%= addr.quan_huyen %>, <%= addr.tinh_thanh %>
+                                        </td>
+                                        <td>
+                                            <% if (addr.la_dia_chi_mac_dinh) { %>
+                                                <span class="badge bg-success">Mặc định</span>
+                                            <% } else { %>
+                                                <form action="/khach_hang/dia_chi/mac_dinh/<%= addr.id %>" method="POST" style="display:inline">
+                                                    <button class="btn btn-sm btn-outline-primary">Đặt mặc định</button>
+                                                </form>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <a href="/khach_hang/dia_chi/sua/<%= addr.id %>" class="btn btn-sm btn-warning">
+                                                <i class="fas fa-edit"></i> Sửa
+                                            </a>
+                                            <form action="/khach_hang/dia_chi/xoa/<%= addr.id %>" method="POST" style="display:inline" onsubmit="return confirm('Xóa địa chỉ này?')">
+                                                <button class="btn btn-sm btn-danger">
+                                                    <i class="fas fa-trash"></i> Xóa
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="fas fa-map-marker-alt fa-2x mb-2"></i>
+                                        <div>Chưa có địa chỉ nào. Hãy thêm địa chỉ mới!</div>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Thêm địa chỉ -->
+        <div class="modal fade" id="addAddressModal" tabindex="-1" aria-labelledby="addAddressModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-success text-white">
+                        <h5 class="modal-title" id="addAddressModalLabel">
+                            <i class="fas fa-plus me-2"></i>
+                            Thêm địa chỉ mới
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <form action="/khach_hang/dia_chi/them" method="POST">
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="ten_nguoi_nhan" class="form-label">Tên người nhận *</label>
+                                        <input type="text" class="form-control" id="ten_nguoi_nhan" name="ten_nguoi_nhan" 
+                                               value="<%= user ? user.ho_ten : '' %>" required>
+                                        <small class="text-muted">Tự động điền từ hồ sơ cá nhân</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="so_dien_thoai_dc" class="form-label">Số điện thoại *</label>
+                                        <input type="tel" class="form-control" id="so_dien_thoai_dc" name="so_dien_thoai" 
+                                               value="<%= user ? user.so_dien_thoai : '' %>" required>
+                                        <small class="text-muted">Tự động điền từ hồ sơ cá nhân</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="tinh_thanh" class="form-label">Tỉnh/Thành phố *</label>
+                                        <select class="form-select" id="tinh_thanh" name="tinh_thanh" required>
+                                            <option value="">-- Chọn tỉnh/thành --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="quan_huyen" class="form-label">Quận/Huyện *</label>
+                                        <select class="form-select" id="quan_huyen" name="quan_huyen" required>
+                                            <option value="">-- Chọn quận/huyện --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="phuong_xa" class="form-label">Phường/Xã *</label>
+                                        <select class="form-select" id="phuong_xa" name="phuong_xa" required>
+                                            <option value="">-- Chọn phường/xã --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="dia_chi_chi_tiet" class="form-label">Địa chỉ chi tiết *</label>
+                                <textarea class="form-control" id="dia_chi_chi_tiet" name="dia_chi_chi_tiet" rows="3" 
+                                          placeholder="Số nhà, tên đường..." required></textarea>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="1" id="la_dia_chi_mac_dinh" name="la_dia_chi_mac_dinh" 
+                                       <%= addresses && addresses.length === 0 ? 'checked' : '' %>>
+                                <label class="form-check-label" for="la_dia_chi_mac_dinh">
+                                    Đặt làm địa chỉ mặc định
+                                    <% if (addresses && addresses.length === 0) { %>
+                                        <small class="text-success">(Tự động chọn vì là địa chỉ đầu tiên)</small>
+                                    <% } %>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                <i class="fas fa-times me-1"></i>Hủy
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-1"></i>Lưu địa chỉ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+function showAddAddressModal() {
+    const modal = new bootstrap.Modal(document.getElementById('addAddressModal'));
+    modal.show();
+}
+
+// Load tỉnh thành từ API provinces.open-api.vn
+async function loadProvinces() {
+    try {
+        const response = await fetch('https://provinces.open-api.vn/api/p/');
+        const data = await response.json();
+        const select = document.getElementById('tinh_thanh');
+        select.innerHTML = '<option value="">-- Chọn tỉnh/thành --</option>';
+        data.forEach(province => {
+            select.innerHTML += `<option value="${province.name}" data-code="${province.code}">${province.name}</option>`;
+        });
+    } catch (error) {
+        console.error('Lỗi tải danh sách tỉnh thành:', error);
+    }
+}
+
+// Load quận huyện theo tỉnh thành
+async function loadDistricts() {
+    const provinceSelect = document.getElementById('tinh_thanh');
+    const selectedOption = provinceSelect.options[provinceSelect.selectedIndex];
+    const provinceCode = selectedOption.getAttribute('data-code');
+    
+    if (!provinceCode) return;
+
+    try {
+        const response = await fetch(`https://provinces.open-api.vn/api/p/${provinceCode}?depth=2`);
+        const data = await response.json();
+        const select = document.getElementById('quan_huyen');
+        select.innerHTML = '<option value="">-- Chọn quận/huyện --</option>';
+        data.districts.forEach(district => {
+            select.innerHTML += `<option value="${district.name}" data-code="${district.code}">${district.name}</option>`;
+        });
+        document.getElementById('phuong_xa').innerHTML = '<option value="">-- Chọn phường/xã --</option>';
+    } catch (error) {
+        console.error('Lỗi tải danh sách quận huyện:', error);
+    }
+}
+
+// Load phường xã theo quận huyện
+async function loadWards() {
+    const districtSelect = document.getElementById('quan_huyen');
+    const selectedOption = districtSelect.options[districtSelect.selectedIndex];
+    const districtCode = selectedOption.getAttribute('data-code');
+    
+    if (!districtCode) return;
+
+    try {
+        const response = await fetch(`https://provinces.open-api.vn/api/d/${districtCode}?depth=2`);
+        const data = await response.json();
+        const select = document.getElementById('phuong_xa');
+        select.innerHTML = '<option value="">-- Chọn phường/xã --</option>';
+        data.wards.forEach(ward => {
+            select.innerHTML += `<option value="${ward.name}">${ward.name}</option>`;
+        });
+    } catch (error) {
+        console.error('Lỗi tải danh sách phường xã:', error);
+    }
+}
+
+// Event listeners
+document.getElementById('tinh_thanh').addEventListener('change', loadDistricts);
+document.getElementById('quan_huyen').addEventListener('change', loadWards);
+
+// Load tỉnh thành khi trang được tải
+document.addEventListener('DOMContentLoaded', loadProvinces);
+</script>

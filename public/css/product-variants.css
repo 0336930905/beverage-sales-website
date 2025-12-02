@@ -1,0 +1,155 @@
+/* CSS cho quản lý biến thể sản phẩm */
+
+.variant-item {
+    transition: all 0.3s ease;
+    border: 1px solid #e3e6f0 !important;
+}
+
+.variant-item:hover {
+    border-color: #5a5c69 !important;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.variant-status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.variant-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #28a745;
+}
+
+.variant-stock {
+    font-size: 0.9rem;
+}
+
+.variant-stock.low-stock {
+    color: #dc3545;
+}
+
+.variant-stock.good-stock {
+    color: #28a745;
+}
+
+.variant-actions .btn {
+    margin: 0 2px;
+}
+
+.product-status-toggle {
+    transition: all 0.2s ease;
+}
+
+.product-status-toggle:hover {
+    transform: scale(1.05);
+}
+
+.variant-detail-section {
+    background-color: #f8f9fc;
+    border-radius: 0.35rem;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.variant-summary-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e3e6f0;
+    transition: background-color 0.2s ease;
+}
+
+.variant-summary-item:hover {
+    background-color: #f8f9fc;
+}
+
+.variant-summary-item:last-child {
+    border-bottom: none;
+}
+
+.sku-code {
+    font-family: 'Courier New', monospace;
+    background-color: #e9ecef;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+}
+
+.variant-toggle-btn {
+    border: none;
+    background: transparent;
+    color: #6c757d;
+    transition: color 0.2s ease;
+}
+
+.variant-toggle-btn:hover {
+    color: #495057;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .variant-item {
+        margin-bottom: 1rem;
+    }
+    
+    .variant-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .variant-actions .btn {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+/* Animation for status changes */
+.status-changing {
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.status-success {
+    border-left: 4px solid #28a745;
+}
+
+.status-inactive {
+    border-left: 4px solid #6c757d;
+    opacity: 0.8;
+}
+
+/* Loading states */
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid transparent;
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Alert positioning */
+.fixed-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 300px;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}

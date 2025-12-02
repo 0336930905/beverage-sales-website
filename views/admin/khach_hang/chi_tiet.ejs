@@ -1,0 +1,620 @@
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Chi tiết Tài khoản</h1>
+            <p class="mb-0 text-muted">Thông tin chi tiết - <%= customer.ho_ten %></p>
+        </div>
+        <div class="btn-group">
+            <a href="/admin/khach_hang/danh_sach" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <!-- Customer Info Card -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold " style="color: ghostwhite;">Thông tin tài khoản</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>ID:</strong> <%= customer.id %></p>
+                            <p><strong>Họ tên:</strong> <%= customer.ho_ten %></p>
+                            <p><strong>Email:</strong> <%= customer.email %></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Số điện thoại:</strong> <%= customer.so_dien_thoai || 'Chưa có' %></p>
+                            <p><strong>Loại tài khoản:</strong> 
+                                <% 
+                                let userTypeText = 'Khách hàng';
+                                if (customer.loai_nguoi_dung === 1) userTypeText = 'Admin';
+                                else if (customer.loai_nguoi_dung === 2) userTypeText = 'Nhân viên';
+                                %>
+                                <%= userTypeText %>
+                            </p>
+                            <p><strong>Trạng thái:</strong> 
+                                <span class="badge bg-<%= customer.trang_thai === 1 ? 'success' : 'danger' %>">
+                                    <%= customer.trang_thai === 1 ? 'Hoạt động' : 'Bị khóa' %>
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <p><strong>Ngày tạo:</strong> <%= new Date(customer.ngay_tao).toLocaleDateString('vi-VN') %></p>
+                </div>
+            </div>
+
+            <!-- Addresses Section - CHỈ HIỂN THỊ CHO KHÁCH HÀNG -->
+            <% if (customer.loai_nguoi_dung === 3) { %>
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-info">
+                        <i class="fas fa-map-marker-alt me-2"></i>Địa chỉ khách hàng
+                    </h6>
+                    
+                </div>
+                <div class="card-body">
+                    <% if (addresses && addresses.length > 0) { %>
+                    <div class="row">
+                        <% addresses.forEach(function(address, index) { %>
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-<%= address.la_dia_chi_mac_dinh ? 'primary' : 'light' %>">
+                                <div class="card-header bg-<%= address.la_dia_chi_mac_dinh ? 'primary' : 'light' %> text-<%= address.la_dia_chi_mac_dinh ? 'white' : 'dark' %>">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-user me-2"></i><%= address.ten_nguoi_nhan %>
+                                            <% if (address.la_dia_chi_mac_dinh) { %>
+                                            <span class="badge bg-warning ms-2">Mặc định</span>
+                                            <% } %>
+                                        </h6>
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    <a class="dropdown-item" href="#" onclick="editAddress(<%= address.id %>)">
+                                                        <i class="fas fa-edit me-2"></i>Sửa
+                                                    </a>
+                                                </li>
+                                                <% if (!address.la_dia_chi_mac_dinh) { %>
+                                                <li>
+                                                    <a class="dropdown-item" href="#" onclick="setDefaultAddress(<%= address.id %>)">
+                                                        <i class="fas fa-star me-2"></i>Đặt mặc định
+                                                    </a>
+                                                </li>
+                                                <% } %>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li>
+                                                    <a class="dropdown-item text-danger" href="#" onclick="deleteAddress(<%= address.id %>)">
+                                                        <i class="fas fa-trash me-2"></i>Xóa
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-1">
+                                        <i class="fas fa-phone me-2 text-muted"></i>
+                                        <strong>SĐT:</strong> <%= address.so_dien_thoai %>
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-map-marker-alt me-2 text-muted"></i>
+                                        <strong>Địa chỉ:</strong>
+                                    </p>
+                                    <p class="text-muted mb-0">
+                                        <%= address.dia_chi_chi_tiet %><br>
+                                        <%= address.phuong_xa %>, <%= address.quan_huyen %><br>
+                                        <%= address.tinh_thanh %>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <% }); %>
+                    </div>
+                    <% } else { %>
+                    <div class="text-center py-4">
+                        <i class="fas fa-map-marker-alt fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">Chưa có địa chỉ nào</h5>
+                        <p class="text-muted mb-3">Khách hàng chưa thêm địa chỉ giao hàng</p>
+                        <button class="btn btn-primary" onclick="showAddAddressModal()">
+                            <i class="fas fa-plus me-2"></i>Thêm địa chỉ đầu tiên
+                        </button>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-info">Thao tác nhanh</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="window.history.back()">
+                            <i class="fas fa-arrow-left me-1"></i> Quay lại
+                        </button>
+                        <% if (customer.loai_nguoi_dung === 3 && addresses && addresses.length > 0) { %>
+                        <button class="btn btn-outline-info" onclick="exportAddresses()">
+                            <i class="fas fa-download me-1"></i> Xuất địa chỉ
+                        </button>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address Statistics for customers -->
+            <% if (customer.loai_nguoi_dung === 3) { %>
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-warning">Thống kê địa chỉ</h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <h4 class="text-primary"><%= addresses ? addresses.length : 0 %></h4>
+                                    <p class="mb-0 small text-muted">Tổng địa chỉ</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <h4 class="text-warning">
+                                        <%= addresses ? addresses.filter(a => a.la_dia_chi_mac_dinh).length : 0 %>
+                                    </h4>
+                                    <p class="mb-0 small text-muted">Địa chỉ mặc định</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Order History for customers -->
+    <% if (customer.loai_nguoi_dung === 3 && orderHistory && orderHistory.length > 0) { %>
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-warning">Lịch sử đơn hàng</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ngày tạo</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% orderHistory.forEach(order => { %>
+                        <tr>
+                            <td><%= order.id %></td>
+                            <td><%= new Date(order.ngay_tao).toLocaleDateString('vi-VN') %></td>
+                            <td><%= parseInt(order.tong_tien || 0).toLocaleString('vi-VN') %>đ</td>
+                            <td>
+                                <span class="badge bg-<%= order.trang_thai_class %>">
+                                    <%= order.trang_thai_text %>
+                                </span>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <% } %>
+</div>
+
+<!-- Add Address Modal -->
+<div class="modal fade" id="addAddressModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-plus me-2"></i>Thêm địa chỉ mới
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addAddressForm" action="/admin/khach_hang/add_address/<%= customer.id %>" method="POST">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="ten_nguoi_nhan" class="form-label">Tên người nhận <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ten_nguoi_nhan" name="ten_nguoi_nhan" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="so_dien_thoai" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="so_dien_thoai" name="so_dien_thoai" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="tinh_thanh" class="form-label">Tỉnh/Thành phố <span class="text-danger">*</span></label>
+                            <select class="form-select" id="tinh_thanh" name="tinh_thanh" required>
+                                <option value="">Chọn Tỉnh/Thành phố</option>
+                                <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                                <option value="Hà Nội">Hà Nội</option>
+                                <option value="Đà Nẵng">Đà Nẵng</option>
+                                <option value="Cần Thơ">Cần Thơ</option>
+                                <option value="An Giang">An Giang</option>
+                                <option value="Bà Rịa - Vũng Tàu">Bà Rịa - Vũng Tàu</option>
+                                <option value="Bạc Liêu">Bạc Liêu</option>
+                                <option value="Bắc Giang">Bắc Giang</option>
+                                <option value="Bắc Kạn">Bắc Kạn</option>
+                                <option value="Bắc Ninh">Bắc Ninh</option>
+                                <option value="Bến Tre">Bến Tre</option>
+                                <option value="Bình Dương">Bình Dương</option>
+                                <option value="Bình Định">Bình Định</option>
+                                <option value="Bình Phước">Bình Phước</option>
+                                <option value="Bình Thuận">Bình Thuận</option>
+                                <option value="Cà Mau">Cà Mau</option>
+                                <option value="Cao Bằng">Cao Bằng</option>
+                                <option value="Đắk Lắk">Đắk Lắk</option>
+                                <option value="Đắk Nông">Đắk Nông</option>
+                                <option value="Điện Biên">Điện Biên</option>
+                                <option value="Đồng Nai">Đồng Nai</option>
+                                <option value="Đồng Tháp">Đồng Tháp</option>
+                                <option value="Gia Lai">Gia Lai</option>
+                                <option value="Hà Giang">Hà Giang</option>
+                                <option value="Hà Nam">Hà Nam</option>
+                                <option value="Hà Tĩnh">Hà Tĩnh</option>
+                                <option value="Hải Dương">Hải Dương</option>
+                                <option value="Hải Phòng">Hải Phòng</option>
+                                <option value="Hậu Giang">Hậu Giang</option>
+                                <option value="Hòa Bình">Hòa Bình</option>
+                                <option value="Hưng Yên">Hưng Yên</option>
+                                <option value="Khánh Hòa">Khánh Hòa</option>
+                                <option value="Kiên Giang">Kiên Giang</option>
+                                <option value="Kon Tum">Kon Tum</option>
+                                <option value="Lai Châu">Lai Châu</option>
+                                <option value="Lâm Đồng">Lâm Đồng</option>
+                                <option value="Lạng Sơn">Lạng Sơn</option>
+                                <option value="Lào Cai">Lào Cai</option>
+                                <option value="Long An">Long An</option>
+                                <option value="Nam Định">Nam Định</option>
+                                <option value="Nghệ An">Nghệ An</option>
+                                <option value="Ninh Bình">Ninh Bình</option>
+                                <option value="Ninh Thuận">Ninh Thuận</option>
+                                <option value="Phú Thọ">Phú Thọ</option>
+                                <option value="Phú Yên">Phú Yên</option>
+                                <option value="Quảng Bình">Quảng Bình</option>
+                                <option value="Quảng Nam">Quảng Nam</option>
+                                <option value="Quảng Ngãi">Quảng Ngãi</option>
+                                <option value="Quảng Ninh">Quảng Ninh</option>
+                                <option value="Quảng Trị">Quảng Trị</option>
+                                <option value="Sóc Trăng">Sóc Trăng</option>
+                                <option value="Sơn La">Sơn La</option>
+                                <option value="Tây Ninh">Tây Ninh</option>
+                                <option value="Thái Bình">Thái Bình</option>
+                                <option value="Thái Nguyên">Thái Nguyên</option>
+                                <option value="Thanh Hóa">Thanh Hóa</option>
+                                <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+                                <option value="Tiền Giang">Tiền Giang</option>
+                                <option value="Trà Vinh">Trà Vinh</option>
+                                <option value="Tuyên Quang">Tuyên Quang</option>
+                                <option value="Vĩnh Long">Vĩnh Long</option>
+                                <option value="Vĩnh Phúc">Vĩnh Phúc</option>
+                                <option value="Yên Bái">Yên Bái</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="quan_huyen" class="form-label">Quận/Huyện <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="quan_huyen" name="quan_huyen" placeholder="Nhập Quận/Huyện" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="phuong_xa" class="form-label">Phường/Xã <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="phuong_xa" name="phuong_xa" placeholder="Nhập Phường/Xã" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dia_chi_chi_tiet" class="form-label">Địa chỉ chi tiết <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="dia_chi_chi_tiet" name="dia_chi_chi_tiet" rows="3" 
+                                  placeholder="Nhập số nhà, tên đường..." required></textarea>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="la_dia_chi_mac_dinh" name="la_dia_chi_mac_dinh" value="1">
+                        <label class="form-check-label" for="la_dia_chi_mac_dinh">
+                            Đặt làm địa chỉ mặc định
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Hủy
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i>Lưu địa chỉ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Address Modal -->
+<div class="modal fade" id="editAddressModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit me-2"></i>Sửa địa chỉ
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="editAddressForm">
+                <div class="modal-body">
+                    <input type="hidden" id="edit_address_id">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="edit_ten_nguoi_nhan" class="form-label">Tên người nhận <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="edit_ten_nguoi_nhan" name="ten_nguoi_nhan" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="edit_so_dien_thoai" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="edit_so_dien_thoai" name="so_dien_thoai" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="edit_tinh_thanh" class="form-label">Tỉnh/Thành phố <span class="text-danger">*</span></label>
+                            <select class="form-select" id="edit_tinh_thanh" name="tinh_thanh" required>
+                                <!-- Same options as add form -->
+                                <option value="">Chọn Tỉnh/Thành phố</option>
+                                <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                                <option value="Hà Nội">Hà Nội</option>
+                                <option value="Đà Nẵng">Đà Nẵng</option>
+                                <option value="Cần Thơ">Cần Thơ</option>
+                                <option value="An Giang">An Giang</option>
+                                <option value="Bà Rịa - Vũng Tàu">Bà Rịa - Vũng Tàu</option>
+                                <option value="Bạc Liêu">Bạc Liêu</option>
+                                <option value="Bắc Giang">Bắc Giang</option>
+                                <option value="Bắc Kạn">Bắc Kạn</option>
+                                <option value="Bắc Ninh">Bắc Ninh</option>
+                                <option value="Bến Tre">Bến Tre</option>
+                                <option value="Bình Dương">Bình Dương</option>
+                                <option value="Bình Định">Bình Định</option>
+                                <option value="Bình Phước">Bình Phước</option>
+                                <option value="Bình Thuận">Bình Thuận</option>
+                                <option value="Cà Mau">Cà Mau</option>
+                                <option value="Cao Bằng">Cao Bằng</option>
+                                <option value="Đắk Lắk">Đắk Lắk</option>
+                                <option value="Đắk Nông">Đắk Nông</option>
+                                <option value="Điện Biên">Điện Biên</option>
+                                <option value="Đồng Nai">Đồng Nai</option>
+                                <option value="Đồng Tháp">Đồng Tháp</option>
+                                <option value="Gia Lai">Gia Lai</option>
+                                <option value="Hà Giang">Hà Giang</option>
+                                <option value="Hà Nam">Hà Nam</option>
+                                <option value="Hà Tĩnh">Hà Tĩnh</option>
+                                <option value="Hải Dương">Hải Dương</option>
+                                <option value="Hải Phòng">Hải Phòng</option>
+                                <option value="Hậu Giang">Hậu Giang</option>
+                                <option value="Hòa Bình">Hòa Bình</option>
+                                <option value="Hưng Yên">Hưng Yên</option>
+                                <option value="Khánh Hòa">Khánh Hòa</option>
+                                <option value="Kiên Giang">Kiên Giang</option>
+                                <option value="Kon Tum">Kon Tum</option>
+                                <option value="Lai Châu">Lai Châu</option>
+                                <option value="Lâm Đồng">Lâm Đồng</option>
+                                <option value="Lạng Sơn">Lạng Sơn</option>
+                                <option value="Lào Cai">Lào Cai</option>
+                                <option value="Long An">Long An</option>
+                                <option value="Nam Định">Nam Định</option>
+                                <option value="Nghệ An">Nghệ An</option>
+                                <option value="Ninh Bình">Ninh Bình</option>
+                                <option value="Ninh Thuận">Ninh Thuận</option>
+                                <option value="Phú Thọ">Phú Thọ</option>
+                                <option value="Phú Yên">Phú Yên</option>
+                                <option value="Quảng Bình">Quảng Bình</option>
+                                <option value="Quảng Nam">Quảng Nam</option>
+                                <option value="Quảng Ngãi">Quảng Ngãi</option>
+                                <option value="Quảng Ninh">Quảng Ninh</option>
+                                <option value="Quảng Trị">Quảng Trị</option>
+                                <option value="Sóc Trăng">Sóc Trăng</option>
+                                <option value="Sơn La">Sơn La</option>
+                                <option value="Tây Ninh">Tây Ninh</option>
+                                <option value="Thái Bình">Thái Bình</option>
+                                <option value="Thái Nguyên">Thái Nguyên</option>
+                                <option value="Thanh Hóa">Thanh Hóa</option>
+                                <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+                                <option value="Tiền Giang">Tiền Giang</option>
+                                <option value="Trà Vinh">Trà Vinh</option>
+                                <option value="Tuyên Quang">Tuyên Quang</option>
+                                <option value="Vĩnh Long">Vĩnh Long</option>
+                                <option value="Vĩnh Phúc">Vĩnh Phúc</option>
+                                <option value="Yên Bái">Yên Bái</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="edit_quan_huyen" class="form-label">Quận/Huyện <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="edit_quan_huyen" name="quan_huyen" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="edit_phuong_xa" class="form-label">Phường/Xã <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="edit_phuong_xa" name="phuong_xa" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_dia_chi_chi_tiet" class="form-label">Địa chỉ chi tiết <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="edit_dia_chi_chi_tiet" name="dia_chi_chi_tiet" rows="3" required></textarea>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="edit_la_dia_chi_mac_dinh" name="la_dia_chi_mac_dinh" value="1">
+                        <label class="form-check-label" for="edit_la_dia_chi_mac_dinh">
+                            Đặt làm địa chỉ mặc định
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Hủy
+                    </button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-save me-1"></i>Cập nhật
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline-item {
+    position: relative;
+}
+
+.timeline-marker {
+    position: relative;
+    top: 5px;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.card.border-primary {
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+</style>
+
+<script>
+// Address management functions
+function showAddAddressModal() {
+    const modal = new bootstrap.Modal(document.getElementById('addAddressModal'));
+    modal.show();
+}
+
+function editAddress(addressId) {
+    // Get address data and populate edit form
+    const addresses = <%- JSON.stringify(addresses || []) %>;
+    const address = addresses.find(a => a.id === addressId);
+    
+    if (address) {
+        document.getElementById('edit_address_id').value = address.id;
+        document.getElementById('edit_ten_nguoi_nhan').value = address.ten_nguoi_nhan;
+        document.getElementById('edit_so_dien_thoai').value = address.so_dien_thoai;
+        document.getElementById('edit_tinh_thanh').value = address.tinh_thanh;
+        document.getElementById('edit_quan_huyen').value = address.quan_huyen;
+        document.getElementById('edit_phuong_xa').value = address.phuong_xa;
+        document.getElementById('edit_dia_chi_chi_tiet').value = address.dia_chi_chi_tiet;
+        document.getElementById('edit_la_dia_chi_mac_dinh').checked = address.la_dia_chi_mac_dinh === 1;
+        
+        const modal = new bootstrap.Modal(document.getElementById('editAddressModal'));
+        modal.show();
+    }
+}
+
+function setDefaultAddress(addressId) {
+    if (confirm('Bạn có chắc muốn đặt địa chỉ này làm mặc định?')) {
+        fetch(`/admin/khach_hang/set_default_address/<%= customer.id %>/${addressId}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Lỗi: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Đã xảy ra lỗi khi đặt địa chỉ mặc định');
+        });
+    }
+}
+
+function deleteAddress(addressId) {
+    if (confirm('Bạn có chắc muốn xóa địa chỉ này?')) {
+        fetch(`/admin/khach_hang/delete_address/<%= customer.id %>/${addressId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Lỗi: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Đã xảy ra lỗi khi xóa địa chỉ');
+        });
+    }
+}
+
+// Handle edit form submission
+document.getElementById('editAddressForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const addressId = document.getElementById('edit_address_id').value;
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    fetch(`/admin/khach_hang/update_address/<%= customer.id %>/${addressId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            bootstrap.Modal.getInstance(document.getElementById('editAddressModal')).hide();
+            location.reload();
+        } else {
+            alert('Lỗi: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Đã xảy ra lỗi khi cập nhật địa chỉ');
+    });
+});
+
+function exportAddresses() {
+    const addresses = <%- JSON.stringify(addresses || []) %>;
+    
+    if (addresses.length === 0) {
+        alert('Không có địa chỉ để xuất');
+        return;
+    }
+    
+    let csvContent = 'STT,Tên người nhận,Số điện thoại,Địa chỉ chi tiết,Phường/Xã,Quận/Huyện,Tỉnh/Thành phố,Mặc định\n';
+    
+    addresses.forEach((address, index) => {
+        csvContent += `${index + 1},"${address.ten_nguoi_nhan}","${address.so_dien_thoai}","${address.dia_chi_chi_tiet}","${address.phuong_xa}","${address.quan_huyen}","${address.tinh_thanh}","${address.la_dia_chi_mac_dinh ? 'Có' : 'Không'}"\n`;
+    });
+    
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `dia_chi_khach_hang_${<%= customer.id %>}_${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>

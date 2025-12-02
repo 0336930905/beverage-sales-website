@@ -1,0 +1,159 @@
+<!-- Modal chọn sản phẩm cho khuyến mãi -->
+<div class="modal fade" id="productSelectionModal" tabindex="-1" aria-labelledby="productSelectionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productSelectionModalLabel">Chọn sản phẩm áp dụng khuyến mãi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Tìm kiếm và filter -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="modalSearchProduct" placeholder="Tìm kiếm sản phẩm...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="modalCategoryFilter">
+                            <option value="">Tất cả danh mục</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="modalSelectAllVisible()">Chọn tất cả</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="modalDeselectAllVisible()">Bỏ chọn</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hiển thị số lượng đã chọn -->
+                <div class="mb-3">
+                    <span class="badge bg-primary" id="modalSelectedCount">0 sản phẩm được chọn</span>
+                </div>
+
+                <!-- Danh sách sản phẩm -->
+                <div id="modalProductList" style="max-height: 400px; overflow-y: auto;">
+                    <% if (typeof variants !== 'undefined' && variants && variants.length > 0) { %>
+                        <div class="row" id="modalProductGrid">
+                            <% variants.forEach(variant => { %>
+                                <div class="col-md-6 col-lg-4 mb-3 modal-product-item" 
+                                     data-category="<%= variant.ten_danh_muc || '' %>"
+                                     data-name="<%= (variant.ten_san_pham || '').toLowerCase() %> <%= (variant.ma_sku || '').toLowerCase() %>">
+                                    <div class="card h-100 modal-product-card">
+                                        <div class="card-body p-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input modal-product-checkbox" 
+                                                       type="checkbox" 
+                                                       value="<%= variant.id %>" 
+                                                       id="modal_product_<%= variant.id %>"
+                                                       data-id="<%= variant.id %>"
+                                                       data-name="<%= variant.ten_san_pham || 'N/A' %>"
+                                                       data-sku="<%= variant.ma_sku || 'N/A' %>"
+                                                       data-price="<%= variant.gia_ban || 0 %>"
+                                                       data-image="<%= variant.hinh_anh_chinh || '' %>"
+                                                       data-category="<%= variant.ten_danh_muc || '' %>"
+                                                       data-stock="<%= variant.so_luong_ton_kho || 0 %>">
+                                                <label class="form-check-label w-100" for="modal_product_<%= variant.id %>">
+                                                    <div class="d-flex align-items-start">
+                                                        <!-- Hình ảnh sản phẩm -->
+                                                        <div class="me-2 flex-shrink-0">
+                                                            <% if (variant.hinh_anh_chinh) { %>
+                                                                <img src="<%= variant.hinh_anh_chinh.startsWith('/') ? variant.hinh_anh_chinh : '/images/products/' + variant.hinh_anh_chinh %>" 
+                                                                     alt="<%= variant.ten_san_pham %>" 
+                                                                     class="rounded border" 
+                                                                     style="width: 50px; height: 50px; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                               
+                                                            <% } else { %>
+                                                                <div class="bg-light d-flex align-items-center justify-content-center rounded border" 
+                                                                     style="width: 50px; height: 50px;">
+                                                                    <i class="fas fa-image text-muted small"></i>
+                                                                </div>
+                                                            <% } %>
+                                                        </div>
+                                                        
+                                                        <!-- Thông tin sản phẩm -->
+                                                        <div class="flex-grow-1 min-w-0">
+                                                            <h6 class="mb-1 small fw-bold text-truncate"><%= variant.ten_san_pham %></h6>
+                                                            <p class="mb-1 text-muted small">SKU: <%= variant.ma_sku %></p>
+                                                            <p class="mb-1 fw-bold text-primary small">
+                                                                <%= (variant.gia_ban || 0).toLocaleString('vi-VN') %>đ
+                                                            </p>
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <span class="text-muted small">
+                                                                    Tồn: <%= variant.so_luong_ton_kho || 0 %>
+                                                                </span>
+                                                                <% if (variant.ten_danh_muc) { %>
+                                                                    <span class="badge bg-secondary small"><%= variant.ten_danh_muc %></span>
+                                                                <% } %>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } else { %>
+                        <div class="text-center p-4">
+                            <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Không có sản phẩm nào để chọn.</p>
+                            <small class="text-muted">Vui lòng thêm sản phẩm trước khi tạo khuyến mãi.</small>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i> Hủy
+                </button>
+                <button type="button" class="btn btn-primary" onclick="applyProductSelection()">
+                    <i class="fas fa-check"></i> Áp dụng (<span id="modalApplyCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.modal-product-card {
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1px solid #dee2e6;
+}
+
+.modal-product-card:hover {
+    border-color: #007bff;
+    box-shadow: 0 2px 8px rgba(0,123,255,.15);
+    transform: translateY(-1px);
+}
+
+.modal-product-checkbox:checked + label .modal-product-card {
+    border-color: #007bff;
+    background-color: #f8f9ff;
+    box-shadow: 0 2px 8px rgba(0,123,255,.25);
+}
+
+.modal-product-item[style*="display: none"] {
+    display: none !important;
+}
+
+#modalProductGrid {
+    min-height: 200px;
+}
+
+.modal-xl .modal-dialog {
+    max-width: 1200px;
+}
+
+@media (max-width: 768px) {
+    .modal-product-item {
+        margin-bottom: 0.5rem;
+    }
+    
+    .modal-product-card .card-body {
+        padding: 0.75rem !important;
+    }
+}
+</style>

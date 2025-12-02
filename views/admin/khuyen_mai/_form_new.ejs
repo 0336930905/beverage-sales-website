@@ -1,0 +1,126 @@
+<!-- Form khuyến mãi sạch và tối ưu -->
+<div class="row">
+    <div class="col-md-12 mb-3">
+        <label for="ten_khuyen_mai" class="form-label">Tên khuyến mãi</label>
+        <input type="text" class="form-control" id="ten_khuyen_mai" name="ten_khuyen_mai" 
+               value="<%= typeof promotion !== 'undefined' ? promotion.ten_khuyen_mai : '' %>" required>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="gia_tri_giam" class="form-label">Giá trị giảm (%)</label>
+        <input type="number" class="form-control" id="gia_tri_giam" name="gia_tri_giam" 
+               min="1" max="100" step="0.01"
+               value="<%= typeof promotion !== 'undefined' ? promotion.gia_tri_giam : '' %>" required>
+        <div class="form-text">Nhập số từ 1 đến 100 (VD: 10 = giảm 10%)</div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="ngay_bat_dau" class="form-label">Ngày bắt đầu</label>
+        <input type="datetime-local" class="form-control" id="ngay_bat_dau" name="ngay_bat_dau" 
+               value="<%= typeof promotion !== 'undefined' ? new Date(promotion.ngay_bat_dau).toISOString().slice(0, 16) : '' %>" required>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="ngay_ket_thuc" class="form-label">Ngày kết thúc</label>
+        <input type="datetime-local" class="form-control" id="ngay_ket_thuc" name="ngay_ket_thuc" 
+               value="<%= typeof promotion !== 'undefined' ? new Date(promotion.ngay_ket_thuc).toISOString().slice(0, 16) : '' %>" required>
+    </div>
+</div>
+
+<!-- Phần chọn sản phẩm -->
+<div class="mb-3">
+    <label class="form-label">Sản phẩm áp dụng khuyến mãi</label>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#productSelectionModal">
+                <i class="fas fa-plus"></i> Chọn sản phẩm
+            </button>
+            <span id="selectedCount" class="ms-2 text-muted">(0 sản phẩm được chọn)</span>
+        </div>
+        <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearAllSelected()">
+            <i class="fas fa-trash"></i> Xóa tất cả
+        </button>
+    </div>
+    
+    <!-- Hiển thị sản phẩm đã chọn -->
+    <div id="selectedProducts" class="border rounded p-3" style="min-height: 100px; max-height: 300px; overflow-y: auto;">
+        <div id="noProductsMessage" class="text-muted text-center">
+            Chưa có sản phẩm nào được chọn
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end">
+    <a href="/admin/khuyen_mai/danh_sach" class="btn btn-secondary me-2">Hủy</a>
+    <button type="submit" class="btn btn-primary">Lưu</button>
+</div>
+
+<!-- Include modal sản phẩm -->
+<%- include('_product_modal') %>
+
+<!-- Include JavaScript cho modal -->
+<script src="/js/promotion-modal.js"></script>
+
+<script>
+// Set existing promotion products for edit mode
+window.existingPromotionProducts = [];
+
+// Form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    console.log('📝 Form submitting...');
+    
+    // Check for selected products
+    const hiddenInputs = document.querySelectorAll('input[name="san_pham_ids"]');
+    console.log('📦 Selected products count:', hiddenInputs.length);
+    
+    if (hiddenInputs.length === 0) {
+        const confirmNoProducts = confirm('Bạn chưa chọn sản phẩm nào. Bạn có muốn tạo khuyến mãi không áp dụng cho sản phẩm cụ thể không?');
+        if (!confirmNoProducts) {
+            e.preventDefault();
+            return false;
+        }
+    }
+    
+    // Validate dates
+    const startDate = document.getElementById('ngay_bat_dau').value;
+    const endDate = document.getElementById('ngay_ket_thuc').value;
+    
+    if (!startDate || !endDate) {
+        alert('Vui lòng chọn ngày bắt đầu và kết thúc!');
+        e.preventDefault();
+        return false;
+    }
+    
+    if (new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        e.preventDefault();
+        return false;
+    }
+    
+    return true;
+});
+
+// Date validation
+document.getElementById('ngay_ket_thuc').addEventListener('change', function() {
+    const startDate = document.getElementById('ngay_bat_dau').value;
+    const endDate = this.value;
+    
+    if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        this.value = '';
+    }
+});
+
+document.getElementById('ngay_bat_dau').addEventListener('change', function() {
+    const startDate = this.value;
+    const endDate = document.getElementById('ngay_ket_thuc').value;
+    
+    if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
+        alert('Ngày kết thúc phải sau ngày bắt đầu!');
+        document.getElementById('ngay_ket_thuc').value = '';
+    }
+});
+</script>

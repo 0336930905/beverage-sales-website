@@ -1,0 +1,1752 @@
+<!-- Sidebar Toggle Button -->
+<button id="sidebarToggle" class="btn btn-link d-md-none rounded-circle mr-3">
+    <i class="fa fa-bars"></i>
+</button>
+
+<div class="container-fluid">
+    <!-- Enhanced Header Section với Staff Theme -->
+    <div class="page-header-staff mb-4 mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="header-info">
+                <h1 class="page-title-staff mb-2">
+                    <i class="fas fa-file-invoice me-3 text-staff-primary"></i>
+                    Chi tiết Đơn hàng
+                </h1>
+                <div class="page-subtitle">
+                    <span class="badge badge-staff-info">
+                        <i class="fas fa-hashtag me-1"></i>
+                        Mã đơn hàng: <strong><%= order.ma_don_hang %></strong>
+                    </span>
+                    <span class="badge bg-<%= 
+                        order.trang_thai_don_hang === 1 ? 'warning' :
+                        order.trang_thai_don_hang === 2 ? 'info' :
+                        order.trang_thai_don_hang === 3 ? 'primary' :
+                        order.trang_thai_don_hang === 4 ? 'success' : 'danger'
+                    %> ms-2">
+                        <i class="fas fa-<%= 
+                            order.trang_thai_don_hang === 1 ? 'clock' :
+                            order.trang_thai_don_hang === 2 ? 'check' :
+                            order.trang_thai_don_hang === 3 ? 'shipping-fast' :
+                            order.trang_thai_don_hang === 4 ? 'check-circle' : 'times-circle'
+                        %> me-1"></i>
+                        <%= 
+                            order.trang_thai_don_hang === 1 ? 'Chờ xử lý' :
+                            order.trang_thai_don_hang === 2 ? 'Đã xác nhận' :
+                            order.trang_thai_don_hang === 3 ? 'Đang giao' :
+                            order.trang_thai_don_hang === 4 ? 'Hoàn thành' : 'Đã hủy'
+                        %>
+                    </span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="/nhan_vien/don_hang" class="btn btn-staff-outline">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại
+                </a>
+                <button class="btn btn-staff-secondary" onclick="printOrder()">
+                    <i class="fas fa-print me-2"></i>In đơn hàng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Order Information -->
+        <div class="col-lg-8">
+            <!-- Order Status Card với Staff Theme -->
+            <div class="card card-staff-modern mb-4">
+                <div class="card-header-staff">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="card-icon-staff me-3">
+                                <i class="fas fa-<%= 
+                                    order.trang_thai_don_hang === 1 ? 'clock' :
+                                    order.trang_thai_don_hang === 2 ? 'check' :
+                                    order.trang_thai_don_hang === 3 ? 'shipping-fast' :
+                                    order.trang_thai_don_hang === 4 ? 'check-circle' : 'times-circle'
+                                %>"></i>
+                            </div>
+                            <div>
+                                <h6 class="card-title-staff mb-0">Trạng thái đơn hàng</h6>
+                                <small class="card-subtitle-staff">Thông tin chi tiết về trạng thái hiện tại</small>
+                            </div>
+                        </div>
+                        <div class="status-badge-large bg-<%= 
+                            order.trang_thai_don_hang === 1 ? 'warning' :
+                            order.trang_thai_don_hang === 2 ? 'info' :
+                            order.trang_thai_don_hang === 3 ? 'primary' :
+                            order.trang_thai_don_hang === 4 ? 'success' : 'danger'
+                        %>">
+                            <i class="fas fa-<%= 
+                                order.trang_thai_don_hang === 1 ? 'clock' :
+                                order.trang_thai_don_hang === 2 ? 'check' :
+                                order.trang_thai_don_hang === 3 ? 'shipping-fast' :
+                                order.trang_thai_don_hang === 4 ? 'check-circle' : 'times-circle'
+                            %> me-2"></i>
+                            <%= 
+                                order.trang_thai_don_hang === 1 ? 'Chờ xử lý' :
+                                order.trang_thai_don_hang === 2 ? 'Đã xác nhận' :
+                                order.trang_thai_don_hang === 3 ? 'Đang giao' :
+                                order.trang_thai_don_hang === 4 ? 'Hoàn thành' : 'Đã hủy'
+                            %>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-staff">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-item-staff mb-3">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label class="info-label">Ngày đặt hàng</label>
+                                    <div class="info-value"><%= new Date(order.ngay_dat_hang).toLocaleString('vi-VN') %></div>
+                                </div>
+                            </div>
+                            <% if (order.ngay_giao_hang) { %>
+                            <div class="info-item-staff mb-3">
+                                <div class="info-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label class="info-label">Ngày giao hàng</label>
+                                    <div class="info-value"><%= new Date(order.ngay_giao_hang).toLocaleString('vi-VN') %></div>
+                                </div>
+                            </div>
+                            <% } %>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item-staff mb-3">
+                                <div class="info-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label class="info-label">Phương thức thanh toán</label>
+                                    <div class="info-value"><%= order.ten_phuong_thuc_thanh_toan %></div>
+                                </div>
+                            </div>
+                            <div class="info-item-staff mb-3">
+                                <div class="info-icon">
+                                    <i class="fas fa-money-check-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label class="info-label">Trạng thái thanh toán</label>
+                                    <div class="info-value">
+                                        <span class="payment-status badge bg-<%= order.trang_thai_thanh_toan ? 'success' : 'warning' %>">
+                                            <i class="fas fa-<%= order.trang_thai_thanh_toan ? 'check-circle' : 'clock' %> me-1"></i>
+                                            <%= order.trang_thai_thanh_toan ? 'Đã thanh toán' : 'Chưa thanh toán' %>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Quick Actions -->
+                    <div class="action-section mt-4">
+                        <h6 class="action-title">
+                            <i class="fas fa-tools me-2"></i>Thao tác nhanh
+                        </h6>
+                        <div class="action-buttons-group">
+                            <% if (order.trang_thai_don_hang === 1) { %>
+                            <button class="btn btn-staff-success me-2" onclick="updateOrderStatus(<%= order.id %>, 2)">
+                                <i class="fas fa-check me-2"></i>Xác nhận đơn hàng
+                            </button>
+                            <button class="btn btn-staff-danger" onclick="cancelOrder(<%= order.id %>)">
+                                <i class="fas fa-times me-2"></i>Hủy đơn hàng
+                            </button>
+                            <% } else if (order.trang_thai_don_hang === 2) { %>
+                            <button class="btn btn-staff-primary me-2" onclick="updateOrderStatus(<%= order.id %>, 3)">
+                                <i class="fas fa-shipping-fast me-2"></i>Giao hàng
+                            </button>
+                            <button class="btn btn-staff-danger" onclick="cancelOrder(<%= order.id %>)">
+                                <i class="fas fa-times me-2"></i>Hủy đơn hàng
+                            </button>
+                            <% } else if (order.trang_thai_don_hang === 3) { %>
+                            <button class="btn btn-staff-success" onclick="updateOrderStatus(<%= order.id %>, 4)">
+                                <i class="fas fa-check-circle me-2"></i>Hoàn thành
+                            </button>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Order Items Table -->
+            <div class="card card-staff-modern mb-4">
+                <div class="card-header-staff">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="card-icon-staff me-3">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div>
+                                <h6 class="card-title-staff mb-0">Sản phẩm đã đặt</h6>
+                                <small class="card-subtitle-staff">Chi tiết các sản phẩm trong đơn hàng</small>
+                            </div>
+                        </div>
+                        <div class="table-stats">
+                            <span class="items-count badge badge-staff-info">
+                                <i class="fas fa-box me-1"></i>
+                                <%= orderDetails ? orderDetails.length : 0 %> sản phẩm
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-staff p-0">
+                    <% if (orderDetails && orderDetails.length > 0) { %>
+                    <div class="table-responsive-staff">
+                        <table class="table table-staff-modern mb-0">
+                            <thead class="table-head-staff">
+                                <tr>
+                                    <th class="table-th-staff">
+                                        <div class="th-content">
+                                            <i class="fas fa-list-ol me-2"></i>STT
+                                        </div>
+                                    </th>
+                                    <th class="table-th-staff">
+                                        <div class="th-content">
+                                            <i class="fas fa-cube me-2"></i>Sản phẩm
+                                        </div>
+                                    </th>
+                                    <th class="table-th-staff">
+                                        <div class="th-content">
+                                            <i class="fas fa-barcode me-2"></i>SKU
+                                        </div>
+                                    </th>
+                                    <th class="table-th-staff">
+                                        <div class="th-content">
+                                            <i class="fas fa-money-bill-wave me-2"></i>Đơn giá
+                                        </div>
+                                    </th>
+                                    <th class="table-th-staff">
+                                        <div class="th-content">
+                                            <i class="fas fa-sort-numeric-up me-2"></i>Số lượng
+                                        </div>
+                                    </th>
+                                    <th class="table-th-staff">
+                                        <div class="th-content">
+                                            <i class="fas fa-percent me-2"></i>Giảm giá
+                                        </div>
+                                    </th>
+                                    <th class="table-th-staff">
+                                        <div class="th-content">
+                                            <i class="fas fa-calculator me-2"></i>Thành tiền
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% let totalAmount = 0; %>
+                                <% orderDetails.forEach(function(item, index) { %>
+                                <% totalAmount += item.thanh_tien; %>
+                                <tr class="table-row-staff">
+                                    <td class="text-center">
+                                        <span class="row-number"><%= index + 1 %></span>
+                                    </td>
+                                    <td>
+                                        <div class="product-info">
+                                            <div class="product-name"><%= item.ten_san_pham %></div>
+                                            <div class="product-details">
+                                                <span class="material-badge">
+                                                    <i class="fas fa-flask me-1"></i><%= item.ten_vat_lieu %>
+                                                </span>
+                                                <span class="unit-badge">
+                                                    <i class="fas fa-weight me-1"></i><%= item.ten_don_vi %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <code class="sku-code"><%= item.ma_sku %></code>
+                                    </td>
+                                    <td>
+                                        <div class="price-display">
+                                            <%= new Intl.NumberFormat('vi-VN', {
+                                                style: 'currency',
+                                                currency: 'VND',
+                                                minimumFractionDigits: 0
+                                            }).format(item.gia_ban) %>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="quantity-badge">
+                                            <i class="fas fa-boxes me-1"></i>
+                                            <%= item.so_luong %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <% if (item.gia_giam > 0) { %>
+                                        <span class="discount-amount">
+                                            <i class="fas fa-tag me-1"></i>
+                                            -<%= new Intl.NumberFormat('vi-VN', {
+                                                style: 'currency',
+                                                currency: 'VND',
+                                                minimumFractionDigits: 0
+                                            }).format(item.gia_giam) %>
+                                        </span>
+                                        <% } else { %>
+                                        <span class="no-discount">
+                                            <i class="fas fa-minus me-1"></i>0₫
+                                        </span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <div class="total-amount">
+                                            <%= new Intl.NumberFormat('vi-VN', {
+                                                style: 'currency',
+                                                currency: 'VND',
+                                                minimumFractionDigits: 0
+                                            }).format(item.thanh_tien) %>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                            </tbody>
+                            <tfoot class="table-foot-staff">
+                                <tr class="total-row">
+                                    <td colspan="6" class="text-end total-label">
+                                        <strong>
+                                            <i class="fas fa-calculator me-2"></i>
+                                            Tổng cộng:
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        <div class="final-total">
+                                            <%= new Intl.NumberFormat('vi-VN', {
+                                                style: 'currency',
+                                                currency: 'VND',
+                                                minimumFractionDigits: 0
+                                            }).format(totalAmount) %>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <% } else { %>
+                    <div class="empty-state-staff">
+                        <div class="empty-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h5 class="empty-title">Không có sản phẩm</h5>
+                        <p class="empty-description">Đơn hàng này chưa có sản phẩm nào.</p>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Enhanced Customer & Delivery Information -->
+        <div class="col-lg-4">
+            <!-- Customer Info Card -->
+            <div class="card card-staff-modern mb-4">
+                <div class="card-header-staff">
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon-staff me-3">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h6 class="card-title-staff mb-0">Thông tin khách hàng</h6>
+                            <small class="card-subtitle-staff">Chi tiết về người đặt hàng</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-staff">
+                    <div class="customer-profile mb-4">
+                        <div class="customer-avatar">
+                            <div class="avatar-circle-large">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <div class="customer-details">
+                            <h6 class="customer-name"><%= order.ho_ten || 'N/A' %></h6>
+                            <span class="customer-label">Khách hàng</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-content">
+                                <label class="contact-label">Email</label>
+                                <div class="contact-value"><%= order.email || 'Chưa có email' %></div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-content">
+                                <label class="contact-label">Số điện thoại</label>
+                                <div class="contact-value"><%= order.so_dien_thoai || 'Chưa có SĐT' %></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Information Card -->
+            <div class="card card-staff-modern mb-4">
+                <div class="card-header-staff">
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon-staff me-3">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div>
+                            <h6 class="card-title-staff mb-0">Thông tin giao hàng</h6>
+                            <small class="card-subtitle-staff">Địa chỉ và thông tin nhận hàng</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-staff">
+                    <div class="delivery-info">
+                        <div class="delivery-item">
+                            <div class="delivery-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="delivery-content">
+                                <label class="delivery-label">Người nhận</label>
+                                <div class="delivery-value"><%= order.ten_nguoi_nhan || order.ho_ten || 'N/A' %></div>
+                            </div>
+                        </div>
+                        
+                        <div class="delivery-item">
+                            <div class="delivery-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="delivery-content">
+                                <label class="delivery-label">SĐT nhận hàng</label>
+                                <div class="delivery-value"><%= order.sdt_nhan_hang || order.so_dien_thoai || 'N/A' %></div>
+                            </div>
+                        </div>
+                        
+                        <div class="delivery-item">
+                            <div class="delivery-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="delivery-content">
+                                <label class="delivery-label">Địa chỉ giao hàng</label>
+                                <div class="delivery-address">
+                                    <% if (order.dia_chi_chi_tiet) { %>
+                                    <div class="address-line"><%= order.dia_chi_chi_tiet %></div>
+                                    <div class="address-line"><%= order.phuong_xa %>, <%= order.quan_huyen %></div>
+                                    <div class="address-line"><%= order.tinh_thanh %></div>
+                                    <% } else { %>
+                                    <span class="no-address">Chưa có địa chỉ</span>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Order Summary -->
+            <div class="card card-staff-modern mb-4">
+                <div class="card-header-staff">
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon-staff me-3">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div>
+                            <h6 class="card-title-staff mb-0">Tóm tắt đơn hàng</h6>
+                            <small class="card-subtitle-staff">Chi tiết tính toán giá trị đơn hàng</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-staff">
+                    <div class="order-summary">
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="summary-content">
+                                <span class="summary-label">Tổng tiền hàng</span>
+                                <span class="summary-value">
+                                    <%= new Intl.NumberFormat('vi-VN', {
+                                        style: 'currency',
+                                        currency: 'VND',
+                                        minimumFractionDigits: 0
+                                    }).format(order.tong_tien || 0) %>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <% if (order.tien_giam_gia > 0) { %>
+                        <div class="summary-item discount">
+                            <div class="summary-icon">
+                                <i class="fas fa-tag"></i>
+                            </div>
+                            <div class="summary-content">
+                                <span class="summary-label">Giảm giá</span>
+                                <span class="summary-value discount-value">
+                                    -<%= new Intl.NumberFormat('vi-VN', {
+                                        style: 'currency',
+                                        currency: 'VND',
+                                        minimumFractionDigits: 0
+                                    }).format(order.tien_giam_gia) %>
+                                </span>
+                            </div>
+                        </div>
+                        <% } %>
+                        
+                        <% if (order.phi_van_chuyen > 0) { %>
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="summary-content">
+                                <span class="summary-label">Phí vận chuyển</span>
+                                <span class="summary-value">
+                                    <%= new Intl.NumberFormat('vi-VN', {
+                                        style: 'currency',
+                                        currency: 'VND',
+                                        minimumFractionDigits: 0
+                                    }).format(order.phi_van_chuyen) %>
+                                </span>
+                            </div>
+                        </div>
+                        <% } %>
+                        
+                        <div class="summary-divider"></div>
+                        
+                        <div class="summary-item total">
+                            <div class="summary-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="summary-content">
+                                <span class="summary-label">Tổng thanh toán</span>
+                                <span class="summary-value total-value">
+                                    <%= new Intl.NumberFormat('vi-VN', {
+                                        style: 'currency',
+                                        currency: 'VND',
+                                        minimumFractionDigits: 0
+                                    }).format(order.tong_thanh_toan || 0) %>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Notes Section -->
+            <% if (order.ghi_chu) { %>
+            <div class="card card-staff-modern mb-4">
+                <div class="card-header-staff">
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon-staff me-3">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <div>
+                            <h6 class="card-title-staff mb-0">Ghi chú</h6>
+                            <small class="card-subtitle-staff">Thông tin bổ sung từ khách hàng</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-staff">
+                    <div class="note-content">
+                        <div class="note-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div class="note-text">
+                            <%= order.ghi_chu %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+
+            <!-- Enhanced Cancel Reason -->
+            <% if (order.trang_thai_don_hang === 5 && order.ly_do_huy) { %>
+            <div class="card card-staff-modern card-danger mb-4">
+                <div class="card-header-staff card-header-danger">
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon-staff danger me-3">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <h6 class="card-title-staff mb-0">Lý do hủy đơn</h6>
+                            <small class="card-subtitle-staff">Thông tin về việc hủy đơn hàng</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-staff">
+                    <div class="cancel-reason">
+                        <div class="cancel-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <div class="cancel-text">
+                            <%= order.ly_do_huy %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Order Modal -->
+<div class="modal fade" id="cancelOrderModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Hủy đơn hàng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="cancelOrderForm">
+                <div class="modal-body">
+                    <input type="hidden" id="cancelOrderId" value="<%= order.id %>">
+                    <div class="mb-3">
+                        <label for="ly_do_huy" class="form-label">Lý do hủy đơn hàng <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="ly_do_huy" name="ly_do_huy" rows="3" 
+                                  placeholder="Nhập lý do hủy đơn hàng..." required></textarea>
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Lưu ý:</strong> Hành động này không thể hoàn tác!
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Hủy
+                    </button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-ban me-1"></i>Xác nhận hủy
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+/* =================================================================
+   STAFF THEME CSS - Order Detail Enhanced Styles
+   ================================================================= */
+
+:root {
+    /* Staff Color Scheme - Green/Emerald Theme */
+    --primary-gradient: linear-gradient(135deg, #10ac84 0%, #1dd1a1 100%);
+    --secondary-gradient: linear-gradient(135deg, #2ed573 0%, #7bed9f 100%);
+    --success-gradient: linear-gradient(135deg, #00d2d3 0%, #54a0ff 100%);
+    --warning-gradient: linear-gradient(135deg, #ff9ff3 0%, #f368e0 100%);
+    --danger-gradient: linear-gradient(135deg, #ff3838 0%, #ff4757 100%);
+    --info-gradient: linear-gradient(135deg, #3742fa 0%, #2f3542 100%);
+    --dark-gradient: linear-gradient(135deg, #2f3640 0%, #57606f 100%);
+    --staff-accent: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+    --staff-light: linear-gradient(135deg, #7bed9f 0%, #70a1ff 100%);
+    --card-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    --border-radius-lg: 1rem;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Staff Theme Colors */
+    --staff-primary: #10ac84;
+    --staff-secondary: #1dd1a1;
+    --staff-success: #2ed573;
+    --staff-success-light: #7bed9f;
+    --staff-info: #54a0ff;
+    --staff-warning: #f39c12;
+    --staff-danger: #ff4757;
+    --staff-text-dark: #2c3e50;
+    --staff-text-light: #7f8c8d;
+    --staff-bg-light: #f8fffe;
+    --staff-bg-card: #ffffff;
+    --staff-border: rgba(16, 172, 132, 0.2);
+    --staff-shadow: rgba(16, 172, 132, 0.15);
+}
+
+/* Enhanced Sidebar Toggle */
+#sidebarToggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(16, 172, 132, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+#sidebarToggle:hover {
+    background: var(--staff-accent);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(16, 172, 132, 0.4);
+}
+
+#sidebarToggle:active {
+    transform: scale(0.95);
+}
+
+@media (min-width: 768px) {
+    #sidebarToggle {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #sidebarToggle {
+        display: flex !important;
+    }
+}
+
+/* =================================================================
+   PAGE HEADER STYLES
+   ================================================================= */
+
+.page-header-staff {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
+    border-radius: 15px;
+    padding: 25px 30px;
+    border: 1px solid rgba(16, 172, 132, 0.1);
+    box-shadow: 0 5px 15px rgba(16, 172, 132, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header-staff::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary-gradient);
+}
+
+.page-title-staff {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--staff-text-dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.text-staff-primary {
+    color: var(--staff-primary) !important;
+}
+
+.page-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.badge-staff-info {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    color: var(--staff-primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(16, 172, 132, 0.2);
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-staff-outline {
+    background: transparent;
+    border: 2px solid var(--staff-primary);
+    color: var(--staff-primary);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-staff-outline:hover {
+    background: var(--primary-gradient);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 172, 132, 0.3);
+}
+
+.btn-staff-secondary {
+    background: var(--secondary-gradient);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.btn-staff-secondary:hover {
+    background: var(--staff-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 213, 115, 0.3);
+}
+
+/* =================================================================
+   CARD STYLES
+   ================================================================= */
+
+.card-staff-modern {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(16, 172, 132, 0.1);
+    background: linear-gradient(135deg, #ffffff 0%, #fefffe 100%);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.card-staff-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary-gradient);
+}
+
+.card-staff-modern:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(16, 172, 132, 0.2);
+}
+
+.card-staff-modern.card-danger::before {
+    background: var(--danger-gradient);
+}
+
+.card-header-staff {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.05), rgba(29, 209, 161, 0.02));
+    border-bottom: 1px solid rgba(16, 172, 132, 0.1);
+    padding: 20px 25px;
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.card-header-staff.card-header-danger {
+    background: linear-gradient(135deg, rgba(255, 71, 87, 0.05), rgba(255, 56, 56, 0.02));
+    border-bottom: 1px solid rgba(255, 71, 87, 0.1);
+}
+
+.card-body-staff {
+    padding: 25px;
+}
+
+.card-icon-staff {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-gradient);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.card-icon-staff.danger {
+    background: var(--danger-gradient);
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.card-title-staff {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--staff-text-dark);
+    margin: 0;
+}
+
+.card-subtitle-staff {
+    color: var(--staff-text-light);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* =================================================================
+   STATUS AND BADGE STYLES
+   ================================================================= */
+
+.status-badge-large {
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: var(--transition-smooth);
+}
+
+.status-badge-large:hover {
+    transform: scale(1.05);
+}
+
+/* =================================================================
+   INFO ITEM STYLES
+   ================================================================= */
+
+.info-item-staff {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(16, 172, 132, 0.02);
+    border-radius: 12px;
+    border-left: 4px solid var(--staff-primary);
+    transition: var(--transition-smooth);
+}
+
+.info-item-staff:hover {
+    background: rgba(16, 172, 132, 0.05);
+    transform: translateX(5px);
+}
+
+.info-icon {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--staff-primary);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--staff-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--staff-text-dark);
+}
+
+.payment-status {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =================================================================
+   ACTION SECTION STYLES
+   ================================================================= */
+
+.action-section {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.02), rgba(29, 209, 161, 0.01));
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(16, 172, 132, 0.1);
+}
+
+.action-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--staff-text-dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.action-buttons-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-staff-success {
+    background: var(--secondary-gradient);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.btn-staff-success:hover {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 213, 115, 0.4);
+}
+
+.btn-staff-primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.btn-staff-primary:hover {
+    background: var(--staff-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 172, 132, 0.4);
+}
+
+.btn-staff-danger {
+    background: var(--danger-gradient);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.btn-staff-danger:hover {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+}
+
+/* =================================================================
+   TABLE STYLES
+   ================================================================= */
+
+.table-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.items-count {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    color: var(--staff-primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(16, 172, 132, 0.2);
+}
+
+.table-responsive-staff {
+    border-radius: 0 0 15px 15px;
+    overflow: hidden;
+}
+
+.table-staff-modern {
+    margin: 0;
+    background: white;
+}
+
+.table-head-staff {
+    background: linear-gradient(135deg, #f8fffe 0%, #f0fdf4 100%);
+}
+
+.table-th-staff {
+    border: none;
+    padding: 18px 15px;
+    font-weight: 700;
+    color: var(--staff-text-dark);
+    border-bottom: 2px solid rgba(16, 172, 132, 0.1);
+    position: relative;
+}
+
+.th-content {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.th-content i {
+    color: var(--staff-primary);
+    margin-right: 8px;
+}
+
+.table-row-staff {
+    transition: var(--transition-smooth);
+    border: none;
+}
+
+.table-row-staff:hover {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.02), rgba(29, 209, 161, 0.01));
+    transform: scale(1.01);
+}
+
+.table-row-staff td {
+    border: none;
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(16, 172, 132, 0.05);
+}
+
+.row-number {
+    font-weight: 700;
+    color: var(--staff-primary);
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.product-name {
+    font-weight: 700;
+    color: var(--staff-text-dark);
+    font-size: 14px;
+}
+
+.product-details {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.material-badge, .unit-badge {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    color: var(--staff-primary);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(16, 172, 132, 0.2);
+}
+
+.sku-code {
+    background: linear-gradient(135deg, #2f3640, #57606f);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.price-display, .total-amount {
+    font-weight: 700;
+    color: var(--staff-success);
+    font-size: 14px;
+}
+
+.quantity-badge {
+    background: var(--secondary-gradient);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+}
+
+.discount-amount {
+    color: var(--staff-danger);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+.no-discount {
+    color: var(--staff-text-light);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+.table-foot-staff {
+    background: linear-gradient(135deg, #f8fffe 0%, #f0fdf4 100%);
+}
+
+.total-row td {
+    border-top: 2px solid var(--staff-primary);
+    padding: 20px 15px;
+}
+
+.total-label {
+    font-size: 16px;
+    color: var(--staff-text-dark);
+}
+
+.final-total {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--staff-success);
+    text-shadow: 0 2px 4px rgba(46, 213, 115, 0.3);
+}
+
+/* =================================================================
+   EMPTY STATE STYLES
+   ================================================================= */
+
+.empty-state-staff {
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: var(--staff-text-light);
+    margin-bottom: 20px;
+}
+
+.empty-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--staff-text-dark);
+    margin-bottom: 10px;
+}
+
+.empty-description {
+    color: var(--staff-text-light);
+    font-size: 14px;
+}
+
+/* =================================================================
+   CUSTOMER & DELIVERY INFO STYLES
+   ================================================================= */
+
+.customer-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.05), rgba(29, 209, 161, 0.02));
+    border-radius: 15px;
+    border: 1px solid rgba(16, 172, 132, 0.1);
+}
+
+.avatar-circle-large {
+    width: 60px;
+    height: 60px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 20px rgba(16, 172, 132, 0.3);
+}
+
+.customer-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--staff-text-dark);
+    margin: 0;
+}
+
+.customer-label {
+    color: var(--staff-text-light);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.contact-info, .delivery-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item, .delivery-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(16, 172, 132, 0.02);
+    border-radius: 12px;
+    border-left: 3px solid var(--staff-primary);
+    transition: var(--transition-smooth);
+}
+
+.contact-item:hover, .delivery-item:hover {
+    background: rgba(16, 172, 132, 0.05);
+    transform: translateX(3px);
+}
+
+.contact-icon, .delivery-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--staff-primary);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.contact-label, .delivery-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--staff-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.contact-value, .delivery-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--staff-text-dark);
+}
+
+.delivery-address {
+    font-size: 13px;
+    color: var(--staff-text-dark);
+}
+
+.address-line {
+    margin-bottom: 2px;
+}
+
+.no-address {
+    color: var(--staff-text-light);
+    font-style: italic;
+}
+
+/* =================================================================
+   ORDER SUMMARY STYLES
+   ================================================================= */
+
+.order-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(16, 172, 132, 0.02);
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+
+.summary-item:hover {
+    background: rgba(16, 172, 132, 0.05);
+}
+
+.summary-item.discount {
+    background: rgba(255, 71, 87, 0.02);
+    border-left: 3px solid var(--staff-danger);
+}
+
+.summary-item.total {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    border: 2px solid var(--staff-primary);
+    font-weight: 700;
+}
+
+.summary-icon {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--staff-primary);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.summary-content {
+    flex: 1;
+    display: flex;
+    justify-content: between;
+    align-items: center;
+}
+
+.summary-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--staff-text-dark);
+    flex: 1;
+}
+
+.summary-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--staff-text-dark);
+}
+
+.discount-value {
+    color: var(--staff-danger);
+}
+
+.total-value {
+    font-size: 16px;
+    color: var(--staff-success);
+    text-shadow: 0 2px 4px rgba(46, 213, 115, 0.3);
+}
+
+.summary-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--staff-primary), transparent);
+    margin: 10px 0;
+    border-radius: 1px;
+}
+
+/* =================================================================
+   NOTES AND CANCEL REASON STYLES
+   ================================================================= */
+
+.note-content, .cancel-reason {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.02), rgba(29, 209, 161, 0.01));
+    border-radius: 12px;
+    border-left: 4px solid var(--staff-primary);
+}
+
+.cancel-reason {
+    background: linear-gradient(135deg, rgba(255, 71, 87, 0.02), rgba(255, 56, 56, 0.01));
+    border-left: 4px solid var(--staff-danger);
+}
+
+.note-icon, .cancel-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.1), rgba(29, 209, 161, 0.05));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--staff-primary);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.cancel-icon {
+    background: linear-gradient(135deg, rgba(255, 71, 87, 0.1), rgba(255, 56, 56, 0.05));
+    color: var(--staff-danger);
+}
+
+.note-text, .cancel-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--staff-text-dark);
+    font-style: italic;
+}
+
+/* =================================================================
+   MODAL STYLES
+   ================================================================= */
+
+.modal-content {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.05), rgba(29, 209, 161, 0.02));
+    border-bottom: 1px solid rgba(16, 172, 132, 0.1);
+    border-radius: 15px 15px 0 0;
+    padding: 20px 25px;
+}
+
+.modal-title {
+    font-weight: 700;
+    color: var(--staff-text-dark);
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-footer {
+    background: linear-gradient(135deg, rgba(16, 172, 132, 0.02), rgba(29, 209, 161, 0.01));
+    border-top: 1px solid rgba(16, 172, 132, 0.1);
+    border-radius: 0 0 15px 15px;
+    padding: 20px 25px;
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN
+   ================================================================= */
+
+@media (max-width: 768px) {
+    .page-header-staff {
+        padding: 20px;
+    }
+    
+    .page-title-staff {
+        font-size: 1.5rem;
+    }
+    
+    .header-actions {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+    
+    .btn-staff-outline, .btn-staff-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .card-body-staff {
+        padding: 20px;
+    }
+    
+    .action-buttons-group {
+        flex-direction: column;
+    }
+    
+    .btn-staff-success, .btn-staff-primary, .btn-staff-danger {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .customer-profile {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-item, .delivery-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .summary-content {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+}
+
+/* =================================================================
+   PRINT STYLES
+   ================================================================= */
+
+@media print {
+    .btn, .modal, .card-header-staff, #sidebarToggle, .header-actions {
+        display: none !important;
+    }
+    
+    .card-staff-modern {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+    
+    .page-header-staff {
+        background: white !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    .card-body-staff {
+        padding: 15px !important;
+    }
+    
+    .action-section {
+        display: none !important;
+    }
+}
+
+/* =================================================================
+   ACCESSIBILITY ENHANCEMENTS
+   ================================================================= */
+
+.btn:focus, .card:focus {
+    outline: 3px solid rgba(16, 172, 132, 0.5);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .card-staff-modern {
+        border: 2px solid var(--staff-primary);
+    }
+    
+    .btn-staff-outline {
+        border-width: 3px;
+    }
+}
+</style>
+
+<script>
+// Sidebar toggle functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function() {
+            const sidebar = document.querySelector('.sidebar');
+            const body = document.querySelector('body');
+            
+            if (sidebar) {
+                sidebar.classList.toggle('collapsed');
+                body.classList.toggle('sidebar-collapsed');
+            }
+        });
+    }
+});
+
+// Same JavaScript functions as in danh_sach.ejs
+async function updateOrderStatus(orderId, newStatus) {
+    const statusNames = {
+        2: 'xác nhận',
+        3: 'chuyển sang đang giao hàng', 
+        4: 'hoàn thành'
+    };
+    
+    const confirmText = `Bạn có chắc muốn ${statusNames[newStatus]} đơn hàng này?`;
+    
+    if (confirm(confirmText)) {
+        try {
+            const response = await fetch(`/nhan_vien/don_hang/${orderId}/cap_nhat`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    trang_thai_don_hang: newStatus
+                })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: 'Thành công!',
+                        text: result.message,
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        location.reload();
+                    });
+                } else {
+                    alert(result.message);
+                    location.reload();
+                }
+            } else {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: 'Lỗi!',
+                        text: result.message,
+                        icon: 'error'
+                    });
+                } else {
+                    alert('Lỗi: ' + result.message);
+                }
+            }
+        } catch (error) {
+            console.error('Error updating order status:', error);
+            alert('Đã xảy ra lỗi khi cập nhật trạng thái đơn hàng');
+        }
+    }
+}
+
+function cancelOrder(orderId) {
+    const modal = new bootstrap.Modal(document.getElementById('cancelOrderModal'));
+    modal.show();
+}
+
+// Handle cancel form submission
+document.getElementById('cancelOrderForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const orderId = document.getElementById('cancelOrderId').value;
+    const lyDoHuy = document.getElementById('ly_do_huy').value.trim();
+    
+    if (!lyDoHuy) {
+        alert('Vui lòng nhập lý do hủy đơn hàng');
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/nhan_vien/don_hang/${orderId}/cap_nhat`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                trang_thai_don_hang: 5,
+                ly_do_huy: lyDoHuy
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            bootstrap.Modal.getInstance(document.getElementById('cancelOrderModal')).hide();
+            
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Thành công!',
+                    text: result.message,
+                    icon: 'success',
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                alert(result.message);
+                location.reload();
+            }
+        } else {
+            alert('Lỗi: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error canceling order:', error);
+        alert('Đã xảy ra lỗi khi hủy đơn hàng');
+    }
+});
+
+function printOrder() {
+    window.print();
+}
+</script>

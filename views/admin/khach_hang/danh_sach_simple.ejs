@@ -1,0 +1,234 @@
+<%- include('../../layouts/admin_header', { title: 'Quản lý khách hàng' }) %>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Nội dung chính -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Danh sách khách hàng</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Bảng danh sách -->
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tên khách hàng</th>
+                                    <th>Email</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Loại tài khoản</th>
+                                    <th>Trạng thái</th>
+                                    <th>Ngày tạo</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (customers && customers.length > 0) { %>
+                                    <% customers.forEach(function(customer) { %>
+                                        <tr>
+                                            <td><%= customer.id %></td>
+                                            <td><%= customer.ho_ten %></td>
+                                            <td><%= customer.email %></td>
+                                            <td><%= customer.so_dien_thoai || 'Chưa có' %></td>
+                                            <td>
+                                                <% if (customer.loai_nguoi_dung === 1) { %>
+                                                    <span class="badge bg-danger">Admin</span>
+                                                <% } else if (customer.loai_nguoi_dung === 2) { %>
+                                                    <span class="badge bg-warning">Nhân viên</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-secondary">Khách hàng</span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <% if (customer.trang_thai === 1) { %>
+                                                    <span class="badge bg-success">Hoạt động</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-danger">Khóa</span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <% if (customer.ngay_tao) { %>
+                                                    <%= new Date(customer.ngay_tao).toLocaleDateString('vi-VN') %>
+                                                <% } else { %>
+                                                    N/A
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <button class="btn btn-sm btn-outline-primary dropdown-toggle" 
+                                                            type="button" data-bs-toggle="dropdown">
+                                                        Thao tác
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <button class="dropdown-item status-btn" 
+                                                                    data-id="<%= customer.id %>" 
+                                                                    data-name="<%= customer.ho_ten %>" 
+                                                                    data-status="<%= customer.trang_thai %>">
+                                                                <% if (customer.trang_thai === 1) { %>
+                                                                    <i class="fas fa-lock me-2"></i>Khóa tài khoản
+                                                                <% } else { %>
+                                                                    <i class="fas fa-unlock me-2"></i>Mở khóa tài khoản
+                                                                <% } %>
+                                                            </button>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="8" class="text-center py-4">
+                                            <p class="text-muted">Không có khách hàng nào</p>
+                                        </td>
+                                    </tr>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal xác nhận khóa/mở khóa tài khoản -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="statusModalTitle">Xác nhận thao tác</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="statusModalMessage"></p>
+                <div class="mb-3">
+                    <label for="statusReason" class="form-label">Lý do:</label>
+                    <textarea class="form-control" id="statusReason" rows="3" placeholder="Nhập lý do thao tác..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" id="confirmStatusBtn">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Biến toàn cục
+let currentUserId = null;
+let currentUserName = null;
+let currentUserStatus = null;
+
+// Khởi tạo trang
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Trang danh sách khách hàng đã tải');
+    
+    // Event delegation cho các nút trong dropdown
+    document.addEventListener('click', function(e) {
+        // Kiểm tra nếu click vào button có class 'status-btn'
+        if (e.target.closest('.status-btn')) {
+            e.preventDefault();
+            
+            const button = e.target.closest('.status-btn');
+            const id = button.getAttribute('data-id');
+            const name = button.getAttribute('data-name');
+            const status = button.getAttribute('data-status');
+            
+            console.log('Status button clicked:', { id, name, status });
+            
+            if (id && name && status !== null) {
+                showStatusModal(id, name, status);
+            } else {
+                alert('Lỗi: Thiếu thông tin tài khoản');
+            }
+        }
+    });
+    
+    // Xử lý nút xác nhận trong modal
+    document.getElementById('confirmStatusBtn').addEventListener('click', function() {
+        submitStatusChange();
+    });
+});
+
+// Hiển thị modal xác nhận
+function showStatusModal(id, name, status) {
+    console.log('showStatusModal called:', { id, name, status });
+    
+    currentUserId = id;
+    currentUserName = name;
+    currentUserStatus = parseInt(status);
+    
+    const modal = document.getElementById('statusModal');
+    const title = document.getElementById('statusModalTitle');
+    const message = document.getElementById('statusModalMessage');
+    const reason = document.getElementById('statusReason');
+    
+    // Xóa nội dung cũ
+    reason.value = '';
+    
+    // Thiết lập nội dung modal
+    if (currentUserStatus === 1) {
+        title.textContent = 'Khóa tài khoản';
+        message.textContent = `Bạn có chắc chắn muốn khóa tài khoản "${name}"?`;
+    } else {
+        title.textContent = 'Mở khóa tài khoản';
+        message.textContent = `Bạn có chắc chắn muốn mở khóa tài khoản "${name}"?`;
+    }
+    
+    // Hiển thị modal
+    const bootstrapModal = new bootstrap.Modal(modal);
+    bootstrapModal.show();
+}
+
+// Gửi yêu cầu thay đổi trạng thái
+function submitStatusChange() {
+    const reason = document.getElementById('statusReason').value.trim();
+    
+    if (!reason) {
+        alert('Vui lòng nhập lý do thao tác');
+        return;
+    }
+    
+    if (!currentUserId) {
+        alert('Lỗi: Không có thông tin tài khoản');
+        return;
+    }
+    
+    // Gửi request tới server
+    fetch('/admin/khach_hang/cap-nhat-trang-thai', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            id: currentUserId,
+            trang_thai: currentUserStatus === 1 ? 0 : 1, // Đảo ngược trạng thái
+            ly_do: reason
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Cập nhật trạng thái thành công!');
+            // Đóng modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('statusModal'));
+            modal.hide();
+            // Reload trang
+            location.reload();
+        } else {
+            alert('Lỗi: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Đã xảy ra lỗi khi cập nhật tài khoản');
+    });
+}
+</script>
+
+<%- include('../../layouts/admin_footer') %>

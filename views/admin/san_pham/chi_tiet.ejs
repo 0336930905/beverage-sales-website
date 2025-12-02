@@ -1,0 +1,663 @@
+<div class="container-fluid">
+    <!-- Modern Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">
+                    <i class="fas fa-eye me-3"></i>
+                    Chi tiết sản phẩm
+                </h1>
+                <p class="mb-0 opacity-75">
+                    <%= product.ten_san_pham %>
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="/admin/san_pham/danh_sach" class="btn-modern-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Quay lại
+                    </a>
+                    <a href="/admin/san_pham/sua/<%= product.id %>" class="btn-modern">
+                        <i class="fas fa-edit me-2"></i>Chỉnh sửa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Thông tin sản phẩm -->
+        <div class="col-lg-8">
+            <div class="table-container">
+                <h5 class="chart-title">
+                    <i class="fas fa-info-circle me-2"></i>Thông tin sản phẩm
+                </h5>
+                <div class="product-details">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <div class="info-item">
+                                    <span class="info-label">Tên sản phẩm:</span>
+                                    <span class="info-value"><%= product.ten_san_pham %></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Thương hiệu:</span>
+                                    <span class="info-value"><%= product.thuong_hieu %></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Danh mục:</span>
+                                    <span class="info-value">
+                                        <span class="badge bg-info"><%= product.ten_danh_muc || 'Chưa phân loại' %></span>
+                                    </span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Dung tích:</span>
+                                    <span class="info-value">
+                                        <span class="badge bg-light text-dark"><%= product.dung_tich || 'Không xác định' %></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <div class="info-item">
+                                    <span class="info-label">Trạng thái:</span>
+                                    <span class="info-value">
+                                        <% 
+                                        // Handle Buffer or number status
+                                        let status = product.trang_thai;
+                                        if (Buffer.isBuffer(status)) {
+                                            status = status[0]; // Get first byte
+                                        }
+                                        status = parseInt(status);
+                                        %>
+                                        <% if (status == 1) { %>
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle me-1"></i>Hoạt động
+                                            </span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-times-circle me-1"></i>Ngừng hoạt động
+                                            </span>
+                                        <% } %>
+                                    </span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Ngày tạo:</span>
+                                    <span class="info-value">
+                                        <% if (product.ngay_tao) { %>
+                                            <%= new Date(product.ngay_tao).toLocaleDateString('vi-VN') %>
+                                        <% } else { %>
+                                            Không xác định
+                                        <% } %>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <% if (product.mo_ta) { %>
+                    <div class="description-section">
+                        <h6 class="description-title">Mô tả sản phẩm:</h6>
+                        <p class="description-text"><%= product.mo_ta %></p>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Danh sách biến thể -->
+            <div class="table-container">
+                <h5 class="chart-title">
+                    <i class="fas fa-cubes me-2"></i>
+                    Biến thể sản phẩm 
+                    <span class="badge bg-primary ms-2"><%= variants.length %></span>
+                </h5>
+                <div class="variants-content">
+                    <% if (variants.length > 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-modern">
+                                <thead>
+                                    <tr>
+                                        <th>Mã SKU</th>
+                                        <th>Đơn vị bán</th>
+                                        <th>Vật liệu</th>
+                                        <th>Giá bán</th>
+                                        <th>Giá nhập</th>
+                                        <th>Tồn kho</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% variants.forEach(variant => { %>
+                                    <tr>
+                                        <td>
+                                            <code class="sku-code"><%= variant.ma_sku || 'Chưa có' %></code>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info"><%= variant.ten_don_vi || 'N/A' %></span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary"><%= variant.ten_vat_lieu || 'N/A' %></span>
+                                        </td>
+                                        <td>
+                                            <strong class="text-success price-value">
+                                                <%= parseInt(variant.gia_ban || 0).toLocaleString('vi-VN') %>₫
+                                            </strong>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted price-value">
+                                                <%= parseInt(variant.gia_nhap || 0).toLocaleString('vi-VN') %>₫
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge stock-badge <%= (variant.so_luong_ton_kho || 0) > (variant.so_luong_toi_thieu || 0) ? 'bg-success' : 'bg-warning' %>">
+                                                <%= variant.so_luong_ton_kho || 0 %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <% 
+                                            // Handle Buffer or number status for variant
+                                            let variantStatus = variant.trang_thai;
+                                            if (Buffer.isBuffer(variantStatus)) {
+                                                variantStatus = variantStatus[0];
+                                            }
+                                            variantStatus = parseInt(variantStatus);
+                                            %>
+                                            <% if (variantStatus == 1) { %>
+                                                <span class="badge bg-success">Hoạt động</span>
+                                            <% } else { %>
+                                                <span class="badge bg-danger">Ngừng</span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    <% } else { %>
+                        <div class="text-center py-5">
+                            <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">Chưa có biến thể nào</h5>
+                            <p class="text-muted">Sản phẩm này chưa có biến thể. Hãy thêm biến thể để bắt đầu bán hàng.</p>
+                            <a href="/admin/san_pham/them" class="btn-modern">
+                                <i class="fas fa-plus me-2"></i>Thêm biến thể
+                            </a>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Hình ảnh sản phẩm -->
+            <div class="table-container">
+                <h5 class="chart-title">
+                    <i class="fas fa-images me-2"></i>Hình ảnh sản phẩm
+                </h5>
+                <div class="image-gallery">
+                    <% if (images && images.length > 0) { %>
+                        <div class="row g-3">
+                            <% images.forEach(image => { %>
+                            <div class="col-6">
+                                <div class="image-item">
+                                    <img src="<%= image.duong_dan_hinh %>" class="product-image" alt="Hình sản phẩm">
+                                    <% if (image.thu_tu_hien_thi === 1) { %>
+                                        <span class="image-badge">Hình chính</span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <% }); %>
+                        </div>
+                    <% } else { %>
+                        <div class="text-center py-4">
+                            <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">Chưa có hình ảnh</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Thống kê nhanh -->
+            <div class="table-container">
+                <h5 class="chart-title">
+                    <i class="fas fa-chart-bar me-2"></i>Thống kê sản phẩm
+                </h5>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon variants">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number"><%= variants.length %></div>
+                            <div class="stat-label">Biến thể</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stock">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">
+                                <% 
+                                let totalStock = 0;
+                                variants.forEach(v => totalStock += (v.so_luong_ton_kho || 0));
+                                %>
+                                <%= totalStock %>
+                            </div>
+                            <div class="stat-label">Tổng tồn kho</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon status">
+                            <i class="fas fa-toggle-on"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">
+                                <% 
+                                let activeVariants = 0;
+                                variants.forEach(v => {
+                                    let status = v.trang_thai;
+                                    if (Buffer.isBuffer(status)) status = status[0];
+                                    if (parseInt(status) === 1) activeVariants++;
+                                });
+                                %>
+                                <%= activeVariants %>/<%= variants.length %>
+                            </div>
+                            <div class="stat-label">Đang hoạt động</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+          
+        </div>
+    </div>
+</div>
+
+<!-- Add Modern Styling -->
+<style>
+   
+    
+    .dashboard-header {
+        background: var(--primary-gradient);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .chart-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .btn-modern {
+        background: var(--primary-gradient);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(40,167,69,0.3);
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-modern:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(40,167,69,0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .btn-modern-secondary {
+        background: linear-gradient(45deg, #6c757d, #495057);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(108,117,125,0.3);
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-modern-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(108,117,125,0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .product-details {
+        margin-top: 20px;
+    }
+    
+    .info-section {
+        padding: 10px 0;
+    }
+    
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+    
+    .info-item:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        color: #6c757d;
+        min-width: 120px;
+    }
+    
+    .info-value {
+        font-weight: 500;
+        color: #2c3e50;
+    }
+    
+    .description-section {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px solid #e9ecef;
+    }
+    
+    .description-title {
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    
+    .description-text {
+        color: #6c757d;
+        line-height: 1.6;
+        font-style: italic;
+    }
+    
+    .table-modern {
+        border-radius: 8px;
+        overflow: hidden;
+        border: none;
+    }
+    
+    .table-modern thead {
+        background: var(--primary-gradient);
+        color: white;
+    }
+    
+    .table-modern th {
+        border: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.9rem;
+        padding: 15px;
+    }
+    
+    .table-modern td {
+        border: none;
+        padding: 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .table-modern tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .sku-code {
+        background: rgba(40,167,69,0.1);
+        color: var(--primary-color);
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+    }
+    
+    .price-value {
+        font-family: 'Arial', sans-serif;
+        font-size: 0.95rem;
+    }
+    
+    .stock-badge {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+    
+    .variants-content {
+        margin-top: 20px;
+    }
+    
+    .image-gallery {
+        margin-top: 20px;
+    }
+    
+    .image-item {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .image-item:hover {
+        transform: scale(1.05);
+    }
+    
+    .product-image {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    
+    .image-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--primary-gradient);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .stat-card {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        border-left: 4px solid var(--primary-color);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        color: white;
+        font-size: 1.2rem;
+    }
+    
+    .stat-icon.variants {
+        background: linear-gradient(45deg, #007bff, #0056b3);
+    }
+    
+    .stat-icon.stock {
+        background: linear-gradient(45deg, #28a745, #20c997);
+    }
+    
+    .stat-icon.price {
+        background: linear-gradient(45deg, #ffc107, #e0a800);
+    }
+    
+    .stat-icon.status {
+        background: linear-gradient(45deg, #17a2b8, #138496);
+    }
+    
+    .stat-content {
+        flex: 1;
+    }
+    
+    .stat-number {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 2px;
+    }
+    
+    .stat-label {
+        font-size: 0.85rem;
+        color: #6c757d;
+        font-weight: 500;
+    }
+    
+    .badge {
+        border-radius: 12px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .text-center {
+        padding: 50px 20px;
+    }
+    
+    .text-center i {
+        color: #6c757d;
+        margin-bottom: 20px;
+    }
+    
+    .text-center h5 {
+        color: #495057;
+        margin-bottom: 15px;
+    }
+    
+    .text-center p {
+        color: #6c757d;
+        margin-bottom: 25px;
+    }
+    
+    @media (max-width: 768px) {
+        .dashboard-header {
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-header .col-md-4 {
+            margin-top: 15px;
+        }
+        
+        .table-container {
+            padding: 15px;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .stat-card {
+            padding: 15px;
+        }
+        
+        .info-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+        
+        .info-label {
+            min-width: auto;
+        }
+    }
+</style>
+
+<script>
+function editVariant(variantId) {
+    // Implement edit variant functionality
+    showAlert('info', 'Chức năng sửa biến thể sẽ được phát triển');
+}
+
+function deleteVariant(variantId) {
+    if (confirm('Bạn có chắc chắn muốn xóa biến thể này?')) {
+        // Implement delete variant functionality
+        showAlert('warning', 'Chức năng xóa biến thể sẽ được phát triển');
+    }
+}
+
+function toggleProductStatus(productId, currentStatus) {
+    const action = currentStatus == 1 ? 'tạm ngừng' : 'kích hoạt';
+    if (confirm(`Bạn có chắc chắn muốn ${action} sản phẩm này?`)) {
+        // Implement toggle status functionality
+        showAlert('info', `Chức năng ${action} sản phẩm sẽ được phát triển`);
+    }
+}
+
+function deleteProduct(productId) {
+    if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này? Hành động này không thể hoàn tác!')) {
+        // Implement delete product functionality
+        showAlert('danger', 'Chức năng xóa sản phẩm sẽ được phát triển');
+    }
+}
+
+// Hàm hiển thị thông báo
+function showAlert(type, message) {
+    // Tạo element thông báo
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    // Thêm vào body
+    document.body.appendChild(alertDiv);
+    
+    // Tự động ẩn sau 5 giây
+    setTimeout(() => {
+        if (alertDiv && alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+</script>

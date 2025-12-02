@@ -1,0 +1,507 @@
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header" style="display: flex;">
+                        <h3 class="card-title">
+                            <i class="fas fa-users"></i> Danh sách khách hàng
+                        </h3>
+                        <div class="card-tools">
+                            <a href="/admin/khach_hang/tao-tai-khoan" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Tạo tài khoản mới
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Filters -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="searchName">Tìm kiếm:</label>
+                                    <input type="text" class="form-control" id="searchName" 
+                                           placeholder="Nhập tên hoặc email...">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="filterRole">Loại người dùng:</label>
+                                    <select class="form-control" id="filterRole">
+                                        <option value="">Tất cả</option>
+                                        <option value="3">Khách hàng</option>
+                                        <option value="2">Nhân viên</option>
+                                        <option value="1">Admin</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="filterStatus">Trạng thái:</label>
+                                    <select class="form-control" id="filterStatus">
+                                        <option value="">Tất cả</option>
+                                        <option value="1">Hoạt động</option>
+                                        <option value="0">Bị khóa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="button" class="btn btn-secondary btn-block" onclick="resetFilters()">
+                                        <i class="fas fa-refresh"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results info -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    Hiển thị <span id="currentCount"><%= customers.length %></span> 
+                                    trên tổng số <span id="totalCount"><%= customers.length %></span> tài khoản
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="customersTable">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center">ID</th>
+                                        <th>Thông tin</th>
+                                        <th>Số điện thoại</th>
+                                        <th>Loại tài khoản</th>
+                                        <th>Trạng thái</th>
+                                        <th>Ngày tạo</th>
+                                        <th class="text-center">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (customers && customers.length > 0) { %>
+                                        <% customers.forEach(customer => { %>
+                                            <%
+                                                // Xác định trạng thái
+                                                let statusActive = customer.trang_thai === 1 || customer.trang_thai === true;
+                                                
+                                                // Xác định loại người dùng
+                                                let userTypeText = 'Khách hàng';
+                                                let userTypeClass = 'secondary';
+                                                let userTypeIcon = 'fa-user';
+                                                
+                                                if (customer.loai_nguoi_dung === 1) {
+                                                    userTypeText = 'Admin';
+                                                    userTypeClass = 'danger';
+                                                    userTypeIcon = 'fa-user-shield';
+                                                } else if (customer.loai_nguoi_dung === 2) {
+                                                    userTypeText = 'Nhân viên';
+                                                    userTypeClass = 'warning';
+                                                    userTypeIcon = 'fa-user-tie';
+                                                }
+                                            %>
+                                            
+                                            <tr data-id="<%= customer.id %>" 
+                                                data-status="<%= statusActive ? 1 : 0 %>" 
+                                                data-user-type="<%= customer.loai_nguoi_dung %>">
+                                                
+                                                <td class="text-center"><%= customer.id %></td>
+                                                
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar-sm rounded-circle bg-light d-flex align-items-center justify-content-center me-3">
+                                                            <i class="fas <%= userTypeIcon %> text-<%= userTypeClass %>"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="mb-0"><%= customer.ho_ten %></h6>
+                                                            <small class="text-muted"><%= customer.email %></small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td><%= customer.so_dien_thoai || 'N/A' %></td>
+                                                
+                                                <td>
+                                                    <span class="badge bg-<%= userTypeClass %>">
+                                                        <i class="fas <%= userTypeIcon %> me-1"></i><%= userTypeText %>
+                                                    </span>
+                                                </td>
+                                                
+                                                <td>
+                                                    <span class="badge bg-<%= statusActive ? 'success' : 'danger' %>">
+                                                        <i class="fas fa-<%= statusActive ? 'check-circle' : 'times-circle' %> me-1"></i>
+                                                        <%= statusActive ? 'Hoạt động' : 'Bị khóa' %>
+                                                    </span>
+                                                </td>
+                                                
+                                                
+                                                
+                                                <td>
+                                                    <% if (customer.ngay_tao) { %>
+                                                        <%= new Date(customer.ngay_tao).toLocaleDateString('vi-VN') %>
+                                                    <% } else { %>
+                                                        N/A
+                                                    <% } %>
+                                                </td>
+                                                
+                                                <td class="text-center">
+                                                    <div class="btn-group">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" 
+                                                                type="button" data-bs-toggle="dropdown">
+                                                            <i class="fas fa-cog"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li>
+                                                                <a href="/admin/khach_hang/chi_tiet/<%= customer.id %>" 
+                                                                   class="dropdown-item">
+                                                                    <i class="fas fa-eye me-2"></i>Xem chi tiết
+                                                                </a>
+                                                            </li>
+                                                            <li>
+                                                                <button class="dropdown-item status-btn" 
+                                                                        data-id="<%= customer.id %>" 
+                                                                        data-name="<%= customer.ho_ten %>" 
+                                                                        data-status="<%= statusActive ? 1 : 0 %>"
+                                                                        data-lock-reason="<%= customer.ly_do_khoa || '' %>">
+                                                                    <i class="fas fa-<%= statusActive ? 'lock' : 'unlock' %> me-2"></i>
+                                                                    <%= statusActive ? 'Khóa tài khoản' : 'Mở khóa tài khoản' %>
+                                                                </button>
+                                                            </li>
+                                                            <li><hr class="dropdown-divider"></li>
+                                                            <li>
+                                                                <a href="/admin/khach_hang/cap-nhat-tai-khoan/<%= customer.id %>" 
+                                                                   class="dropdown-item text-primary">
+                                                                    <i class="fas fa-edit me-2"></i>Cập nhật tài khoản
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="8" class="text-center py-4">
+                                                <i class="fas fa-users fa-2x text-gray-300 mb-2"></i>
+                                                <p class="text-muted">Chưa có khách hàng nào</p>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal xác nhận thay đổi trạng thái -->
+<div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="statusModalLabel">
+                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                    Xác nhận thay đổi trạng thái
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="status-icon-container">
+                            <i id="statusIcon" class="fas fa-user-circle fa-3x text-secondary"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <h6 id="statusMessage" class="mb-3"></h6>
+                        <div class="form-group">
+                            <label for="statusReason" class="form-label">
+                                <i class="fas fa-edit me-1"></i>
+                                Lý do <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control" id="statusReason" rows="3" 
+                                      placeholder="Vui lòng nhập lý do thay đổi trạng thái..."></textarea>
+                            <div class="invalid-feedback">
+                                Vui lòng nhập lý do thay đổi trạng thái.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Hủy bỏ
+                </button>
+                <button type="button" class="btn btn-primary" id="confirmStatusBtn">
+                    <i class="fas fa-check me-1"></i>Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-tools{
+        margin-top: 3px;
+        margin-left: 500px;
+    }
+    .status-icon-container {
+        padding: 15px;
+        border-radius: 10px;
+        background-color: #f8f9fa;
+        margin-bottom: 10px;
+    }
+    
+    .modal-header {
+        border-bottom: 2px solid #dee2e6;
+    }
+    
+    .modal-footer {
+        border-top: 2px solid #dee2e6;
+    }
+    
+    .avatar-sm {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .table .btn-group .btn {
+        border-radius: 0.375rem;
+    }
+    
+    .badge {
+        font-size: 0.75em;
+    }
+    
+    .dropdown-menu {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    .dropdown-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .card {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    
+    .table-responsive {
+        border-radius: 0.375rem;
+    }
+    
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+    
+    .modal-content {
+        border-radius: 0.5rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+</style>
+
+<script>
+// Biến toàn cục cho modal
+let currentUserId = null;
+let currentUserName = null;
+let currentUserStatus = null;
+
+// Simple JavaScript for status button functionality
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Account management page loaded');
+    
+    // Handle status button clicks
+    document.querySelectorAll('.status-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const name = this.getAttribute('data-name');
+            const status = this.getAttribute('data-status');
+            
+            console.log('Status button clicked:', { id, name, status });
+            
+            // Lưu thông tin để sử dụng trong modal
+            currentUserId = id;
+            currentUserName = name;
+            currentUserStatus = status;
+            
+            // Cập nhật nội dung modal
+            updateModalContent(status, name);
+            
+            // Hiển thị modal
+            const modal = new bootstrap.Modal(document.getElementById('statusModal'));
+            modal.show();
+        });
+    });
+    
+    // Xử lý nút xác nhận trong modal
+    document.getElementById('confirmStatusBtn').addEventListener('click', function() {
+        const reason = document.getElementById('statusReason').value.trim();
+        
+        if (!reason) {
+            // Hiển thị lỗi validation
+            document.getElementById('statusReason').classList.add('is-invalid');
+            return;
+        }
+        
+        // Xóa lỗi validation
+        document.getElementById('statusReason').classList.remove('is-invalid');
+        
+        // Gửi form
+        submitStatusChange(reason);
+    });
+    
+    // Xóa lỗi validation khi người dùng nhập
+    document.getElementById('statusReason').addEventListener('input', function() {
+        if (this.value.trim()) {
+            this.classList.remove('is-invalid');
+        }
+    });
+    
+    // Reset modal khi đóng
+    document.getElementById('statusModal').addEventListener('hidden.bs.modal', function() {
+        document.getElementById('statusReason').value = '';
+        document.getElementById('statusReason').classList.remove('is-invalid');
+    });
+    
+    // Simple search functionality
+    document.getElementById('searchName').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const rows = document.querySelectorAll('#customersTable tbody tr[data-id]');
+        let visibleCount = 0;
+        
+        rows.forEach(row => {
+            const nameCell = row.querySelector('td:nth-child(2)');
+            const name = nameCell.textContent.toLowerCase();
+            
+            if (name.includes(searchTerm)) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('currentCount').textContent = visibleCount;
+    });
+    
+    // Simple filter functionality
+    document.getElementById('filterRole').addEventListener('change', function() {
+        filterTable();
+    });
+    
+    document.getElementById('filterStatus').addEventListener('change', function() {
+        filterTable();
+    });
+});
+
+// Cập nhật nội dung modal
+function updateModalContent(status, name) {
+    const statusIcon = document.getElementById('statusIcon');
+    const statusMessage = document.getElementById('statusMessage');
+    const confirmBtn = document.getElementById('confirmStatusBtn');
+    
+    if (status === '0') {
+        // Mở khóa tài khoản
+        statusIcon.className = 'fas fa-unlock fa-3x text-success';
+        statusMessage.innerHTML = `Bạn có chắc chắn muốn <strong class="text-success">mở khóa</strong> tài khoản <strong>"${name}"</strong>?`;
+        confirmBtn.innerHTML = '<i class="fas fa-unlock me-1"></i>Mở khóa';
+        confirmBtn.className = 'btn btn-success';
+    } else {
+        // Khóa tài khoản
+        statusIcon.className = 'fas fa-lock fa-3x text-danger';
+        statusMessage.innerHTML = `Bạn có chắc chắn muốn <strong class="text-danger">khóa</strong> tài khoản <strong>"${name}"</strong>?`;
+        confirmBtn.innerHTML = '<i class="fas fa-lock me-1"></i>Khóa tài khoản';
+        confirmBtn.className = 'btn btn-danger';
+    }
+}
+
+// Gửi form thay đổi trạng thái
+function submitStatusChange(reason) {
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = `/admin/khach_hang/cap_nhat_trang_thai/${currentUserId}`;
+    
+    const statusInput = document.createElement('input');
+    statusInput.type = 'hidden';
+    statusInput.name = 'trang_thai';
+    statusInput.value = currentUserStatus === '0' ? '1' : '0';
+    
+    const reasonInput = document.createElement('input');
+    reasonInput.type = 'hidden';
+    reasonInput.name = 'ly_do_khoa';
+    reasonInput.value = reason;
+    
+    form.appendChild(statusInput);
+    form.appendChild(reasonInput);
+    document.body.appendChild(form);
+    
+    // Hiển thị loading trên nút
+    const confirmBtn = document.getElementById('confirmStatusBtn');
+    confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Đang xử lý...';
+    confirmBtn.disabled = true;
+    
+    form.submit();
+}
+
+function filterTable() {
+    const roleFilter = document.getElementById('filterRole').value;
+    const statusFilter = document.getElementById('filterStatus').value;
+    const searchTerm = document.getElementById('searchName').value.toLowerCase();
+    
+    const rows = document.querySelectorAll('#customersTable tbody tr[data-id]');
+    let visibleCount = 0;
+    
+    rows.forEach(row => {
+        const nameCell = row.querySelector('td:nth-child(2)');
+        const name = nameCell.textContent.toLowerCase();
+        
+        const userType = row.getAttribute('data-user-type');
+        const status = row.getAttribute('data-status');
+        
+        let show = true;
+        
+        // Apply search filter
+        if (searchTerm && !name.includes(searchTerm)) {
+            show = false;
+        }
+        
+        // Apply role filter
+        if (roleFilter && userType !== roleFilter) {
+            show = false;
+        }
+        
+        // Apply status filter
+        if (statusFilter && status !== statusFilter) {
+            show = false;
+        }
+        
+        if (show) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    
+    document.getElementById('currentCount').textContent = visibleCount;
+}
+
+function resetFilters() {
+    document.getElementById('searchName').value = '';
+    document.getElementById('filterRole').value = '';
+    document.getElementById('filterStatus').value = '';
+    
+    const rows = document.querySelectorAll('#customersTable tbody tr[data-id]');
+    rows.forEach(row => {
+        row.style.display = '';
+    });
+    
+    document.getElementById('currentCount').textContent = rows.length;
+}
+</script>
+

@@ -1,0 +1,964 @@
+<!-- Ocean Address Management Styles -->
+<style>
+/* Ocean Address Main Wrapper */
+.ocean-address-wrapper {
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ocean Address Header */
+.ocean-address-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--liquid-blue);
+    box-shadow: var(--shadow-3d), var(--glow-primary);
+}
+
+.ocean-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-header-bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ocean-header-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 25% 25%, var(--bubble-color), rgba(0, 212, 255, 0.3));
+    animation: oceanBubbleFloat 8s ease-in-out infinite;
+}
+
+.hb1 { width: 12px; height: 12px; top: 20%; left: 10%; animation-delay: 0s; }
+.hb2 { width: 8px; height: 8px; top: 60%; left: 85%; animation-delay: 2s; }
+.hb3 { width: 10px; height: 10px; top: 80%; left: 30%; animation-delay: 4s; }
+.hb4 { width: 6px; height: 6px; top: 40%; left: 70%; animation-delay: 1s; }
+
+.ocean-address-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-address-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1rem;
+}
+
+.ocean-add-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--glow-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+    color: #feca57;
+}
+
+/* Ocean Address List */
+.ocean-address-list {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f3460 100%);
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: var(--shadow-3d);
+}
+
+.ocean-address-list::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 40% 30%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(254, 202, 87, 0.04) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.ocean-section-header {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-section-icon {
+    color: var(--liquid-blue);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+/* Ocean Address Grid */
+.ocean-address-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-address-card {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    backdrop-filter: blur(20px);
+}
+
+.ocean-address-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-address-card.default {
+    border-color: var(--can-accent);
+    background: rgba(254, 202, 87, 0.1);
+}
+
+.ocean-address-card.default::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--can-accent), var(--liquid-blue));
+    border-radius: 22px;
+    z-index: -1;
+}
+
+.ocean-default-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--can-accent);
+    color: #1a1a2e;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(254, 202, 87, 0.3);
+}
+
+.ocean-address-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.ocean-address-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--can-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-address-name {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-address-phone {
+    color: var(--liquid-blue);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.ocean-address-details {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid rgba(0, 212, 255, 0.3);
+}
+
+.ocean-address-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    color: #ffc107;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-address-warning i {
+    color: #ffc107;
+}
+
+.ocean-address-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.ocean-action-btn {
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid var(--liquid-blue);
+    border-radius: 12px;
+    color: var(--liquid-blue);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.ocean-action-btn:hover {
+    background: var(--liquid-blue);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.ocean-action-btn.warning {
+    background: rgba(254, 202, 87, 0.2);
+    border-color: #feca57;
+    color: #feca57;
+}
+
+.ocean-action-btn.warning:hover {
+    background: #feca57;
+    color: #1a1a2e;
+    box-shadow: 0 0 15px rgba(254, 202, 87, 0.4);
+}
+
+.ocean-action-btn.danger {
+    background: rgba(255, 107, 107, 0.2);
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.ocean-action-btn.danger:hover {
+    background: #ff6b6b;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
+}
+
+.ocean-action-btn.primary {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.ocean-action-btn.primary:hover {
+    background: #3b82f6;
+    color: white;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+.ocean-action-btn.disabled {
+    background: rgba(68, 68, 68, 0.3) !important;
+    border-color: rgba(136, 136, 136, 0.5) !important;
+    color: rgba(136, 136, 136, 0.7) !important;
+    cursor: not-allowed !important;
+    opacity: 0.6 !important;
+}
+
+.ocean-action-btn.disabled:hover {
+    background: rgba(68, 68, 68, 0.3) !important;
+    border-color: rgba(136, 136, 136, 0.5) !important;
+    color: rgba(136, 136, 136, 0.7) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Ocean Empty State */
+.ocean-empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.ocean-empty-icon {
+    color: rgba(0, 212, 255, 0.6);
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.3));
+}
+
+.ocean-empty-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-empty-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.ocean-empty-btn {
+    background: var(--can-primary);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-size: 1.1rem;
+    box-shadow: var(--glow-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocean-empty-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+    color: #feca57;
+}
+
+/* Ocean Alert */
+.ocean-alert {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    border: 2px solid;
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    backdrop-filter: blur(20px);
+}
+
+.ocean-alert.success {
+    border-color: #00b894;
+    background: linear-gradient(145deg, rgba(0, 184, 148, 0.1), rgba(0, 184, 148, 0.05));
+}
+
+.ocean-alert.error {
+    border-color: #ff6b6b;
+    background: linear-gradient(145deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+}
+
+.ocean-alert-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    font-weight: 600;
+}
+
+.ocean-alert-icon {
+    font-size: 1.2rem;
+}
+
+.ocean-alert.success .ocean-alert-icon {
+    color: #00b894;
+}
+
+.ocean-alert.error .ocean-alert-icon {
+    color: #ff6b6b;
+}
+
+.ocean-alert-close {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.ocean-alert-close:hover {
+    color: white;
+}
+
+/* Ocean Modal */
+.ocean-modal .modal-content {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    border: 2px solid var(--liquid-blue);
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-modal .modal-header {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 18px 18px 0 0;
+}
+
+.ocean-modal .modal-title {
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.ocean-modal .btn-close-white {
+    filter: invert(1) brightness(2);
+}
+
+.ocean-modal .modal-body {
+    color: white;
+}
+
+.ocean-form-label {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.ocean-form-control {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    padding: 0.8rem 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.ocean-form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ocean-form-control:focus {
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    background: rgba(15, 52, 96, 0.9);
+    outline: none;
+    color: white;
+}
+
+.ocean-form-control option {
+    background: #1a1a2e;
+    color: white;
+    padding: 0.5rem;
+}
+
+.ocean-form-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+.ocean-form-check-input {
+    background-color: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 6px;
+}
+
+.ocean-form-check-input:checked {
+    background-color: var(--liquid-blue);
+    border-color: var(--liquid-blue);
+}
+
+.ocean-form-check-input:focus {
+    border-color: var(--liquid-blue);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.ocean-form-check-label {
+    color: white;
+    font-weight: 500;
+}
+
+.ocean-modal .modal-footer {
+    border-top: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.ocean-btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid;
+}
+
+.ocean-btn.secondary {
+    background: rgba(108, 117, 125, 0.2);
+    border-color: #6c757d;
+    color: #6c757d;
+}
+
+.ocean-btn.secondary:hover {
+    background: #6c757d;
+    color: white;
+    box-shadow: 0 0 15px rgba(108, 117, 125, 0.4);
+}
+
+.ocean-btn.success {
+    background: rgba(0, 184, 148, 0.2);
+    border-color: #00b894;
+    color: #00b894;
+}
+
+.ocean-btn.success:hover {
+    background: #00b894;
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 184, 148, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ocean-address-wrapper {
+        padding: 1rem;
+    }
+    
+    .ocean-address-header {
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .ocean-address-title {
+        font-size: 1.5rem;
+    }
+    
+    .ocean-address-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ocean-address-actions {
+        justify-content: center;
+    }
+    
+    .ocean-action-btn {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+/* Loading animation */
+@keyframes oceanPulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+.ocean-loading {
+    animation: oceanPulse 2s ease-in-out infinite;
+}
+</style>
+
+<div class="ocean-address-wrapper">
+    <!-- Ocean Address Header -->
+    <div class="ocean-address-header" data-aos="fade-down" data-aos-duration="800">
+        <div class="ocean-header-bg"></div>
+        <div class="ocean-header-bubbles">
+            <div class="ocean-header-bubble hb1"></div>
+            <div class="ocean-header-bubble hb2"></div>
+            <div class="ocean-header-bubble hb3"></div>
+            <div class="ocean-header-bubble hb4"></div>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="ocean-address-title mb-2">📍 Địa chỉ giao hàng</h1>
+                <p class="ocean-address-subtitle mb-0">Quản lý các địa chỉ nhận hàng của bạn</p>
+            </div>
+            <button class="ocean-add-btn" onclick="showAddAddressModal()">
+                <i class="fas fa-plus"></i>
+                Thêm địa chỉ mới
+            </button>
+        </div>
+    </div>
+
+    <!-- Ocean Alert Messages -->
+    <% if (success) { %>
+        <div class="ocean-alert success" data-aos="fade-in">
+            <div class="ocean-alert-content">
+                <i class="fas fa-check-circle ocean-alert-icon"></i>
+                <span><%= success %></span>
+            </div>
+            <button class="ocean-alert-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="ocean-alert error" data-aos="fade-in">
+            <div class="ocean-alert-content">
+                <i class="fas fa-exclamation-triangle ocean-alert-icon"></i>
+                <span><%= error %></span>
+            </div>
+            <button class="ocean-alert-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    <% } %>
+
+    <!-- Ocean Address List -->
+    <div class="ocean-address-list" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+        <h5 class="ocean-section-header">
+            <i class="fas fa-list ocean-section-icon"></i>
+            Danh sách địa chỉ
+        </h5>
+        
+        <% if (addresses && addresses.length > 0) { %>
+            <div class="ocean-address-grid">
+                <% addresses.forEach(addr => { %>
+                <div class="ocean-address-card <%= addr.la_dia_chi_mac_dinh ? 'default' : '' %>">
+                    <% if (addr.la_dia_chi_mac_dinh) { %>
+                        <div class="ocean-default-badge">
+                            <i class="fas fa-star"></i> Mặc định
+                        </div>
+                    <% } %>
+                    
+                    <div class="ocean-address-header">
+                        <div class="ocean-address-icon">
+                            <i class="fas fa-<%= addr.la_dia_chi_mac_dinh ? 'home' : 'map-marker-alt' %>"></i>
+                        </div>
+                        <div>
+                            <h6 class="ocean-address-name"><%= addr.ten_nguoi_nhan %></h6>
+                            <div class="ocean-address-phone">
+                                <i class="fas fa-phone"></i> <%= addr.so_dien_thoai %>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ocean-address-details">
+                        <%= addr.dia_chi_chi_tiet %><br>
+                        <%= addr.phuong_xa %>, <%= addr.quan_huyen %><br>
+                        <%= addr.tinh_thanh %>
+                    </div>
+                    
+                    <% if (!addr.canDelete && addr.orderCount > 0) { %>
+                        <div class="ocean-address-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Đang được sử dụng bởi <%= addr.orderCount %> đơn hàng
+                        </div>
+                    <% } %>
+                    
+                    <div class="ocean-address-actions">
+                        <% if (!addr.la_dia_chi_mac_dinh) { %>
+                            <form action="/khach_hang/dia_chi/mac_dinh/<%= addr.id %>" method="POST" style="display:inline">
+                                <button type="submit" class="ocean-action-btn primary">
+                                    <i class="fas fa-star"></i> Đặt mặc định
+                                </button>
+                            </form>
+                        <% } %>
+                        <a href="/khach_hang/dia_chi/sua/<%= addr.id %>" class="ocean-action-btn warning">
+                            <i class="fas fa-edit"></i> Sửa
+                        </a>
+                        <% if (addr.canDelete) { %>
+                            <form action="/khach_hang/dia_chi/xoa/<%= addr.id %>" method="POST" style="display:inline" 
+                                  onsubmit="return confirm('Bạn có chắc chắn muốn xóa địa chỉ này?')">
+                                <button type="submit" class="ocean-action-btn danger">
+                                    <i class="fas fa-trash"></i> Xóa
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <button type="button" class="ocean-action-btn danger disabled" 
+                                    title="Không thể xóa địa chỉ này vì đang được sử dụng bởi <%= addr.orderCount %> đơn hàng"
+                                    disabled>
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        <% } %>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="ocean-empty-state">
+                <div class="ocean-empty-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h2 class="ocean-empty-title">Chưa có địa chỉ nào</h2>
+                <p class="ocean-empty-text">
+                    Hãy thêm địa chỉ giao hàng để thuận tiện cho việc đặt hàng!<br>
+                    Bạn có thể thêm nhiều địa chỉ và đặt một địa chỉ làm mặc định.
+                </p>
+                <button class="ocean-empty-btn" onclick="showAddAddressModal()">
+                    <i class="fas fa-plus"></i>Thêm địa chỉ đầu tiên
+                </button>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<!-- Ocean Modal Thêm địa chỉ -->
+<div class="modal fade ocean-modal" id="addAddressModal" tabindex="-1" aria-labelledby="addAddressModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addAddressModalLabel">
+                    <i class="fas fa-plus me-2"></i>
+                    Thêm địa chỉ mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/khach_hang/dia_chi/them" method="POST">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="ten_nguoi_nhan" class="ocean-form-label">Tên người nhận *</label>
+                                <input type="text" class="ocean-form-control" id="ten_nguoi_nhan" name="ten_nguoi_nhan" 
+                                       value="<%= user ? user.ho_ten : '' %>" required>
+                                <div class="ocean-form-text">Tự động điền từ hồ sơ cá nhân</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="so_dien_thoai_dc" class="ocean-form-label">Số điện thoại *</label>
+                                <input type="tel" class="ocean-form-control" id="so_dien_thoai_dc" name="so_dien_thoai" 
+                                       value="<%= user ? user.so_dien_thoai : '' %>" required>
+                                <div class="ocean-form-text">Tự động điền từ hồ sơ cá nhân</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="tinh_thanh" class="ocean-form-label">Tỉnh/Thành phố *</label>
+                                <select class="ocean-form-control" id="tinh_thanh" name="tinh_thanh" required>
+                                    <option value="">-- Chọn tỉnh/thành --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="quan_huyen" class="ocean-form-label">Quận/Huyện *</label>
+                                <select class="ocean-form-control" id="quan_huyen" name="quan_huyen" required>
+                                    <option value="">-- Chọn quận/huyện --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="phuong_xa" class="ocean-form-label">Phường/Xã *</label>
+                                <select class="ocean-form-control" id="phuong_xa" name="phuong_xa" required>
+                                    <option value="">-- Chọn phường/xã --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="dia_chi_chi_tiet" class="ocean-form-label">Địa chỉ chi tiết *</label>
+                        <textarea class="ocean-form-control" id="dia_chi_chi_tiet" name="dia_chi_chi_tiet" rows="3" 
+                                  placeholder="Số nhà, tên đường..." required></textarea>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input class="ocean-form-check-input" type="checkbox" value="1" id="la_dia_chi_mac_dinh" name="la_dia_chi_mac_dinh" 
+                               <%= addresses && addresses.length === 0 ? 'checked' : '' %>>
+                        <label class="ocean-form-check-label" for="la_dia_chi_mac_dinh">
+                            Đặt làm địa chỉ mặc định
+                            <% if (addresses && addresses.length === 0) { %>
+                                <small class="text-warning d-block">✨ Tự động chọn vì là địa chỉ đầu tiên</small>
+                            <% } %>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="ocean-btn secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i>Hủy
+                    </button>
+                    <button type="submit" class="ocean-btn success">
+                        <i class="fas fa-save"></i>Lưu địa chỉ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+function showAddAddressModal() {
+    const modal = new bootstrap.Modal(document.getElementById('addAddressModal'));
+    modal.show();
+}
+
+// Load tỉnh thành từ API provinces.open-api.vn
+async function loadProvinces() {
+    try {
+        const response = await fetch('https://provinces.open-api.vn/api/p/');
+        const data = await response.json();
+        const select = document.getElementById('tinh_thanh');
+        select.innerHTML = '<option value="">-- Chọn tỉnh/thành --</option>';
+        data.forEach(province => {
+            select.innerHTML += `<option value="${province.name}" data-code="${province.code}">${province.name}</option>`;
+        });
+    } catch (error) {
+        console.error('Lỗi tải danh sách tỉnh thành:', error);
+        showAlert('error', 'Không thể tải danh sách tỉnh thành. Vui lòng thử lại sau.');
+    }
+}
+
+// Load quận huyện theo tỉnh thành
+async function loadDistricts() {
+    const provinceSelect = document.getElementById('tinh_thanh');
+    const selectedOption = provinceSelect.options[provinceSelect.selectedIndex];
+    const provinceCode = selectedOption.getAttribute('data-code');
+    
+    if (!provinceCode) return;
+
+    try {
+        const response = await fetch(`https://provinces.open-api.vn/api/p/${provinceCode}?depth=2`);
+        const data = await response.json();
+        const select = document.getElementById('quan_huyen');
+        select.innerHTML = '<option value="">-- Chọn quận/huyện --</option>';
+        data.districts.forEach(district => {
+            select.innerHTML += `<option value="${district.name}" data-code="${district.code}">${district.name}</option>`;
+        });
+        document.getElementById('phuong_xa').innerHTML = '<option value="">-- Chọn phường/xã --</option>';
+    } catch (error) {
+        console.error('Lỗi tải danh sách quận huyện:', error);
+        showAlert('error', 'Không thể tải danh sách quận huyện. Vui lòng thử lại.');
+    }
+}
+
+// Load phường xã theo quận huyện
+async function loadWards() {
+    const districtSelect = document.getElementById('quan_huyen');
+    const selectedOption = districtSelect.options[districtSelect.selectedIndex];
+    const districtCode = selectedOption.getAttribute('data-code');
+    
+    if (!districtCode) return;
+
+    try {
+        const response = await fetch(`https://provinces.open-api.vn/api/d/${districtCode}?depth=2`);
+        const data = await response.json();
+        const select = document.getElementById('phuong_xa');
+        select.innerHTML = '<option value="">-- Chọn phường/xã --</option>';
+        data.wards.forEach(ward => {
+            select.innerHTML += `<option value="${ward.name}">${ward.name}</option>`;
+        });
+    } catch (error) {
+        console.error('Lỗi tải danh sách phường xã:', error);
+        showAlert('error', 'Không thể tải danh sách phường xã. Vui lòng thử lại.');
+    }
+}
+
+// Show alert
+function showAlert(type, message) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `ocean-alert ${type}`;
+    alertDiv.innerHTML = `
+        <div class="ocean-alert-content">
+            <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'} ocean-alert-icon"></i>
+            <span>${message}</span>
+        </div>
+        <button class="ocean-alert-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    const wrapper = document.querySelector('.ocean-address-wrapper');
+    wrapper.insertBefore(alertDiv, wrapper.children[1]);
+    
+    // Auto hide after 5 seconds
+    setTimeout(() => {
+        if (alertDiv.parentElement) {
+            alertDiv.style.transform = 'translateY(-100%)';
+            alertDiv.style.opacity = '0';
+            setTimeout(() => alertDiv.remove(), 300);
+        }
+    }, 5000);
+}
+
+// Event listeners
+document.getElementById('tinh_thanh').addEventListener('change', loadDistricts);
+document.getElementById('quan_huyen').addEventListener('change', loadWards);
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Load tỉnh thành khi trang được tải
+    loadProvinces();
+    
+    // Initialize AOS animation library if available
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    }
+    
+    // Auto-dismiss alerts after 5 seconds
+    setTimeout(() => {
+        document.querySelectorAll('.ocean-alert').forEach(alert => {
+            if (alert.parentElement) {
+                alert.style.transform = 'translateY(-100%)';
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            }
+        });
+    }, 5000);
+});
+</script>

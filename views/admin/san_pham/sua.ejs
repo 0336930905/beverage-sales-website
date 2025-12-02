@@ -1,0 +1,1166 @@
+<div class="container-fluid">
+    <!-- Modern Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">
+                    <i class="fas fa-edit me-3"></i>
+                    Chỉnh sửa sản phẩm
+                </h1>
+                <p class="mb-0 opacity-75">
+                    Cập nhật thông tin sản phẩm: <%= product.ten_san_pham %>
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="/admin/san_pham/danh_sach" class="btn-modern-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                    </a>
+                    <a href="/admin/san_pham/chi_tiet/<%= product.id %>" class="btn-modern">
+                        <i class="fas fa-eye me-2"></i>Xem chi tiết
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+<!-- Modern Styling -->
+<style>
+    .dashboard-header {
+        background: var(--primary-gradient);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .chart-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .form-container {
+        background: transparent;
+        padding: 0;
+    }
+    
+    .btn-modern {
+        background: var(--primary-gradient);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(40,167,69,0.3);
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-modern:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(40,167,69,0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .btn-modern-secondary {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(108,117,125,0.3);
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-modern-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(108,117,125,0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .form-control {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25);
+    }
+    
+    .form-select {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-select:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25);
+    }
+    
+    .form-check-input {
+        border-radius: 6px;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .form-check-input:checked {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+    
+    .form-check-input:focus {
+        box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25);
+    }
+    
+    .badge {
+        border-radius: 12px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .alert {
+        border-radius: 8px;
+        border: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .variant-item {
+        transition: all 0.3s ease;
+    }
+    
+    .variant-item:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+    
+    .btn-group .btn {
+        border-radius: 4px !important;
+        margin-left: -1px;
+    }
+    
+    .btn-group .btn:first-child {
+        border-radius: 4px 0 0 4px !important;
+        margin-left: 0;
+    }
+    
+    .btn-group .btn:last-child {
+        border-radius: 0 4px 4px 0 !important;
+    }
+    
+    .product-status-active {
+        background-color: #198754;
+        color: white;
+    }
+    
+    .product-status-inactive {
+        background-color: #6c757d;
+        color: white;
+    }
+    
+    .gap-2 {
+        gap: 0.5rem !important;
+    }
+    
+    .variant-radio-group {
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        padding: 0.5rem;
+        background-color: #f8f9fa;
+    }
+    
+    .variant-radio-group .form-check {
+        margin-bottom: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 0.25rem;
+        transition: background-color 0.2s;
+    }
+    
+    .variant-radio-group .form-check:hover {
+        background-color: #e9ecef;
+    }
+    
+    .variant-radio-group .form-check-input:checked + .form-check-label {
+        color: #0d6efd;
+        font-weight: 600;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-lg {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+    }
+    
+    .btn-sm {
+        border-radius: 6px;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .dashboard-header {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .dashboard-header .col-md-4 {
+            margin-top: 15px;
+        }
+        
+        .table-container {
+            padding: 15px;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+        }
+        
+        .btn-modern, .btn-modern-secondary {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+    <form id="editProductForm" action="/admin/san_pham/sua/<%= product.id %>" method="POST">
+        <div class="row">
+            <!-- Form chính -->
+            <div class="col-lg-8">
+                <!-- Thông tin cơ bản -->
+                <div class="table-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-info-circle me-2"></i>Thông tin cơ bản
+                    </h5>
+                    <div class="form-container">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tên sản phẩm <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="ten_san_pham" 
+                                       value="<%= product.ten_san_pham %>" required>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Thương hiệu <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="thuong_hieu" 
+                                       value="<%= product.thuong_hieu %>" required>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Danh mục <span class="text-danger">*</span></label>
+                                <select class="form-select" name="danh_muc_id" required>
+                                    <option value="">-- Chọn danh mục --</option>
+                                    <% categories.forEach(category => { %>
+                                        <option value="<%= category.id %>" <%= category.id == product.danh_muc_id ? 'selected' : '' %>>
+                                            <%= category.ten_danh_muc %>
+                                        </option>
+                                    <% }); %>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Dung tích</label>
+                                <input type="text" class="form-control" name="dung_tich" 
+                                       value="<%= product.dung_tich || '' %>" 
+                                       placeholder="Ví dụ: 500, 1000, 330..." min="0">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mô tả sản phẩm</label>
+                            <textarea class="form-control" name="mo_ta" rows="4" 
+                                      placeholder="Nhập mô tả chi tiết về sản phẩm..."><%= product.mo_ta || '' %></textarea>
+                            <small class="form-text text-muted">Mô tả chi tiết sẽ giúp khách hàng hiểu rõ hơn về sản phẩm</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trạng thái -->
+                <div class="table-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-toggle-on me-2"></i>Trạng thái hoạt động
+                    </h5>
+                    <div class="form-container">
+                        <div class="form-check form-switch">
+                            <% 
+                            // Handle Buffer or number status for product checkbox
+                            let currentProductStatus = product.trang_thai;
+                            if (Buffer.isBuffer(currentProductStatus)) {
+                                currentProductStatus = currentProductStatus[0];
+                            }
+                            currentProductStatus = parseInt(currentProductStatus);
+                            %>
+                            <input class="form-check-input" type="checkbox" name="trang_thai" 
+                                   id="trangThaiSwitch" value="1" <%= currentProductStatus == 1 ? 'checked' : '' %>>
+                            <label class="form-check-label" for="trangThaiSwitch">
+                                <span class="fw-bold">Sản phẩm đang hoạt động</span>
+                                <br>
+                                <small class="text-muted">
+                                    Tắt để ngừng hiển thị sản phẩm trên website và ngừng bán hàng.
+                                </small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biến thể sản phẩm -->
+                <% if (variants && variants.length > 0) { %>
+                <div class="table-container">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="chart-title mb-0">
+                            <i class="fas fa-cubes me-2"></i>Biến thể sản phẩm 
+                            <span class="badge bg-primary ms-2"><%= variants.length %></span>
+                        </h5>
+                        <div class="d-flex gap-2">
+                            <small class="text-muted align-self-center">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Có thể sửa và cập nhật trạng thái từng biến thể
+                            </small>
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="toggleVariantDetails()">
+                                <i class="fas fa-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div id="variantSummary">
+                            <% variants.forEach((variant, index) => { %>
+                                <div class="d-flex justify-content-between align-items-center py-2 <%= index < variants.length - 1 ? 'border-bottom' : '' %>">
+                                    <div class="flex-grow-1">
+                                        <strong><%= variant.ten_don_vi %></strong>
+                                        <% if (variant.ten_vat_lieu) { %>
+                                            - <span class="text-muted"><%= variant.ten_vat_lieu %></span>
+                                        <% } %>
+                                        <% if (variant.ma_sku) { %>
+                                            <small class="badge bg-light text-dark ms-1">SKU: <%= variant.ma_sku %></small>
+                                        <% } %>
+                                        <br>
+                                        <small class="text-success fw-bold"><%= parseInt(variant.gia_ban).toLocaleString('vi-VN') %>đ</small>
+                                        <% if (variant.so_luong_ton_kho !== null) { %>
+                                            | <small class="text-info">Tồn: <%= variant.so_luong_ton_kho %></small>
+                                        <% } %>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <% 
+                                        let variantStatus = variant.trang_thai;
+                                        if (Buffer.isBuffer(variantStatus)) {
+                                            variantStatus = variantStatus[0];
+                                        }
+                                        variantStatus = parseInt(variantStatus);
+                                        %>
+                                        <% if (variantStatus === 1) { %>
+                                            <span class="badge product-status-active">Hoạt động</span>
+                                        <% } else { %>
+                                            <span class="badge product-status-inactive">Ngừng</span>
+                                        <% } %>
+                                        
+                                        <!-- Action buttons -->
+                                        <div class="btn-group" role="group">
+                                            <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                    onclick="editVariant(<%= variant.id %>)" 
+                                                    title="Sửa biến thể"
+                                                    style="border-radius: 4px 0 0 4px;">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <% if (variantStatus === 1) { %>
+                                                <button type="button" class="btn btn-sm btn-outline-secondary" 
+                                                        onclick="toggleVariantStatus(<%= variant.id %>, 0)" 
+                                                        title="Ngừng hoạt động"
+                                                        style="border-radius: 0 4px 4px 0; margin-left: -1px;">
+                                                    <i class="fas fa-pause"></i>
+                                                </button>
+                                            <% } else { %>
+                                                <button type="button" class="btn btn-sm btn-outline-success" 
+                                                        onclick="toggleVariantStatus(<%= variant.id %>, 1)" 
+                                                        title="Kích hoạt"
+                                                        style="border-radius: 0 4px 4px 0; margin-left: -1px;">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+
+                        <div id="variantDetails" style="display: none;">
+                            <% variants.forEach((variant, index) => { %>
+                                <%
+                                let variantStatus = variant.trang_thai;
+                                if (Buffer.isBuffer(variantStatus)) {
+                                    variantStatus = variantStatus[0];
+                                }
+                                variantStatus = parseInt(variantStatus);
+                                %>
+                                <div class="variant-item border rounded p-3 mb-3" data-variant-id="<%= variant.id %>">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="mb-0">Biến thể #<%= variant.id %></h6>
+                                        <div class="btn-group" role="group">
+                                            <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                    onclick="editVariant(<%= variant.id %>)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <% if (variantStatus === 1) { %>
+                                                <button type="button" class="btn btn-sm btn-outline-secondary" 
+                                                        onclick="toggleVariantStatus(<%= variant.id %>, 0)">
+                                                    <i class="fas fa-pause"></i>
+                                                </button>
+                                            <% } else { %>
+                                                <button type="button" class="btn btn-sm btn-outline-success" 
+                                                        onclick="toggleVariantStatus(<%= variant.id %>, 1)">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Đơn vị bán:</small>
+                                            <div><%= variant.ten_don_vi %></div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Vật liệu:</small>
+                                            <div><%= variant.ten_vat_lieu || 'Chưa có' %></div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Giá bán:</small>
+                                            <div class="text-success fw-bold"><%= parseInt(variant.gia_ban).toLocaleString('vi-VN') %>đ</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Giá nhập:</small>
+                                            <div><%= variant.gia_nhap ? parseInt(variant.gia_nhap).toLocaleString('vi-VN') + 'đ' : 'Chưa có' %></div>
+                                        </div>
+                                        <% if (variant.ma_sku) { %>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Mã SKU:</small>
+                                            <div><code><%= variant.ma_sku %></code></div>
+                                        </div>
+                                        <% } %>
+                                        <% if (variant.trong_luong || variant.kich_thuoc) { %>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Kích thước/Trọng lượng:</small>
+                                            <div>
+                                                <% if (variant.trong_luong) { %><%= variant.trong_luong %>g <% } %>
+                                                <% if (variant.kich_thuoc) { %>(<%= variant.kich_thuoc %>)<% } %>
+                                            </div>
+                                        </div>
+                                        <% } %>
+                                        <% if (variant.so_luong_ton_kho !== null || variant.so_luong_toi_thieu !== null) { %>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Tồn kho:</small>
+                                            <div>
+                                                <span class="badge bg-info"><%= variant.so_luong_ton_kho || 0 %></span>
+                                                <% if (variant.so_luong_toi_thieu) { %>
+                                                    / Tối thiểu: <%= variant.so_luong_toi_thieu %>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                        <% } %>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">Trạng thái:</small>
+                                            <div>
+                                                <% if (variantStatus === 1) { %>
+                                                    <span class="badge bg-success">Hoạt động</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-secondary">Ngừng hoạt động</span>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                        
+                        <div class="mt-3 d-grid">
+                            <a href="/admin/san_pham/them?existing_product=<%= product.id %>" class="btn-modern">
+                                <i class="fas fa-plus me-2"></i>Thêm biến thể mới
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <% } else { %>
+                <div class="table-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-exclamation-triangle me-2 text-warning"></i>Chưa có biến thể
+                    </h5>
+                    <div class="form-container text-center py-4">
+                        <p class="text-muted">Sản phẩm này chưa có biến thể nào.</p>
+                        <a href="/admin/san_pham/them?existing_product=<%= product.id %>" class="btn-modern">
+                            <i class="fas fa-plus me-2"></i>Thêm biến thể đầu tiên
+                        </a>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Actions -->
+                <div class="table-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-cog me-2"></i>Hành động
+                    </h5>
+                    <div class="form-container">
+                        <div class="d-grid gap-3">
+                            <button type="submit" class="btn-modern btn-lg" id="updateBtn">
+                                <i class="fas fa-save me-2"></i>Cập nhật sản phẩm
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-lg" onclick="resetForm()">
+                                <i class="fas fa-undo me-2"></i>Khôi phục ban đầu
+                            </button>
+                            <a href="/admin/san_pham/chi_tiet/<%= product.id %>" class="btn-modern-secondary btn-lg">
+                                <i class="fas fa-eye me-2"></i>Xem chi tiết
+                            </a>
+                        </div>
+                        
+                        <hr class="my-3">
+                        
+                        <div class="alert alert-warning border-0">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Lưu ý:</strong> Thay đổi thông tin sản phẩm sẽ ảnh hưởng đến tất cả biến thể của sản phẩm này.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thông tin hiện tại -->
+                <div class="table-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-info me-2"></i>Thông tin hiện tại
+                    </h5>
+                    <div class="form-container">
+                        <small class="text-muted d-block mb-1">ID sản phẩm:</small>
+                        <div class="fw-bold mb-2">#<%= product.id %></div>
+                        
+                        <small class="text-muted d-block mb-1">Trạng thái:</small>
+                        <div class="mb-2">
+                            <% 
+                            // Handle Buffer or number status for product display
+                            let displayStatus = product.trang_thai;
+                            if (Buffer.isBuffer(displayStatus)) {
+                                displayStatus = displayStatus[0];
+                            }
+                            displayStatus = parseInt(displayStatus);
+                            %>
+                            <% if (displayStatus == 1) { %>
+                                <span class="badge bg-success">Hoạt động</span>
+                            <% } else { %>
+                                <span class="badge bg-danger">Ngừng hoạt động</span>
+                            <% } %>
+                        </div>
+                        
+                        <% if (product.ngay_tao) { %>
+                        <small class="text-muted d-block mb-1">Ngày tạo:</small>
+                        <div class="mb-2">
+                            <%= new Date(product.ngay_tao).toLocaleDateString('vi-VN') %>
+                        </div>
+                        <% } %>
+                        
+                        <% if (typeof variants !== 'undefined' && variants && variants.length > 0) { %>
+                        <small class="text-muted d-block mb-1">Số biến thể:</small>
+                        <div class="fw-bold text-primary"><%= variants.length %></div>
+                        <% } else { %>
+                        <small class="text-muted d-block mb-1">Số biến thể:</small>
+                        <div class="fw-bold text-muted">0</div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Biến thể nhanh -->
+                <% if (variants && variants.length > 0) { %>
+                <div class="table-container">
+                    <h5 class="chart-title">
+                        <i class="fas fa-cubes me-2"></i>Biến thể 
+                        <span class="badge bg-primary ms-2"><%= variants.length %></span>
+                    </h5>
+                    <div class="form-container">
+                        <% variants.slice(0, 3).forEach(variant => { %>
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <div>
+                                <div class="fw-bold text-sm"><%= variant.ten_don_vi || 'N/A' %></div>
+                                <small class="text-muted"><%= variant.ma_sku || 'Chưa có SKU' %></small>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-success text-sm">
+                                    <%= parseInt(variant.gia_ban || 0).toLocaleString('vi-VN') %>₫
+                                </div>
+                                <small class="text-muted">Kho: <%= variant.so_luong_ton_kho || 0 %></small>
+                            </div>
+                        </div>
+                        <% }); %>
+                        
+                        <% if (variants.length > 3) { %>
+                        <div class="text-center mt-2">
+                            <small class="text-muted">Và <%= variants.length - 3 %> biến thể khác...</small>
+                        </div>
+                        <% } %>
+                        
+                        <div class="mt-3">
+                            <a href="/admin/san_pham/chi_tiet/<%= product.id %>" class="btn-modern-secondary btn-sm w-100">
+                                Xem tất cả biến thể
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </form>
+</div>
+
+<% 
+// Calculate the product status for JavaScript
+let productStatus = product.trang_thai;
+if (Buffer.isBuffer(productStatus)) {
+    productStatus = productStatus[0];
+}
+productStatus = parseInt(productStatus);
+%>
+
+<script>
+// Global variable for original status
+const originalProductStatus = <%= productStatus %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('editProductForm');
+    
+    // Handle form submission
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const updateBtn = document.getElementById('updateBtn');
+        const originalText = updateBtn.innerHTML;
+        
+        // Show loading
+        updateBtn.disabled = true;
+        updateBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang cập nhật...';
+        
+        try {
+            // Client-side validation before sending
+            const tenSanPham = form.querySelector('input[name="ten_san_pham"]').value.trim();
+            const thuongHieu = form.querySelector('input[name="thuong_hieu"]').value.trim();
+            const danhMucId = form.querySelector('select[name="danh_muc_id"]').value;
+            
+            if (!tenSanPham) {
+                showAlert('warning', '❌ Vui lòng nhập tên sản phẩm');
+                return;
+            }
+            if (!thuongHieu) {
+                showAlert('warning', '❌ Vui lòng nhập thương hiệu');
+                return;
+            }
+            if (!danhMucId) {
+                showAlert('warning', '❌ Vui lòng chọn danh mục');
+                return;
+            }
+            
+            const formData = new FormData(form);
+            
+            // Convert checkbox to proper value
+            if (!formData.has('trang_thai')) {
+                formData.append('trang_thai', '0');
+            }
+            
+            // Log the form data for debugging
+            console.log('📤 Form validation passed');
+            console.log('📤 Tên sản phẩm:', tenSanPham);
+            console.log('📤 Thương hiệu:', thuongHieu);
+            console.log('📤 Danh mục ID:', danhMucId);
+            console.log('📤 Sending form data:', Object.fromEntries(formData));
+            
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+            
+            console.log('📥 Response status:', response.status, response.statusText);
+            console.log('📥 Response content-type:', response.headers.get('content-type'));
+            
+            if (response.ok) {
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                let data;
+                
+                if (contentType && contentType.includes('application/json')) {
+                    data = await response.json();
+                    console.log('📥 JSON Response:', data);
+                } else {
+                    const result = await response.text();
+                    console.log('📥 Text Response:', result);
+                    
+                    // Try to parse as JSON, fallback to success
+                    try {
+                        data = JSON.parse(result);
+                    } catch (e) {
+                        console.log('Response is not JSON, treating as success');
+                        data = { success: true, message: 'Cập nhật thành công' };
+                    }
+                }
+                
+                if (data.success !== false) {
+                    showAlert('success', '✅ ' + (data.message || 'Cập nhật sản phẩm thành công!'));
+                    
+                    // Redirect after success
+                    setTimeout(() => {
+                        window.location.href = '/admin/san_pham/chi_tiet/<%= product.id %>';
+                    }, 1500);
+                } else {
+                    showAlert('danger', '❌ ' + (data.message || 'Đã xảy ra lỗi khi cập nhật sản phẩm.'));
+                }
+            } else {
+                // Handle error responses
+                const contentType = response.headers.get('content-type');
+                let errorData;
+                
+                if (contentType && contentType.includes('application/json')) {
+                    errorData = await response.json();
+                    console.error('❌ Server JSON error:', response.status, errorData);
+                    showAlert('danger', '❌ ' + (errorData.message || 'Lỗi server: ' + response.status));
+                } else {
+                    const errorText = await response.text();
+                    console.error('❌ Server error:', response.status, errorText);
+                    showAlert('danger', '❌ Lỗi server: ' + response.status + ' - ' + (errorText || response.statusText));
+                }
+            }
+        } catch (error) {
+            console.error('❌ Network error:', error);
+            showAlert('danger', '❌ Lỗi mạng: ' + error.message);
+        } finally {
+            // Restore button
+            updateBtn.disabled = false;
+            updateBtn.innerHTML = originalText;
+        }
+    });
+});
+
+// Reset form to original values
+function resetForm() {
+    if (confirm('Bạn có chắc chắn muốn khôi phục lại dữ liệu ban đầu?')) {
+        // Restore form values
+        document.querySelector('input[name="ten_san_pham"]').value = '<%= product.ten_san_pham %>';
+        document.querySelector('input[name="thuong_hieu"]').value = '<%= product.thuong_hieu %>';
+        document.querySelector('select[name="danh_muc_id"]').value = '<%= product.danh_muc_id %>';
+        document.querySelector('input[name="dung_tich"]').value = '<%= product.dung_tich || "" %>';
+        document.querySelector('textarea[name="mo_ta"]').value = '<%= product.mo_ta || "" %>';
+        
+        // Set checkbox status based on original product status
+        const trangThaiCheckbox = document.querySelector('input[name="trang_thai"]');
+        if (trangThaiCheckbox) {
+            trangThaiCheckbox.checked = originalProductStatus == 1;
+        }
+        
+        // Clear validation states
+        document.querySelectorAll('.is-invalid, .is-valid').forEach(element => {
+            element.classList.remove('is-invalid', 'is-valid');
+        });
+        
+        showAlert('info', '🔄 Đã khôi phục dữ liệu ban đầu');
+    }
+}
+
+// Show alert function
+function showAlert(type, message) {
+    const container = document.getElementById('alertContainer');
+    const alertId = 'alert-' + Date.now();
+    
+    const alertHtml = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert" id="${alertId}">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', alertHtml);
+    
+    // Auto-dismiss alert after 5 seconds
+    setTimeout(() => {
+        const alertElement = document.getElementById(alertId);
+        if (alertElement) {
+            alertElement.classList.remove('show');
+            setTimeout(() => {
+                alertElement.remove();
+            }, 150);
+        }
+    }, 5000);
+}
+
+// Toggle hiển thị chi tiết biến thể
+function toggleVariantDetails() {
+    const summary = document.getElementById('variantSummary');
+    const details = document.getElementById('variantDetails');
+    const icon = document.getElementById('toggleIcon');
+    
+    if (details.style.display === 'none') {
+        summary.style.display = 'none';
+        details.style.display = 'block';
+        icon.className = 'fas fa-eye-slash';
+    } else {
+        summary.style.display = 'block';
+        details.style.display = 'none';
+        icon.className = 'fas fa-eye';
+    }
+}
+
+// Thay đổi trạng thái biến thể với cập nhật giao diện ngay lập tức
+function toggleVariantStatus(variantId, newStatus) {
+    const statusText = newStatus === 1 ? 'kích hoạt' : 'ngừng hoạt động';
+    const confirmText = `Bạn có chắc chắn muốn ${statusText} biến thể này?`;
+    
+    if (confirm(confirmText)) {
+        // Tìm tất cả các element liên quan đến biến thể này (trong cả summary và details)
+        const variantElements = document.querySelectorAll(`[data-variant-id="${variantId}"]`);
+        const summaryRow = document.querySelector(`#variantSummary .d-flex:has([data-variant-id="${variantId}"])`);
+        
+        // Tìm button và badge trong summary
+        let summaryButton = null;
+        let summaryBadge = null;
+        if (summaryRow) {
+            summaryButton = summaryRow.querySelector('button[onclick*="toggleVariantStatus"]');
+            summaryBadge = summaryRow.querySelector('.badge[class*="product-status"]');
+        }
+        
+        // Tìm button và badge trong details
+        let detailsButton = null;
+        let detailsBadge = null;
+        variantElements.forEach(element => {
+            if (element.closest('#variantDetails')) {
+                detailsButton = element.querySelector('button[onclick*="toggleVariantStatus"]');
+                detailsBadge = element.querySelector('.badge');
+            }
+        });
+        
+        // Disable tất cả buttons liên quan
+        const allButtons = [summaryButton, detailsButton].filter(btn => btn);
+        allButtons.forEach(btn => {
+            if (btn) {
+                btn.disabled = true;
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.className = 'fas fa-spinner fa-spin';
+                }
+            }
+        });
+        
+        fetch(`/admin/san_pham/thay-doi-trang-thai-bien-the/${variantId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ trang_thai: newStatus })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Cập nhật badges
+                [summaryBadge, detailsBadge].forEach(badge => {
+                    if (badge) {
+                        if (newStatus === 1) {
+                            badge.className = 'badge product-status-active';
+                            badge.textContent = 'Hoạt động';
+                        } else {
+                            badge.className = 'badge product-status-inactive';
+                            badge.textContent = 'Ngừng';
+                        }
+                    }
+                });
+                
+                // Cập nhật buttons
+                allButtons.forEach(btn => {
+                    if (btn) {
+                        btn.disabled = false;
+                        const icon = btn.querySelector('i');
+                        if (newStatus === 1) {
+                            btn.className = 'btn btn-sm btn-outline-secondary';
+                            btn.title = 'Ngừng hoạt động';
+                            btn.setAttribute('onclick', `toggleVariantStatus(${variantId}, 0)`);
+                            if (icon) icon.className = 'fas fa-pause';
+                        } else {
+                            btn.className = 'btn btn-sm btn-outline-success';
+                            btn.title = 'Kích hoạt';
+                            btn.setAttribute('onclick', `toggleVariantStatus(${variantId}, 1)`);
+                            if (icon) icon.className = 'fas fa-play';
+                        }
+                    }
+                });
+                
+                showAlert('success', data.message || `Đã ${statusText} biến thể thành công`);
+            } else {
+                // Khôi phục buttons nếu có lỗi
+                allButtons.forEach(btn => {
+                    if (btn) {
+                        btn.disabled = false;
+                        const icon = btn.querySelector('i');
+                        if (icon) {
+                            if (newStatus === 1) {
+                                icon.className = 'fas fa-pause';
+                            } else {
+                                icon.className = 'fas fa-play';
+                            }
+                        }
+                    }
+                });
+                showAlert('danger', data.message || `Có lỗi xảy ra khi ${statusText} biến thể`);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            // Khôi phục buttons
+            allButtons.forEach(btn => {
+                if (btn) {
+                    btn.disabled = false;
+                    const icon = btn.querySelector('i');
+                    if (icon) {
+                        if (newStatus === 1) {
+                            icon.className = 'fas fa-pause';
+                        } else {
+                            icon.className = 'fas fa-play';
+                        }
+                    }
+                }
+            });
+            showAlert('danger', `Có lỗi xảy ra khi ${statusText} biến thể`);
+        });
+    }
+}
+
+// Chỉnh sửa biến thể với modal đầy đủ
+function editVariant(variantId) {
+    console.log('🔧 editVariant called with ID:', variantId);
+    
+    // Hiển thị loading
+    showAlert('info', '<i class="fas fa-spinner fa-spin me-2"></i>Đang tải thông tin biến thể...');
+    
+    console.log('🌐 Fetching:', `/admin/san_pham/bien-the-edit-info/${variantId}`);
+    
+    // Lấy thông tin biến thể và metadata
+    fetch(`/admin/san_pham/bien-the-edit-info/${variantId}`)
+        .then(response => {
+            console.log('📡 Response status:', response.status);
+            console.log('📡 Response OK:', response.ok);
+            return response.json();
+        })
+        .then(data => {
+            console.log('📦 Response data:', data);
+            if (data.success) {
+                showVariantEditModal(data.data);
+            } else {
+                console.error('❌ API returned error:', data.message);
+                showAlert('danger', data.message || 'Không thể lấy thông tin biến thể');
+            }
+        })
+        .catch(error => {
+            console.error('💥 Fetch error:', error);
+            showAlert('danger', 'Có lỗi xảy ra khi tải thông tin biến thể');
+        });
+}
+
+// Hiển thị modal chỉnh sửa biến thể đầy đủ
+function showVariantEditModal(data) {
+    const { variant, donViBans, vatLieus, existingVariants } = data;
+    
+    // Handle Buffer for status
+    let variantStatus = variant.trang_thai;
+    if (Array.isArray(variantStatus)) {
+        variantStatus = variantStatus[0];
+    }
+    variantStatus = parseInt(variantStatus);
+    
+    const modalHtml = `
+        <div class="modal fade" id="editVariantModal${variant.id}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fas fa-edit me-2"></i>Chỉnh sửa biến thể #${variant.id}
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="editVariantForm${variant.id}">
+                            <!-- Thông tin cơ bản -->
+                            <h6 class="text-primary mb-3">
+                                <i class="fas fa-info-circle me-2"></i>Thông tin cơ bản
+                            </h6>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Giá bán (VNĐ) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" name="gia_ban" 
+                                       value="${variant.gia_ban}" min="0" step="1" required>
+                                <div class="invalid-feedback">Vui lòng nhập giá bán hợp lệ</div>
+                                <small class="form-text text-muted">Nhập giá bán chính xác (VD: 7100, 7900)</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Giá nhập (VNĐ)</label>
+                                <input type="number" class="form-control" name="gia_nhap" 
+                                       value="${variant.gia_nhap || ''}" min="0" step="1">
+                                <small class="form-text text-muted">Giá nhập từ nhà cung cấp (VD: 6800, 7200)</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Mã SKU</label>
+                                <input type="text" class="form-control" name="ma_sku" 
+                                       value="${variant.ma_sku || ''}" maxlength="50">
+                                <small class="form-text text-muted">Mã định danh duy nhất cho biến thể</small>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Trọng lượng (g)</label>
+                                        <input type="number" class="form-control" name="trong_luong" 
+                                               value="${variant.trong_luong || ''}" min="0" step="0.01">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Kích thước</label>
+                                        <input type="text" class="form-control" name="kich_thuoc" 
+                                               value="${variant.kich_thuoc || ''}" maxlength="100">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Hidden fields để giữ nguyên phân loại -->
+                            <input type="hidden" name="don_vi_ban_id" value="${variant.don_vi_ban_id}">
+                            <input type="hidden" name="vat_lieu_id" value="${variant.vat_lieu_id}">
+                            <input type="hidden" name="trang_thai" value="${variantStatus}">
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Hủy
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="saveVariantEdit(${variant.id})">
+                            <i class="fas fa-save me-2"></i>Lưu thay đổi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Xóa modal cũ nếu có
+    const existingModal = document.getElementById(`editVariantModal${variant.id}`);
+    if (existingModal) {
+        existingModal.remove();
+    }
+    
+    // Thêm modal vào DOM
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    
+    // Hiển thị modal
+    const modal = new bootstrap.Modal(document.getElementById(`editVariantModal${variant.id}`));
+    modal.show();
+    
+    // Xóa modal khi đóng
+    document.getElementById(`editVariantModal${variant.id}`).addEventListener('hidden.bs.modal', function() {
+        this.remove();
+    });
+}
+
+// Setup kiểm tra trùng lặp biến thể (Đã loại bỏ vì không cho phép thay đổi phân loại)
+function setupVariantDuplicateCheck(variantId, existingVariants) {
+    // Không cần kiểm tra trùng lặp nữa vì không cho phép thay đổi don_vi_ban_id và vat_lieu_id
+    console.log('Duplicate check disabled - variant classification is locked');
+}
+
+// Lưu chỉnh sửa biến thể
+function saveVariantEdit(variantId) {
+    const form = document.getElementById(`editVariantForm${variantId}`);
+    const saveBtn = event.target;
+    const originalText = saveBtn.innerHTML;
+    
+    // Validate form
+    if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        showAlert('warning', 'Vui lòng điền đầy đủ thông tin bắt buộc');
+        return;
+    }
+    
+    // Show loading
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang lưu...';
+    
+    // Prepare data
+    const formData = new FormData(form);
+    const data = {};
+    for (let [key, value] of formData.entries()) {
+        data[key] = value;
+    }
+    
+    console.log('💾 Saving variant:', variantId, data);
+    
+    // Send request
+    fetch(`/admin/san_pham/sua-bien-the/${variantId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.success) {
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById(`editVariantModal${variantId}`));
+            modal.hide();
+            
+            showAlert('success', result.message || 'Cập nhật biến thể thành công!');
+            
+            // Reload page để cập nhật dữ liệu
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        } else {
+            showAlert('danger', result.message || 'Có lỗi xảy ra khi cập nhật biến thể');
+        }
+    })
+    .catch(error => {
+        console.error('Error saving variant:', error);
+        showAlert('danger', 'Có lỗi xảy ra khi cập nhật biến thể');
+    })
+    .finally(() => {
+        // Restore button
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
+    });
+}
+</script>

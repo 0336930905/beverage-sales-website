@@ -1,0 +1,1496 @@
+<!-- Enhanced Review Management using Staff Theme -->
+<style>
+/* =================================================================
+   STAFF THEME CSS - Review Management Enhanced Styles
+   ================================================================= */
+
+:root {
+    /* Staff Color Scheme - Green/Emerald Theme */
+    --primary-gradient: linear-gradient(135deg, #10ac84 0%, #1dd1a1 100%);
+    --secondary-gradient: linear-gradient(135deg, #2ed573 0%, #7bed9f 100%);
+    --success-gradient: linear-gradient(135deg, #00d2d3 0%, #54a0ff 100%);
+    --warning-gradient: linear-gradient(135deg, #ff9ff3 0%, #f368e0 100%);
+    --danger-gradient: linear-gradient(135deg, #ff3838 0%, #ff4757 100%);
+    --info-gradient: linear-gradient(135deg, #3742fa 0%, #2f3542 100%);
+    --dark-gradient: linear-gradient(135deg, #2f3640 0%, #57606f 100%);
+    --staff-accent: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+    --staff-light: linear-gradient(135deg, #7bed9f 0%, #70a1ff 100%);
+    --card-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    --border-radius-lg: 1rem;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Staff Theme Colors */
+    --staff-primary: #10ac84;
+    --staff-secondary: #1dd1a1;
+    --staff-success: #2ed573;
+    --staff-success-light: #7bed9f;
+    --staff-info: #54a0ff;
+    --staff-warning: #f39c12;
+    --staff-danger: #ff4757;
+    --staff-text-dark: #2c3e50;
+    --staff-text-light: #7f8c8d;
+    --staff-bg-light: #f8fffe;
+    --staff-bg-card: #ffffff;
+    --staff-border: rgba(16, 172, 132, 0.2);
+    --staff-shadow: rgba(16, 172, 132, 0.15);
+    
+    /* Staff Gradients */
+    --staff-gradient-start: #10ac84;
+    --staff-gradient-end: #1dd1a1;
+    --staff-gradient-bg: linear-gradient(135deg, #f8fffe 0%, #f0fdf4 100%);
+}
+
+/* ========== STAFF CARD COMPONENTS ========== */
+.card-staff-modern {
+    background: var(--staff-bg-card);
+    border: 1px solid var(--staff-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-staff-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary-gradient);
+}
+
+.card-staff-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card-header-staff {
+    background: var(--staff-gradient-bg);
+    border-bottom: 1px solid var(--staff-border);
+    padding: 1.5rem;
+}
+
+.card-body-staff {
+    padding: 1.5rem;
+}
+
+.card-icon-staff {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-gradient);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px var(--staff-shadow);
+}
+
+.card-title-staff {
+    color: var(--staff-text-dark);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.card-subtitle-staff {
+    color: var(--staff-text-light);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/* ========== STAFF BUTTONS ========== */
+.btn-staff-primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+}
+
+.btn-staff-primary:hover {
+    background: var(--staff-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 172, 132, 0.4);
+    color: white;
+}
+
+.btn-staff-success {
+    background: var(--secondary-gradient);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(46, 213, 115, 0.3);
+}
+
+.btn-staff-success:hover {
+    background: linear-gradient(135deg, #26d061 0%, #6bcf7f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 213, 115, 0.4);
+    color: white;
+}
+
+.btn-staff-danger {
+    background: var(--danger-gradient);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.btn-staff-danger:hover {
+    background: linear-gradient(135deg, #ff2939 0%, #ff3742 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+    color: white;
+}
+
+.btn-staff-outline {
+    background: transparent;
+    border: 2px solid var(--staff-primary);
+    color: var(--staff-primary);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+}
+
+.btn-staff-outline:hover {
+    background: var(--primary-gradient);
+    border-color: var(--staff-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+}
+
+/* ========== PAGE HEADER STAFF ========== */
+.page-header-staff {
+    background: var(--staff-gradient-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--staff-border);
+}
+
+.page-title-staff {
+    color: var(--staff-text-dark);
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin: 0;
+}
+
+.text-staff-primary {
+    color: var(--staff-primary) !important;
+}
+
+.badge-staff-info {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: none;
+    box-shadow: 0 2px 8px rgba(16, 172, 132, 0.2);
+}
+
+    /* Compact Review Statistics - 4 cards per row */
+    .review-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stats-card {
+        background: white;
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 10px rgba(16, 172, 132, 0.08);
+        cursor: pointer;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(16, 172, 132, 0.15);
+    }
+
+    .stats-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--primary-gradient);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .stats-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .stats-card.success::before {
+        background: var(--success-gradient);
+    }
+
+    .stats-card.warning::before {
+        background: var(--warning-gradient);
+    }
+
+    .stats-card.info::before {
+        background: var(--info-gradient);
+    }
+
+    .stats-card-body {
+        padding: 1.25rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .stats-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: white;
+        margin: 0 auto 0.75rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stats-icon.primary {
+        background: var(--primary-gradient);
+    }
+
+    .stats-icon.success {
+        background: var(--success-gradient);
+    }
+
+    .stats-icon.warning {
+        background: var(--warning-gradient);
+    }
+
+    .stats-icon.info {
+        background: var(--info-gradient);
+    }
+
+    .stats-icon::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        animation: rotate 4s linear infinite paused;
+    }
+
+    .stats-card:hover .stats-icon::after {
+        animation-play-state: running;
+    }
+
+    .stats-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.4rem;
+    }
+
+    .stats-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2c3e50;
+        line-height: 1;
+        margin-bottom: 0.2rem;
+        transition: color 0.3s ease;
+    }
+
+    .stats-card:hover .stats-value {
+        color: #10ac84;
+    }
+
+    .stats-subtitle {
+        font-size: 0.7rem;
+        color: #10ac84;
+        font-weight: 500;
+        opacity: 0.8;
+    }
+
+    /* Enhanced Filter Panel */
+    .filter-panel {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
+        border: none;
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--card-shadow);
+        margin-bottom: 2rem;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .filter-panel::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--staff-accent);
+    }
+
+    .filter-header {
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.05) 0%, rgba(29, 209, 161, 0.02) 100%);
+        border-bottom: 1px solid rgba(16, 172, 132, 0.1);
+        padding: 1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .filter-header i {
+        color: #10ac84;
+        font-size: 1.1rem;
+    }
+
+    .filter-header h5 {
+        margin: 0;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    .filter-body {
+        padding: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+        border: 2px solid rgba(16, 172, 132, 0.1);
+        border-radius: 8px;
+        transition: var(--transition-smooth);
+        background: #ffffff;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #10ac84;
+        box-shadow: 0 0 0 0.2rem rgba(16, 172, 132, 0.2);
+    }
+
+    .btn-filter {
+        background: var(--primary-gradient);
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+        color: white;
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+    }
+
+    .btn-filter:hover {
+        background: var(--staff-accent);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 172, 132, 0.4);
+        color: white;
+    }
+
+    /* Enhanced Data Table */
+    .data-table-container {
+        background: linear-gradient(135deg, #ffffff 0%, #fefffe 100%);
+        border: none;
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .data-table-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--primary-gradient);
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.05) 0%, rgba(29, 209, 161, 0.02) 100%);
+        border-bottom: 1px solid rgba(16, 172, 132, 0.1);
+        padding: 1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .table-header i {
+        color: #10ac84;
+        font-size: 1.1rem;
+    }
+
+    .table-header h5 {
+        margin: 0;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    .table-body {
+        padding: 1.5rem;
+    }
+
+    .enhanced-table {
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(16, 172, 132, 0.1);
+    }
+
+    .enhanced-table thead th {
+        background: linear-gradient(135deg, #10ac84 0%, #1dd1a1 100%);
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 1rem 0.75rem;
+        border: none;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .enhanced-table tbody td {
+        padding: 1rem 0.75rem;
+        border-color: rgba(16, 172, 132, 0.1);
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .enhanced-table tbody tr {
+        transition: var(--transition-smooth);
+    }
+
+    .enhanced-table tbody tr:hover {
+        background: linear-gradient(135deg, rgba(16, 172, 132, 0.03) 0%, rgba(29, 209, 161, 0.02) 100%);
+        transform: scale(1.01);
+        box-shadow: 0 2px 8px rgba(16, 172, 132, 0.1);
+    }
+
+    /* Enhanced Badges and Status */
+    .rating-badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .rating-badge.excellent {
+        background: var(--success-gradient);
+        color: white;
+    }
+
+    .rating-badge.good {
+        background: var(--secondary-gradient);
+        color: white;
+    }
+
+    .rating-badge.average {
+        background: var(--warning-gradient);
+        color: white;
+    }
+
+    .rating-badge.poor {
+        background: var(--danger-gradient);
+        color: white;
+    }
+
+    .status-badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .status-badge.active {
+        background: var(--success-gradient);
+        color: white;
+    }
+
+    .status-badge.inactive {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        color: white;
+    }
+
+    /* Enhanced Action Buttons */
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        align-items: center;
+    }
+
+    .action-btn {
+        min-width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .action-btn.view {
+        background: var(--info-gradient);
+        color: white;
+    }
+
+    .action-btn.toggle {
+        background: var(--warning-gradient);
+        color: white;
+    }
+
+    .action-btn.show {
+        background: var(--success-gradient);
+        color: white;
+    }
+
+    .action-btn.hide {
+        background: var(--secondary-gradient);
+        color: white;
+    }
+
+    .action-btn.quick-show {
+        background: var(--primary-gradient);
+        color: white;
+    }
+
+    /* Enhanced Pagination */
+    .enhanced-pagination {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .enhanced-pagination .pagination {
+        gap: 0.5rem;
+    }
+
+    .enhanced-pagination .page-link {
+        border: none;
+        border-radius: 10px;
+        padding: 0.6rem 1rem;
+        font-weight: 600;
+        color: #10ac84;
+        background: white;
+        box-shadow: 0 2px 8px rgba(16, 172, 132, 0.1);
+        transition: var(--transition-smooth);
+    }
+
+    .enhanced-pagination .page-link:hover {
+        background: var(--primary-gradient);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(16, 172, 132, 0.3);
+    }
+
+    .enhanced-pagination .page-item.active .page-link {
+        background: var(--primary-gradient);
+        color: white;
+        box-shadow: 0 4px 15px rgba(16, 172, 132, 0.4);
+    }
+
+    .enhanced-pagination .page-item.disabled .page-link {
+        color: #6c757d;
+        background: #f8f9fa;
+        box-shadow: none;
+    }
+
+    /* Enhanced Modal - Remove backdrop overlay */
+    .modal-content {
+        border: none;
+        border-radius: var(--border-radius-lg);
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        position: relative;
+        z-index: 1060;
+    }
+
+    /* Prevent modal backdrop */
+    .modal {
+        background: rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    .modal-backdrop {
+        display: none !important;
+    }
+
+    .modal-header {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        padding: 1.5rem;
+    }
+
+    .modal-title {
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .btn-close {
+        filter: brightness(0) invert(1);
+        opacity: 0.8;
+    }
+
+    .btn-close:hover {
+        opacity: 1;
+    }
+
+    .modal-body {
+        padding: 2rem 1.5rem;
+        font-size: 1rem;
+        color: #495057;
+    }
+
+    .modal-footer {
+        border: none;
+        padding: 1rem 1.5rem 1.5rem;
+        gap: 1rem;
+    }
+
+    .btn-modal-primary {
+        background: var(--primary-gradient);
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+        color: white;
+        transition: var(--transition-smooth);
+    }
+
+    .btn-modal-primary:hover {
+        background: var(--staff-accent);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(16, 172, 132, 0.4);
+        color: white;
+    }
+
+    .btn-modal-secondary {
+        background: #6c757d;
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+        color: white;
+        transition: var(--transition-smooth);
+    }
+
+    .btn-modal-secondary:hover {
+        background: #5a6268;
+        color: white;
+    }
+
+    /* Product Link Enhancement */
+    .product-link {
+        color: #10ac84;
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition-smooth);
+    }
+
+    .product-link:hover {
+        color: #0e8a6f;
+        text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .review-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+        
+        .stats-card-body {
+            padding: 1rem;
+        }
+        
+        .stats-value {
+            font-size: 1.6rem;
+        }
+        
+        .stats-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .review-stats-grid {
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .stats-card-body {
+            padding: 1rem;
+        }
+
+        .stats-value {
+            font-size: 1.5rem;
+        }
+
+        .filter-body {
+            padding: 1rem;
+        }
+
+        .table-body {
+            padding: 1rem;
+        }
+
+        .enhanced-table {
+            font-size: 0.85rem;
+        }
+
+        .enhanced-table thead th,
+        .enhanced-table tbody td {
+            padding: 0.5rem 0.25rem;
+        }
+
+        .action-buttons {
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            min-width: 35px;
+            height: 35px;
+            font-size: 0.8rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .enhanced-table thead {
+            display: none;
+        }
+
+        .enhanced-table,
+        .enhanced-table tbody,
+        .enhanced-table tr,
+        .enhanced-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .enhanced-table tr {
+            background: white;
+            border: 1px solid rgba(16, 172, 132, 0.2);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(16, 172, 132, 0.1);
+        }
+
+        .enhanced-table td {
+            text-align: left !important;
+            padding: 0.5rem 0;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .enhanced-table td:before {
+            content: attr(data-label);
+            font-weight: 600;
+            color: #10ac84;
+            flex-shrink: 0;
+            margin-right: 1rem;
+        }
+    }
+
+    /* Animation Keyframes */
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out;
+    }
+</style>
+
+<div class="container-fluid px-4">
+    <!-- Page Header with Staff Styling -->
+    <div class="page-header-staff mb-4 mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="header-info">
+                <h1 class="page-title-staff mb-2">
+                    <i class="fas fa-star me-3 text-staff-primary"></i>
+                    Quản lý Đánh giá
+                </h1>
+                <div class="page-subtitle">
+                    <span class="badge badge-staff-info">
+                        <i class="fas fa-comments me-1"></i>
+                        Tổng cộng: <strong><%= reviews ? reviews.length : 0 %></strong> đánh giá
+                    </span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-staff-outline" onclick="exportReviews()">
+                    <i class="fas fa-download me-2"></i>Xuất Excel
+                </button>
+                <button class="btn btn-staff-primary" onclick="location.reload()">
+                    <i class="fas fa-sync me-2"></i>Làm mới
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="review-stats-grid fade-in-up">
+        <div class="stats-card primary">
+            <div class="stats-card-body">
+                <div class="stats-icon primary">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="stats-title">Tổng số đánh giá</div>
+                <div class="stats-value"><%= reviewStats?.total || 0 %></div>
+                <div class="stats-subtitle">Tất cả đánh giá</div>
+            </div>
+        </div>
+        
+        <div class="stats-card success">
+            <div class="stats-card-body">
+                <div class="stats-icon success">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stats-title">Đang hiển thị</div>
+                <div class="stats-value"><%= reviewStats?.active || 0 %></div>
+                <div class="stats-subtitle">Đánh giá công khai</div>
+            </div>
+        </div>
+        
+        <div class="stats-card warning">
+            <div class="stats-card-body">
+                <div class="stats-icon warning">
+                    <i class="fas fa-eye-slash"></i>
+                </div>
+                <div class="stats-title">Đang ẩn</div>
+                <div class="stats-value"><%= reviewStats?.inactive || 0 %></div>
+                <div class="stats-subtitle">Đánh giá bị ẩn</div>
+            </div>
+        </div>
+        
+        <div class="stats-card info">
+            <div class="stats-card-body">
+                <div class="stats-icon info">
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="stats-title">Điểm trung bình</div>
+                <div class="stats-value"><%= reviewStats?.avg_rating || '0.0' %></div>
+                <div class="stats-subtitle">
+                    <i class="fas fa-star text-warning"></i>
+                    Đánh giá chung
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Filter Panel -->
+    <div class="filter-panel fade-in-up">
+        <div class="filter-header">
+            <i class="fas fa-filter"></i>
+            <h5>Bộ lọc và Tìm kiếm</h5>
+        </div>
+        <div class="filter-body">
+            <form id="filterForm" method="GET" action="/nhan_vien/danh_gia" class="row">
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <label for="search" class="form-label">
+                        <i class="fas fa-search me-1"></i>
+                        Tìm kiếm
+                    </label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="search" 
+                           name="search" 
+                           placeholder="Tên sản phẩm, tên khách hàng..." 
+                           value="<%= search || '' %>">
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-3">
+                    <label for="rating" class="form-label">
+                        <i class="fas fa-star me-1"></i>
+                        Số sao
+                    </label>
+                    <select class="form-select" id="rating" name="rating">
+                        <option value="">Tất cả</option>
+                        <option value="5" <%= rating == 5 ? 'selected' : '' %>>⭐⭐⭐⭐⭐ (5 sao)</option>
+                        <option value="4" <%= rating == 4 ? 'selected' : '' %>>⭐⭐⭐⭐ (4 sao)</option>
+                        <option value="3" <%= rating == 3 ? 'selected' : '' %>>⭐⭐⭐ (3 sao)</option>
+                        <option value="2" <%= rating == 2 ? 'selected' : '' %>>⭐⭐ (2 sao)</option>
+                        <option value="1" <%= rating == 1 ? 'selected' : '' %>>⭐ (1 sao)</option>
+                    </select>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-3">
+                    <label for="status" class="form-label">
+                        <i class="fas fa-toggle-on me-1"></i>
+                        Trạng thái
+                    </label>
+                    <select class="form-select" id="status" name="status">
+                        <option value="">Tất cả</option>
+                        <option value="1" <%= status == 1 ? 'selected' : '' %>>
+                            <i class="fas fa-eye"></i> Đang hiển thị
+                        </option>
+                        <option value="0" <%= status == 0 ? 'selected' : '' %>>
+                            <i class="fas fa-eye-slash"></i> Đang ẩn
+                        </option>
+                    </select>
+                </div>
+                
+               
+                
+                <div class="col-lg-2 col-md-6 mb-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-filter w-100">
+                        <i class="fas fa-search me-1"></i>
+                        Tìm kiếm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <% if (success) { %>
+    <div class="alert alert-success alert-dismissible fade show fade-in-up" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        <%= success %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <% } %>
+
+    <% if (error) { %>
+    <div class="alert alert-danger alert-dismissible fade show fade-in-up" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <% } %>
+
+    <!-- Enhanced Data Table -->
+    <div class="data-table-container fade-in-up">
+        <div class="table-header">
+            <i class="fas fa-table"></i>
+            <h5>Danh sách đánh giá</h5>
+            <div class="ms-auto">
+                <span class="badge bg-primary">
+                    <%= reviews?.length || 0 %> kết quả
+                </span>
+            </div>
+        </div>
+        
+        <div class="table-body">
+            <div class="table-responsive">
+                <table class="enhanced-table table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sản phẩm</th>
+                            <th>Khách hàng</th>
+                            <th>Đánh giá</th>
+                            <th>Nội dung</th>
+                            <th>Ngày đánh giá</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (reviews && reviews.length > 0) { %>
+                            <% reviews.forEach((review, index) => { %>
+                                <tr>
+                                    <td data-label="ID">
+                                        <span class="fw-bold text-primary">#<%= review.id %></span>
+                                    </td>
+                                    
+                                    <td data-label="Sản phẩm">
+                                        <a href="/san_pham/<%= review.san_pham_id %>" 
+                                           target="_blank" 
+                                           class="product-link">
+                                            <i class="fas fa-external-link-alt me-1"></i>
+                                            <%= review.ten_san_pham %>
+                                        </a>
+                                    </td>
+                                    
+                                    <td data-label="Khách hàng">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-user-circle text-muted me-2"></i>
+                                            <span><%= review.ten_nguoi_dung %></span>
+                                        </div>
+                                    </td>
+                                    
+                                    <td data-label="Đánh giá">
+                                        <% 
+                                        let ratingClass = '';
+                                        if (review.diem_danh_gia >= 4) ratingClass = 'excellent';
+                                        else if (review.diem_danh_gia >= 3) ratingClass = 'good';
+                                        else if (review.diem_danh_gia >= 2) ratingClass = 'average';
+                                        else ratingClass = 'poor';
+                                        %>
+                                        <span class="rating-badge <%= ratingClass %>">
+                                            <%= review.diem_danh_gia %>
+                                            <i class="fas fa-star"></i>
+                                        </span>
+                                    </td>
+                                    
+                                    <td data-label="Nội dung">
+                                        <% if (review.noi_dung) { %>
+                                            <div class="review-content" style="max-width: 200px;">
+                                                <p class="mb-0 text-truncate" title="<%= review.noi_dung %>">
+                                                    "<%= review.noi_dung %>"
+                                                </p>
+                                            </div>
+                                        <% } else { %>
+                                            <span class="text-muted fst-italic">Không có nội dung</span>
+                                        <% } %>
+                                    </td>
+                                    
+                                    <td data-label="Ngày đánh giá">
+                                        <div class="text-center">
+                                            <div class="fw-bold text-dark">
+                                                <%= new Date(review.ngay_danh_gia).toLocaleDateString('vi-VN') %>
+                                            </div>
+                                            <small class="text-muted">
+                                                <%= new Date(review.ngay_danh_gia).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'}) %>
+                                            </small>
+                                        </div>
+                                    </td>
+                                    
+                                    <td data-label="Trạng thái">
+                                        <span class="status-badge <%= review.trang_thai ? 'active' : 'inactive' %>" 
+                                              title="Debug: <%= review.trang_thai %> (type: <%= typeof review.trang_thai %>)">
+                                            <i class="fas <%= review.trang_thai ? 'fa-eye' : 'fa-eye-slash' %>"></i>
+                                            <%= review.trang_thai ? 'Hiển thị' : 'Ẩn' %>
+                                        </span>
+                                    </td>
+                                    
+                                    <td data-label="Thao tác">
+                                        <div class="action-buttons">
+                                            <!-- View Detail Button -->
+                                            <a href="/nhan_vien/danh_gia/<%= review.id %>" 
+                                               class="action-btn view" 
+                                               data-bs-toggle="tooltip" 
+                                               title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            
+                                            <!-- Toggle Status Button -->
+                                            <button type="button" 
+                                                    class="action-btn <%= review.trang_thai ? 'toggle' : 'show' %> toggle-status-btn" 
+                                                    data-id="<%= review.id %>" 
+                                                    data-current-status="<%= review.trang_thai ? 1 : 0 %>"
+                                                    data-bs-toggle="tooltip" 
+                                                    title="<%= review.trang_thai ? 'Ẩn đánh giá' : 'Hiển thị đánh giá' %>">
+                                                <i class="fas <%= review.trang_thai ? 'fa-eye-slash' : 'fa-eye' %>"></i>
+                                            </button>
+                                            
+                                            <!-- Quick Show Button (only for hidden reviews) -->
+                                            <% if (!review.trang_thai) { %>
+                                            <button type="button" 
+                                                    class="action-btn quick-show quick-show-btn" 
+                                                    data-id="<%= review.id %>"
+                                                    data-bs-toggle="tooltip" 
+                                                    title="Hiển thị nhanh">
+                                                <i class="fas fa-check-circle"></i>
+                                            </button>
+                                            <% } %>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="8" class="text-center py-5">
+                                    <div class="d-flex flex-column align-items-center">
+                                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                                        <h5 class="text-muted">Không có đánh giá nào</h5>
+                                        <p class="text-muted mb-0">Hiện tại chưa có đánh giá nào phù hợp với bộ lọc</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            
+            <!-- Enhanced Pagination -->
+            <% if (totalPages > 1) { %>
+                <div class="enhanced-pagination">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination">
+                            <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+                                <a class="page-link" href="/nhan_vien/danh_gia?page=<%= currentPage - 1 %>&search=<%= search || '' %>&rating=<%= rating || '' %>&status=<%= status !== null && status !== undefined ? status : '' %>">
+                                    <i class="fas fa-chevron-left me-1"></i>
+                                    Trước
+                                </a>
+                            </li>
+                            
+                            <% 
+                            let startPage = Math.max(1, currentPage - 2);
+                            let endPage = Math.min(totalPages, currentPage + 2);
+                            if (startPage > 1) { %>
+                                <li class="page-item">
+                                    <a class="page-link" href="/nhan_vien/danh_gia?page=1&search=<%= search || '' %>&rating=<%= rating || '' %>&status=<%= status !== null && status !== undefined ? status : '' %>">1</a>
+                                </li>
+                                <% if (startPage > 2) { %>
+                                    <li class="page-item disabled">
+                                        <span class="page-link">...</span>
+                                    </li>
+                                <% } %>
+                            <% } %>
+                            
+                            <% for(let i = startPage; i <= endPage; i++) { %>
+                                <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                                    <a class="page-link" href="/nhan_vien/danh_gia?page=<%= i %>&search=<%= search || '' %>&rating=<%= rating || '' %>&status=<%= status !== null && status !== undefined ? status : '' %>"><%= i %></a>
+                                </li>
+                            <% } %>
+                            
+                            <% if (endPage < totalPages) { %>
+                                <% if (endPage < totalPages - 1) { %>
+                                    <li class="page-item disabled">
+                                        <span class="page-link">...</span>
+                                    </li>
+                                <% } %>
+                                <li class="page-item">
+                                    <a class="page-link" href="/nhan_vien/danh_gia?page=<%= totalPages %>&search=<%= search || '' %>&rating=<%= rating || '' %>&status=<%= status !== null && status !== undefined ? status : '' %>"><%= totalPages %></a>
+                                </li>
+                            <% } %>
+                            
+                            <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+                                <a class="page-link" href="/nhan_vien/danh_gia?page=<%= currentPage + 1 %>&search=<%= search || '' %>&rating=<%= rating || '' %>&status=<%= status !== null && status !== undefined ? status : '' %>">
+                                    Sau
+                                    <i class="fas fa-chevron-right ms-1"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Modal for Status Confirmation (No Backdrop) -->
+<div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true" data-bs-backdrop="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="statusModalLabel">
+                    <i class="fas fa-question-circle me-2"></i>
+                    Xác nhận thay đổi trạng thái
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-exclamation-triangle fa-3x text-warning"></i>
+                </div>
+                <p class="text-center mb-0">
+                    Bạn có chắc chắn muốn <span id="actionText" class="fw-bold text-primary">thay đổi</span> trạng thái đánh giá này không?
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-modal-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>
+                    Hủy bỏ
+                </button>
+                <button type="button" class="btn btn-modal-primary" id="confirmStatusChange">
+                    <i class="fas fa-check me-1"></i>
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+    
+    // Enhanced Modal for Status Changes (No Backdrop)
+    const statusModal = new bootstrap.Modal(document.getElementById('statusModal'), {
+        backdrop: false,
+        keyboard: true
+    });
+    let currentReviewId = null;
+    let currentStatus = null;
+    
+    // Handle regular toggle status buttons
+    const toggleButtons = document.querySelectorAll('.toggle-status-btn');
+    toggleButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            currentReviewId = this.getAttribute('data-id');
+            const statusValue = this.getAttribute('data-current-status');
+            
+            if (statusValue === '' || statusValue === null || statusValue === undefined) {
+                currentStatus = this.classList.contains('btn-warning') ? 1 : 0;
+            } else {
+                currentStatus = parseInt(statusValue);
+            }
+            
+            console.log('Toggle Status Event:', { 
+                currentReviewId, 
+                rawStatusValue: statusValue, 
+                parsedStatus: currentStatus,
+                buttonClass: this.className
+            });
+            
+            const actionText = document.getElementById('actionText');
+            actionText.textContent = currentStatus ? 'ẩn' : 'hiển thị';
+            actionText.className = currentStatus ? 'fw-bold text-warning' : 'fw-bold text-success';
+            
+            statusModal.show();
+        });
+    });
+    
+    // Handle quick show buttons (no modal confirmation needed)
+    const quickShowButtons = document.querySelectorAll('.quick-show-btn');
+    quickShowButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const reviewId = this.getAttribute('data-id');
+            
+            console.log('Quick show review:', reviewId);
+            
+            // Disable button and show loading
+            this.disabled = true;
+            const originalHTML = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            
+            // Send request to show review
+            fetch(`/nhan_vien/danh_gia/${reviewId}/cap_nhat`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    trang_thai: 1 // Show
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Quick show response:', data);
+                if (data.success) {
+                    // Show success notification using SweetAlert2
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: data.message || 'Hiển thị đánh giá thành công',
+                        timer: 1500,
+                        showConfirmButton: false,
+                        background: 'linear-gradient(135deg, #ffffff 0%, #f8fffe 100%)',
+                        color: '#2c3e50',
+                        iconColor: '#10ac84'
+                    });
+                    
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1000);
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi!',
+                        text: data.message || 'Đã xảy ra lỗi khi hiển thị đánh giá',
+                        background: 'linear-gradient(135deg, #ffffff 0%, #f8fffe 100%)',
+                        color: '#2c3e50'
+                    });
+                    
+                    // Restore button
+                    this.disabled = false;
+                    this.innerHTML = originalHTML;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi kết nối!',
+                    text: 'Đã xảy ra lỗi khi kết nối đến máy chủ',
+                    background: 'linear-gradient(135deg, #ffffff 0%, #f8fffe 100%)',
+                    color: '#2c3e50'
+                });
+                
+                // Restore button
+                this.disabled = false;
+                this.innerHTML = originalHTML;
+            });
+        });
+    });
+    
+    // Handle status change confirmation
+    document.getElementById('confirmStatusChange').addEventListener('click', function() {
+        if (currentReviewId === null) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Lỗi!',
+                text: 'Không tìm thấy ID đánh giá',
+                background: 'linear-gradient(135deg, #ffffff 0%, #f8fffe 100%)',
+                color: '#2c3e50'
+            });
+            return;
+        }
+        
+        const newStatus = currentStatus === 1 ? 0 : 1;
+        
+        console.log('Sending update request:', { 
+            currentReviewId, 
+            currentStatus,
+            newStatus
+        });
+        
+        // Disable button and show loading
+        this.disabled = true;
+        const originalText = this.textContent;
+        this.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Đang xử lý...';
+        
+        fetch(`/nhan_vien/danh_gia/${currentReviewId}/cap_nhat`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                trang_thai: newStatus
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Update response:', data);
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: data.message || 'Cập nhật trạng thái thành công',
+                    timer: 1500,
+                    showConfirmButton: false,
+                    background: 'linear-gradient(135deg, #ffffff 0%, #f8fffe 100%)',
+                    color: '#2c3e50',
+                    iconColor: '#10ac84'
+                });
+                
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: data.message || 'Đã xảy ra lỗi khi cập nhật trạng thái',
+                    background: 'linear-gradient(135deg, #ffffff 0%, #f8fffe 100%)',
+                    color: '#2c3e50'
+                });
+            }
+            statusModal.hide();
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Lỗi kết nối!',
+                text: 'Đã xảy ra lỗi khi kết nối đến máy chủ',
+                background: 'linear-gradient(135deg, #ffffff 0%, #f8fffe 100%)',
+                color: '#2c3e50'
+            });
+            statusModal.hide();
+        })
+        .finally(() => {
+            // Restore button
+            this.disabled = false;
+            this.innerHTML = '<i class="fas fa-check me-1"></i>' + originalText.replace(/.*/, 'Xác nhận');
+        });
+    });
+    
+    // Enhanced responsive text truncation
+    function handleTextTruncation() {
+        const reviewContents = document.querySelectorAll('.review-content p');
+        reviewContents.forEach(content => {
+            const maxLength = window.innerWidth <= 768 ? 30 : (window.innerWidth <= 992 ? 40 : 50);
+            const originalText = content.getAttribute('data-original') || content.textContent;
+            content.setAttribute('data-original', originalText);
+            
+            if (originalText.length > maxLength) {
+                const truncated = originalText.substring(0, maxLength) + '...';
+                content.textContent = truncated;
+            }
+        });
+    }
+    
+    handleTextTruncation();
+    window.addEventListener('resize', handleTextTruncation);
+    
+    // Add fade-in animation to cards
+    const cards = document.querySelectorAll('.stats-card, .filter-panel, .data-table-container');
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.classList.add('fade-in-up');
+        }, index * 100);
+    });
+    
+    // Auto-hide alerts after 5 seconds
+    setTimeout(() => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            const bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 5000);
+});
+</script>
+

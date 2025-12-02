@@ -1,0 +1,1285 @@
+<%
+// Helper function để format tiền tệ
+function formatCurrency(amount) { 
+    const numAmount = parseFloat(amount) || 0;
+    return numAmount.toLocaleString('vi-VN', { 
+        style: 'currency', 
+        currency: 'VND',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0 
+    }); 
+}
+
+// Helper function để format ngày
+function formatDate(date) {
+    return new Date(date).toLocaleDateString('vi-VN');
+}
+
+// Helper function để lấy class trạng thái đơn hàng
+function getStatusClass(status) {
+    const classMap = {
+        1: 'warning',     // Chờ xử lý
+        2: 'info',        // Đã xác nhận
+        3: 'primary',     // Đang giao
+        4: 'success',     // Hoàn thành
+        5: 'danger'       // Đã hủy
+    };
+    return classMap[status] || 'secondary';
+}
+
+// Helper function để lấy text trạng thái
+function getStatusText(status) {
+    const statusMap = {
+        1: 'Chờ xử lý',
+        2: 'Đã xác nhận',
+        3: 'Đang giao',
+        4: 'Hoàn thành',
+        5: 'Đã hủy'
+    };
+    return statusMap[status] || 'Không xác định';
+}
+%>
+
+<!-- Modern Dashboard Header -->
+<div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+    <div>
+        <h1 class="dashboard-title h3 mb-0 fw-bold text-gradient">
+            <i class="fas fa-chart-pie me-3 text-primary"></i>
+            Tổng quan hệ thống
+        </h1>
+        <p class="text-muted mb-0 mt-2">Chào mừng bạn quay trở lại, hãy xem tổng quan hoạt động hôm nay</p>
+    </div>
+    <div class="dashboard-actions">
+       
+        <div class="dropdown">
+            <button class="btn btn-outline-primary dropdown-toggle btn-modern" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-calendar me-2"></i>Hôm nay
+            </button>
+            <ul class="dropdown-menu shadow">
+                <li><a class="dropdown-item" href="#"><i class="fas fa-calendar-day me-2"></i>Hôm nay</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fas fa-calendar-week me-2"></i>Tuần này</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fas fa-calendar-alt me-2"></i>Tháng này</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Modern Stats Cards -->
+<div class="row g-4 mb-5" data-aos="fade-up" data-aos-delay="100">
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <p class="stats-label text-muted text-uppercase fw-semibold mb-2">
+                            <i class="fas fa-dollar-sign me-2"></i>Tổng doanh thu
+                        </p>
+                        <h3 class="stats-value mb-0 fw-bold text-primary">
+                            <%= formatCurrency(locals.stats ? stats.totalRevenue : 0) %>
+                        </h3>
+                        <div class="stats-trend mt-2">
+                            <span class="badge bg-success-subtle text-success">
+                                <i class="fas fa-arrow-up me-1"></i>+12.5%
+                            </span>
+                            <small class="text-muted ms-2">so với tháng trước</small>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-primary-subtle text-primary">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <p class="stats-label text-muted text-uppercase fw-semibold mb-2">
+                            <i class="fas fa-shopping-cart me-2"></i>Đơn hàng mới
+                        </p>
+                        <h3 class="stats-value mb-0 fw-bold text-success">
+                            <%= locals.stats ? stats.newOrders : 0 %>
+                        </h3>
+                        <div class="stats-trend mt-2">
+                            <span class="badge bg-success-subtle text-success">
+                                <i class="fas fa-arrow-up me-1"></i>+8.2%
+                            </span>
+                            <small class="text-muted ms-2">hôm qua: <%= (locals.stats ? stats.newOrders : 0) - 3 %></small>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-success-subtle text-success">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <p class="stats-label text-muted text-uppercase fw-semibold mb-2">
+                            <i class="fas fa-box me-2"></i>Sản phẩm
+                        </p>
+                        <h3 class="stats-value mb-0 fw-bold text-info">
+                            <%= locals.stats ? stats.totalProducts : 0 %>
+                        </h3>
+                        <div class="stats-trend mt-2">
+                            <span class="badge bg-info-subtle text-info">
+                                <i class="fas fa-arrow-up me-1"></i>+5 sản phẩm
+                            </span>
+                            <small class="text-muted ms-2">tuần này</small>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-info-subtle text-info">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card border-0 h-100 overflow-hidden position-relative">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="stats-info">
+                        <p class="stats-label text-muted text-uppercase fw-semibold mb-2">
+                            <i class="fas fa-users me-2"></i>Khách hàng
+                        </p>
+                        <h3 class="stats-value mb-0 fw-bold text-warning">
+                            <%= locals.stats ? stats.totalCustomers : 0 %>
+                        </h3>
+                        <div class="stats-trend mt-2">
+                            <span class="badge bg-warning-subtle text-warning">
+                                <i class="fas fa-arrow-up me-1"></i>+15 khách
+                            </span>
+                            <small class="text-muted ms-2">tháng này</small>
+                        </div>
+                    </div>
+                    <div class="stats-icon">
+                        <div class="icon-wrapper bg-warning-subtle text-warning">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pattern"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modern Charts and Data Section -->
+<div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+    <!-- Revenue Chart -->
+    <div class="col-lg-8">
+        <div class="card modern-card border-0 h-100">
+            <div class="card-header bg-transparent border-0 p-4 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title fw-bold mb-1">
+                            <i class="fas fa-chart-line me-2 text-primary"></i>
+                            Doanh thu theo tháng
+                        </h5>
+                        <p class="text-muted1 mb-0">Biểu đồ doanh thu và đơn hàng</p>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-download me-2"></i>Xuất báo cáo</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>In biểu đồ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <% if (locals.monthlyRevenue && monthlyRevenue.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table table-modern table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="fw-semibold">
+                                        <i class="fas fa-calendar me-2"></i>Tháng
+                                    </th>
+                                    <th class="fw-semibold">
+                                        <i class="fas fa-money-bill-wave me-2"></i>Doanh thu
+                                    </th>
+                                    <th class="fw-semibold">
+                                        <i class="fas fa-shopping-cart me-2"></i>Số đơn hàng
+                                    </th>
+                                    <th class="fw-semibold">
+                                        <i class="fas fa-chart-bar me-2"></i>Xu hướng
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% monthlyRevenue.forEach((item, index) => { %>
+                                    <tr class="table-row-hover" data-aos="fade-in" data-aos-delay="<%= index * 50 %>">
+                                        <td class="fw-medium">
+                                            <span class="badge bg-primary-subtle text-primary">
+                                                <%= item.month %>
+                                            </span>
+                                        </td>
+                                        <td class="fw-semibold text-success">
+                                            <%= formatCurrency(item.revenue) %>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="me-2"><%= item.orders %></span>
+                                                <div class="progress progress-sm flex-grow-1" style="width: 60px;">
+                                                    <div class="progress-bar bg-info" 
+                                                         style="width: <%= Math.min(100, (item.orders / 50) * 100) %>%"></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <% if (index > 0 && monthlyRevenue[index-1]) { %>
+                                                <% const prevRevenue = monthlyRevenue[index-1].revenue; %>
+                                                <% const currentRevenue = item.revenue; %>
+                                                <% const change = ((currentRevenue - prevRevenue) / prevRevenue * 100).toFixed(1); %>
+                                                <% if (change > 0) { %>
+                                                    <span class="badge bg-success-subtle text-success">
+                                                        <i class="fas fa-arrow-up me-1"></i>+<%= change %>%
+                                                    </span>
+                                                <% } else if (change < 0) { %>
+                                                    <span class="badge bg-danger-subtle text-danger">
+                                                        <i class="fas fa-arrow-down me-1"></i><%= change %>%
+                                                    </span>
+                                                <% } else { %>
+                                                    <span class="badge bg-secondary-subtle text-secondary">
+                                                        <i class="fas fa-minus me-1"></i>0%
+                                                    </span>
+                                                <% } %>
+                                            <% } else { %>
+                                                <span class="badge bg-info-subtle text-info">
+                                                    <i class="fas fa-chart-line me-1"></i>Base
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                            <h6 class="text-muted">Chưa có dữ liệu doanh thu</h6>
+                            <p class="text-muted mb-0">Dữ liệu sẽ được cập nhật khi có đơn hàng mới</p>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Orders -->
+    <div class="col-lg-4">
+        <div class="card modern-card border-0 h-100">
+            <div class="card-header bg-transparent border-0 p-4 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title fw-bold mb-1">
+                            <i class="fas fa-clock me-2 text-success"></i>
+                            Đơn hàng gần đây
+                        </h5>
+                        <p class="text-muted1 mb-0">Hoạt động mới nhất</p>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-success-subtle text-success me-2">
+                            <i class="fas fa-pulse me-1"></i>Live
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <% if (locals.recentOrders && recentOrders.length > 0) { %>
+                    <div class="order-list recent-orders-container">
+                        <% recentOrders.slice(0, 5).forEach((order, index) => { %>
+                            <div class="order-item d-flex align-items-center p-3 mb-3 rounded-3 bg-light-subtle" 
+                                 data-aos="slide-right" data-aos-delay="<%= index * 100 %>">
+                                <div class="order-avatar me-3">
+                                    <div class="avatar-circle bg-primary-subtle text-primary">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                </div>
+                                <div class="order-info flex-grow-1">
+                                    <h6 class="mb-1 fw-semibold">
+                                        <%= order.ten_khach_hang || 'Khách vãng lai' %>
+                                    </h6>
+                                    <p class="mb-1 text-muted small">
+                                        <i class="fas fa-money-bill-wave me-1"></i>
+                                        <%= formatCurrency(order.tong_thanh_toan) %>
+                                    </p>
+                                    <div class="order-status">
+                                        <span class="badge modern-badge bg-<%= getStatusClass(order.trang_thai_don_hang) %>-subtle text-<%= getStatusClass(order.trang_thai_don_hang) %>">
+                                            <% if (order.trang_thai_don_hang == 1) { %>
+                                                <i class="fas fa-clock me-1"></i>
+                                            <% } else if (order.trang_thai_don_hang == 2) { %>
+                                                <i class="fas fa-check-circle me-1"></i>
+                                            <% } else if (order.trang_thai_don_hang == 3) { %>
+                                                <i class="fas fa-truck me-1"></i>
+                                            <% } else if (order.trang_thai_don_hang == 4) { %>
+                                                <i class="fas fa-check-double me-1"></i>
+                                            <% } else if (order.trang_thai_don_hang == 5) { %>
+                                                <i class="fas fa-times-circle me-1"></i>
+                                            <% } %>
+                                            <%= getStatusText(order.trang_thai_don_hang) %>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="order-actions">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="Xem chi tiết">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        <% }); %>
+                        <% if (recentOrders.length > 5) { %>
+                            <div class="text-center mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Hiển thị <%= Math.min(5, recentOrders.length) %> đơn hàng gần nhất trong tổng số <%= recentOrders.length %> đơn
+                                </small>
+                            </div>
+                        <% } %>
+                    </div>
+                <% } else { %>
+                    <div class="text-center py-4">
+                        <div class="empty-state">
+                            <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                            <h6 class="text-muted">Chưa có đơn hàng nào</h6>
+                            <p class="text-muted mb-0">Đơn hàng mới sẽ xuất hiện ở đây</p>
+                        </div>
+                    </div>
+                <% } %>
+                <div class="text-center mt-3">
+                    <a href="/admin/don_hang" class="btn btn-primary btn-modern w-100">
+                        <i class="fas fa-list me-2"></i>Xem tất cả đơn hàng
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Quick Stats Section -->
+<div class="row mt-5" data-aos="fade-up" data-aos-delay="300">
+    <div class="col-12">
+        <div class="card modern-card border-0 overflow-hidden">
+            <div class="card-header bg-transparent border-0 p-4 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title fw-bold mb-0">
+                            <i class="fas fa-tachometer-alt me-2 text-info"></i>
+                            Thống kê tổng quan
+                        </h5>
+                        <p class="text-muted1 mb-0">Số liệu chi tiết về hoạt động kinh doanh</p>
+                    </div>
+                    <div class="stats-animation-controls">
+                        <button class="btn btn-sm btn-outline-primary" onclick="animateStats()">
+                            <i class="fas fa-play me-1"></i>Chạy lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="stat-item stat-item-primary p-4 rounded-4 h-100 position-relative overflow-hidden">
+                            <div class="stat-bg-pattern"></div>
+                            <div class="stat-content position-relative">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="stat-icon-wrapper">
+                                        <div class="stat-icon bg-primary text-white">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-trend">
+                                        <span class="trend-badge trend-up">
+                                            <i class="fas fa-arrow-up"></i>
+                                            <span class="trend-value">+15%</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="stat-data">
+                                    <h3 class="stat-number text-primary fw-bold mb-2 counter" data-target="<%= locals.stats ? stats.totalRevenue : 0 %>">
+                                        <%= formatCurrency(locals.stats ? stats.totalRevenue : 0) %>
+                                    </h3>
+                                    <p class="stat-label text-muted mb-3">Doanh thu tháng này</p>
+                                    <div class="stat-progress-container">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <small class="text-muted">Tiến độ</small>
+                                            <small class="text-primary fw-semibold">85%</small>
+                                        </div>
+                                        <div class="stat-progress">
+                                            <div class="progress-bar progress-bar-animated" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="stat-item stat-item-success p-4 rounded-4 h-100 position-relative overflow-hidden">
+                            <div class="stat-bg-pattern"></div>
+                            <div class="stat-content position-relative">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="stat-icon-wrapper">
+                                        <div class="stat-icon bg-success text-white">
+                                            <i class="fas fa-shopping-bag"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-trend">
+                                        <span class="trend-badge trend-up">
+                                            <i class="fas fa-arrow-up"></i>
+                                            <span class="trend-value">+8%</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="stat-data">
+                                    <h3 class="stat-number text-success fw-bold mb-2 counter" data-target="<%= locals.stats ? stats.newOrders : 0 %>">
+                                        <%= locals.stats ? stats.newOrders : 0 %>
+                                    </h3>
+                                    <p class="stat-label text-muted mb-3">Đơn hàng mới hôm nay</p>
+                                    <div class="stat-progress-container">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <small class="text-muted">So với hôm qua</small>
+                                            <small class="text-success fw-semibold">+8%</small>
+                                        </div>
+                                        <div class="stat-progress">
+                                            <div class="progress-bar progress-bar-animated bg-success" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="stat-item stat-item-info p-4 rounded-4 h-100 position-relative overflow-hidden">
+                            <div class="stat-bg-pattern"></div>
+                            <div class="stat-content position-relative">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="stat-icon-wrapper">
+                                        <div class="stat-icon bg-info text-white">
+                                            <i class="fas fa-cubes"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-trend">
+                                        <span class="trend-badge trend-neutral">
+                                            <i class="fas fa-minus"></i>
+                                            <span class="trend-value">0%</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="stat-data">
+                                    <h3 class="stat-number text-info fw-bold mb-2 counter" data-target="<%= locals.stats ? stats.totalProducts : 0 %>">
+                                        <%= locals.stats ? stats.totalProducts : 0 %>
+                                    </h3>
+                                    <p class="stat-label text-muted mb-3">Sản phẩm đang bán</p>
+                                    <div class="stat-progress-container">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <small class="text-muted">Tình trạng</small>
+                                            <small class="text-info fw-semibold">Tốt</small>
+                                        </div>
+                                        <div class="stat-progress">
+                                            <div class="progress-bar progress-bar-animated bg-info" style="width: 75%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="stat-item stat-item-warning p-4 rounded-4 h-100 position-relative overflow-hidden">
+                            <div class="stat-bg-pattern"></div>
+                            <div class="stat-content position-relative">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="stat-icon-wrapper">
+                                        <div class="stat-icon bg-warning text-white">
+                                            <i class="fas fa-user-friends"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-trend">
+                                        <span class="trend-badge trend-up">
+                                            <i class="fas fa-arrow-up"></i>
+                                            <span class="trend-value">+12%</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="stat-data">
+                                    <h3 class="stat-number text-warning fw-bold mb-2 counter" data-target="<%= locals.stats ? stats.totalCustomers : 0 %>">
+                                        <%= locals.stats ? stats.totalCustomers : 0 %>
+                                    </h3>
+                                    <p class="stat-label text-muted mb-3">Khách hàng hoạt động</p>
+                                    <div class="stat-progress-container">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <small class="text-muted">Khách quen</small>
+                                            <small class="text-warning fw-semibold">68%</small>
+                                        </div>
+                                        <div class="stat-progress">
+                                            <div class="progress-bar progress-bar-animated bg-warning" style="width: 68%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Quick Actions -->
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Enhanced Stats Section Styles */
+.stat-item {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-item:hover::before {
+    opacity: 1;
+}
+
+.stat-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.stat-item-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.stat-item-success {
+    background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.stat-item-info {
+    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.stat-item-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.stat-bg-pattern {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><circle cx="50" cy="50" r="20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><circle cx="50" cy="50" r="10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></svg>');
+    opacity: 0.3;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.stat-icon-wrapper {
+    position: relative;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover .stat-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    line-height: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.stat-progress-container {
+    margin-top: 1rem;
+}
+
+.stat-progress {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.stat-progress .progress-bar {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 3px;
+    transition: width 1s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar-animated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.trend-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+.trend-up {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.trend-down {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.trend-neutral {
+    background: rgba(107, 114, 128, 0.2);
+    color: #6b7280;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.quick-actions-container {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.quick-actions-container:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+.quick-actions .btn {
+    border-radius: 20px;
+    padding: 0.375rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.quick-actions .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Counter Animation */
+.counter {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.counter.counting {
+    color: #3b82f6 !important;
+    transform: scale(1.1);
+}
+
+/* Loading States */
+.stat-item.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.stat-item.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stat-number {
+        font-size: 1.8rem;
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+    
+    .quick-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .quick-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+
+<script>
+// Enhanced Stats Animation Functions
+function animateStats() {
+    const statItems = document.querySelectorAll('.stat-item');
+    
+    statItems.forEach((item, index) => {
+        setTimeout(() => {
+            item.classList.add('loading');
+            
+            setTimeout(() => {
+                item.classList.remove('loading');
+                animateCounter(item.querySelector('.counter'));
+            }, 1000);
+        }, index * 200);
+    });
+}
+
+function animateCounter(element) {
+    if (!element) return;
+    
+    const target = parseInt(element.getAttribute('data-target')) || 0;
+    const isCurrency = element.textContent.includes('₫');
+    let current = 0;
+    const increment = target / 100;
+    
+    element.classList.add('counting');
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            current = target;
+            clearInterval(timer);
+            element.classList.remove('counting');
+        }
+        
+        if (isCurrency) {
+            element.textContent = new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(current);
+        } else {
+            element.textContent = Math.floor(current);
+        }
+    }, 20);
+}
+
+function refreshStats() {
+    const button = event.target.closest('button');
+    button.classList.add('loading');
+    
+    // Simulate API call
+    setTimeout(() => {
+        button.classList.remove('loading');
+        animateStats();
+        showNotification('Thống kê đã được cập nhật!', 'success');
+    }, 2000);
+}
+
+function exportStats() {
+    const button = event.target.closest('button');
+    button.classList.add('loading');
+    
+    // Simulate export
+    setTimeout(() => {
+        button.classList.remove('loading');
+        showNotification('Báo cáo đã được xuất thành công!', 'success');
+    }, 1500);
+}
+
+function viewDetails() {
+    // Show detailed modal or redirect
+    showNotification('Đang chuyển đến trang chi tiết...', 'info');
+}
+
+// Initialize stats animation on page load
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(animateStats, 500);
+});
+</script>
+
+<!-- Modern CSS Styles -->
+<style>
+    .text-muted1{
+        color: ghostwhite;
+    }
+/* Modern Dashboard Styles */
+.dashboard-title {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-info) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-modern {
+    border-radius: 12px !important;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-modern:hover::before {
+    left: 100%;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(var(--bs-primary-rgb), 0.3);
+}
+
+.stats-card {
+    background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--bs-primary), var(--bs-info), var(--bs-success));
+}
+
+.stats-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/><circle cx="50" cy="50" r="20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+    opacity: 0.3;
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stats-value {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.stats-trend .badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+}
+
+.modern-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.modern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.table-modern {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-modern th {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: none;
+    font-weight: 600;
+    padding: 1rem;
+    font-size: 0.875rem;
+}
+
+.table-modern td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.table-row-hover:hover {
+    background: linear-gradient(135deg, #f8f9ff 0%, #fff5f5 100%);
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+}
+
+.progress-sm {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.order-item {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.order-item:hover {
+    transform: translateX(5px);
+    border-color: var(--bs-primary);
+    box-shadow: 0 4px 15px rgba(var(--bs-primary-rgb), 0.1);
+}
+
+.recent-orders-container {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.recent-orders-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.recent-orders-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.recent-orders-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.recent-orders-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.modern-badge {
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+.empty-state i {
+    opacity: 0.3;
+}
+
+.stat-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+    font-size: 1.75rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.stat-progress .progress {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.dashboard-actions .btn {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+    
+    .stats-value {
+        font-size: 1.5rem;
+    }
+    
+    .card-body {
+        padding: 1rem !important;
+    }
+    
+    .order-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .order-avatar {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animation classes */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading animation for buttons */
+.loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+</style>
+
+<!-- Enhanced JavaScript for Dashboard -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-refresh dashboard data every 5 minutes
+    setInterval(refreshDashboard, 5 * 60 * 1000);
+    
+    // Smooth number animations
+    animateNumbers();
+    
+    // Enhanced tooltips for all elements
+    const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    tooltipElements.forEach(element => {
+        new bootstrap.Tooltip(element, {
+            animation: true,
+            delay: { show: 300, hide: 100 },
+            customClass: 'modern-tooltip'
+        });
+    });
+});
+
+function refreshDashboard() {
+    const refreshBtn = document.querySelector('[onclick="refreshDashboard()"]');
+    if (refreshBtn) {
+        refreshBtn.classList.add('loading');
+        
+        // Simulate refresh (in real app, this would be an API call)
+        setTimeout(() => {
+            refreshBtn.classList.remove('loading');
+            showNotification('Dashboard đã được cập nhật', 'success');
+        }, 2000);
+    }
+}
+
+function animateNumbers() {
+    const numbers = document.querySelectorAll('.stats-value, .stat-number');
+    
+    numbers.forEach(element => {
+        const finalValue = element.textContent;
+        const numericValue = parseInt(finalValue.replace(/[^\d]/g, ''));
+        
+        if (!isNaN(numericValue) && numericValue > 0) {
+            let currentValue = 0;
+            const increment = numericValue / 60; // 60 frames animation
+            
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= numericValue) {
+                    currentValue = numericValue;
+                    clearInterval(timer);
+                }
+                
+                // Format the number back with currency or original format
+                if (finalValue.includes('₫')) {
+                    element.textContent = new Intl.NumberFormat('vi-VN', {
+                        style: 'currency',
+                        currency: 'VND',
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 0
+                    }).format(currentValue);
+                } else {
+                    element.textContent = Math.floor(currentValue);
+                }
+            }, 16); // ~60 FPS
+        }
+    });
+}
+
+// Export dashboard data function
+function exportDashboardData() {
+    const data = {
+        stats: {
+            revenue: '<%= locals.stats ? stats.totalRevenue : 0 %>',
+            orders: '<%= locals.stats ? stats.newOrders : 0 %>',
+            products: '<%= locals.stats ? stats.totalProducts : 0 %>',
+            customers: '<%= locals.stats ? stats.totalCustomers : 0 %>'
+        },
+        timestamp: new Date().toISOString()
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `dashboard-data-${new Date().getTime()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    showNotification('Dữ liệu dashboard đã được xuất', 'success');
+}
+</script>
